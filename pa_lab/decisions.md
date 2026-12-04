@@ -1180,3 +1180,31 @@ issued: the noise band on the night session (no edge, p = 0.67), an
 overnight hold after down days (positive in all three periods but below the
 declared bar in 2022-Jul 2024), and buy-at-close / sell-at-open test scripts.
 The seal's access log records those reads.)
+
+## Wickless Candles (video from bard.fx, "88%+ winrate entry model")
+
+D77. **Wickless candle entry model** (rules declared before looking:
+results/wickless/declaration.md; `scripts/wickless_backtest.py`,
+`wickless_close.py`, `wickless_rr.py`, `wickless_rr_4h1D.py`). In a bearish
+trend a red candle with no top wick (open = high) marks a sell level at its
+open; in a bullish trend a green candle with no bottom wick marks a buy level;
+a limit order waits there for price to come back. Nasdaq-100 and S&P 500,
+futures-style 24h bars (2019-2026) and stock-style regular-hours bars
+(2013-2026), 0.005% a round trip.
+- Main test, 1h/2h/4h/1D, 9,216 versions (trend filter, clusters, stop,
+  target, wait): the video's version won about 45-60% of trades, not 88%. No
+  version picked on the first period held up in both later periods. About 89%
+  of levels do get tapped within 50 bars (75% within 10), which is probably
+  where "88%" comes from.
+- Entering at the wickless candle's close instead of waiting: 1 of 16 picks
+  held, on 2-6 trades a period.
+- Profit:loss 1-5:1 with smaller stops (0.1-1 x ATR, recent 3/5/10-bar
+  low/high), on 1m/5m/15m/1h/4h/1D, 1,176 versions: none of the 24 picks held.
+  At 3:1 the win rate was 25-29% (break-even is 25%). Every 1-minute and
+  most 5-minute versions lost after costs; before costs they were about break-even,
+  and 1-minute traded 9,000-18,000 times a year. 18 versions were positive in
+  both later periods, but each lost in the first period or traded 2-8 times a
+  period. The 4h/1D charts and the wider stops were the least bad.
+Added to the TradingView scripts as "Wickless Candles 1:1 ratio" at the
+user's request, marked "needs more backtesting" (the user's own TradingView
+tests looked good on 1m, 5m and 1h charts).
