@@ -1,0 +1,181 @@
+//@version=6
+// PA Lab: Wickless Candles, 3:1 ratio (from bard.fx's "88%+ winrate entry model" video). NEEDS MORE BACKTESTING.
+// Same as the 1:1 version, except the target is 3 x the risk and the stop is the recent high/low of the
+// last 5 bars (not 10), so losses are smaller. Win 1 in 4 and you break even (before costs).
+// The rules (the video's):
+//   BEARISH trend: a red candle with NO TOP WICK (open = high). Its open is marked. When price comes
+//   back up and taps it -> SELL there. BULLISH trend: a green candle with NO BOTTOM WICK (open = low);
+//   when price comes back down and taps it -> BUY there. Stop at the most recent high/low with room.
+// Chart: any timeframe. Any symbol.
+// LAB (Nasdaq-100 and S&P 500, 1m/5m/15m/1h/4h/1D, profit:loss 1-5:1, 7 stop sizes, 1,176 versions):
+// at 3:1 it won about 25-29% of trades (break-even is 25%). Every 1-minute version and most 5-minute ones
+// lost after costs. No version picked on the early years kept making money in the later years.
+// Stops smaller than about 1 x ATR did worse, not better: normal wiggles hit them. For testing only.
+// Futures: trades a fixed number of contracts; set Properties > Commission to Cash per contract.
+strategy("PA Lab Wickless Candles 3:1 ratio", shorttitle="Wickless 3:1", overlay=true,
+     process_orders_on_close=false, pyramiding=0, default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
+     slippage=1, margin_long=0, margin_short=0, max_lines_count=500, max_labels_count=500)
+
+trendMode   = input.string("Close vs 200 EMA", "How the trend is judged", options=["Close vs 200 EMA", "50 EMA vs 200 EMA", "20 EMA vs 50 EMA", "None (trade both ways)"], group = "Trend")
+entryMode   = input.string("Wait for the tap (video)", "Entry", options=["Wait for the tap (video)", "At the candle's close"], group = "Entry",
+     tooltip = "Wait for the tap: limit order at the candle's open (the video). At the candle's close: enter straight away, so you never miss one that runs without coming back (fills at the next bar's open).")
+clusterMode = input.string("Newest replaces", "When several appear at once", options=["Newest replaces", "Keep the first", "Skip clusters"], group = "Entry",
+     tooltip = "Newest replaces: a new wickless candle replaces the level still waiting. Keep the first: ignore new ones while a level waits. Skip clusters: 2+ in 3 bars cancels them (messy price).")
+waitBars    = input.int(50, "A level waits this many bars", minval = 1, group = "Entry")
+tolTicks    = input.int(0, "No-wick tolerance (ticks)", minval = 0, group = "Entry", tooltip = "0 = open exactly equal to the high/low.")
+stopMode    = input.string("Recent high/low", "Stop loss", options=["Recent high/low", "ATR x"], group = "Exit")
+swingN      = input.int(5, "Recent high/low: last N bars", minval = 1, group = "Exit")
+atrMult     = input.float(2.0, "ATR x: multiple of ATR(14)", minval = 0.1, step = 0.5, group = "Exit")
+rr          = input.float(3.0, "Target, x the stop distance (3:1)", minval = 0.5, step = 0.5, group = "Exit")
+maxHold     = input.int(100, "Close after this many bars", minval = 1, group = "Exit")
+dir         = input.string("Buys and sells", "Trades", options=["Buys and sells", "Buys only", "Sells only"])
+futQty      = input.int(1, "Contracts per trade on futures", minval = 1, group = "Size")
+
+bool isFut = syminfo.type == "futures"
+float qtyNow = isFut ? futQty : na
+
+// ---------------------------------------------------------------- trend
+float e20 = ta.ema(close, 20)
+float e50 = ta.ema(close, 50)
+float e200 = ta.ema(close, 200)
+int tr = switch trendMode
+    "Close vs 200 EMA"  => close > e200 ? 1 : close < e200 ? -1 : 0
+    "50 EMA vs 200 EMA" => e50 > e200 ? 1 : e50 < e200 ? -1 : 0
+    "20 EMA vs 50 EMA"  => e20 > e50 ? 1 : e20 < e50 ? -1 : 0
+    => 2
+
+// ---------------------------------------------------------------- wickless candles
+float tol = tolTicks * syminfo.mintick + syminfo.mintick * 0.01
+bool bearW = close < open and high - open <= tol      // red, no top wick
+bool bullW = close > open and open - low <= tol       // green, no bottom wick
+int raw = bullW ? 1 : bearW ? -1 : 0
+bool okSide = raw == 1 ? dir != "Sells only" : raw == -1 ? dir != "Buys only" : false
+int sig = bar_index >= 200 and raw != 0 and okSide and (tr == 2 or tr == raw) ? raw : 0
+float atr = ta.atr(14)
+
+// ---------------------------------------------------------------- waiting levels
+var float buyLvl = na
+var int buyBar = na
+var float buyAtr = na
+var float sellLvl = na
+var int sellBar = na
+var float sellAtr = na
+var line buyLine = na
+var line sellLine = na
+
+// a level that was traded is used up
+var int lastCount = 0
+int cnt = strategy.closedtrades + strategy.opentrades
+if cnt > lastCount
+    string id = strategy.opentrades > 0 ? strategy.opentrades.entry_id(strategy.opentrades - 1) : strategy.closedtrades.entry_id(strategy.closedtrades - 1)
+    if id == "Long"
+        buyLvl := na
+    else if id == "Short"
+        sellLvl := na
+    lastCount := cnt
+
+// levels run out after waitBars
+if not na(buyLvl) and bar_index >= buyBar + waitBars
+    buyLvl := na
+if not na(sellLvl) and bar_index >= sellBar + waitBars
+    sellLvl := na
+
+// a new wickless candle in the trend's direction
+bool tapMode = entryMode == "Wait for the tap (video)"
+if sig != 0 and tapMode
+    int same = (sig == sig[1] ? 1 : 0) + (sig == sig[2] ? 1 : 0) + 1
+    bool waiting = sig == 1 ? not na(buyLvl) : not na(sellLvl)
+    bool take = clusterMode == "Newest replaces" or (clusterMode == "Keep the first" and not waiting) or (clusterMode == "Skip clusters" and same < 2)
+    if clusterMode == "Skip clusters" and same >= 2
+        if sig == 1
+            buyLvl := na
+        else
+            sellLvl := na
+    if take
+        if sig == 1
+            buyLvl := open
+            buyBar := bar_index
+            buyAtr := atr
+            buyLine := line.new(bar_index, open, bar_index + 1, open, color = color.new(color.teal, 0), width = 2)
+        else
+            sellLvl := open
+            sellBar := bar_index
+            sellAtr := atr
+            sellLine := line.new(bar_index, open, bar_index + 1, open, color = color.new(color.red, 0), width = 2)
+        alert(syminfo.ticker + " wickless " + (sig == 1 ? "BUY" : "SELL") + " level marked at " + str.tostring(open, format.mintick), alert.freq_once_per_bar_close)
+if not na(buyLvl)
+    line.set_x2(buyLine, bar_index + 1)
+if not na(sellLvl)
+    line.set_x2(sellLine, bar_index + 1)
+
+// ---------------------------------------------------------------- stops (from the level)
+stopFor(int side, float lvl, int zb, float a) =>
+    float st = na
+    if stopMode == "ATR x"
+        st := lvl - side * atrMult * a
+    else
+        int len = math.min(bar_index - zb + swingN, 1000)
+        float ref = side == 1 ? low : high
+        for j = 0 to len - 1
+            ref := side == 1 ? math.min(ref, low[j]) : math.max(ref, high[j])
+        st := ref - side * 0.1 * a
+        if side * (lvl - st) < 0.25 * a
+            st := lvl - side * 0.25 * a
+    st
+
+// ---------------------------------------------------------------- orders: limit orders resting at the levels
+var float curStop = na
+var float curTgt = na
+if not tapMode
+    if strategy.position_size == 0 and sig != 0
+        float st = stopFor(sig, close, bar_index, atr)
+        float tg = close + sig * rr * math.abs(close - st)
+        strategy.entry(sig == 1 ? "Long" : "Short", sig == 1 ? strategy.long : strategy.short, qty = qtyNow, comment = sig == 1 ? "wickless: BUY" : "wickless: SELL")
+        strategy.exit(sig == 1 ? "Long exit" : "Short exit", sig == 1 ? "Long" : "Short", stop = st, limit = tg)
+        curStop := st
+        curTgt := tg
+        alert(syminfo.ticker + " wickless: " + (sig == 1 ? "BUY" : "SELL") + " now, stop " + str.tostring(st, format.mintick) + ", target " + str.tostring(tg, format.mintick), alert.freq_once_per_bar_close)
+    else if strategy.position_size != 0 and bar_index - strategy.opentrades.entry_bar_index(0) >= maxHold
+        strategy.close_all(comment = "max hold")
+else if strategy.position_size == 0
+    if not na(buyLvl)
+        float st = stopFor(1, buyLvl, buyBar, buyAtr)
+        strategy.entry("Long", strategy.long, qty = qtyNow, limit = buyLvl, comment = "tap: BUY")
+        strategy.exit("Long exit", "Long", stop = st, limit = buyLvl + rr * (buyLvl - st))
+        curStop := st
+        curTgt := buyLvl + rr * (buyLvl - st)
+    else
+        strategy.cancel("Long")
+    if not na(sellLvl)
+        float st = stopFor(-1, sellLvl, sellBar, sellAtr)
+        strategy.entry("Short", strategy.short, qty = qtyNow, limit = sellLvl, comment = "tap: SELL")
+        strategy.exit("Short exit", "Short", stop = st, limit = sellLvl - rr * (st - sellLvl))
+        curStop := st
+        curTgt := sellLvl - rr * (st - sellLvl)
+    else
+        strategy.cancel("Short")
+else
+    strategy.cancel("Long")
+    strategy.cancel("Short")
+    if bar_index - strategy.opentrades.entry_bar_index(0) >= maxHold
+        strategy.close_all(comment = "max hold")
+
+// ---------------------------------------------------------------- drawing
+plot(trendMode == "Close vs 200 EMA" or trendMode == "50 EMA vs 200 EMA" ? e200 : na, "EMA 200", color.new(color.orange, 0), 2)
+plot(trendMode == "50 EMA vs 200 EMA" or trendMode == "20 EMA vs 50 EMA" ? e50 : na, "EMA 50", color.new(color.blue, 0), 1)
+plot(trendMode == "20 EMA vs 50 EMA" ? e20 : na, "EMA 20", color.new(color.aqua, 0), 1)
+bgcolor(tr == 1 ? color.new(color.green, 92) : tr == -1 ? color.new(color.red, 92) : na, title = "Trend")
+plotshape(raw == -1, "No top wick (red)", shape.triangledown, location.abovebar, sig == -1 ? color.new(color.yellow, 0) : color.new(color.gray, 50), size = size.tiny)
+plotshape(raw == 1, "No bottom wick (green)", shape.triangleup, location.belowbar, sig == 1 ? color.new(color.yellow, 0) : color.new(color.gray, 50), size = size.tiny)
+plot(strategy.position_size != 0 ? curStop : na, "Stop loss", color.new(color.red, 0), 1, plot.style_linebr)
+plot(strategy.position_size != 0 ? curTgt : na, "Target", color.new(color.green, 0), 1, plot.style_linebr)
+
+var label status = na
+if barstate.islast
+    label.delete(status)
+    string trTxt = tr == 1 ? "BULLISH TREND: only BUY setups (green candle, no bottom wick)" : tr == -1 ? "BEARISH TREND: only SELL setups (red candle, no top wick)" : tr == 2 ? "No trend filter: both ways" : "Trend unclear"
+    string lv = (not na(buyLvl) ? "\nBUY level waiting: " + str.tostring(buyLvl, format.mintick) : "") + (not na(sellLvl) ? "\nSELL level waiting: " + str.tostring(sellLvl, format.mintick) : "")
+    status := label.new(bar_index, high, trTxt + lv + "\nYellow triangle = setup in the trend, grey = against the trend (ignored)",
+         style = label.style_label_down, color = tr == 1 ? color.new(color.green, 20) : tr == -1 ? color.new(color.red, 20) : color.new(color.gray, 20),
+         textcolor = color.white, size = size.small)
