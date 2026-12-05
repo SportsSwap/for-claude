@@ -1,0 +1,64 @@
+//@version=6
+// PA Lab: Buy After Down Days - TEST. NEEDS PAPER TRADING BEFORE ANY REAL MONEY.
+// Rule: on the DAILY chart, after the index closes down D days in a row, BUY at the close.
+//   SELL at the close of the first up day, or after 5 days, whichever comes first. Buys only.
+//   Nasdaq version: 2 down days. S&P 500 version: 3 down days, and only while above the 200-day average.
+// Use: QQQ / SPY (or NQ1! / MNQ1! / ES1! / MES1!), DAILY chart.
+// LAB (strategy search, 2013-2026, about 5,300 versions tested): this was the closest to passing. Nasdaq version:
+//   about 28 trades a year, ~75% winners, average win +1.0%, average loss -1.7%, worst trade -7.7%,
+//   made money in 13 of 14 years. In the market only ~19% of the time, so it made LESS in total than just
+//   holding the index. It held up in the later years but just missed the strict significance bar.
+// Note: the lab fills at the day's close. A TradingView alert fires AFTER the close, so an order sent from it
+//   fills at the next open instead (slightly different results).
+strategy("PA Lab Buy After Down Days TEST", shorttitle="Down Days TEST", overlay=true,
+     process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
+     slippage=1, margin_long=0, margin_short=0)
+
+string NQV = "Nasdaq: 2 down days"
+string ESV = "S&P 500: 3 down days, above the 200-day average"
+string CUS = "Custom"
+preset = input.string(NQV, "Version", options=[NQV, ESV, CUS])
+cDown  = input.int(2, "Custom: down closes in a row", minval = 1, group = "Custom")
+cFilt  = input.bool(false, "Custom: only buy above the 200-day average", group = "Custom")
+cHold  = input.int(5, "Custom: sell after this many days at most", minval = 1, group = "Custom")
+futQty = input.int(1, "Contracts per trade on futures", minval = 1, group = "Size")
+
+int  D = preset == NQV ? 2 : preset == ESV ? 3 : cDown
+bool F = preset == NQV ? false : preset == ESV ? true : cFilt
+int  H = preset == CUS ? cHold : 5
+
+bool isFut = syminfo.type == "futures"
+float qtyNow = isFut ? futQty : na
+
+// ---------------------------------------------------------------- the rule
+var int streak = 0
+streak := close < close[1] ? streak + 1 : 0
+float s200 = ta.sma(close, 200)
+bool trendOk = not F or (not na(s200) and close > s200)
+
+bool inPos = strategy.position_size > 0
+int held = inPos ? bar_index - strategy.opentrades.entry_bar_index(0) : 0
+bool sellNow = inPos and (close > close[1] or held >= H)
+bool buyNow = not inPos and streak >= D and trendOk
+
+if sellNow
+    strategy.close("Buy", comment = close > close[1] ? "SELL: up day" : "SELL: " + str.tostring(H) + " days")
+    alert(syminfo.ticker + " Down Days: SELL at the close", alert.freq_once_per_bar_close)
+if buyNow
+    strategy.entry("Buy", strategy.long, qty = qtyNow, comment = "BUY: " + str.tostring(streak) + " down days")
+    alert(syminfo.ticker + " Down Days: BUY at the close (" + str.tostring(streak) + " down days in a row)", alert.freq_once_per_bar_close)
+
+// ---------------------------------------------------------------- drawing
+plot(F ? s200 : na, "200-day average", color.new(color.orange, 0), 2)
+plotshape(close < close[1], "Down close", shape.circle, location.belowbar, color.new(color.red, 40), size = size.tiny)
+bgcolor(inPos ? color.new(color.green, 90) : na, title = "In a trade")
+
+var label status = na
+if barstate.islast
+    label.delete(status)
+    string tfWarn = timeframe.isdaily ? "" : "\nUSE A DAILY CHART (this rule was tested on daily bars)"
+    string txt = inPos ? "IN A TRADE: day " + str.tostring(held) + " of " + str.tostring(H) + ". Sells at the first up close."
+         : "Down closes in a row: " + str.tostring(streak) + " (buys at " + str.tostring(D) + ")" + (F and not trendOk ? "\nBelow the 200-day average: no buys" : "")
+    status := label.new(bar_index, high, txt + tfWarn, style = label.style_label_down,
+         color = inPos ? color.new(color.green, 20) : color.new(color.gray, 20), textcolor = color.white, size = size.small)

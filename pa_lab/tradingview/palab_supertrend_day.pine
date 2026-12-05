@@ -1,0 +1,126 @@
+//@version=6
+// PA Lab: Supertrend day trade, Nasdaq. 5-minute chart. NEEDS PAPER TRADING BEFORE ANY REAL MONEY.
+// The rule (exactly as tested in the lab):
+//   Supertrend (ATR 10 x 3) flips UP at a 15-min close and price is ABOVE the 200 EMA  -> BUY at that close.
+//   Supertrend flips DOWN at a 15-min close and price is BELOW the 200 EMA            -> SELL (short) at that close.
+//   Stop: 1 x ATR(14) from the entry. Exit: the opposite signal (which also flips you the other way),
+//   the stop, or the 16:00 New York close. New trades only on bars starting 09:30-13:45 NY. Never held overnight.
+// Chart: 5-MINUTE, QQQ (regular hours) or NQ1!/MNQ1! on regular trading hours. On a 24-hour futures chart the
+//   Supertrend and EMA include night bars, so signals will differ.
+// IMPORTANT: the version that passed the lab's tests is the 15-MINUTE chart (numbers below). The same rule on
+//   5-minute bars was much weaker: Sharpe 0.18 / 0.78 / 0.44 at 0.005% costs, about 186 trades a year, and about
+//   break-even at 0.02% costs. Compare both in the Strategy Tester.
+// LAB, 15-MINUTE (Nasdaq-100, regular hours, 2013-2026; picked on 2013-2021 only out of ~31,000 indicator versions):
+//   Sharpe 1.12 (2013-21), 1.49 (2021-24), 1.24 (2024-26); about 79 trades a year, 36% winners,
+//   average win +0.77%, average loss -0.28%, max drawdown about 9%. Made money in 11 of 14 years.
+//   It was the ONLY day-trading rule that beat randomly reshuffled days after paying for testing 48 of them.
+strategy("PA Lab Supertrend Day Trade", shorttitle="ST Day", overlay=true,
+     process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
+     slippage=1, margin_long=0, margin_short=0)
+
+stMult  = input.float(3.0, "Supertrend multiplier", minval = 0.5, step = 0.5)
+stLen   = input.int(10, "Supertrend ATR length", minval = 1)
+emaLen  = input.int(200, "Trend filter EMA", minval = 1)
+useFilt = input.bool(true, "Only buy above / sell below the EMA")
+dirIn   = input.string("Buys and sells", "Trades", options = ["Buys and sells", "Buys only", "Sells only"])
+stopAtr = input.float(1.0, "Stop: x ATR(14) from the entry", minval = 0.1, step = 0.25)
+lastH   = input.int(14, "No new trades on bars starting from this hour (New York)", minval = 10, maxval = 16)
+futQty  = input.int(1, "Contracts per trade on futures", minval = 1, group = "Size")
+
+bool isFut = syminfo.type == "futures"
+float qtyNow = isFut ? futQty : na
+
+// ---------------------------------------------------------------- New York time
+int openMin  = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
+int closeMin = hour(time_close, "America/New_York") * 60 + minute(time_close, "America/New_York")
+bool inEntry = openMin >= 570 and openMin < lastH * 60          // bar starts 09:30 .. before lastH:00
+bool dayEnd  = closeMin >= 960 or closeMin < 570                // bar closes at/after 16:00 (or overnight)
+
+// ---------------------------------------------------------------- Supertrend (same as the lab's)
+float a  = ta.atr(stLen)
+float bu = (high + low) / 2 - stMult * a
+float bd = (high + low) / 2 + stMult * a
+var float upB = na
+var float dnB = na
+var int dirST = 1
+float prevUp = upB
+float prevDn = dnB
+if na(prevUp) or na(prevDn)
+    upB := bu
+    dnB := bd
+else
+    upB := close[1] > prevUp ? math.max(bu, prevUp) : bu
+    dnB := close[1] < prevDn ? math.min(bd, prevDn) : bd
+    if dirST == -1 and close > prevDn
+        dirST := 1
+    else if dirST == 1 and close < prevUp
+        dirST := -1
+bool flipUp = dirST == 1 and dirST[1] == -1
+bool flipDn = dirST == -1 and dirST[1] == 1
+
+float e = ta.ema(close, emaLen)
+bool warm = bar_index >= 200
+bool L = warm and flipUp and (not useFilt or close > e) and dirIn != "Sells only"
+bool S = warm and flipDn and (not useFilt or close < e) and dirIn != "Buys only"
+float atr14 = ta.atr(14)
+
+// ---------------------------------------------------------------- orders (at the bar's close)
+var float stopPx = na
+bool isLong  = strategy.position_size > 0
+bool isShort = strategy.position_size < 0
+bool canEnter = inEntry and not dayEnd
+
+if isLong and S
+    strategy.cancel("XL")
+    if canEnter
+        stopPx := close + stopAtr * atr14
+        strategy.entry("Short", strategy.short, qty = qtyNow, comment = "SELL: Supertrend down (flip)")
+        strategy.exit("XS", "Short", stop = stopPx, comment_loss = "stop")
+        alert(syminfo.ticker + " ST Day: SELL (flip from long), stop " + str.tostring(stopPx, format.mintick), alert.freq_once_per_bar_close)
+    else
+        strategy.close("Long", comment = "sell signal")
+        alert(syminfo.ticker + " ST Day: close the long", alert.freq_once_per_bar_close)
+else if isShort and L
+    strategy.cancel("XS")
+    if canEnter
+        stopPx := close - stopAtr * atr14
+        strategy.entry("Long", strategy.long, qty = qtyNow, comment = "BUY: Supertrend up (flip)")
+        strategy.exit("XL", "Long", stop = stopPx, comment_loss = "stop")
+        alert(syminfo.ticker + " ST Day: BUY (flip from short), stop " + str.tostring(stopPx, format.mintick), alert.freq_once_per_bar_close)
+    else
+        strategy.close("Short", comment = "buy signal")
+        alert(syminfo.ticker + " ST Day: close the short", alert.freq_once_per_bar_close)
+else if (isLong or isShort) and dayEnd
+    strategy.close_all(comment = "16:00 close")
+    alert(syminfo.ticker + " ST Day: close everything (end of day)", alert.freq_once_per_bar_close)
+else if not isLong and not isShort and canEnter
+    if L
+        stopPx := close - stopAtr * atr14
+        strategy.entry("Long", strategy.long, qty = qtyNow, comment = "BUY: Supertrend up")
+        strategy.exit("XL", "Long", stop = stopPx, comment_loss = "stop")
+        alert(syminfo.ticker + " ST Day: BUY, stop " + str.tostring(stopPx, format.mintick), alert.freq_once_per_bar_close)
+    else if S
+        stopPx := close + stopAtr * atr14
+        strategy.entry("Short", strategy.short, qty = qtyNow, comment = "SELL: Supertrend down")
+        strategy.exit("XS", "Short", stop = stopPx, comment_loss = "stop")
+        alert(syminfo.ticker + " ST Day: SELL, stop " + str.tostring(stopPx, format.mintick), alert.freq_once_per_bar_close)
+
+// ---------------------------------------------------------------- drawing
+plot(dirST == 1 ? upB : na, "Supertrend up", color.new(color.green, 0), 2, plot.style_linebr)
+plot(dirST == -1 ? dnB : na, "Supertrend down", color.new(color.red, 0), 2, plot.style_linebr)
+plot(useFilt ? e : na, "EMA 200", color.new(color.orange, 0), 1)
+plot(strategy.position_size != 0 ? stopPx : na, "Stop", color.new(color.fuchsia, 0), 1, plot.style_linebr)
+plotshape(L, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plotshape(S, "Sell signal", shape.triangledown, location.abovebar, color.new(color.red, 0), size = size.small)
+bgcolor(inEntry ? na : color.new(color.gray, 94), title = "No new trades")
+
+var label status = na
+if barstate.islast
+    label.delete(status)
+    string tf = timeframe.period == "15" ? "\n15-min: the lab's passing version" : timeframe.period == "5" ? "\n5-min chart (lab: 15-min was much better)" : "\nLab tested 5-min and 15-min (this chart is " + timeframe.period + ")"
+    string pos = strategy.position_size > 0 ? "IN A LONG, stop " + str.tostring(stopPx, format.mintick) : strategy.position_size < 0 ? "IN A SHORT, stop " + str.tostring(stopPx, format.mintick) : "Flat"
+    string tr = "Supertrend " + (dirST == 1 ? "UP" : "DOWN") + ", price " + (close > e ? "above" : "below") + " the 200 EMA"
+    status := label.new(bar_index, high, pos + "\n" + tr + tf, style = label.style_label_down,
+         color = strategy.position_size > 0 ? color.new(color.green, 20) : strategy.position_size < 0 ? color.new(color.red, 20) : color.new(color.gray, 20),
+         textcolor = color.white, size = size.small)

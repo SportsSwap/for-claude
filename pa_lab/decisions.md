@@ -1208,3 +1208,22 @@ futures-style 24h bars (2019-2026) and stock-style regular-hours bars
 Added to the TradingView scripts as "Wickless Candles 1:1 ratio" at the
 user's request, marked "needs more backtesting" (the user's own TradingView
 tests looked good on 1m, 5m and 1h charts).
+
+## Strategy search, rounds 1-7 (after a "find trading strategies" video)
+
+D78. **A broad, declared strategy search** (results/strategy_search/, README and DECLARATION*.md;
+`scripts/strategy_search/`). Nasdaq-100 and S&P 500, futures-style 24h bars (2019-2026) and stock-style
+regular-hours bars (from 2013-05-23: the free data has no bars 2013-02-25 to 2013-05-22), picked on period 1
+by a robust score (own Sharpe averaged with grid neighbours), judged on periods 2 and 3, then shuffle tests.
+- Rounds 1-4 (chart patterns, calendar and event days, ~5,300 versions, 142 picks): rules that held up were
+  almost all long only and did no better than holding the index once shuffled prices kept the market's drift.
+  The closest was buying after 2-3 down days (S&P: p 0.0068 against a Bonferroni bar of 0.0045). Not issued.
+- Round 5 (12 indicators with ATR stops and targets, day trading 5m/15m and swing 1h-1D, ~31,000 versions,
+  168 picks): 19 held up. The day-trading shuffle used so far (bars reshuffled inside each day) keeps each
+  day's net move, which intraday trend-followers feed on, so it could not judge them (round 6 declared a
+  time-of-day slot shuffle instead; round 7 took the maximum over all 48 day-trading picks).
+- Survivor: Supertrend (ATR 10 x 3) flip at a 15-minute close with the 200 EMA, stop 1 x ATR(14), exit on the
+  opposite signal or 16:00, entries 09:30-13:45, Nasdaq-100 regular hours: Sharpe 1.12 / 1.49 / 1.24,
+  ~79 trades a year, family-wise p = 0.027. The same rule on 5-minute bars: 0.18 / 0.78 / 0.44.
+Added to the TradingView scripts as "Supertrend Day Trade (Nasdaq)", labelled for the 5-minute chart at the
+user's request, with the 15-minute and 5-minute numbers both on the card. Paper trade before real money.
