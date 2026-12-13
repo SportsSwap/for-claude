@@ -29,6 +29,9 @@ CARDS = [
     ("supertrend", "Supertrend Day Trade (Nasdaq)", "5-minute chart · QQQ or MNQ1! on regular hours", "Passed the lab's tests on 15-min · paper trade first",
      "Day trades only, out by 16:00 New York. BUY when Supertrend (ATR 10 x 3) flips up at a bar's close and price is above the 200 EMA; SELL short when it flips down and price is below the 200 EMA. Stop 1 x ATR(14) from the entry; the opposite signal closes the trade and flips you the other way. New trades only on bars starting 09:30-13:45. Use regular-hours bars (QQQ, or MNQ1! with regular trading hours): night bars change the signals. Shows up in TradingView as 'PA Lab Supertrend Day Trade'.",
      "Lab, Nasdaq-100 regular hours, picked on 2013-2021 only out of about 31,000 indicator versions. 15-MINUTE chart (the version that passed): Sharpe 1.12 (2013-21) · 1.49 (2021-24) · 1.24 (2024-26); about 79 trades a year, 36% winners, average win +0.77%, average loss -0.28%, worst drop about 9%, made money in 11 of 14 years; beat randomly reshuffled days even after paying for testing 48 day-trading rules (p = 0.027). 5-MINUTE chart, same rule: much weaker, Sharpe 0.18 · 0.78 · 0.44, about 186 trades a year, about break-even at 4x costs. Not passed on the S&P 500.", "palab_supertrend_day.pine"),
+    ("supertrendfilt", "Supertrend Day Trade with filters (needs to be tested)", "15-minute chart · QQQ or MNQ1! on regular hours", "Not tested yet",
+     "NEEDS TO BE TESTED. The Supertrend Day Trade above (the rule that passed the lab's tests) plus three filters from published research, each with an on/off switch: 1. busy-day filter, trade only when the 09:30-10:00 range is at least its 20-day average (intraday momentum is strongest on volatile days: Gao, Han, Li & Zhou 2018; Baltussen, Da, Lammers & Martens 2021); 2. direction filter, buy only if 10:00 is above yesterday's 16:00 close and sell only if below (the first half hour predicts the close: Gao et al. 2018); 3. size by risk (off by default), contracts so every stop costs about the same dollars. With filter 1 or 2 on there are no trades before 10:00. Switch filters 1 and 2 off and it trades exactly like the tested version. Shows up in TradingView as 'PA Lab Supertrend Day Trade with filters (needs to be tested)'.",
+     "The base rule was tested (13 years, 1,035 trades, Sharpe 1.12 / 1.49 / 1.24 on 15-minute bars). The filters have NOT been tested yet: the lab's minute data has to be downloaded again first; they will be tested in round 8.", "palab_supertrend_day_filtered.pine"),
 ]
 
 
@@ -42,6 +45,7 @@ DATES = {
     "palab_wickless_1to1.pine": ("5 Dec 2026", "5 Dec 2026"),
     "palab_wickless_3to1.pine": ("5 Dec 2026", "5 Dec 2026"),
     "palab_supertrend_day.pine": ("5 Dec 2026", "5 Dec 2026"),
+    "palab_supertrend_day_filtered.pine": ("13 Dec 2026", "13 Dec 2026"),
 }
 
 
