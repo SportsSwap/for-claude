@@ -36,3 +36,8 @@ Addendum (2026-12-13, at the user's request, before any data was looked at): run
 4 hours: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h. The direction still comes from the 4-hour chart for all of them (on the
 4-hour chart itself that means its own previous fair value gap). Same grid, picking and tests; each chart is its own
 pick, so the family-wise shuffle test covers all of them (8 charts x 3 markets = 24 picks).
+
+Preliminary look (2026-12-13, NOT the declared test): while the long minute history downloads, the video's settings
+(swing 3, target 2R, 4h fair value gap direction, all hours) were run on Yahoo's recent futures bars (5-minute: last
+60 days; 1-hour: last 2.4 years) for NQ, ES and gold, charts 5m-4h: preliminary_yahoo.csv. Small samples (3-44
+trades), so nothing is judged from it; it mainly shows the gap between real exits and the video's way of counting.
