@@ -31,3 +31,8 @@ Costs: 0.005% a round trip (also 0.02%).
 Pick on period 1 only by the robust score; holds up if Sharpe >= 0.5 and positive in periods 2 and 3; then the
 family-wise slot-shuffle test (round 7's method) over every pick. Also shown: the video's own way of counting
 (best point reached per trade, in R) next to the real exits, so the gap is visible.
+
+Addendum (2026-12-13, at the user's request, before any data was looked at): run every chart from 1 minute up to
+4 hours: 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h. The direction still comes from the 4-hour chart for all of them (on the
+4-hour chart itself that means its own previous fair value gap). Same grid, picking and tests; each chart is its own
+pick, so the family-wise shuffle test covers all of them (8 charts x 3 markets = 24 picks).

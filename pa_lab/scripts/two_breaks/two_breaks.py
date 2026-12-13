@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "script
 OUT = ROOT / "results" / "two_breaks"
 P2 = (dt.date(2021, 10, 1).toordinal(), dt.date(2024, 8, 1).toordinal())
 COSTS = (0.00005, 0.0002)
-TFS = {"1m": 1, "3m": 3, "5m": 5}
+TFS = {"1m": 1, "3m": 3, "5m": 5, "15m": 15, "30m": 30, "1h": 60, "2h": 120, "4h": 240}
 GRID = {"N": [2, 3, 5], "R": [1.0, 1.5, 2.0, 2.5, 3.0], "bias": ["none", "fvg4h", "ema4h"], "hours": ["all", "03-12"]}
 
 
