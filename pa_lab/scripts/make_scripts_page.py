@@ -32,6 +32,26 @@ CARDS = [
 ]
 
 
+# When each script was made (first committed) and added to the PA Lab scripts page, Sydney time (from git).
+DATES = {
+    "palab_breakout_15m.pine": ("9 Nov 2026", "9 Nov 2026"),
+    "palab_daily_fvg_1h.pine": ("9 Nov 2026", "9 Nov 2026"),
+    "palab_noise_band.pine": ("22 Nov 2026", "22 Nov 2026"),
+    "palab_noise_band_test.pine": ("22 Nov 2026", "23 Nov 2026"),
+    "palab_first_candle_rule.pine": ("25 Nov 2026", "25 Nov 2026"),
+    "palab_wickless_1to1.pine": ("5 Dec 2026", "5 Dec 2026"),
+    "palab_wickless_3to1.pine": ("5 Dec 2026", "5 Dec 2026"),
+    "palab_supertrend_day.pine": ("5 Dec 2026", "5 Dec 2026"),
+}
+
+
+def date_line(fname):
+    made, added = DATES[fname]
+    if made == added:
+        return f"Made and added to PA Lab scripts: {made}"
+    return f"Made: {made} · Added to PA Lab scripts: {added}"
+
+
 def card(idn, title, chart, status, desc, stats, fname):
     code = (T / fname).read_text()
     cls = "ok" if status == "Tested" else "warn"
@@ -40,6 +60,7 @@ def card(idn, title, chart, status, desc, stats, fname):
   <header class="script-head">
     <div class="titles">
       <h2 id="{idn}-h">{title}</h2>
+      <p class="dates">{date_line(fname)}</p>
       <p class="setup"><span class="chip">{chart}</span> <span class="badge {cls}">{status}</span></p>
     </div>
     <button class="copy" type="button" id="{idn}-btn" data-target="{idn}-code">Copy code</button>
@@ -74,6 +95,7 @@ h1 { font-size: 1.75rem; margin: 0; text-wrap: balance; }
 .script-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
 .titles { min-width: 0; }
 h2 { font-size: 1.2rem; margin: 0; }
+.dates { margin: 3px 0 0; font-size: 0.85rem; color: var(--muted); }
 .setup { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip, .badge { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
 .badge.ok { color: var(--accent); border-color: var(--accent); }

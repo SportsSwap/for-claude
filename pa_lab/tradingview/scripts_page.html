@@ -25,6 +25,7 @@ h1 { font-size: 1.75rem; margin: 0; text-wrap: balance; }
 .script-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
 .titles { min-width: 0; }
 h2 { font-size: 1.2rem; margin: 0; }
+.dates { margin: 3px 0 0; font-size: 0.85rem; color: var(--muted); }
 .setup { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip, .badge { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
 .badge.ok { color: var(--accent); border-color: var(--accent); }
@@ -53,6 +54,7 @@ code { font-family: var(--mono); font-size: 0.8rem; color: var(--code-fg); white
   <header class="script-head">
     <div class="titles">
       <h2 id="breakout-h">15-minute level breakout</h2>
+      <p class="dates">Made and added to PA Lab scripts: 9 Nov 2026</p>
       <p class="setup"><span class="chip">15-minute chart · NQ1! or MNQ1!</span> <span class="badge warn">Failed on 2013–2021</span></p>
     </div>
     <button class="copy" type="button" id="breakout-btn" data-target="breakout-code">Copy code</button>
@@ -224,6 +226,7 @@ if barstate.islast
   <header class="script-head">
     <div class="titles">
       <h2 id="fvg-h">Daily fair value gap</h2>
+      <p class="dates">Made and added to PA Lab scripts: 9 Nov 2026</p>
       <p class="setup"><span class="chip">1-hour chart · NQ1! or MNQ1!</span> <span class="badge warn">Failed on 2013–2021</span></p>
     </div>
     <button class="copy" type="button" id="fvg-btn" data-target="fvg-code">Copy code</button>
@@ -325,6 +328,7 @@ plotshape(placedShort, &quot;Gap: sell limit placed&quot;, shape.triangledown, l
   <header class="script-head">
     <div class="titles">
       <h2 id="noiseband-h">Noise band (the post's rules), any symbol</h2>
+      <p class="dates">Made and added to PA Lab scripts: 22 Nov 2026</p>
       <p class="setup"><span class="chip">5-minute chart · any stock, ETF or future</span> <span class="badge warn">Tested on QQQ only</span></p>
     </div>
     <button class="copy" type="button" id="noiseband-btn" data-target="noiseband-code">Copy code</button>
@@ -545,6 +549,7 @@ if barstate.islast
   <header class="script-head">
     <div class="titles">
       <h2 id="noisebandtest-h">Noise band, any symbol: NEW TEST VERSION</h2>
+      <p class="dates">Made: 22 Nov 2026 · Added to PA Lab scripts: 23 Nov 2026</p>
       <p class="setup"><span class="chip">5-minute chart · any stock, ETF or future</span> <span class="badge warn">Not tested yet</span></p>
     </div>
     <button class="copy" type="button" id="noisebandtest-btn" data-target="noisebandtest-code">Copy code</button>
@@ -792,6 +797,7 @@ if barstate.islast
   <header class="script-head">
     <div class="titles">
       <h2 id="firstcandle-h">First Candle Rule (from the post's video)</h2>
+      <p class="dates">Made and added to PA Lab scripts: 25 Nov 2026</p>
       <p class="setup"><span class="chip">1-minute chart · stocks or MNQ1!</span> <span class="badge warn">Needs more backtesting</span></p>
     </div>
     <button class="copy" type="button" id="firstcandle-btn" data-target="firstcandle-code">Copy code</button>
@@ -934,6 +940,7 @@ plotshape(retestNow, &quot;Retest of the gap&quot;, shape.circle, location.above
   <header class="script-head">
     <div class="titles">
       <h2 id="wickless-h">Wickless Candles, 1:1 ratio (from the post's video)</h2>
+      <p class="dates">Made and added to PA Lab scripts: 5 Dec 2026</p>
       <p class="setup"><span class="chip">1-minute to 1-day chart · any symbol</span> <span class="badge warn">Needs more backtesting</span></p>
     </div>
     <button class="copy" type="button" id="wickless-btn" data-target="wickless-code">Copy code</button>
@@ -1130,6 +1137,7 @@ if barstate.islast
   <header class="script-head">
     <div class="titles">
       <h2 id="wickless3-h">Wickless Candles, 3:1 ratio</h2>
+      <p class="dates">Made and added to PA Lab scripts: 5 Dec 2026</p>
       <p class="setup"><span class="chip">1-minute to 1-day chart · any symbol</span> <span class="badge warn">Needs more backtesting</span></p>
     </div>
     <button class="copy" type="button" id="wickless3-btn" data-target="wickless3-code">Copy code</button>
@@ -1323,6 +1331,7 @@ if barstate.islast
   <header class="script-head">
     <div class="titles">
       <h2 id="supertrend-h">Supertrend Day Trade (Nasdaq)</h2>
+      <p class="dates">Made and added to PA Lab scripts: 5 Dec 2026</p>
       <p class="setup"><span class="chip">5-minute chart · QQQ or MNQ1! on regular hours</span> <span class="badge warn">Passed the lab's tests on 15-min · paper trade first</span></p>
     </div>
     <button class="copy" type="button" id="supertrend-btn" data-target="supertrend-code">Copy code</button>
