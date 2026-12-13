@@ -1,0 +1,71 @@
+//@version=6
+// PA Lab: Volatility-managed QQQ (Moreira & Muir 2017, "Volatility-Managed Portfolios", SSRN 2659431).
+// The rule (as published, real-time version): once a month, set how much QQQ you hold to
+//   exposure = (median of all PAST months' daily-return variance) / (last month's variance), at most 2x.
+//   Calm last month -> hold more (up to 2x); wild last month -> hold less, the rest in cash.
+// Chart: QQQ (or SPY), DAILY. Rebalances at the close of the first trading day of each month (one day after the
+//   paper's month-end; makes almost no difference). Needs about a year of history before it starts.
+// LAB (Yahoo daily data, years after publication only, 2016 - Dec 2026, 0.05% costs):
+//   QQQ: +20.4% a year, Sharpe 0.83, worst drop -24%  vs  holding QQQ: +18.2% a year, Sharpe 0.76, worst drop -35%.
+//   SPY: +12.9% a year, Sharpe 0.65, worst drop -22%  vs  holding SPY: +13.8%, Sharpe 0.70, worst drop -34%.
+//   Better than holding QQQ on all three, but a bootstrap says that could still be luck (p = 0.31).
+//   With a 1x cap (never borrow): QQQ +15.4% a year, Sharpe 0.86, worst drop -19%.
+// Note: above 1x means borrowing (margin). TradingView pays no interest on the cash part; the lab did.
+strategy("PA Lab Volatility-managed QQQ", shorttitle="VolMgd QQQ", overlay=true,
+     process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed,
+     commission_type=strategy.commission.percent, commission_value=0.05,
+     margin_long=50, margin_short=50, initial_capital=100000)
+
+cap      = input.float(2.0, "Most exposure (2 = up to 2x with margin, 1 = never borrow)", minval = 0.1, maxval = 4.0, step = 0.5)
+minMonths = input.int(12, "Months of history before it starts", minval = 2)
+minTrade = input.float(0.05, "Skip rebalances smaller than this share of the account", minval = 0.0, step = 0.01)
+
+// ---------------------------------------------------------------- this month's daily-return variance
+float r = close / close[1] - 1
+var float s1 = 0.0
+var float s2 = 0.0
+var int nd = 0
+var array<float> pastVar = array.new_float()
+var float expo = na
+var float lastVar = na
+bool newMonth = month(time) != month(time[1])
+
+if newMonth and nd >= 10
+    float v = (s2 - s1 * s1 / nd) / (nd - 1)          // variance of last month's daily returns
+    if array.size(pastVar) >= minMonths - 1
+        float c = array.median(pastVar)               // median of the months BEFORE last month
+        expo := math.min(cap, c / v)
+    array.push(pastVar, v)
+    lastVar := v
+    s1 := 0.0
+    s2 := 0.0
+    nd := 0
+else if newMonth
+    s1 := 0.0
+    s2 := 0.0
+    nd := 0
+if not na(r)
+    s1 += r
+    s2 += r * r
+    nd += 1
+
+// ---------------------------------------------------------------- rebalance once a month
+if newMonth and not na(expo) and timeframe.isdaily
+    float target = strategy.equity * expo / close
+    float delta = target - strategy.position_size
+    if math.abs(delta) * close > minTrade * strategy.equity
+        if delta > 0
+            strategy.order("Rebalance up", strategy.long, qty = delta, comment = "to " + str.tostring(expo, "#.##") + "x")
+        else
+            strategy.order("Rebalance down", strategy.short, qty = -delta, comment = "to " + str.tostring(expo, "#.##") + "x")
+        alert(syminfo.ticker + " Vol-managed: set exposure to " + str.tostring(expo, "#.##") + "x of the account", alert.freq_once_per_bar_close)
+
+plot(expo, "Exposure (x account)", color.new(color.blue, 0), display = display.data_window)
+
+var label status = na
+if barstate.islast
+    label.delete(status)
+    string tfw = timeframe.isdaily ? "" : "\nUSE A DAILY CHART"
+    status := label.new(bar_index, high, "Exposure now: " + (na(expo) ? "starting (needs " + str.tostring(minMonths) + " months)" : str.tostring(expo, "#.##") + "x") +
+         "\nSet once a month from last month's volatility" + tfw, style = label.style_label_down,
+         color = color.new(color.blue, 20), textcolor = color.white, size = size.small)

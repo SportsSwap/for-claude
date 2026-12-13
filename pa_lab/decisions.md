@@ -1227,3 +1227,14 @@ by a robust score (own Sharpe averaged with grid neighbours), judged on periods 
   ~79 trades a year, family-wise p = 0.027. The same rule on 5-minute bars: 0.18 / 0.78 / 0.44.
 Added to the TradingView scripts as "Supertrend Day Trade (Nasdaq)", labelled for the 5-minute chart at the
 user's request, with the 15-minute and 5-minute numbers both on the card. Paper trade before real money.
+
+## Published strategies tested as published (SSRN and journals)
+
+D79. **Eight published strategies, judged only on the years after publication** (results/paper_strategies/,
+DECLARATION.md written before any data; `scripts/paper_strategies/`). Yahoo daily total-return prices, 0.05% per
+position change. Faber's GTAA, Antonacci's dual momentum, Moreira-Muir volatility management (SPY, QQQ),
+12-month time-series momentum (SPY, QQQ), overnight holding, pre-FOMC drift, turn of the month, Halloween.
+None met the declared bar (higher Sharpe and smaller worst drop than holding, bootstrap p <= 0.10). Closest:
+volatility-managed QQQ, 2016-2026: +20.4% a year, Sharpe 0.83, worst drop -24% vs holding +18.2%, 0.76, -35%
+(p = 0.31). Added to the TradingView scripts as "Volatility-managed QQQ", marked "not proven". The calendar
+effects did not survive publication on these ETFs. Intraday papers wait for the minute data (round 8).

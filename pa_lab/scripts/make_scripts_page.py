@@ -32,6 +32,9 @@ CARDS = [
     ("supertrendfilt", "Supertrend Day Trade with filters (needs to be tested)", "15-minute chart · QQQ or MNQ1! on regular hours", "Not tested yet",
      "NEEDS TO BE TESTED. The Supertrend Day Trade above (the rule that passed the lab's tests) plus three filters from published research, each with an on/off switch: 1. busy-day filter, trade only when the 09:30-10:00 range is at least its 20-day average (intraday momentum is strongest on volatile days: Gao, Han, Li & Zhou 2018; Baltussen, Da, Lammers & Martens 2021); 2. direction filter, buy only if 10:00 is above yesterday's 16:00 close and sell only if below (the first half hour predicts the close: Gao et al. 2018); 3. size by risk (off by default), contracts so every stop costs about the same dollars. With filter 1 or 2 on there are no trades before 10:00. Switch filters 1 and 2 off and it trades exactly like the tested version. Shows up in TradingView as 'PA Lab Supertrend Day Trade with filters (needs to be tested)'.",
      "The base rule was tested (13 years, 1,035 trades, Sharpe 1.12 / 1.49 / 1.24 on 15-minute bars). The filters have NOT been tested yet: the lab's minute data has to be downloaded again first; they will be tested in round 8.", "palab_supertrend_day_filtered.pine"),
+    ("volmgd", "Volatility-managed QQQ (from an SSRN paper)", "Daily chart · QQQ or SPY", "Beat holding QQQ after publication · not proven",
+     "From Moreira & Muir, 'Volatility-Managed Portfolios' (SSRN 2015, Journal of Finance 2017). Once a month, hold QQQ at exposure = (median of all past months' daily-return variance) / (last month's variance), at most 2x: calm month, hold more (borrowing above 1x); wild month, hold less and keep the rest in cash. Rebalances at the close of the first trading day of each month; needs about a year of history first. 'Most exposure' set to 1 never borrows. Shows up in TradingView as 'PA Lab Volatility-managed QQQ'.",
+     "Lab, Yahoo daily prices, only the years AFTER the paper was published (2016 - Dec 2026), 0.05% costs: QQQ +20.4% a year, Sharpe 0.83, worst drop -24% vs holding QQQ +18.2%, Sharpe 0.76, worst drop -35%. With a 1x cap: +15.4% a year, Sharpe 0.86, worst drop -19%. Better than holding on all three, but a bootstrap says it could still be luck (p = 0.31). On SPY it did not beat holding (Sharpe 0.65 vs 0.70). The best of 8 published strategies tested as published; none passed the lab's 'clearly better than holding' bar.", "palab_volmanaged_qqq.pine"),
 ]
 
 
@@ -46,6 +49,7 @@ DATES = {
     "palab_wickless_3to1.pine": ("5 Dec 2026", "5 Dec 2026"),
     "palab_supertrend_day.pine": ("5 Dec 2026", "5 Dec 2026"),
     "palab_supertrend_day_filtered.pine": ("13 Dec 2026", "13 Dec 2026"),
+    "palab_volmanaged_qqq.pine": ("13 Dec 2026", "13 Dec 2026"),
 }
 
 
