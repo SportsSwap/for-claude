@@ -101,7 +101,7 @@ bool goLong = false
 bool goShort = false
 
 // buys
-if bS == 0 and not na(lastSH) and lastSH != usedSH and close > lastSH
+if bS == 0 and not na(lastSH) and (na(usedSH) or lastSH != usedSH) and close > lastSH
     [zl, zh] = zoneFor(1, lastSHbar)
     bLo := zl
     bHi := zh
@@ -126,7 +126,7 @@ else if bS == 2
         bS := 0
 
 // sells (mirror)
-if sS == 0 and not na(lastSL) and lastSL != usedSL and close < lastSL
+if sS == 0 and not na(lastSL) and (na(usedSL) or lastSL != usedSL) and close < lastSL
     [zl, zh] = zoneFor(-1, lastSLbar)
     sLo := zl
     sHi := zh
