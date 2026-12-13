@@ -68,7 +68,7 @@ def bias_arrays_from(day, k, o, h, l, c):
 
 # ------------------------------------------------------------------ simulator
 @njit(cache=True)
-def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait):
+def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait, tf):
     """Returns trades: side, entry, exit, exit bar, risk, best favourable move (for the video's way of counting)."""
     n = len(c)
     out = np.zeros((n // 4 + 10, 6)); nt = 0
@@ -93,7 +93,7 @@ def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait):
                 elif h[t] >= stop: ex = stop
                 elif o[t] <= tgt: ex = o[t]
                 elif l[t] <= tgt: ex = tgt
-            if np.isnan(ex) and k[t] >= flat_k and k[t] < flat_k + 60:
+            if np.isnan(ex) and k[t] + tf > flat_k:          # the bar that reaches 16:55 (last bar of the day)
                 ex = c[t]
             if not np.isnan(ex):
                 out[nt, 0] = pos; out[nt, 1] = entry; out[nt, 2] = ex; out[nt, 3] = t; out[nt, 4] = risk; out[nt, 5] = best
@@ -160,7 +160,7 @@ def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait):
         # ---- enter at this bar's close
         if pos == 0 and not np.isnan(atr[t]):
             hok = (not use_hours) or (k[t] >= 540 and k[t] < 1080)
-            notend = not (k[t] >= flat_k and k[t] < flat_k + 60)
+            notend = not (k[t] + tf > flat_k)
             if hok and notend:
                 if goL and bias[t] >= 0:
                     st = min(bLo, bTap) - 0.1 * atr[t]
@@ -194,7 +194,7 @@ class Chart:
 def run_one(ch, prm, cost, o=None, h=None, l=None, c=None, fvg=None, ema=None, atr=None):
     o = ch.o if o is None else o; h = ch.h if h is None else h; l = ch.l if l is None else l; c = ch.c if c is None else c
     bias = {"none": np.zeros(len(c)), "fvg4h": ch.fvg if fvg is None else fvg, "ema4h": ch.ema if ema is None else ema}[prm["bias"]]
-    tr = sim(o, h, l, c, ch.k, ch.atr if atr is None else atr, bias, prm["N"], prm["R"], prm["hours"] == "03-12", 1375, 200)
+    tr = sim(o, h, l, c, ch.k, ch.atr if atr is None else atr, bias, prm["N"], prm["R"], prm["hours"] == "03-12", 1375, 200, TFS[ch.tf])
     pnl = np.zeros(len(ch.udays))
     if len(tr):
         g = (tr[:, 0] * (tr[:, 2] / tr[:, 1] - 1) - cost) * 100

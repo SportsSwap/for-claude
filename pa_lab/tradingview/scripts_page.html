@@ -1772,7 +1772,7 @@ float qtyNow = isFut ? futQty : na
 float atr = ta.atr(14)
 int nyMin = hour(time_close, &quot;America/New_York&quot;) * 60 + minute(time_close, &quot;America/New_York&quot;)
 bool hrsOk = not useHrs or (nyMin &gt; 180 and nyMin &lt;= 720)
-bool dayEnd = flatEnd and nyMin &gt;= 1015 and nyMin &lt; 1080
+bool dayEnd = flatEnd and nyMin &gt;= 1015 and nyMin &lt;= 1080     // the bar that closes at/after 16:55 (17:00 or 18:00 on 1h-4h bars)
 
 // ---------------------------------------------------------------- direction from the bigger chart (no repainting)
 htfDir() =&gt;
