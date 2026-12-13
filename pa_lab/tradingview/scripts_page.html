@@ -1653,7 +1653,7 @@ if barstate.islast
     </div>
     <button class="copy" type="button" id="volmgd-btn" data-target="volmgd-code">Copy code</button>
   </header>
-  <p class="desc">From Moreira & Muir, 'Volatility-Managed Portfolios' (SSRN 2015, Journal of Finance 2017). Once a month, hold QQQ at exposure = (median of all past months' daily-return variance) / (last month's variance), at most 2x: calm month, hold more (borrowing above 1x); wild month, hold less and keep the rest in cash. Rebalances at the close of the first trading day of each month; needs about a year of history first. 'Most exposure' set to 1 never borrows. Shows up in TradingView as 'PA Lab Volatility-managed QQQ'.</p>
+  <p class="desc">From Moreira & Muir, 'Volatility-Managed Portfolios' (SSRN 2015, Journal of Finance 2017). Once a month, hold QQQ at exposure = (median of all past months' daily-return variance) / (last month's variance), at most 'Most exposure': calm month, hold more; wild month, hold less and keep the rest in cash. Default 1 = never borrow (fits a cash account); 2 = up to 2x with margin, as in the paper. Rebalances at the close of the first trading day of each month (daily chart); needs about a year of history first. Shows up in TradingView as 'PA Lab Volatility-managed QQQ'.</p>
   <p class="stats">Lab, Yahoo daily prices, only the years AFTER the paper was published (2016 - Dec 2026), 0.05% costs: QQQ +20.4% a year, Sharpe 0.83, worst drop -24% vs holding QQQ +18.2%, Sharpe 0.76, worst drop -35%. With a 1x cap: +15.4% a year, Sharpe 0.86, worst drop -19%. Better than holding on all three, but a bootstrap says it could still be luck (p = 0.31). On SPY it did not beat holding (Sharpe 0.65 vs 0.70). The best of 8 published strategies tested as published; none passed the lab's 'clearly better than holding' bar.</p>
   <div class="codewrap"><pre><code id="volmgd-code">//@version=6
 // PA Lab: Volatility-managed QQQ (Moreira &amp; Muir 2017, &quot;Volatility-Managed Portfolios&quot;, SSRN 2659431).
@@ -1667,13 +1667,15 @@ if barstate.islast
 //   SPY: +12.9% a year, Sharpe 0.65, worst drop -22%  vs  holding SPY: +13.8%, Sharpe 0.70, worst drop -34%.
 //   Better than holding QQQ on all three, but a bootstrap says that could still be luck (p = 0.31).
 //   With a 1x cap (never borrow): QQQ +15.4% a year, Sharpe 0.86, worst drop -19%.
-// Note: above 1x means borrowing (margin). TradingView pays no interest on the cash part; the lab did.
+// Default is 1x (never borrow). Above 1x means borrowing (margin); the margin setting (25%, a broker&#x27;s usual
+// maintenance level) stops TradingView from margin-calling a 2x position on small dips. TradingView pays no interest
+// on the cash part; the lab did.
 strategy(&quot;PA Lab Volatility-managed QQQ&quot;, shorttitle=&quot;VolMgd QQQ&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed,
      commission_type=strategy.commission.percent, commission_value=0.05,
-     margin_long=50, margin_short=50, initial_capital=100000)
+     margin_long=25, margin_short=25, initial_capital=100000)
 
-cap      = input.float(2.0, &quot;Most exposure (2 = up to 2x with margin, 1 = never borrow)&quot;, minval = 0.1, maxval = 4.0, step = 0.5)
+cap      = input.float(1.0, &quot;Most exposure (1 = never borrow, e.g. an IBKR cash account; 2 = up to 2x with margin)&quot;, minval = 0.1, maxval = 3.0, step = 0.5)
 minMonths = input.int(12, &quot;Months of history before it starts&quot;, minval = 2)
 minTrade = input.float(0.05, &quot;Skip rebalances smaller than this share of the account&quot;, minval = 0.0, step = 0.01)
 
