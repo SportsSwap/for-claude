@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 INSTR = {"NQ": "USATECHIDXUSD", "ES": "USA500IDXUSD"}
+EXTRA = {"GOLD": "XAUUSD"}          # not part of the lab's ingest; downloaded only with --markets GOLD
 URL = "https://datafeed.dukascopy.com/datafeed/{sym}/{y}/{m:02d}/{d:02d}/{side}_candles_min_1.bi5"
 AGENT = "pa-lab/0.1 (research backtest)"
 SCALE = 1000.0
@@ -140,7 +141,11 @@ def main(argv=None) -> int:
     ap.add_argument("--end", default="2026-11-06")
     ap.add_argument("--min-interval", type=float, default=1.0, help="seconds between requests")
     ap.add_argument("--mid", action="store_true", help="average bid and ask (twice the requests)")
+    ap.add_argument("--markets", default="NQ,ES", help="comma list from NQ, ES, GOLD")
     a = ap.parse_args(argv)
+    global INSTR
+    allm = {**INSTR, **EXTRA}
+    INSTR = {m: allm[m] for m in a.markets.split(",")}
     global MIN_INTERVAL, SIDES
     MIN_INTERVAL = a.min_interval
     SIDES = ("BID", "ASK") if a.mid else ("BID",)
