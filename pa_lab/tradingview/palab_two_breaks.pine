@@ -1,5 +1,5 @@
 //@version=6
-// PA Lab: "2 breaks, 1 tap" (from tradingnoir's "+224R in 5 weeks" video). NEEDS TO BE BACKTESTED.
+// PA Lab: "2 breaks, 1 tap" (from tradingnoir's "+224R in 5 weeks" video). UNTESTED - NEEDS TO BE BACKTESTED.
 // The rules (the video's):
 //   1. Direction from a bigger chart (4-hour): the most recent fair value gap. Only buys if it points up, only sells
 //      if it points down. (The video also uses GEX data; TradingView has no GEX history, so it is left out.)
@@ -10,7 +10,7 @@
 //   Stop below the area / the dip's low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
 // The video's +224R is counted "at the highest target each trade reached" (the best point price reached, not a real
 // exit). This script uses real exits: stop, target, or the end-of-day close.
-strategy("PA Lab 2 Breaks 1 Tap (needs to be backtested)", shorttitle="2 Breaks 1 Tap", overlay=true,
+strategy("PA Lab 2 Breaks 1 Tap (UNTESTED - needs to be backtested)", shorttitle="2 Breaks 1 Tap UNTESTED", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
      slippage=1, margin_long=0, margin_short=0, max_boxes_count=500, max_labels_count=500)

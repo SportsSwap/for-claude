@@ -1733,16 +1733,16 @@ if barstate.islast
 <section class="script" aria-labelledby="twobreaks-h">
   <header class="script-head">
     <div class="titles">
-      <h2 id="twobreaks-h">2 Breaks 1 Tap (from the post's video) (needs to be backtested)</h2>
+      <h2 id="twobreaks-h">2 Breaks 1 Tap (from the post's video) (UNTESTED - needs to be backtested)</h2>
       <p class="dates">Made and added to PA Lab scripts: 13 Dec 2026</p>
       <p class="setup"><span class="chip">1 to 5-minute chart · gold, MNQ, QQQ</span> <span class="badge warn">Not tested yet</span></p>
     </div>
     <button class="copy" type="button" id="twobreaks-btn" data-target="twobreaks-code">Copy code</button>
   </header>
-  <p class="desc">NEEDS TO BE BACKTESTED. Direction from the 4-hour chart's most recent fair value gap (only buys if it points up, only sells if down; the video's GEX data is left out, TradingView has no GEX history). On the small chart: 1) a close above the last swing high (break of structure); 2) wait for price to dip back into the area that caused the break, the last down candle at the bottom of that move (mitigation, the green box); 3) buy on a close above the high made after the first break. Stop under the area or the dip's low, target R x the risk (default 2). Sells are the mirror image. Optional: only trade 03:00-12:00 New York. Shows up in TradingView as 'PA Lab 2 Breaks 1 Tap (needs to be backtested)'.</p>
+  <p class="desc">NEEDS TO BE BACKTESTED. Direction from the 4-hour chart's most recent fair value gap (only buys if it points up, only sells if down; the video's GEX data is left out, TradingView has no GEX history). On the small chart: 1) a close above the last swing high (break of structure); 2) wait for price to dip back into the area that caused the break, the last down candle at the bottom of that move (mitigation, the green box); 3) buy on a close above the high made after the first break. Stop under the area or the dip's low, target R x the risk (default 2). Sells are the mirror image. Optional: only trade 03:00-12:00 New York. Shows up in TradingView as 'PA Lab 2 Breaks 1 Tap (UNTESTED - needs to be backtested)'.</p>
   <p class="stats">Not tested yet: the lab test runs once its minute data has downloaded again (Nasdaq, S&P 500 and gold). Note the video's '+224R in 5 weeks' counts each trade at the best point price reached, not where you would really have got out, over only 5 weeks.</p>
   <div class="codewrap"><pre><code id="twobreaks-code">//@version=6
-// PA Lab: &quot;2 breaks, 1 tap&quot; (from tradingnoir&#x27;s &quot;+224R in 5 weeks&quot; video). NEEDS TO BE BACKTESTED.
+// PA Lab: &quot;2 breaks, 1 tap&quot; (from tradingnoir&#x27;s &quot;+224R in 5 weeks&quot; video). UNTESTED - NEEDS TO BE BACKTESTED.
 // The rules (the video&#x27;s):
 //   1. Direction from a bigger chart (4-hour): the most recent fair value gap. Only buys if it points up, only sells
 //      if it points down. (The video also uses GEX data; TradingView has no GEX history, so it is left out.)
@@ -1753,7 +1753,7 @@ if barstate.islast
 //   Stop below the area / the dip&#x27;s low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
 // The video&#x27;s +224R is counted &quot;at the highest target each trade reached&quot; (the best point price reached, not a real
 // exit). This script uses real exits: stop, target, or the end-of-day close.
-strategy(&quot;PA Lab 2 Breaks 1 Tap (needs to be backtested)&quot;, shorttitle=&quot;2 Breaks 1 Tap&quot;, overlay=true,
+strategy(&quot;PA Lab 2 Breaks 1 Tap (UNTESTED - needs to be backtested)&quot;, shorttitle=&quot;2 Breaks 1 Tap UNTESTED&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
      slippage=1, margin_long=0, margin_short=0, max_boxes_count=500, max_labels_count=500)
