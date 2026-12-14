@@ -1,6 +1,6 @@
 # Bot B scoreboard: higher-timeframe levels (2026-12-14)
 
-Result: **nothing passed. 10 ideas (97 versions) were tested and all 10 died at their first gate.** Ideas 1-8
+Result: **nothing passed. 10 ideas (97 versions) were tested and all 10 died at their first gate.** Ideas 1-4 and 6-8
 died on the never-mined Yahoo daily data 1993-2012; ideas 9-11 (only testable on minutes) died on the minute data
 p1 (Dec 2012 - Sep 2021) at real MNQ cost. Bot B read minute data only up to 30 Sep 2021 (p1); p2, p3 and the
 holdout were never read by Bot B. No Pine script was written (nothing passed).
