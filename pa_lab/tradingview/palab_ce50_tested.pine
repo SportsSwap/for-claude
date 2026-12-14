@@ -1,5 +1,9 @@
 //@version=6
-// PA Lab: "CE50" opening range (ticker_trading.y reel, "59% a year for 10 years"). UNTESTED - NEEDS TO BE BACKTESTED.
+// PA Lab: "CE50" opening range (ticker_trading.y reel), TESTED version. Lab result (Nasdaq-100 1-minute, 2013-2026,
+// first run on ~94% of days): the basic rule with NO filter, 08:30 range, trail, out 16:00: 3,173 trades, +0.10R a
+// trade, Sharpe 0.52 (2013-21) / 0.55 (2021-24) / 1.42 (2024-26), passed the luck test (p = 0.023). The video's
+// outside-close filter did not help (switch it on below to compare). Did NOT pass on the S&P 500: use it on Nasdaq
+// (MNQ1!/NQ1!/QQQ). Lab results are for 1 and 3-minute charts; bigger charts trade later and will differ.
 // The rules (results/ce50/DECLARATION.md), all times New York:
 //   1. Range: the high and the low from the range start (08:30 in the video; 08:00 or 09:00 also offered) up to
 //      09:30 (the last 1-minute bar in it starts at 09:29). Halfway between them is the middle ("CE50") line.
@@ -23,14 +27,14 @@
 //   - On a 3-minute or bigger chart the time exit is the close of the chart bar that holds the exit minute.
 //   - On 30-minute and 1-hour charts the 15-minute trailing stop can miss swings (it sees 15-minute bars late).
 //   - If the exit-time bar is missing, the trade closes on the next bar (the Python test uses the last bar before).
-strategy("PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)", shorttitle="CE50 UNTESTED", overlay=true,
+strategy("PA Lab CE50 Opening Range (TESTED: Nasdaq)", shorttitle="CE50 TESTED", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
      slippage=1, margin_long=0, margin_short=0, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
 
 const string NY = "America/New_York"
 rangeIn  = input.string("08:30", "Range starts at (New York)", options = ["08:00", "08:30", "09:00"])
-useOut   = input.bool(true, "Only trade closes OUTSIDE the range (the video's filter)")
+useOut   = input.bool(false, "Only trade closes OUTSIDE the range (the video's filter; off = the tested version)")
 useTrail = input.bool(true, "Trail the stop behind 15-minute swings")
 exitIn   = input.string("16:00", "Exit time (New York)", options = ["15:00", "15:30", "16:00"])
 futQty   = input.int(1, "Contracts per trade on futures", minval = 1, group = "Size")

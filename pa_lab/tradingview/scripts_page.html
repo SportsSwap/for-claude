@@ -1932,19 +1932,23 @@ if barstate.islast
          textcolor = color.white, size = size.small)
 </code></pre></div>
 </section>
-<section class="script" aria-labelledby="ce50-h">
+<section class="script" aria-labelledby="ce50tested-h">
   <header class="script-head">
     <div class="titles">
-      <h2 id="ce50-h">CE50 Opening Range (from the post's video) (UNTESTED - needs to be backtested)</h2>
+      <h2 id="ce50tested-h">CE50 Opening Range: TESTED (Nasdaq)</h2>
       <p class="dates">Made and added to PA Lab scripts: 14 Dec 2026</p>
-      <p class="setup"><span class="chip">Any chart 1 minute to 1 hour · futures (MNQ1!, MES1!) or stocks (QQQ, SPY, any stock)</span> <span class="badge warn">Not tested yet</span></p>
+      <p class="setup"><span class="chip">1 or 3-minute chart (works 1 minute to 1 hour) · MNQ1!, NQ1!, QQQ</span> <span class="badge warn">Passed on Nasdaq (first run) · failed on S&P 500</span></p>
     </div>
-    <button class="copy" type="button" id="ce50-btn" data-target="ce50-code">Copy code</button>
+    <button class="copy" type="button" id="ce50tested-btn" data-target="ce50tested-code">Copy code</button>
   </header>
-  <p class="desc">NEEDS TO BE BACKTESTED. Mark the high and low from 08:30 to 09:30 New York and the middle line between them (the 'CE50'). After the open, if the first 3-minute candle (09:30-09:33) closes above the middle, BUY at that close; below the middle, SELL. The video's filter (on by default): only trade when that candle closes clean OUTSIDE the range; a close exactly on the range line counts as inside. Stop one tick beyond the other side of the range, then trailed behind each 15-minute swing (switchable); out at 16:00 if not stopped (15:00 or 15:30 also offered). One trade a day. Works on any chart from 1 minute to 1 hour and on any futures or stock: the range and the 09:30-09:33 candle are always read from 3-minute data with the pre-market, so on bigger charts it trades at the close of the first chart bar after 09:33 (09:35 on 5-minute, 09:45 on 15-minute). Shows up in TradingView as 'PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)'.</p>
-  <p class="stats">Not tested yet. The video claims 1,218 trades 2016-2026, 39% winners, +0.15R a trade, every year green with the filter. The lab test (declared first: 36 versions, inside vs outside vs 'stopped on the line' closes, early vs late years, 10,000 trade-order reshuffles, luck test) runs once the minute data has downloaded again.</p>
-  <div class="codewrap"><pre><code id="ce50-code">//@version=6
-// PA Lab: &quot;CE50&quot; opening range (ticker_trading.y reel, &quot;59% a year for 10 years&quot;). UNTESTED - NEEDS TO BE BACKTESTED.
+  <p class="desc">From the ticker_trading.y video. The video's rules with the video's filter switched OFF by default (the lab found it did not help): mark the 08:30-09:30 New York range and its middle; if the 09:30-09:33 candle closes above the middle BUY, below it SELL; stop one tick beyond the other side of the range, trailed behind each 15-minute swing; out at 16:00. One trade a day. Use it on the Nasdaq (MNQ1!, NQ1!, QQQ), not the S&P 500. Shows up in TradingView as 'PA Lab CE50 Opening Range (TESTED: Nasdaq)'.</p>
+  <p class="stats">Lab, Nasdaq-100 1-minute bars 2013-2026 (first run, about 94% of days downloaded; final numbers to follow). No filter: 3,174 trades, 33% winners (small losses, bigger trend-day wins), average +0.10R a trade, Sharpe 0.52 (2013-21) / 0.55 (2021-24) / 1.42 (2024-26), passed the luck test (p = 0.023 after allowing for 4 versions tested). All 36 versions tried made money in every period. With the video's outside-close filter: 1,329 trades, +0.13R a trade but only Sharpe 0.11 in 2021-24, just missed. Losing years: 2013, 2015, 2020. S&P 500: failed (about break-even before costs).</p>
+  <div class="codewrap"><pre><code id="ce50tested-code">//@version=6
+// PA Lab: &quot;CE50&quot; opening range (ticker_trading.y reel), TESTED version. Lab result (Nasdaq-100 1-minute, 2013-2026,
+// first run on ~94% of days): the basic rule with NO filter, 08:30 range, trail, out 16:00: 3,173 trades, +0.10R a
+// trade, Sharpe 0.52 (2013-21) / 0.55 (2021-24) / 1.42 (2024-26), passed the luck test (p = 0.023). The video&#x27;s
+// outside-close filter did not help (switch it on below to compare). Did NOT pass on the S&amp;P 500: use it on Nasdaq
+// (MNQ1!/NQ1!/QQQ). Lab results are for 1 and 3-minute charts; bigger charts trade later and will differ.
 // The rules (results/ce50/DECLARATION.md), all times New York:
 //   1. Range: the high and the low from the range start (08:30 in the video; 08:00 or 09:00 also offered) up to
 //      09:30 (the last 1-minute bar in it starts at 09:29). Halfway between them is the middle (&quot;CE50&quot;) line.
@@ -1968,14 +1972,14 @@ if barstate.islast
 //   - On a 3-minute or bigger chart the time exit is the close of the chart bar that holds the exit minute.
 //   - On 30-minute and 1-hour charts the 15-minute trailing stop can miss swings (it sees 15-minute bars late).
 //   - If the exit-time bar is missing, the trade closes on the next bar (the Python test uses the last bar before).
-strategy(&quot;PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)&quot;, shorttitle=&quot;CE50 UNTESTED&quot;, overlay=true,
+strategy(&quot;PA Lab CE50 Opening Range (TESTED: Nasdaq)&quot;, shorttitle=&quot;CE50 TESTED&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
      slippage=1, margin_long=0, margin_short=0, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
 
 const string NY = &quot;America/New_York&quot;
 rangeIn  = input.string(&quot;08:30&quot;, &quot;Range starts at (New York)&quot;, options = [&quot;08:00&quot;, &quot;08:30&quot;, &quot;09:00&quot;])
-useOut   = input.bool(true, &quot;Only trade closes OUTSIDE the range (the video&#x27;s filter)&quot;)
+useOut   = input.bool(false, &quot;Only trade closes OUTSIDE the range (the video&#x27;s filter; off = the tested version)&quot;)
 useTrail = input.bool(true, &quot;Trail the stop behind 15-minute swings&quot;)
 exitIn   = input.string(&quot;16:00&quot;, &quot;Exit time (New York)&quot;, options = [&quot;15:00&quot;, &quot;15:30&quot;, &quot;16:00&quot;])
 futQty   = input.int(1, &quot;Contracts per trade on futures&quot;, minval = 1, group = &quot;Size&quot;)
