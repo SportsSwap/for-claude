@@ -29,15 +29,20 @@ COSTS = (0.0002, 0.00005)
 # idea -> (grid {name: values}, main version, order function(o, h, l, c, at, pre, **prm))
 IDEAS = {
     "turtle_soup": ({"N": [10, 20], "R": [1.0, 2.0, 3.0], "H": [1, 5]}, {"N": 20, "R": 2.0, "H": 5},
-                    lambda o, h, l, c, at, pre, **p: lv.orders_turtle_soup(o, h, l, c, at, **p)),
+                    lambda o, h, l, c, at, pre, wk, **p: lv.orders_turtle_soup(o, h, l, c, at, **p)),
     "nr7_bracket": ({"setup": ["NR7", "IDNR4"], "stop": ["opp", "mid"], "exit": ["c1", "c3", "t2"]},
                     {"setup": "NR7", "stop": "opp", "exit": "c1"},
-                    lambda o, h, l, c, at, pre, **p: lv.orders_nr(o, h, l, c, at, **p)),
+                    lambda o, h, l, c, at, pre, wk, **p: lv.orders_nr(o, h, l, c, at, **p)),
     "oops": ({"g": [0.0, 0.25], "k": [0.5, 1.0], "exit": ["close", "fill"]}, {"g": 0.0, "k": 1.0, "exit": "close"},
-             lambda o, h, l, c, at, pre, **p: lv.orders_oops(o, h, l, c, at, pre, **p)),
+             lambda o, h, l, c, at, pre, wk, **p: lv.orders_oops(o, h, l, c, at, pre, **p)),
     "pdhl_fade": ({"b": [0.0, 0.25], "s": [0.5, 1.0], "target": ["pc", "1R"]}, {"b": 0.0, "s": 0.5, "target": "pc"},
-                  lambda o, h, l, c, at, pre, **p: lv.orders_pdhl(o, h, l, c, at, **p)),
-    "fvg_reference": ({"v": ["lab"]}, {"v": "lab"}, lambda o, h, l, c, at, pre, **p: lv.orders_fvg(o, h, l, c, at)),
+                  lambda o, h, l, c, at, pre, wk, **p: lv.orders_pdhl(o, h, l, c, at, **p)),
+    "fvg_reference": ({"v": ["lab"]}, {"v": "lab"}, lambda o, h, l, c, at, pre, wk, **p: lv.orders_fvg(o, h, l, c, at)),
+    "pdhl_break": ({"b": [0.0, 0.1], "s": [0.5, 1.0], "exit": ["close", "t2"]}, {"b": 0.0, "s": 0.5, "exit": "close"},
+                   lambda o, h, l, c, at, pre, wk, **p: lv.orders_pdhl_break(o, h, l, c, at, **p)),
+    "week_nr": ({"setup": ["NR4w", "inside"], "stop": ["opp", "mid"], "exit": ["fri", "t2"]},
+                {"setup": "NR4w", "stop": "opp", "exit": "fri"},
+                lambda o, h, l, c, at, pre, wk, **p: lv.orders_week_nr(o, h, l, c, wk, **p)),
 }
 
 
@@ -64,7 +69,9 @@ def run_version(d, idea, prm, cost, pre=None, mode="path"):
     o, h, l, c = (d[x].to_numpy(float) for x in ("open", "high", "low", "close"))
     at = lv.atr_before(h, l, c)
     pre = o if pre is None else pre
-    orders = IDEAS[idea][2](o, h, l, c, at, pre, **{k: v for k, v in prm.items() if k != "v"})
+    dts = pd.to_datetime(d["date"])
+    wk = (dts - pd.to_timedelta(dts.dt.day_of_week, unit="D")).dt.strftime("%Y%m%d").astype(int).to_numpy()
+    orders = IDEAS[idea][2](o, h, l, c, at, pre, wk, **{k: v for k, v in prm.items() if k != "v"})
     tr = lv.run_daily(o, h, l, c, orders, cost, mode)
     pnl = np.zeros(len(d))
     np.add.at(pnl, tr["exit_day"].to_numpy(int), tr["pnl_pct"].to_numpy())
@@ -169,7 +176,7 @@ def main(argv=None):
     if a.cmd == "synthetic":
         data = {f"RW{i + 1}": random_walk_daily(4000, 31 + i) for i in range(a.series)}
         parts = ["# Bot B daily screen on RANDOM-WALK bars (simulator check: no edge may appear)", ""]
-        for idea in IDEAS:
+        for idea in (a.ideas or list(IDEAS)):
             text, df, alive = screen(idea, data, " (random walk)", log=False)
             g = df[(df.cost_pct == COSTS[1] * 100) & (df["mode"] == "path")]
             gc = df[(df.cost_pct == COSTS[0] * 100) & (df["mode"] == "conservative")]
@@ -183,7 +190,8 @@ def main(argv=None):
             parts.append(md(pool.drop(columns="w").reset_index()))
             parts.append("")
             print(parts[-3], flush=True)
-        (OUT / "synthetic_daily.md").write_text("\n".join(parts) + "\n")
+        name = "synthetic_daily.md" if not a.ideas else "synthetic_daily_" + "_".join(a.ideas) + ".md"
+        (OUT / name).write_text("\n".join(parts) + "\n")
         return
     data = yahoo_data()
     print("markets:", {k: (str(v.date.iloc[0].date()), str(v.date.iloc[-1].date()), len(v)) for k, v in data.items()})

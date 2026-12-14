@@ -97,3 +97,11 @@ a warning that simple level rules on the index tend to fade once known.
 
 ## Order of testing
 1 Turtle Soup, 2 NR7 bracket, 3 Oops, 4 prior-day fade, 6 FVG reference, 5 round numbers (if time).
+
+## Addendum 2026-12-14 (after the daily screens of ideas 1-4 and 6: all died)
+- Idea 7 added: break of yesterday's high/low with stop orders (pdhl_break). Prompted by idea 4's result (fading the
+  levels lost far more than on random walks), so its 1993-2012 screen is not independent; flagged in its declaration.
+- Idea 8 added: weekly narrow-range bracket (week_nr), one set of orders per week.
+- Idea 5 (round numbers) not run: for stock indices the evidence is contested (Donaldson & Kim 1993 found DJIA
+  barriers; later work correcting the digit-uniformity assumption found little or none:
+  https://mpra.ub.uni-muenchen.de/40960/1/MPRA_paper_40960.pdf), and limit-order fades (idea 4) already lost badly.

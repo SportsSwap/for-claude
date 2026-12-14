@@ -150,6 +150,49 @@ def orders_fvg(o, h, l, c, at, min_gap=0.1, buf=0.1, R=3.0, days=4):
     return out
 
 
+def orders_pdhl_break(o, h, l, c, at, b=0.0, s=0.5, exit="close"):
+    n = len(c)
+    out = []
+    for t in range(1, n + 1):
+        a = at[t]
+        if not np.isfinite(a):
+            continue
+        El = float(h[t - 1] + b * a); Sl = El - s * a
+        Es = float(l[t - 1] - b * a); Ss = Es + s * a
+        Tl = El + 2 * (El - Sl) if exit == "t2" else NAN
+        Ts = Es - 2 * (Ss - Es) if exit == "t2" else NAN
+        out.append({"t": t, "legs": [(1, "stop", El, Sl, Tl), (-1, "stop", Es, Ss, Ts)], "last_fill": t, "end": t})
+    return out
+
+
+def orders_week_nr(o, h, l, c, week, setup="NR4w", stop="opp", exit="fri"):
+    """week: an id per day (equal ids = same week, in order). Orders live over the whole next week."""
+    week = np.asarray(week)
+    starts = np.r_[0, np.flatnonzero(week[1:] != week[:-1]) + 1]
+    ends = np.r_[starts[1:] - 1, len(week) - 1]
+    wh = np.array([h[a:b + 1].max() for a, b in zip(starts, ends)])
+    wl = np.array([l[a:b + 1].min() for a, b in zip(starts, ends)])
+    rng = wh - wl
+    out = []
+    for w in range(len(starts) - 1):
+        if rng[w] <= 0:
+            continue
+        if setup == "NR4w":
+            ok = w >= 3 and rng[w] <= rng[w - 3:w].min()
+        else:
+            ok = w >= 1 and wh[w] <= wh[w - 1] and wl[w] >= wl[w - 1]
+        if not ok:
+            continue
+        hi, lo = float(wh[w]), float(wl[w])
+        sl_long, sl_short = (lo, hi) if stop == "opp" else ((hi + lo) / 2, (hi + lo) / 2)
+        tl = hi + 2 * (hi - sl_long) if exit == "t2" else NAN
+        ts = lo - 2 * (sl_short - lo) if exit == "t2" else NAN
+        t, e = int(starts[w + 1]), int(ends[w + 1])
+        out.append({"t": t, "legs": [(1, "stop", hi, sl_long, tl), (-1, "stop", lo, sl_short, ts)],
+                    "last_fill": e, "end": e})
+    return out
+
+
 # ------------------------------------------------------------------ daily simulator
 def _post_entry(o, h, l, c, kind, E):
     """'path' mode: the day runs open -> nearer extreme -> farther extreme -> close. Lowest and highest price

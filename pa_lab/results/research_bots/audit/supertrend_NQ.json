@@ -25,7 +25,7 @@
     "usd_per_year": 709.3206165828777,
     "max_drop_usd": 1619.0774908047588
    },
-   "touch_free": {
+   "no_cost": {
     "days": 2204,
     "trades": 663,
     "trades_per_year": 75.80580762250455,
@@ -63,7 +63,7 @@
     "usd_per_year": 2615.1679602523873,
     "max_drop_usd": 1551.6904277611175
    },
-   "touch_free": {
+   "no_cost": {
     "days": 730,
     "trades": 231,
     "trades_per_year": 79.74246575342465,
@@ -101,7 +101,7 @@
     "usd_per_year": 3501.751585414417,
     "max_drop_usd": 2274.931115885095
    },
-   "touch_free": {
+   "no_cost": {
     "days": 585,
     "trades": 194,
     "trades_per_year": 83.56923076923076,

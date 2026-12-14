@@ -486,3 +486,9 @@
 {"utc": "2026-12-14T09:11:11+00:00", "event": "unlock_close", "step": "final_test", "pid": 2568, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--market", "NQ", "--bars-cache", "/tmp/claude-0/s/721108676186/scratchpad/bars_NQ.pkl"]}
 {"utc": "2026-12-14T09:14:13+00:00", "event": "unlock_open", "step": "final_test", "pid": 4031, "argv": ["-"]}
 {"utc": "2026-12-14T09:14:13+00:00", "event": "unlock_close", "step": "final_test", "pid": 4031, "argv": ["-"]}
+{"utc": "2026-12-14T09:14:27+00:00", "event": "unlock_open", "step": "final_test", "pid": 4152, "argv": ["-"]}
+{"utc": "2026-12-14T09:14:28+00:00", "event": "unlock_close", "step": "final_test", "pid": 4152, "argv": ["-"]}
+{"utc": "2026-12-14T09:15:40+00:00", "event": "unlock_open", "step": "final_test", "pid": 4322, "argv": ["scripts/research_bots/audit/explain_nq_gap.py"]}
+{"utc": "2026-12-14T09:15:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 4322, "argv": ["scripts/research_bots/audit/explain_nq_gap.py"]}
+{"utc": "2026-12-14T09:17:08+00:00", "event": "unlock_open", "step": "final_test", "pid": 4533, "argv": ["-"]}
+{"utc": "2026-12-14T09:17:09+00:00", "event": "unlock_close", "step": "final_test", "pid": 4533, "argv": ["-"]}

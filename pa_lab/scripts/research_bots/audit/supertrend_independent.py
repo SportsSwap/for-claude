@@ -257,7 +257,7 @@ def report(b, t, cost_pct=0.005, stress_pct=0.02, cost_pts=1.12, usd_per_pt=2.0,
         tm = t[(t.day >= s.toordinal()) & (t.day < e.toordinal())]
         out["periods"][name] = {"base": block(tm, dm, cost_pct, cost_pts, usd_per_pt),
                                 "stress": block(tm, dm, stress_pct, cost_pts, usd_per_pt),
-                                "touch_free": block(tm, dm, 0.0, 0.0, usd_per_pt)}
+                                "no_cost": block(tm, dm, 0.0, 0.0, usd_per_pt)}
     for y in sorted({dt.date.fromordinal(int(d)).year for d in days_all}):
         s, e = dt.date(y, 1, 1).toordinal(), dt.date(y + 1, 1, 1).toordinal()
         dm = days_all[(days_all >= s) & (days_all < e)]
@@ -342,6 +342,48 @@ def run_market(market, cost_pct=0.005, stress_pct=0.02, cost_pts=1.12, usd_per_p
     return b, t, rep
 
 
+def summary_rows(rep):
+    """Flat rows (periods, then years, then all) for tables: Sharpe at the base cost and at the second cost."""
+    mk = rep["settings"]["market"]
+    spans = list(rep["periods"].items()) + [(str(y), v) for y, v in rep["years"].items()] + [("all", rep["all"])]
+    return [{"market": mk, "span": str(k), "sharpe": v["base"]["sharpe_pct"], "sharpe_light": v["stress"]["sharpe_pct"],
+             "trades": v["base"]["trades"], "trades_per_year": v["base"]["trades_per_year"],
+             "win_pct": 100 * v["base"]["win"] if v["base"]["trades"] else float("nan"),
+             "sum_pct": v["base"]["sum_pct"]} for k, v in spans]
+
+
+def data_status(symbol, cache=ROOT / "vendor_cache" / "dukascopy"):
+    """How far a Dukascopy download has got: files, non-empty files, first non-empty day, last file day."""
+    fs = sorted(Path(cache, symbol).glob("*_BID.bi5"))
+    ne = [f for f in fs if f.stat().st_size > 0]
+    return {"symbol": symbol, "files": len(fs), "nonempty": len(ne),
+            "first_nonempty": ne[0].name[:10] if ne else None, "last_file": fs[-1].name[:10] if fs else None}
+
+
+def run_confirm(markets=("DAX", "NKY", "RTY"), cost_pct=0.02, light_pct=0.005, bars_dir=None):
+    """Bot A Job 1 cross-check: the rule UNCHANGED on each confirmation market's own cash session, base cost
+    0.02% a round trip (Sharpe at 0.005% shown as 'light'). Writes confirm_markets.md and .csv."""
+    rows, status = [], []
+    for mk in markets:
+        status.append(data_status(MARKETS[mk][0]))
+        cache = None if bars_dir is None else Path(bars_dir) / f"bars_{mk}.pkl"
+        _, _, rep = run_market(mk, cost_pct=cost_pct, stress_pct=light_pct, cost_pts=0.0, usd_per_pt=1.0,
+                               bars_cache=cache, tag=f"{mk}_confirm")
+        print_report(rep)
+        rows += summary_rows(rep)
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / "confirm_markets.csv", index=False)
+    lines = ["# Independent Supertrend Day Trade on the confirmation markets (auditor)", "",
+             f"Run {dt.date.today()}; base cost {cost_pct}% a round trip ('light' = {light_pct}%). Data status:", ""]
+    lines += [f"- {x['symbol']}: {x['nonempty']} non-empty of {x['files']} day files, first data "
+              f"{x['first_nonempty']}, last file {x['last_file']}" for x in status]
+    lines += ["", "| market | span | Sharpe | Sharpe light | trades | trades/yr | win % | sum % |", "|" + "---|" * 8]
+    lines += [f"| {r.market} | {r.span} | {r.sharpe:.2f} | {r.sharpe_light:.2f} | {r.trades} | "
+              f"{r.trades_per_year:.0f} | {r.win_pct:.1f} | {r.sum_pct:.1f} |" for r in df.itertuples()]
+    (OUT / "confirm_markets.md").write_text("\n".join(lines) + "\n")
+    return df
+
+
 def print_report(rep):
     st_ = rep["settings"]
     print(f"== {st_['market']} ({st_['symbol']}) {st_['session']} {st_['tz']}  {rep['all']['first_day']}.."
@@ -361,17 +403,28 @@ def print_report(rep):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--market", required=True, choices=sorted(MARKETS))
+    ap.add_argument("--market", choices=sorted(MARKETS))
+    ap.add_argument("--confirm", action="store_true", help="run DAX, Nikkei, Russell at 0.02%% (Bot A Job 1 check)")
+    ap.add_argument("--status", action="store_true", help="only show download status of the confirmation markets")
     ap.add_argument("--cost-pct", type=float, default=0.005)
     ap.add_argument("--stress-pct", type=float, default=0.02)
     ap.add_argument("--cost-pts", type=float, default=1.12)
     ap.add_argument("--usd-per-pt", type=float, default=2.0)
     ap.add_argument("--first-day", type=dt.date.fromisoformat, default=None)
-    ap.add_argument("--bars-cache", default=None, help="pickle of session bars (scratch), to skip re-decoding")
+    ap.add_argument("--bars-cache", default=None, help="scratch pickle of session bars (a folder with --confirm), to skip re-decoding")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--lab-conventions", action="store_true")
     ap.add_argument("--data-start", type=dt.date.fromisoformat, default=None)
     a = ap.parse_args(argv)
+    if a.status:
+        for mk in ("DAX", "NKY", "RTY"):
+            print(data_status(MARKETS[mk][0]))
+        return
+    if a.confirm:
+        run_confirm(bars_dir=a.bars_cache)
+        return
+    if a.market is None:
+        ap.error("--market, --confirm or --status")
     _, _, rep = run_market(a.market, a.cost_pct, a.stress_pct, a.cost_pts, a.usd_per_pt, first_day=a.first_day,
                            bars_cache=a.bars_cache, tag=a.tag, lab_conventions=a.lab_conventions,
                            data_start=a.data_start)

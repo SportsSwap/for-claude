@@ -312,3 +312,40 @@ def test_path_mode_limit_entry_high_first_target_needs_close():
     o, h, l, c = bars([[103, 106, 99, 104]])
     tr = lv.sim_leg_daily(o, h, l, c, 0, (1, "limit", 100.0, 95.0, 105.0), 0, 0, mode="path")
     assert tr["exit"] == 104 and tr["how"] == "time"
+
+
+# ------------------------------------------------------------------ ideas 7 and 8
+def test_pdhl_break_orders():
+    o = np.array([100.0]); h = np.array([105.0]); l = np.array([95.0]); c = np.array([101.0])
+    at = np.array([NAN, 4.0])
+    orders = lv.orders_pdhl_break(o, h, l, c, at, b=0.1, s=0.5, exit="t2")
+    legs = {lg[0]: lg for lg in orders[0]["legs"]}
+    assert legs[1] == (1, "stop", pytest.approx(105.4), pytest.approx(103.4), pytest.approx(109.4))
+    assert legs[-1] == (-1, "stop", pytest.approx(94.6), pytest.approx(96.6), pytest.approx(90.6))
+    assert orders[0]["t"] == 1 and orders[0]["end"] == 1
+    orders = lv.orders_pdhl_break(o, h, l, c, at, b=0.0, s=0.5, exit="close")
+    assert math.isnan(orders[0]["legs"][0][4])
+
+
+def test_week_nr_orders_cover_the_next_week():
+    # 4 weeks of 5 days; week 3 (days 15-19) is the narrowest -> orders live days 20-24 (week 4)
+    wk = np.repeat(np.arange(5), 5)
+    h = np.r_[np.full(15, 110.0), np.full(5, 104.0), np.full(5, 106.0)]
+    l = np.r_[np.full(15, 90.0), np.full(5, 99.0), np.full(5, 98.0)]
+    o = c = (h + l) / 2
+    orders = lv.orders_week_nr(o, h, l, c, wk, setup="NR4w", stop="opp", exit="fri")
+    assert len(orders) == 1
+    od = orders[0]
+    assert (od["t"], od["last_fill"], od["end"]) == (20, 24, 24)
+    legs = {lg[0]: lg for lg in od["legs"]}
+    assert legs[1][2:4] == (104.0, 99.0) and legs[-1][2:4] == (99.0, 104.0)
+
+
+def test_week_nr_inside_week_and_t2():
+    wk = np.repeat(np.arange(3), 2)
+    h = np.array([110, 108, 105, 104, 120, 120.0]); l = np.array([90, 92, 96, 97, 80, 80.0])
+    o = c = (h + l) / 2
+    orders = lv.orders_week_nr(o, h, l, c, wk, setup="inside", stop="mid", exit="t2")
+    assert len(orders) == 1 and orders[0]["t"] == 4 and orders[0]["end"] == 5
+    legs = {lg[0]: lg for lg in orders[0]["legs"]}
+    assert legs[1] == (1, "stop", 105.0, 100.5, pytest.approx(114.0))

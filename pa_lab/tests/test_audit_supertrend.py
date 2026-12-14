@@ -230,3 +230,22 @@ def test_no_look_ahead_trades_before_a_cut_do_not_change_when_later_bars_are_rem
     part = st.simulate(st.add_indicators(b[b.day < cut].reset_index(drop=True), ema_n=20), 825)
     assert len(full) > 10
     pd.testing.assert_frame_equal(full[full.day < cut].reset_index(drop=True), part)
+
+
+def test_summary_rows_flattens_periods_years_and_all():
+    blk = {"sharpe_pct": 1.0, "trades": 10, "trades_per_year": 50.0, "win": 0.4, "sum_pct": 3.0}
+    rep = {"settings": {"market": "DAX"}, "periods": {"p1": {"base": blk, "stress": blk}},
+           "years": {2020: {"base": blk, "stress": blk}}, "all": {"base": blk, "stress": blk}}
+    rows = st.summary_rows(rep)
+    assert [r["span"] for r in rows] == ["p1", "2020", "all"]
+    assert rows[0] == {"market": "DAX", "span": "p1", "sharpe": 1.0, "sharpe_light": 1.0, "trades": 10,
+                       "trades_per_year": 50.0, "win_pct": 40.0, "sum_pct": 3.0}
+
+
+def test_data_status_counts_nonempty_files_and_first_day(tmp_path):
+    d = tmp_path / "SYM"; d.mkdir()
+    (d / "2013-01-01_BID.bi5").write_bytes(b"")
+    (d / "2013-01-02_BID.bi5").write_bytes(b"x")
+    (d / "2013-01-03_BID.bi5").write_bytes(b"y")
+    s = st.data_status("SYM", cache=tmp_path)
+    assert s == {"symbol": "SYM", "files": 3, "nonempty": 2, "first_nonempty": "2013-01-02", "last_file": "2013-01-03"}
