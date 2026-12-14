@@ -54,3 +54,5 @@ shuffle test over all 24 picks) stays the same.
 So 3 x 6 x 3 x 2 x 2 x 2 = 432 versions per chart and market. Periods: p1 = Dec 2012 - Sep 2021 (gold: from 2013),
 p2 = Oct 2021 - Jul 2024, p3 = Aug 2024 - 6 Nov 2026, as in the lab's other rounds. Days after 6 Nov 2026 are
 not read. The shuffle test uses 300 shuffles (not 1000) to fit the time; p-values are then in steps of 1/301.
+Gold dropped (2026-12-14, the user: "don't need the gold one"), before any long data was looked at: the test is
+Nasdaq-100 and S&P 500 only, 8 charts x 2 markets = 16 picks in the family-wise shuffle test.
