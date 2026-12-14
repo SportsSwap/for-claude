@@ -190,3 +190,8 @@ def test_random_walk_bars_rth_session_and_seed():
     assert len(m) == 3 * 720
     m2 = lc.random_walk_bars(3, seed=2, start="2024-03-08", session="rth")
     pd.testing.assert_frame_equal(m, m2)
+
+
+def test_familywise_p_counts_ties_as_at_least_as_good():
+    single, fam = lc.familywise_p(np.array([1.0]), np.array([[1.0], [0.0]]))
+    assert single == pytest.approx([2 / 3]) and fam == pytest.approx([2 / 3])
