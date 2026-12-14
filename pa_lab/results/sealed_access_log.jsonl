@@ -496,3 +496,17 @@
 {"utc": "2026-12-14T12:44:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 760, "argv": ["scripts/research_bots/bot_b/screen_minutes.py", "p1", "on_range", "ib_range", "weekend_gap"]}
 {"utc": "2026-12-14T12:44:48+00:00", "event": "unlock_open", "step": "final_test", "pid": 791, "argv": ["-"]}
 {"utc": "2026-12-14T12:44:48+00:00", "event": "unlock_close", "step": "final_test", "pid": 791, "argv": ["-"]}
+{"utc": "2026-12-14T18:26:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
+{"utc": "2026-12-14T18:26:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:26:58+00:00", "event": "unlock_close", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
+{"utc": "2026-12-14T18:27:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:07+00:00", "event": "unlock_open", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
+{"utc": "2026-12-14T18:27:14+00:00", "event": "unlock_close", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:19+00:00", "event": "unlock_close", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
+{"utc": "2026-12-14T18:27:22+00:00", "event": "unlock_close", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:22+00:00", "event": "unlock_open", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:25+00:00", "event": "unlock_open", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
+{"utc": "2026-12-14T18:27:26+00:00", "event": "unlock_close", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
+{"utc": "2026-12-14T18:27:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}

@@ -1,0 +1,9 @@
+market,side,trades,sum_pct_after_0.02%,win
+DAX,buys,578,9.59,0.285
+DAX,sells,427,-25.74,0.183
+Nikkei 225,buys,494,-9.24,0.322
+Nikkei 225,sells,333,-4.36,0.3
+Russell 2000,buys,337,-14.95,0.297
+Russell 2000,sells,282,-10.42,0.262
+Nasdaq-100,buys,657,28.56,0.37
+Nasdaq-100,sells,396,54.49,0.331
