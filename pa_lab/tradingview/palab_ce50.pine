@@ -13,11 +13,15 @@
 //      of the bars either side; it is known when the bar after it closes. Each new swing low moves a buy's stop to one
 //      tick under it, but only if that raises the stop. Sells mirror this with swing highs. Trail off: the stop stays.
 //   6. If not stopped, out at the close of the exit-time minute (16:00 by default). One trade a day.
-// Needs a chart with the pre-market bars (futures like NQ1!/MNQ1!, or extended hours on), 1-minute or 3-minute.
+// Works on any chart from 1 minute to 1 hour, on futures (MNQ1!, MES1!, NQ1! ...) or stocks/ETFs (QQQ, SPY, NVDA ...):
+// the range and the 09:30-09:33 candle are read from 3-minute data with the pre-market, whatever the chart is.
+// On 1 and 3-minute charts it trades exactly as the lab's test; on bigger charts it buys/sells at the close of the
+// first chart bar after 09:33 (09:35 on 5-minute, 09:45 on 15-minute ...), so the price you get is later.
 // Small differences from the lab's Python backtest (scripts/ce50/ce50.py):
 //   - TradingView learns of a finished 15-minute bar on the next chart bar (this is what stops repainting), so a
 //     trailing move takes effect one chart bar later than in the Python test.
-//   - On a 3-minute chart the time exit is the close of the 3-minute bar that holds the exit minute (16:00-16:03).
+//   - On a 3-minute or bigger chart the time exit is the close of the chart bar that holds the exit minute.
+//   - On 30-minute and 1-hour charts the 15-minute trailing stop can miss swings (it sees 15-minute bars late).
 //   - If the exit-time bar is missing, the trade closes on the next bar (the Python test uses the last bar before).
 strategy("PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)", shorttitle="CE50 UNTESTED", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
@@ -31,19 +35,48 @@ useTrail = input.bool(true, "Trail the stop behind 15-minute swings")
 exitIn   = input.string("16:00", "Exit time (New York)", options = ["15:00", "15:30", "16:00"])
 futQty   = input.int(1, "Contracts per trade on futures", minval = 1, group = "Size")
 
-if not timeframe.isminutes or (timeframe.multiplier != 1 and timeframe.multiplier != 3)
-    runtime.error("CE50: put this strategy on a 1-minute or 3-minute chart.")
+if not timeframe.isintraday or timeframe.in_seconds() > 3600
+    runtime.error("CE50: use a chart from 1 minute up to 1 hour.")
 
 bool isFut = syminfo.type == "futures"
 float qtyNow = isFut ? futQty : na
 float tick = syminfo.mintick
-int tfMin = timeframe.multiplier
+int tfMin = math.max(1, int(timeframe.in_seconds() / 60))
 int rangeMin = rangeIn == "08:00" ? 480 : rangeIn == "08:30" ? 510 : 540
 int exitMin = exitIn == "15:00" ? 900 : exitIn == "15:30" ? 930 : 960
 int OPEN_MIN = 570                                                   // 09:30
-int SIG_END = 573                                                    // the signal candle closes at 09:33
-int nyMin = hour(time, NY) * 60 + minute(time, NY)                   // this bar's START minute
+int nyMin = hour(time, NY) * 60 + minute(time, NY)                   // this chart bar's START minute
 int dayKey = year(time, NY) * 10000 + month(time, NY) * 100 + dayofmonth(time, NY)
+
+// ---------------------------------------------------------------- the range and the signal candle, from 3-minute data
+// Worked out on 3-minute bars WITH the pre-market (so any chart from 1 minute to 1 hour, stocks or futures, gets the
+// same range and the same 09:30-09:33 candle). 08:00, 08:30, 09:00 and 09:30 all fall on 3-minute bar edges.
+string feedTk = ticker.modify(syminfo.tickerid, session.extended)
+ceFeed() =>
+    var int fDay = na
+    var float fHi = na
+    var float fLo = na
+    var float sC = na
+    var float sH = na
+    var float sL = na
+    var int sDay = na
+    int m = hour(time, NY) * 60 + minute(time, NY)
+    int k = year(time, NY) * 10000 + month(time, NY) * 100 + dayofmonth(time, NY)
+    if m >= rangeMin and m < OPEN_MIN
+        if na(fDay) or fDay != k
+            fDay := k
+            fHi := high
+            fLo := low
+        else
+            fHi := math.max(fHi, high)
+            fLo := math.min(fLo, low)
+    if m == OPEN_MIN and not na(fDay) and fDay == k
+        sC := close
+        sH := high
+        sL := low
+        sDay := k
+    [fDay, fHi, fLo, sDay, sC, sH, sL]
+[rDay, rHi, rLo, sigDay, sigC, sigH, sigL] = request.security(feedTk, "3", ceFeed(), lookahead = barmerge.lookahead_off)
 
 // ---------------------------------------------------------------- 15-minute swings (no repainting)
 // Evaluated on the 15-minute chart: the bar before the last one is a swing low if its low is under both neighbours.
@@ -58,58 +91,40 @@ float swLo = request.security(syminfo.tickerid, "15", swLoF()[1], lookahead = ba
 float swHi = request.security(syminfo.tickerid, "15", swHiF()[1], lookahead = barmerge.lookahead_on)
 int swT = request.security(syminfo.tickerid, "15", swTF()[1], lookahead = barmerge.lookahead_on)   // the swing bar's start
 
-// ---------------------------------------------------------------- the range
-var int rDay = na
-var float rHi = na
-var float rLo = na
-var float cHi = na
-var float cLo = na
 var int tradeDay = na
+var int doneDay = na
 var float stopPx = na
 var string todayTxt = "waiting for the range"
 var box rBox = na
 var line mLine = na
-
-bool inRange = nyMin >= rangeMin and nyMin < OPEN_MIN
-if inRange and (na(rDay) or rDay != dayKey)
-    rDay := dayKey
-    rHi := high
-    rLo := low
-    cHi := na
-    cLo := na
-    rBox := box.new(bar_index, high, bar_index, low, border_color = color.new(color.blue, 40), bgcolor = color.new(color.blue, 90))
-    mLine := line.new(bar_index, (high + low) / 2, bar_index, (high + low) / 2, color = color.new(color.orange, 0), width = 2)
-    todayTxt := "building the range"
-else if inRange
-    rHi := math.max(rHi, high)
-    rLo := math.min(rLo, low)
+var int drawnDay = na
 
 bool today = not na(rDay) and rDay == dayKey
 float mid = (rHi + rLo) / 2
-if today and nyMin <= exitMin
-    box.set_top(rBox, rHi)
-    box.set_bottom(rBox, rLo)
-    box.set_right(rBox, bar_index)
-    line.set_y1(mLine, mid)
-    line.set_y2(mLine, mid)
-    line.set_x2(mLine, bar_index)
+if today and nyMin >= OPEN_MIN - tfMin and (na(drawnDay) or drawnDay != dayKey)
+    drawnDay := dayKey
+    int t0 = timestamp(NY, year(time, NY), month(time, NY), dayofmonth(time, NY), int(rangeMin / 60), rangeMin % 60)
+    rBox := box.new(t0, rHi, time, rLo, xloc = xloc.bar_time, border_color = color.new(color.blue, 40), bgcolor = color.new(color.blue, 90))
+    mLine := line.new(t0, mid, time, mid, xloc = xloc.bar_time, color = color.new(color.orange, 0), width = 2)
+if today and nyMin <= exitMin and not na(drawnDay) and drawnDay == dayKey
+    box.set_right(rBox, time)
+    line.set_x2(mLine, time)
 
-// ---------------------------------------------------------------- the 09:30-09:33 signal candle
-bool inCandle = today and nyMin >= OPEN_MIN and nyMin < SIG_END
-if inCandle
-    cHi := na(cHi) ? high : math.max(cHi, high)
-    cLo := na(cLo) ? low : math.min(cLo, low)
-    todayTxt := "range done, waiting for the 09:33 close"
-bool sigBar = inCandle and nyMin + tfMin == SIG_END                  // 1-minute: the 09:32 bar; 3-minute: the 09:30 bar
-
-if sigBar and strategy.position_size == 0 and (na(tradeDay) or tradeDay != dayKey)
-    int side = close > mid ? 1 : close < mid ? -1 : 0
-    string cls = side == 1 ? (close > rHi ? "outside" : close == rHi ? "on the line" : cHi > rHi ? "inside, wick poked out" : "inside") :
-         side == -1 ? (close < rLo ? "outside" : close == rLo ? "on the line" : cLo < rLo ? "inside, wick poked out" : "inside") : "on the middle"
-    bool ok = side != 0 and (not useOut or cls == "outside")
+// ---------------------------------------------------------------- the signal: the 09:30-09:33 candle's close
+// Acted on at the close of the first chart bar after that candle is finished: 09:33 on 1 and 3-minute charts,
+// 09:35 on 5-minute, 09:45 on 15-minute, 10:00 on 30-minute, the 10:00 or 10:30 close on hourly charts.
+bool sigNew = not na(sigDay) and sigDay == dayKey and (na(doneDay) or doneDay != dayKey) and nyMin + tfMin >= OPEN_MIN + 3
+if sigNew and strategy.position_size == 0 and nyMin + tfMin <= exitMin
+    doneDay := dayKey
+    int side = sigC > mid ? 1 : sigC < mid ? -1 : 0
+    string cls = side == 1 ? (sigC > rHi ? "outside" : sigC == rHi ? "on the line" : sigH > rHi ? "inside, wick poked out" : "inside") :
+         side == -1 ? (sigC < rLo ? "outside" : sigC == rLo ? "on the line" : sigL < rLo ? "inside, wick poked out" : "inside") : "on the middle"
+    float stp = side == 1 ? rLo - tick : rHi + tick
+    bool stillOk = side == 1 ? close > stp : side == -1 ? close < stp : false   // on big charts price may already be past the stop
+    bool ok = side != 0 and (not useOut or cls == "outside") and stillOk
     if ok
         tradeDay := dayKey
-        stopPx := side == 1 ? rLo - tick : rHi + tick
+        stopPx := stp
         if side == 1
             strategy.entry("Long", strategy.long, qty = qtyNow, comment = "BUY: closed above the middle (" + cls + ")")
             strategy.exit("XL", "Long", stop = stopPx)
@@ -122,7 +137,9 @@ if sigBar and strategy.position_size == 0 and (na(tradeDay) or tradeDay != dayKe
              color = side == 1 ? color.new(color.teal, 10) : color.new(color.red, 10), textcolor = color.white, size = size.small)
         alert(syminfo.ticker + " CE50: " + todayTxt + ", stop " + str.tostring(stopPx, format.mintick), alert.freq_once_per_bar_close)
     else
-        todayTxt := side == 0 ? "no trade: closed exactly on the middle" : "no trade: the close was " + cls + " (outside filter)"
+        todayTxt := side == 0 ? "no trade: closed exactly on the middle" : not stillOk ? "no trade: price already past the stop" : "no trade: the close was " + cls + " (outside filter)"
+else if today and nyMin >= OPEN_MIN - tfMin and nyMin < OPEN_MIN + 3 and (na(doneDay) or doneDay != dayKey)
+    todayTxt := "range done, waiting for the 09:33 close"
 
 // ---------------------------------------------------------------- trailing stop
 bool inTrade = strategy.position_size != 0 and not na(tradeDay) and tradeDay == dayKey
