@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 INSTR = {"NQ": "USATECHIDXUSD", "ES": "USA500IDXUSD"}
-EXTRA = {"GOLD": "XAUUSD"}          # not part of the lab's ingest; downloaded only with --markets GOLD
+EXTRA = {"GOLD": "XAUUSD", "DAX": "DEUIDXEUR", "NIKKEI": "JPNIDXJPY", "RUSSELL": "USSC2000IDXUSD", "ESTX50": "EUSIDXEUR"}          # not part of the lab's ingest; downloaded only with --markets GOLD
 URL = "https://datafeed.dukascopy.com/datafeed/{sym}/{y}/{m:02d}/{d:02d}/{side}_candles_min_1.bi5"
 AGENT = "pa-lab/0.1 (research backtest)"
 SCALE = 1000.0
