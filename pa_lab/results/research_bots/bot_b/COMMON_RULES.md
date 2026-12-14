@@ -52,3 +52,14 @@ count for the stop and the target. Everything else is unchanged and still cautio
 are reachable after the fill, targets need a trade through, gaps fill at the open, later days as declared.
 The fully pessimistic numbers are still reported next to them (not judged). Versions, main versions and the
 survival rule are unchanged.
+
+## Addendum 2026-12-14 (lab assistant's next step): ideas that only minute data can test (9, 10, 11)
+These have no faithful daily version, so their FIRST screen is the minute data p1 (Dec 2012 - Sep 2021) at real MNQ
+cost, declared before any minute bar is read. For the p1 screen ONLY p1 days are loaded (p2/p3 are read only for a
+survivor). Stage-2 rules above apply (fills, costs, periods, Sharpe, one trade at a time), plus:
+- Robust score: own p1 Sharpe (MNQ cost) averaged with the +/-1-step neighbours on each ordered setting; NOT across
+  "mode" (break vs fade, fade vs follow are opposite bets, each mode is its own small grid). The pick is the best
+  robust score over the whole idea. Dead if the pick's p1 Sharpe < 0.3 or it has fewer than 30 p1 trades.
+  Also reported: how many versions are positive in p1.
+- "market" entries fill at the open of the bar after the decision bar (never earlier than a close).
+- A random-walk run (lab_checks.random_walk_bars, 24h) of the same code must show no edge.

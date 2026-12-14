@@ -105,3 +105,9 @@ a warning that simple level rules on the index tend to fade once known.
 - Idea 5 (round numbers) not run: for stock indices the evidence is contested (Donaldson & Kim 1993 found DJIA
   barriers; later work correcting the digit-uniformity assumption found little or none:
   https://mpra.ub.uni-muenchen.de/40960/1/MPRA_paper_40960.pdf), and limit-order fades (idea 4) already lost badly.
+
+## Addendum 2026-12-14 (lab assistant's next step: 3 remaining ideas, minute-data-only levels)
+- Idea 9 on_range: overnight (18:00-07:59) range break or fade, orders at 08:00 New York (before bed).
+- Idea 10 ib_range: first-hour range break or fade at 10:30 (needs automation; break side related to round 1 F7).
+- Idea 11 weekend_gap: weekly open vs Friday close, fade or follow at the Sunday reopen.
+First screen for these: minute p1 at real MNQ cost (Sharpe < 0.3 = dead). That brings Bot B to 10 tested ideas.
