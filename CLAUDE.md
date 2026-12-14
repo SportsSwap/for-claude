@@ -26,6 +26,8 @@ pa_lab/scripts/make_scripts_page.py). Plain words in replies; they are not a pro
 8. **Holds up** only if Sharpe >= 0.5 and positive in p2 and p3, positive at 0.02% cost, and shuffle p <= 0.05.
 9. **Pine script.** Untested scripts carry "UNTESTED - needs to be backtested" in the title. When tested, put the
    tested script on the page with the result and its settings and REMOVE the untested one (the user, 2026-12-14).
+   NEVER overwrite or change existing PA Lab code or the scripts page without asking: show new Pine code to the
+   user first (paste it in chat) and add it to PA Lab only after they say so (the user, 2026-12-14).
 10. Use the useful skills (test-driven development, verification before completion, code review) on lab code.
 
 Shared code for these checks: pa_lab/scripts/lab_checks.py.
