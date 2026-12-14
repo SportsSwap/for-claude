@@ -1,0 +1,213 @@
+//@version=6
+// PA Lab: "2 breaks, 1 tap" (from tradingnoir's "+224R in 5 weeks" video). LAB-TESTED SETTINGS (preliminary).
+// Lab test 2013-2026, Nasdaq + S&P 500, 8 charts x 432 versions: the video's own settings did not make money after
+// costs on any chart. Of the best version per chart (picked on 2013-2021), only ONE held up on 2021-2026: S&P 500
+// 30-minute chart, swing 3, target 2.5x, 4h close vs 50 EMA direction, 03:00-12:00 New York only, tight stop (under
+// the tap), no break-even: Sharpe 0.24 / 0.68 / 0.70 but only ~64 trades in 2021-2026, luck test still pending.
+// Those are the defaults below. NOT PROVEN: paper-trade only.
+// The rules (the video's):
+//   1. Direction from a bigger chart (4-hour): the most recent fair value gap. Only buys if it points up, only sells
+//      if it points down. (The video also uses GEX data; TradingView has no GEX history, so it is left out.)
+//   2. On the small chart (3-minute in the video): wait for a break of structure, a close above the last swing high.
+//   3. Do NOT buy yet: wait for price to dip back into the area that caused the break (mitigation): the last
+//      down-close candle at the bottom of the move that broke the high.
+//   4. Then wait for a close above the high made after the first break. "2 breaks, 1 tap" -> BUY at that close.
+//   Stop below the area / the dip's low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
+// The video's +224R is counted "at the highest target each trade reached" (the best point price reached, not a real
+// exit). This script uses real exits: stop, target, or the end-of-day close.
+strategy("PA Lab 2 Breaks 1 Tap (lab settings: MES 30m, not proven)", shorttitle="2 Breaks 1 Tap LAB", overlay=true,
+     process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
+     slippage=1, margin_long=0, margin_short=0, max_boxes_count=500, max_labels_count=500)
+
+swN     = input.int(3, "Swing high/low: bars each side", minval = 1)
+rr      = input.float(2.5, "Target, x the risk", minval = 0.5, step = 0.5)
+biasTf  = input.timeframe("240", "Direction chart (4-hour in the video)")
+biasM   = input.string("4h close vs 50 EMA", "Direction from", options = ["4h fair value gap", "4h close vs 50 EMA", "None (both ways)"])
+maxWait = input.int(200, "Drop a setup after this many bars", minval = 10)
+useHrs  = input.bool(true, "Only trade 03:00-12:00 New York (London + New York mornings)")
+stopM   = input.string("Tight: under the tap", "Stop", options = ["Tight: under the tap", "Normal: under the zone or the tap"])
+useBE   = input.bool(false, "Move the stop to break-even once the trade is 1x the risk in profit")
+flatEnd = input.bool(true, "Close any trade at 16:55 New York")
+futQty  = input.int(1, "Contracts per trade on futures", minval = 1, group = "Size")
+
+bool isFut = syminfo.type == "futures"
+float qtyNow = isFut ? futQty : na
+float atr = ta.atr(14)
+int nyMin = hour(time_close, "America/New_York") * 60 + minute(time_close, "America/New_York")
+bool hrsOk = not useHrs or (nyMin > 180 and nyMin <= 720)
+bool dayEnd = flatEnd and nyMin >= 1015 and nyMin <= 1080     // the bar that closes at/after 16:55 (17:00 or 18:00 on 1h-4h bars)
+
+// ---------------------------------------------------------------- direction from the bigger chart (no repainting)
+htfDir() =>
+    var int d = 0
+    if low > high[2]
+        d := 1
+    else if high < low[2]
+        d := -1
+    d
+htfEma() =>
+    close > ta.ema(close, 50) ? 1 : -1
+int fvgDir = request.security(syminfo.tickerid, biasTf, htfDir()[1], lookahead = barmerge.lookahead_on)
+int emaDir = request.security(syminfo.tickerid, biasTf, htfEma()[1], lookahead = barmerge.lookahead_on)
+int bias = biasM == "4h fair value gap" ? fvgDir : biasM == "4h close vs 50 EMA" ? emaDir : 0
+
+// ---------------------------------------------------------------- swings
+float ph = ta.pivothigh(high, swN, swN)
+float pl = ta.pivotlow(low, swN, swN)
+var float lastSH = na
+var int lastSHbar = na
+var float lastSL = na
+var int lastSLbar = na
+if not na(ph)
+    lastSH := ph
+    lastSHbar := bar_index - swN
+if not na(pl)
+    lastSL := pl
+    lastSLbar := bar_index - swN
+
+// the area that caused a break: the last candle against the move at the leg's extreme
+zoneFor(int side, int fromBar) =>
+    int len = math.min(bar_index - fromBar + 1, 400)
+    int ext = 0
+    for j = 0 to len - 1
+        if side == 1 ? low[j] < low[ext] : high[j] > high[ext]
+            ext := j
+    int ob = -1
+    for j = ext to math.min(ext + 10, len - 1)
+        if side == 1 ? close[j] < open[j] : close[j] > open[j]
+            ob := j
+            break
+    float zLo = na
+    float zHi = na
+    if ob >= 0
+        zLo := side == 1 ? math.min(low[ob], low[ext]) : low[ob]
+        zHi := side == 1 ? high[ob] : math.max(high[ob], high[ext])
+    else
+        float legSize = side == 1 ? high - low[ext] : high[ext] - low
+        zLo := side == 1 ? low[ext] : high[ext] - 0.25 * legSize
+        zHi := side == 1 ? low[ext] + 0.25 * legSize : high[ext]
+    [zLo, zHi]
+
+// ---------------------------------------------------------------- the setup (state 1 = broke once, 2 = tapped)
+var int bS = 0
+var float bLo = na
+var float bHi = na
+var float bH1 = na
+var float bTap = na
+var int bStart = na
+var float usedSH = na
+var int sS = 0
+var float sLo = na
+var float sHi = na
+var float sL1 = na
+var float sTap = na
+var int sStart = na
+var float usedSL = na
+bool goLong = false
+bool goShort = false
+
+// buys
+if bS == 0 and not na(lastSH) and (na(usedSH) or lastSH != usedSH) and close > lastSH
+    [zl, zh] = zoneFor(1, lastSHbar)
+    bLo := zl
+    bHi := zh
+    bH1 := high
+    bStart := bar_index
+    usedSH := lastSH
+    bS := 1
+else if bS == 1
+    if close < bLo or bar_index - bStart > maxWait
+        bS := 0
+    else if low <= bHi
+        bTap := low
+        bS := 2
+    else
+        bH1 := math.max(bH1, high)
+else if bS == 2
+    bTap := math.min(bTap, low)
+    if close < bLo or bar_index - bStart > maxWait
+        bS := 0
+    else if close > bH1
+        goLong := biasM == "None (both ways)" or bias == 1
+        bS := 0
+
+// sells (mirror)
+if sS == 0 and not na(lastSL) and (na(usedSL) or lastSL != usedSL) and close < lastSL
+    [zl, zh] = zoneFor(-1, lastSLbar)
+    sLo := zl
+    sHi := zh
+    sL1 := low
+    sStart := bar_index
+    usedSL := lastSL
+    sS := 1
+else if sS == 1
+    if close > sHi or bar_index - sStart > maxWait
+        sS := 0
+    else if high >= sLo
+        sTap := high
+        sS := 2
+    else
+        sL1 := math.min(sL1, low)
+else if sS == 2
+    sTap := math.max(sTap, high)
+    if close > sHi or bar_index - sStart > maxWait
+        sS := 0
+    else if close < sL1
+        goShort := biasM == "None (both ways)" or bias == -1
+        sS := 0
+
+// ---------------------------------------------------------------- orders
+var float stopPx = na
+var float tgtPx = na
+var float entPx = na
+var bool beDone = false
+// break-even: once price has gone 1x the risk in the trade's favour, the stop moves to the entry (from the next bar)
+if useBE and strategy.position_size != 0 and not beDone and not na(entPx)
+    float riskPts = math.abs(entPx - stopPx)
+    if strategy.position_size > 0 and high - entPx >= riskPts
+        stopPx := entPx
+        beDone := true
+        strategy.exit("XL", "Long", stop = stopPx, limit = tgtPx)
+    else if strategy.position_size < 0 and entPx - low >= riskPts
+        stopPx := entPx
+        beDone := true
+        strategy.exit("XS", "Short", stop = stopPx, limit = tgtPx)
+if strategy.position_size != 0 and dayEnd
+    strategy.close_all(comment = "end of day")
+if strategy.position_size == 0 and hrsOk and not dayEnd
+    if goLong
+        stopPx := (stopM == "Tight: under the tap" ? bTap : math.min(bLo, bTap)) - 0.1 * atr
+        tgtPx := close + rr * (close - stopPx)
+        entPx := close
+        beDone := false
+        strategy.entry("Long", strategy.long, qty = qtyNow, comment = "BUY: 2 breaks, 1 tap")
+        strategy.exit("XL", "Long", stop = stopPx, limit = tgtPx)
+        box.new(bStart, bHi, bar_index, bLo, border_color = color.new(color.green, 30), bgcolor = color.new(color.green, 85))
+        alert(syminfo.ticker + " 2 Breaks 1 Tap: BUY, stop " + str.tostring(stopPx, format.mintick) + ", target " + str.tostring(tgtPx, format.mintick), alert.freq_once_per_bar_close)
+    else if goShort
+        stopPx := (stopM == "Tight: under the tap" ? sTap : math.max(sHi, sTap)) + 0.1 * atr
+        tgtPx := close - rr * (stopPx - close)
+        entPx := close
+        beDone := false
+        strategy.entry("Short", strategy.short, qty = qtyNow, comment = "SELL: 2 breaks, 1 tap")
+        strategy.exit("XS", "Short", stop = stopPx, limit = tgtPx)
+        box.new(sStart, sHi, bar_index, sLo, border_color = color.new(color.red, 30), bgcolor = color.new(color.red, 85))
+        alert(syminfo.ticker + " 2 Breaks 1 Tap: SELL, stop " + str.tostring(stopPx, format.mintick) + ", target " + str.tostring(tgtPx, format.mintick), alert.freq_once_per_bar_close)
+
+// ---------------------------------------------------------------- drawing
+plot(lastSH, "Last swing high", color.new(color.teal, 40), 1, plot.style_stepline)
+plot(lastSL, "Last swing low", color.new(color.maroon, 40), 1, plot.style_stepline)
+plot(strategy.position_size != 0 ? stopPx : na, "Stop", color.new(color.red, 0), 1, plot.style_linebr)
+plot(strategy.position_size != 0 ? tgtPx : na, "Target", color.new(color.green, 0), 1, plot.style_linebr)
+bgcolor(biasM == "None (both ways)" ? na : bias == 1 ? color.new(color.green, 94) : bias == -1 ? color.new(color.red, 94) : na, title = "Direction")
+
+var label status = na
+if barstate.islast
+    label.delete(status)
+    string dirTxt = biasM == "None (both ways)" ? "No direction filter" : bias == 1 ? "4h points UP: buys only" : bias == -1 ? "4h points DOWN: sells only" : "4h direction unclear"
+    string st = bS == 1 ? "\nBuy setup: broke the high, waiting for the tap" : bS == 2 ? "\nBuy setup: tapped, waiting for the 2nd break" : ""
+    string st2 = sS == 1 ? "\nSell setup: broke the low, waiting for the tap" : sS == 2 ? "\nSell setup: tapped, waiting for the 2nd break" : ""
+    status := label.new(bar_index, high, dirTxt + st + st2, style = label.style_label_down,
+         color = bias == 1 ? color.new(color.green, 20) : bias == -1 ? color.new(color.red, 20) : color.new(color.gray, 20),
+         textcolor = color.white, size = size.small)
