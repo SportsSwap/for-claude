@@ -455,3 +455,4 @@
 {"utc": "2026-12-14T07:29:59+00:00", "event": "unlock_close", "step": "final_test", "pid": 2943, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py"]}
 {"utc": "2026-12-14T07:30:20+00:00", "event": "unlock_open", "step": "final_test", "pid": 2980, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py", "test"]}
 {"utc": "2026-12-14T07:30:45+00:00", "event": "unlock_close", "step": "final_test", "pid": 2980, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py", "test"]}
+{"utc": "2026-12-14T07:38:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 3317, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/tb_prelim.py", "run"]}
