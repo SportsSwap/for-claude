@@ -458,3 +458,9 @@
 {"utc": "2026-12-14T07:38:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 3317, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/tb_prelim.py", "run"]}
 {"utc": "2026-12-14T07:48:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 3317, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/tb_prelim.py", "run"]}
 {"utc": "2026-12-14T07:48:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 4381, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/tb_prelim.py", "test", "300"]}
+{"utc": "2026-12-14T07:59:12+00:00", "event": "unlock_open", "step": "final_test", "pid": 4854, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/tb2/tb2.py", "run"]}
+{"utc": "2026-12-14T08:03:49+00:00", "event": "unlock_open", "step": "final_test", "pid": 5120, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/tb2/tb2.py", "run"]}
+{"utc": "2026-12-14T08:04:18+00:00", "event": "unlock_close", "step": "final_test", "pid": 5120, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/tb2/tb2.py", "run"]}
+{"utc": "2026-12-14T08:17:33+00:00", "event": "unlock_close", "step": "final_test", "pid": 4381, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/tb_prelim.py", "test", "300"]}
+{"utc": "2026-12-14T08:26:24+00:00", "event": "unlock_open", "step": "final_test", "pid": 5579, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/tb2/analyse.py"]}
+{"utc": "2026-12-14T08:26:52+00:00", "event": "unlock_close", "step": "final_test", "pid": 5579, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/tb2/analyse.py"]}

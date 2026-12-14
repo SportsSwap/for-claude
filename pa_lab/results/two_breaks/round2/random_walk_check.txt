@@ -1,0 +1,4 @@
+ES 15m versions 25920 median avg R net -0.0457 share positive in p2&p3 0.234
+ES 1h versions 25920 median avg R net -0.0112 share positive in p2&p3 0.05
+NQ 15m versions 25920 median avg R net -0.0625 share positive in p2&p3 0.058
+NQ 1h versions 25920 median avg R net -0.0132 share positive in p2&p3 0.292
