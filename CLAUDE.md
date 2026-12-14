@@ -10,7 +10,10 @@ pa_lab/scripts/make_scripts_page.py). Plain words in replies; they are not a pro
 2. **Real exits, honest fills.** Stops fill on a touch (or at the open if price gaps through); targets/limits only
    if price trades THROUGH the level, with a touch-only variant reported ("price stopped on the line"). Entries on
    a bar's close happen at that close, never earlier. No look-ahead (higher-timeframe values from completed bars).
-3. **Costs.** 0.005% a round trip and a 0.02% stress test (or the per-contract cost of the market).
+3. **Costs, and dollars.** 0.005% a round trip and a 0.02% stress test, AND real MNQ/MES costs (about $1.24
+   commission + 1 tick slippage each side, ~1.12 Nasdaq points a round trip) with results in dollars per 1 contract:
+   per year, worst month, worst drop, longest losing streak. Also: results without the best 1% of trades, and
+   buys vs sells separately. (Added 2026-12-14: CE50 passed at 0.005% but was ~zero 2013-2022 at real MNQ costs.)
 4. **Periods.** p1 = Dec 2012 - Sep 2021 (pick here only), p2 = Oct 2021 - Jul 2024, p3 = Aug 2024 - 6 Nov 2026.
    Days after 6 Nov 2026 are a fresh holdout, read only once at the very end. Also show per-year results.
 5. **Versions and neighbours.** Run every declared version; pick on p1 by the robust score (own Sharpe averaged
