@@ -441,9 +441,9 @@ def do_synthetic(n_days=3000, nshuf=100, nmc=10000, outdir=OUT / "synthetic"):
         print(f"{mk}: mean over versions avg R gross {s.avg_R_gross_all.mean():+.4f}, net {s.all_avg_R.mean():+.4f}; "
               f"versions with positive all-period Sharpe {int((s.all_sharpe > 0).sum())}/36")
     tr = pd.concat([pd.read_csv(outdir / f"trades_{mk}.csv.gz") for mk in grids])
-    tt = lc.ttest_R(tr.groupby(["market", "version"])["R"].mean().to_numpy(), 1)
-    print(f"t of the 72 version means of gross R against 0 (versions overlap, so this is only a rough check): "
-          f"t={tt['t']:.2f}")
+    for (mk, v), x in tr[tr.version.isin([vname(PICK), vname(TWIN)])].groupby(["market", "version"])["R"]:
+        tt = lc.ttest_R(x.to_numpy())
+        print(f"{mk} {v}: gross R per trade {x.mean():+.4f} over {len(x)} trades, t={tt['t']:+.2f}, p={tt['p']:.3f}")
     res = do_test(grids, outdir, nshuf=nshuf)
     print(f"{time.time() - t0:.1f}s total")
     return vdf, res

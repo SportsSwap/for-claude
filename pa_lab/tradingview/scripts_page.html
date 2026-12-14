@@ -1735,12 +1735,12 @@ if barstate.islast
     <div class="titles">
       <h2 id="twobreaks-h">2 Breaks 1 Tap (from the post's video) (UNTESTED - needs to be backtested)</h2>
       <p class="dates">Made and added to PA Lab scripts: 13 Dec 2026</p>
-      <p class="setup"><span class="chip">1 to 5-minute chart · gold, MNQ, QQQ</span> <span class="badge warn">Not tested yet</span></p>
+      <p class="setup"><span class="chip">1-minute to 4-hour chart · MNQ, MES, QQQ</span> <span class="badge warn">Not tested yet</span></p>
     </div>
     <button class="copy" type="button" id="twobreaks-btn" data-target="twobreaks-code">Copy code</button>
   </header>
   <p class="desc">NEEDS TO BE BACKTESTED. Direction from the 4-hour chart's most recent fair value gap (only buys if it points up, only sells if down; the video's GEX data is left out, TradingView has no GEX history). On the small chart: 1) a close above the last swing high (break of structure); 2) wait for price to dip back into the area that caused the break, the last down candle at the bottom of that move (mitigation, the green box); 3) buy on a close above the high made after the first break. Stop under the area or the dip's low, target R x the risk (default 2). Sells are the mirror image. Optional: only trade 03:00-12:00 New York. Shows up in TradingView as 'PA Lab 2 Breaks 1 Tap (UNTESTED - needs to be backtested)'.</p>
-  <p class="stats">Not tested yet: the lab test runs once its minute data has downloaded again (Nasdaq, S&P 500 and gold). Note the video's '+224R in 5 weeks' counts each trade at the best point price reached, not where you would really have got out, over only 5 weeks.</p>
+  <p class="stats">Not tested yet: the lab test (Nasdaq and S&P 500, 2013-2026, every chart from 1 minute to 4 hours, 432 versions each: targets 1R to 4R, a tighter stop, break-even) runs once its minute data has downloaded again. Note the video's '+224R in 5 weeks' counts each trade at the best point price reached, not where you would really have got out, over only 5 weeks.</p>
   <div class="codewrap"><pre><code id="twobreaks-code">//@version=6
 // PA Lab: &quot;2 breaks, 1 tap&quot; (from tradingnoir&#x27;s &quot;+224R in 5 weeks&quot; video). UNTESTED - NEEDS TO BE BACKTESTED.
 // The rules (the video&#x27;s):
@@ -1929,6 +1929,175 @@ if barstate.islast
     string st2 = sS == 1 ? &quot;\nSell setup: broke the low, waiting for the tap&quot; : sS == 2 ? &quot;\nSell setup: tapped, waiting for the 2nd break&quot; : &quot;&quot;
     status := label.new(bar_index, high, dirTxt + st + st2, style = label.style_label_down,
          color = bias == 1 ? color.new(color.green, 20) : bias == -1 ? color.new(color.red, 20) : color.new(color.gray, 20),
+         textcolor = color.white, size = size.small)
+</code></pre></div>
+</section>
+<section class="script" aria-labelledby="ce50-h">
+  <header class="script-head">
+    <div class="titles">
+      <h2 id="ce50-h">CE50 Opening Range (from the post's video) (UNTESTED - needs to be backtested)</h2>
+      <p class="dates">Made and added to PA Lab scripts: 14 Dec 2026</p>
+      <p class="setup"><span class="chip">1 or 3-minute chart · MNQ1!/NQ1! (needs the pre-market bars)</span> <span class="badge warn">Not tested yet</span></p>
+    </div>
+    <button class="copy" type="button" id="ce50-btn" data-target="ce50-code">Copy code</button>
+  </header>
+  <p class="desc">NEEDS TO BE BACKTESTED. Mark the high and low from 08:30 to 09:30 New York and the middle line between them (the 'CE50'). After the open, if the first 3-minute candle (09:30-09:33) closes above the middle, BUY at that close; below the middle, SELL. The video's filter (on by default): only trade when that candle closes clean OUTSIDE the range; a close exactly on the range line counts as inside. Stop one tick beyond the other side of the range, then trailed behind each 15-minute swing (switchable); out at 16:00 if not stopped (15:00 or 15:30 also offered). One trade a day. Shows up in TradingView as 'PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)'.</p>
+  <p class="stats">Not tested yet. The video claims 1,218 trades 2016-2026, 39% winners, +0.15R a trade, every year green with the filter. The lab test (declared first: 36 versions, inside vs outside vs 'stopped on the line' closes, early vs late years, 10,000 trade-order reshuffles, luck test) runs once the minute data has downloaded again.</p>
+  <div class="codewrap"><pre><code id="ce50-code">//@version=6
+// PA Lab: &quot;CE50&quot; opening range (ticker_trading.y reel, &quot;59% a year for 10 years&quot;). UNTESTED - NEEDS TO BE BACKTESTED.
+// The rules (results/ce50/DECLARATION.md), all times New York:
+//   1. Range: the high and the low from the range start (08:30 in the video; 08:00 or 09:00 also offered) up to
+//      09:30 (the last 1-minute bar in it starts at 09:29). Halfway between them is the middle (&quot;CE50&quot;) line.
+//   2. Signal: the first 3-minute candle of the cash session, 09:30-09:33. On a 1-minute chart that is the close of
+//      the 09:32 bar; on a 3-minute chart it is the close of the 09:30 bar. Close above the middle: BUY at that close.
+//      Below the middle: SELL. Exactly on the middle: no trade.
+//   3. Filter (the video&#x27;s one filter that &quot;held up&quot;; on by default): buy only if that close is ABOVE the range
+//      high, sell only if it is BELOW the range low. A close exactly ON the range high/low counts as inside: no trade.
+//   4. Stop: one tick beyond the other side of the range (a buy&#x27;s stop is one tick under the range low).
+//   5. Trail (on by default): 15-minute bars from 09:30. A swing low is a 15-minute bar whose low is below the lows
+//      of the bars either side; it is known when the bar after it closes. Each new swing low moves a buy&#x27;s stop to one
+//      tick under it, but only if that raises the stop. Sells mirror this with swing highs. Trail off: the stop stays.
+//   6. If not stopped, out at the close of the exit-time minute (16:00 by default). One trade a day.
+// Needs a chart with the pre-market bars (futures like NQ1!/MNQ1!, or extended hours on), 1-minute or 3-minute.
+// Small differences from the lab&#x27;s Python backtest (scripts/ce50/ce50.py):
+//   - TradingView learns of a finished 15-minute bar on the next chart bar (this is what stops repainting), so a
+//     trailing move takes effect one chart bar later than in the Python test.
+//   - On a 3-minute chart the time exit is the close of the 3-minute bar that holds the exit minute (16:00-16:03).
+//   - If the exit-time bar is missing, the trade closes on the next bar (the Python test uses the last bar before).
+strategy(&quot;PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)&quot;, shorttitle=&quot;CE50 UNTESTED&quot;, overlay=true,
+     process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
+     default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
+     slippage=1, margin_long=0, margin_short=0, max_boxes_count=500, max_lines_count=500, max_labels_count=500)
+
+const string NY = &quot;America/New_York&quot;
+rangeIn  = input.string(&quot;08:30&quot;, &quot;Range starts at (New York)&quot;, options = [&quot;08:00&quot;, &quot;08:30&quot;, &quot;09:00&quot;])
+useOut   = input.bool(true, &quot;Only trade closes OUTSIDE the range (the video&#x27;s filter)&quot;)
+useTrail = input.bool(true, &quot;Trail the stop behind 15-minute swings&quot;)
+exitIn   = input.string(&quot;16:00&quot;, &quot;Exit time (New York)&quot;, options = [&quot;15:00&quot;, &quot;15:30&quot;, &quot;16:00&quot;])
+futQty   = input.int(1, &quot;Contracts per trade on futures&quot;, minval = 1, group = &quot;Size&quot;)
+
+if not timeframe.isminutes or (timeframe.multiplier != 1 and timeframe.multiplier != 3)
+    runtime.error(&quot;CE50: put this strategy on a 1-minute or 3-minute chart.&quot;)
+
+bool isFut = syminfo.type == &quot;futures&quot;
+float qtyNow = isFut ? futQty : na
+float tick = syminfo.mintick
+int tfMin = timeframe.multiplier
+int rangeMin = rangeIn == &quot;08:00&quot; ? 480 : rangeIn == &quot;08:30&quot; ? 510 : 540
+int exitMin = exitIn == &quot;15:00&quot; ? 900 : exitIn == &quot;15:30&quot; ? 930 : 960
+int OPEN_MIN = 570                                                   // 09:30
+int SIG_END = 573                                                    // the signal candle closes at 09:33
+int nyMin = hour(time, NY) * 60 + minute(time, NY)                   // this bar&#x27;s START minute
+int dayKey = year(time, NY) * 10000 + month(time, NY) * 100 + dayofmonth(time, NY)
+
+// ---------------------------------------------------------------- 15-minute swings (no repainting)
+// Evaluated on the 15-minute chart: the bar before the last one is a swing low if its low is under both neighbours.
+// [1] with lookahead_on = only 15-minute bars that have finished are used.
+swLoF() =&gt;
+    low[1] &lt; low[2] and low[1] &lt; low ? low[1] : na
+swHiF() =&gt;
+    high[1] &gt; high[2] and high[1] &gt; high ? high[1] : na
+swTF() =&gt;
+    time[1]
+float swLo = request.security(syminfo.tickerid, &quot;15&quot;, swLoF()[1], lookahead = barmerge.lookahead_on)
+float swHi = request.security(syminfo.tickerid, &quot;15&quot;, swHiF()[1], lookahead = barmerge.lookahead_on)
+int swT = request.security(syminfo.tickerid, &quot;15&quot;, swTF()[1], lookahead = barmerge.lookahead_on)   // the swing bar&#x27;s start
+
+// ---------------------------------------------------------------- the range
+var int rDay = na
+var float rHi = na
+var float rLo = na
+var float cHi = na
+var float cLo = na
+var int tradeDay = na
+var float stopPx = na
+var string todayTxt = &quot;waiting for the range&quot;
+var box rBox = na
+var line mLine = na
+
+bool inRange = nyMin &gt;= rangeMin and nyMin &lt; OPEN_MIN
+if inRange and (na(rDay) or rDay != dayKey)
+    rDay := dayKey
+    rHi := high
+    rLo := low
+    cHi := na
+    cLo := na
+    rBox := box.new(bar_index, high, bar_index, low, border_color = color.new(color.blue, 40), bgcolor = color.new(color.blue, 90))
+    mLine := line.new(bar_index, (high + low) / 2, bar_index, (high + low) / 2, color = color.new(color.orange, 0), width = 2)
+    todayTxt := &quot;building the range&quot;
+else if inRange
+    rHi := math.max(rHi, high)
+    rLo := math.min(rLo, low)
+
+bool today = not na(rDay) and rDay == dayKey
+float mid = (rHi + rLo) / 2
+if today and nyMin &lt;= exitMin
+    box.set_top(rBox, rHi)
+    box.set_bottom(rBox, rLo)
+    box.set_right(rBox, bar_index)
+    line.set_y1(mLine, mid)
+    line.set_y2(mLine, mid)
+    line.set_x2(mLine, bar_index)
+
+// ---------------------------------------------------------------- the 09:30-09:33 signal candle
+bool inCandle = today and nyMin &gt;= OPEN_MIN and nyMin &lt; SIG_END
+if inCandle
+    cHi := na(cHi) ? high : math.max(cHi, high)
+    cLo := na(cLo) ? low : math.min(cLo, low)
+    todayTxt := &quot;range done, waiting for the 09:33 close&quot;
+bool sigBar = inCandle and nyMin + tfMin == SIG_END                  // 1-minute: the 09:32 bar; 3-minute: the 09:30 bar
+
+if sigBar and strategy.position_size == 0 and (na(tradeDay) or tradeDay != dayKey)
+    int side = close &gt; mid ? 1 : close &lt; mid ? -1 : 0
+    string cls = side == 1 ? (close &gt; rHi ? &quot;outside&quot; : close == rHi ? &quot;on the line&quot; : cHi &gt; rHi ? &quot;inside, wick poked out&quot; : &quot;inside&quot;) :
+         side == -1 ? (close &lt; rLo ? &quot;outside&quot; : close == rLo ? &quot;on the line&quot; : cLo &lt; rLo ? &quot;inside, wick poked out&quot; : &quot;inside&quot;) : &quot;on the middle&quot;
+    bool ok = side != 0 and (not useOut or cls == &quot;outside&quot;)
+    if ok
+        tradeDay := dayKey
+        stopPx := side == 1 ? rLo - tick : rHi + tick
+        if side == 1
+            strategy.entry(&quot;Long&quot;, strategy.long, qty = qtyNow, comment = &quot;BUY: closed above the middle (&quot; + cls + &quot;)&quot;)
+            strategy.exit(&quot;XL&quot;, &quot;Long&quot;, stop = stopPx)
+        else
+            strategy.entry(&quot;Short&quot;, strategy.short, qty = qtyNow, comment = &quot;SELL: closed below the middle (&quot; + cls + &quot;)&quot;)
+            strategy.exit(&quot;XS&quot;, &quot;Short&quot;, stop = stopPx)
+        todayTxt := (side == 1 ? &quot;BUY &quot; : &quot;SELL &quot;) + str.tostring(close, format.mintick) + &quot; (&quot; + cls + &quot;)&quot;
+        label.new(bar_index, side == 1 ? low : high, todayTxt + &quot;\nstop &quot; + str.tostring(stopPx, format.mintick),
+             style = side == 1 ? label.style_label_up : label.style_label_down,
+             color = side == 1 ? color.new(color.teal, 10) : color.new(color.red, 10), textcolor = color.white, size = size.small)
+        alert(syminfo.ticker + &quot; CE50: &quot; + todayTxt + &quot;, stop &quot; + str.tostring(stopPx, format.mintick), alert.freq_once_per_bar_close)
+    else
+        todayTxt := side == 0 ? &quot;no trade: closed exactly on the middle&quot; : &quot;no trade: the close was &quot; + cls + &quot; (outside filter)&quot;
+
+// ---------------------------------------------------------------- trailing stop
+bool inTrade = strategy.position_size != 0 and not na(tradeDay) and tradeDay == dayKey
+if useTrail and inTrade
+    int t945 = timestamp(NY, year(time, NY), month(time, NY), dayofmonth(time, NY), 9, 45)   // swing bar must have a 09:30+ bar before it
+    if strategy.position_size &gt; 0 and not na(swLo) and swT &gt;= t945 and swLo - tick &gt; stopPx
+        stopPx := swLo - tick
+        strategy.exit(&quot;XL&quot;, &quot;Long&quot;, stop = stopPx)
+    else if strategy.position_size &lt; 0 and not na(swHi) and swT &gt;= t945 and swHi + tick &lt; stopPx
+        stopPx := swHi + tick
+        strategy.exit(&quot;XS&quot;, &quot;Short&quot;, stop = stopPx)
+
+// ---------------------------------------------------------------- time exit (and never hold past the day)
+if strategy.position_size != 0 and (na(tradeDay) or tradeDay != dayKey or nyMin + tfMin &gt; exitMin)
+    strategy.close_all(comment = &quot;time exit &quot; + exitIn)
+if strategy.closedtrades &gt; strategy.closedtrades[1]
+    todayTxt := &quot;trade closed&quot;
+
+// ---------------------------------------------------------------- drawing
+plot(strategy.position_size != 0 ? stopPx : na, &quot;Stop&quot;, color.new(color.red, 0), 2, plot.style_linebr)
+
+var label status = na
+if barstate.islast
+    label.delete(status)
+    string setTxt = &quot;CE50: &quot; + rangeIn + &quot; range, &quot; + (useOut ? &quot;outside closes only&quot; : &quot;no filter&quot;) + &quot;, &quot; + (useTrail ? &quot;trail&quot; : &quot;hold&quot;) + &quot;, out &quot; + exitIn
+    string rngTxt = na(rHi) ? &quot;&quot; : &quot;\nRange &quot; + str.tostring(rLo, format.mintick) + &quot; - &quot; + str.tostring(rHi, format.mintick) + &quot;, middle &quot; + str.tostring(mid, format.mintick)
+    string posTxt = strategy.position_size &gt; 0 ? &quot;\nIn a BUY, stop &quot; + str.tostring(stopPx, format.mintick) :
+         strategy.position_size &lt; 0 ? &quot;\nIn a SELL, stop &quot; + str.tostring(stopPx, format.mintick) : &quot;\nFlat&quot;
+    status := label.new(bar_index, high, setTxt + rngTxt + &quot;\nToday: &quot; + todayTxt + posTxt, style = label.style_label_down,
+         color = strategy.position_size &gt; 0 ? color.new(color.teal, 20) : strategy.position_size &lt; 0 ? color.new(color.red, 20) : color.new(color.gray, 20),
          textcolor = color.white, size = size.small)
 </code></pre></div>
 </section>

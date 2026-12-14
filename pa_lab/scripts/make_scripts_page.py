@@ -35,9 +35,12 @@ CARDS = [
     ("volmgd", "Volatility-managed QQQ (from an SSRN paper)", "Daily chart · QQQ or SPY", "Beat holding QQQ after publication · not proven",
      "From Moreira & Muir, 'Volatility-Managed Portfolios' (SSRN 2015, Journal of Finance 2017). Once a month, hold QQQ at exposure = (median of all past months' daily-return variance) / (last month's variance), at most 'Most exposure': calm month, hold more; wild month, hold less and keep the rest in cash. Default 1 = never borrow (fits a cash account); 2 = up to 2x with margin, as in the paper. Rebalances at the close of the first trading day of each month (daily chart); needs about a year of history first. Shows up in TradingView as 'PA Lab Volatility-managed QQQ'.",
      "Lab, Yahoo daily prices, only the years AFTER the paper was published (2016 - Dec 2026), 0.05% costs: QQQ +20.4% a year, Sharpe 0.83, worst drop -24% vs holding QQQ +18.2%, Sharpe 0.76, worst drop -35%. With a 1x cap: +15.4% a year, Sharpe 0.86, worst drop -19%. Better than holding on all three, but a bootstrap says it could still be luck (p = 0.31). On SPY it did not beat holding (Sharpe 0.65 vs 0.70). The best of 8 published strategies tested as published; none passed the lab's 'clearly better than holding' bar.", "palab_volmanaged_qqq.pine"),
-    ("twobreaks", "2 Breaks 1 Tap (from the post's video) (UNTESTED - needs to be backtested)", "1 to 5-minute chart · gold, MNQ, QQQ", "Not tested yet",
+    ("twobreaks", "2 Breaks 1 Tap (from the post's video) (UNTESTED - needs to be backtested)", "1-minute to 4-hour chart · MNQ, MES, QQQ", "Not tested yet",
      "NEEDS TO BE BACKTESTED. Direction from the 4-hour chart's most recent fair value gap (only buys if it points up, only sells if down; the video's GEX data is left out, TradingView has no GEX history). On the small chart: 1) a close above the last swing high (break of structure); 2) wait for price to dip back into the area that caused the break, the last down candle at the bottom of that move (mitigation, the green box); 3) buy on a close above the high made after the first break. Stop under the area or the dip's low, target R x the risk (default 2). Sells are the mirror image. Optional: only trade 03:00-12:00 New York. Shows up in TradingView as 'PA Lab 2 Breaks 1 Tap (UNTESTED - needs to be backtested)'.",
-     "Not tested yet: the lab test runs once its minute data has downloaded again (Nasdaq, S&P 500 and gold). Note the video's '+224R in 5 weeks' counts each trade at the best point price reached, not where you would really have got out, over only 5 weeks.", "palab_two_breaks.pine"),
+     "Not tested yet: the lab test (Nasdaq and S&P 500, 2013-2026, every chart from 1 minute to 4 hours, 432 versions each: targets 1R to 4R, a tighter stop, break-even) runs once its minute data has downloaded again. Note the video's '+224R in 5 weeks' counts each trade at the best point price reached, not where you would really have got out, over only 5 weeks.", "palab_two_breaks.pine"),
+    ("ce50", "CE50 Opening Range (from the post's video) (UNTESTED - needs to be backtested)", "1 or 3-minute chart · MNQ1!/NQ1! (needs the pre-market bars)", "Not tested yet",
+     "NEEDS TO BE BACKTESTED. Mark the high and low from 08:30 to 09:30 New York and the middle line between them (the 'CE50'). After the open, if the first 3-minute candle (09:30-09:33) closes above the middle, BUY at that close; below the middle, SELL. The video's filter (on by default): only trade when that candle closes clean OUTSIDE the range; a close exactly on the range line counts as inside. Stop one tick beyond the other side of the range, then trailed behind each 15-minute swing (switchable); out at 16:00 if not stopped (15:00 or 15:30 also offered). One trade a day. Shows up in TradingView as 'PA Lab CE50 Opening Range (UNTESTED - needs to be backtested)'.",
+     "Not tested yet. The video claims 1,218 trades 2016-2026, 39% winners, +0.15R a trade, every year green with the filter. The lab test (declared first: 36 versions, inside vs outside vs 'stopped on the line' closes, early vs late years, 10,000 trade-order reshuffles, luck test) runs once the minute data has downloaded again.", "palab_ce50.pine"),
 ]
 
 
@@ -54,6 +57,7 @@ DATES = {
     "palab_supertrend_day_filtered.pine": ("13 Dec 2026", "13 Dec 2026"),
     "palab_volmanaged_qqq.pine": ("13 Dec 2026", "13 Dec 2026"),
     "palab_two_breaks.pine": ("13 Dec 2026", "13 Dec 2026"),
+    "palab_ce50.pine": ("14 Dec 2026", "14 Dec 2026"),
 }
 
 
