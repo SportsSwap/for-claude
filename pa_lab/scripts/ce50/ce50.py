@@ -48,7 +48,7 @@ END_ORD = dt.date(2026, 11, 7).toordinal()
 def bounds():
     d = lambda y, m, dd: dt.date(y, m, dd).toordinal()
     return lc.lab_periods() + [("2016-2022", d(2016, 1, 1), d(2023, 1, 1)), ("2023-2026", d(2023, 1, 1), END_ORD),
-                               ("all", d(1990, 1, 1), END_ORD)]
+                               ("all", d(2012, 12, 1), END_ORD)]
 
 
 # ------------------------------------------------------------------ data
@@ -254,8 +254,8 @@ def md(df, digits=2):
         return str(x)
     cols = list(df.columns)
     lines = ["| " + " | ".join(map(str, cols)) + " |", "|" + "---|" * len(cols)]
-    for _, r in df.iterrows():
-        lines.append("| " + " | ".join(f(r[c]) for c in cols) + " |")
+    for i in range(len(df)):
+        lines.append("| " + " | ".join(f(df[c].iloc[i]) for c in cols) + " |")
     return "\n".join(lines)
 
 
