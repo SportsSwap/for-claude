@@ -1,0 +1,57 @@
+bot,idea,version,data_window,date
+A,late_day_momentum,"T=15:30,g=0.0",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,late_day_momentum,"T=15:30,g=0.5",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,late_day_momentum,"T=15:30,g=1.0",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,late_day_momentum,"T=15:00,g=0.0",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,late_day_momentum,"T=15:00,g=0.5",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,late_day_momentum,"T=15:00,g=1.0",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,overnight_drift,"exit=03:00,cond=always",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,overnight_drift,"exit=03:00,cond=prior_day_down",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,overnight_drift,"exit=03:00,cond=prior_last_hour_down",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,overnight_drift,"exit=04:00,cond=always",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,overnight_drift,"exit=04:00,cond=prior_day_down",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,overnight_drift,"exit=04:00,cond=prior_last_hour_down",p1 screen (p2/p3 shown in screen.csv),2026-12-14
+A,supertrend_bar_sizes,10m,2012-12..2026-11-06 all periods (Nasdaq cache),2026-12-14
+A,supertrend_bar_sizes,20m,2012-12..2026-11-06 all periods (Nasdaq cache),2026-12-14
+A,supertrend_bar_sizes,30m,2012-12..2026-11-06 all periods (Nasdaq cache),2026-12-14
+B,turtle_soup,"N=10,R=1.0,H=1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=10,R=1.0,H=5",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=10,R=2.0,H=1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=10,R=2.0,H=5",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=10,R=3.0,H=1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=10,R=3.0,H=5",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=20,R=1.0,H=1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=20,R=1.0,H=5",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=20,R=2.0,H=1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=20,R=2.0,H=5",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=20,R=3.0,H=1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,turtle_soup,"N=20,R=3.0,H=5",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=NR7,stop=opp,exit=c1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=NR7,stop=opp,exit=c3",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=NR7,stop=opp,exit=t2",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=NR7,stop=mid,exit=c1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=NR7,stop=mid,exit=c3",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=NR7,stop=mid,exit=t2",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=IDNR4,stop=opp,exit=c1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=IDNR4,stop=opp,exit=c3",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=IDNR4,stop=opp,exit=t2",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=IDNR4,stop=mid,exit=c1",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=IDNR4,stop=mid,exit=c3",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,nr7_bracket,"setup=IDNR4,stop=mid,exit=t2",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.0,k=0.5,exit=close",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.0,k=0.5,exit=fill",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.0,k=1.0,exit=close",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.0,k=1.0,exit=fill",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.25,k=0.5,exit=close",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.25,k=0.5,exit=fill",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.25,k=1.0,exit=close",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,oops,"g=0.25,k=1.0,exit=fill",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.0,s=0.5,target=pc",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.0,s=0.5,target=1R",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.0,s=1.0,target=pc",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.0,s=1.0,target=1R",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.25,s=0.5,target=pc",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.25,s=0.5,target=1R",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.25,s=1.0,target=pc",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,pdhl_fade,"b=0.25,s=1.0,target=1R",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,fvg_reference,v=lab,daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14

@@ -19,3 +19,9 @@ paper's one-hour window, from 2013.
 ## Costs, periods, judging: identical to idea 1's declaration (real MNQ 1.12 points/$2 a point, 0.005%, 0.02%;
 pick on p1 by robust Sharpe at real MNQ cost; screen < 0.3 = dead; survivors get the full checklist and the same
 pass bar). Night-session MNQ spreads are wider than 1 tick, so real costs here are if anything understated.
+
+## Addendum 2026-12-14 (after checking data COVERAGE only; no returns looked at)
+The Nasdaq CFD has no quotes before 02:00 NY in most of 2015-2017 (data starts at 02:00), so a bar in
+[01:50, 02:00) is missing for about three years of p1. Entry is therefore changed, for all years alike, to the OPEN
+of the first minute bar starting in [02:00, 02:10) NY (the same price moment, 02:00). Exit unchanged. Coverage of
+the 02:00-04:00 window: 2013 about half the days, 2014 onward nearly every weekday.
