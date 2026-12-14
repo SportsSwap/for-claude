@@ -18,3 +18,9 @@ i.e. through the New York open) place it without automation?
 
 Published-effect discount: expect about a third less after publication (McLean & Pontiff 2016); idea 2's authors
 report it is gone. Ideas 1-3 are declared in their own folders (DECLARATION.md) before their data is read.
+
+Addendum 2026-12-14 (after ideas 1-3 ran): a further search found the late-day pattern may have flipped to REVERSAL
+since 0DTE options grew (dealers long gamma; e.g. [Quantpedia summary](https://quantpedia.com/?p=43821),
+[Risk.net](https://www.risk.net/markets/7960641/traders-dredge-0dte-data-for-intraday-gamma-insights)); idea 1's p3
+losses agree. Not tested as a new idea: it exists only after 2022, so it cannot be picked on p1 and would be
+data-mined from p2/p3.

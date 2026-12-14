@@ -356,6 +356,8 @@ def _after_fill(o, h, l, c, side, fill, i, S, T, end, through):
 
 @njit(cache=True)
 def _trigger(o, h, l, side, kind, E, i, through):
+    if kind == 2:                       # market: the open of the placement bar
+        return o[i]
     if side == 1:
         if kind == 0:
             if o[i] >= E:
@@ -383,7 +385,7 @@ def _trigger(o, h, l, side, kind, E, i, through):
 
 @njit(cache=True)
 def sim_minutes(o, h, l, c, L, place, last_fill, end, through):
-    """L (orders, 2, 5) = side, kind (0 stop, 1 limit), E, S, T per leg (nan side = no leg).
+    """L (orders, 2, 5) = side, kind (0 stop, 1 limit, 2 market), E, S, T per leg (nan side = no leg).
     Out (orders, 7): filled, side, fill, fill_i, exit, exit_i, how (1 stop, 2 target, 3 time)."""
     K = L.shape[0]
     out = np.zeros((K, 7))

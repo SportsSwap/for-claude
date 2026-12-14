@@ -492,3 +492,7 @@
 {"utc": "2026-12-14T09:15:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 4322, "argv": ["scripts/research_bots/audit/explain_nq_gap.py"]}
 {"utc": "2026-12-14T09:17:08+00:00", "event": "unlock_open", "step": "final_test", "pid": 4533, "argv": ["-"]}
 {"utc": "2026-12-14T09:17:09+00:00", "event": "unlock_close", "step": "final_test", "pid": 4533, "argv": ["-"]}
+{"utc": "2026-12-14T12:44:04+00:00", "event": "unlock_open", "step": "final_test", "pid": 760, "argv": ["scripts/research_bots/bot_b/screen_minutes.py", "p1", "on_range", "ib_range", "weekend_gap"]}
+{"utc": "2026-12-14T12:44:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 760, "argv": ["scripts/research_bots/bot_b/screen_minutes.py", "p1", "on_range", "ib_range", "weekend_gap"]}
+{"utc": "2026-12-14T12:44:48+00:00", "event": "unlock_open", "step": "final_test", "pid": 791, "argv": ["-"]}
+{"utc": "2026-12-14T12:44:48+00:00", "event": "unlock_close", "step": "final_test", "pid": 791, "argv": ["-"]}

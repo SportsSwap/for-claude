@@ -71,3 +71,43 @@ B,week_nr,"setup=inside,stop=opp,exit=fri",daily screen Yahoo QQQ 1999-03-10..20
 B,week_nr,"setup=inside,stop=opp,exit=t2",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
 B,week_nr,"setup=inside,stop=mid,exit=fri",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
 B,week_nr,"setup=inside,stop=mid,exit=t2",daily screen Yahoo QQQ 1999-03-10..2012-11-30/SPY 1993-01-29..2012-11-30,2026-12-14
+B,on_range,"mode=break,s=0.5,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=break,s=0.5,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=break,s=0.5,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=break,s=1.0,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=break,s=1.0,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=break,s=1.0,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=fade,s=0.5,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=fade,s=0.5,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=fade,s=0.5,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=fade,s=1.0,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=fade,s=1.0,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,on_range,"mode=fade,s=1.0,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=break,s=0.5,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=break,s=0.5,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=break,s=0.5,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=break,s=1.0,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=break,s=1.0,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=break,s=1.0,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=fade,s=0.5,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=fade,s=0.5,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=fade,s=0.5,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=fade,s=1.0,target=close",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=fade,s=1.0,target=1R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,ib_range,"mode=fade,s=1.0,target=2R",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.1,k=0.5,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.1,k=0.5,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.1,k=1.0,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.1,k=1.0,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.25,k=0.5,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.25,k=0.5,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.25,k=1.0,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=fade,g=0.25,k=1.0,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.1,k=0.5,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.1,k=0.5,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.1,k=1.0,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.1,k=1.0,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.25,k=0.5,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.25,k=0.5,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.25,k=1.0,exit=mon08",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
+B,weekend_gap,"mode=follow,g=0.25,k=1.0,exit=mon16",minute p1 (Dec 2012 - Sep 2021) USATECHIDXUSD,2026-12-14
