@@ -449,3 +449,9 @@
 {"utc": "2026-12-05T01:59:25+00:00", "event": "read_final_window_rows", "step": "final_test", "pid": 975, "argv": ["/tmp/claude-0/-home-user-for-claude/18357f47-9bd7-5c04-adf4-9bb72520e678/scratchpad/search/run_r3.py"], "source": "/home/user/for-claude/pa_lab/data/sealed/ES_1m.parquet", "rows": 772739}
 {"utc": "2026-12-05T01:59:25+00:00", "event": "read_sealed_path", "step": "final_test", "pid": 975, "argv": ["/tmp/claude-0/-home-user-for-claude/18357f47-9bd7-5c04-adf4-9bb72520e678/scratchpad/search/run_r3.py"], "path": "/home/user/for-claude/pa_lab/data/sealed/ES_rolls.parquet"}
 {"utc": "2026-12-05T01:59:25+00:00", "event": "unlock_close", "step": "final_test", "pid": 975, "argv": ["/tmp/claude-0/-home-user-for-claude/18357f47-9bd7-5c04-adf4-9bb72520e678/scratchpad/search/run_r3.py"]}
+{"utc": "2026-12-14T07:28:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 2916, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py"]}
+{"utc": "2026-12-14T07:29:25+00:00", "event": "unlock_close", "step": "final_test", "pid": 2916, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py"]}
+{"utc": "2026-12-14T07:29:34+00:00", "event": "unlock_open", "step": "final_test", "pid": 2943, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py"]}
+{"utc": "2026-12-14T07:29:59+00:00", "event": "unlock_close", "step": "final_test", "pid": 2943, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py"]}
+{"utc": "2026-12-14T07:30:20+00:00", "event": "unlock_open", "step": "final_test", "pid": 2980, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py", "test"]}
+{"utc": "2026-12-14T07:30:45+00:00", "event": "unlock_close", "step": "final_test", "pid": 2980, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/prelim/ce50_prelim.py", "test"]}
