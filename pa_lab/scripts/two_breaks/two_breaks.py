@@ -13,7 +13,8 @@ OUT = ROOT / "results" / "two_breaks"
 P2 = (dt.date(2021, 10, 1).toordinal(), dt.date(2024, 8, 1).toordinal())
 COSTS = (0.00005, 0.0002)
 TFS = {"1m": 1, "3m": 3, "5m": 5, "15m": 15, "30m": 30, "1h": 60, "2h": 120, "4h": 240}
-GRID = {"N": [2, 3, 5], "R": [1.0, 1.5, 2.0, 2.5, 3.0], "bias": ["none", "fvg4h", "ema4h"], "hours": ["all", "03-12"]}
+GRID = {"N": [2, 3, 5], "R": [1.0, 1.5, 2.0, 2.5, 3.0, 4.0], "bias": ["none", "fvg4h", "ema4h"], "hours": ["all", "03-12"],
+        "stop": ["zone", "tap"], "be": ["off", "1R"]}   # stop and break-even: Addendum 2
 
 
 # ------------------------------------------------------------------ data
@@ -29,8 +30,9 @@ def minutes(market):
     for c in ("open", "high", "low", "close"):
         m[c] = (m[c] / tick).round() * tick
     m["et"] = m["ts_event"].dt.tz_convert("America/New_York")
-    start = "2013-01-01" if market == "GOLD" else "2019-01-01"
-    return m[m["et"] >= pd.Timestamp(start, tz="America/New_York")].reset_index(drop=True)
+    start = "2013-01-01"
+    m = m[(m["et"] >= pd.Timestamp(start, tz="America/New_York")) & (m["et"] < pd.Timestamp("2026-11-07", tz="America/New_York"))]
+    return m.reset_index(drop=True)
 
 
 def bars(m, tf):
@@ -68,7 +70,7 @@ def bias_arrays_from(day, k, o, h, l, c):
 
 # ------------------------------------------------------------------ simulator
 @njit(cache=True)
-def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait, tf):
+def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait, tf, tapstop, be):
     """Returns trades: side, entry, exit, exit bar, risk, best favourable move (for the video's way of counting)."""
     n = len(c)
     out = np.zeros((n // 4 + 10, 6)); nt = 0
@@ -98,6 +100,8 @@ def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait, tf):
             if not np.isnan(ex):
                 out[nt, 0] = pos; out[nt, 1] = entry; out[nt, 2] = ex; out[nt, 3] = t; out[nt, 4] = risk; out[nt, 5] = best
                 nt += 1; pos = 0
+            elif be and best >= risk:                          # break-even: stop to entry from the next bar
+                stop = entry
         # ---- swings confirmed N bars later
         if t >= 2 * N:
             p = t - N
@@ -163,11 +167,11 @@ def sim(o, h, l, c, k, atr, bias, N, R, use_hours, flat_k, maxwait, tf):
             notend = not (k[t] + tf > flat_k)
             if hok and notend:
                 if goL and bias[t] >= 0:
-                    st = min(bLo, bTap) - 0.1 * atr[t]
+                    st = (bTap if tapstop else min(bLo, bTap)) - 0.1 * atr[t]
                     if c[t] - st > 0:
                         pos = 1; entry = c[t]; stop = st; risk = c[t] - st; tgt = c[t] + R * risk; best = 0.0
                 elif goS and bias[t] <= 0:
-                    st = max(sHi, sTap) + 0.1 * atr[t]
+                    st = (sTap if tapstop else max(sHi, sTap)) + 0.1 * atr[t]
                     if st - c[t] > 0:
                         pos = -1; entry = c[t]; stop = st; risk = st - c[t]; tgt = c[t] - R * risk; best = 0.0
     return out[:nt]
@@ -194,7 +198,8 @@ class Chart:
 def run_one(ch, prm, cost, o=None, h=None, l=None, c=None, fvg=None, ema=None, atr=None):
     o = ch.o if o is None else o; h = ch.h if h is None else h; l = ch.l if l is None else l; c = ch.c if c is None else c
     bias = {"none": np.zeros(len(c)), "fvg4h": ch.fvg if fvg is None else fvg, "ema4h": ch.ema if ema is None else ema}[prm["bias"]]
-    tr = sim(o, h, l, c, ch.k, ch.atr if atr is None else atr, bias, prm["N"], prm["R"], prm["hours"] == "03-12", 1375, 200, TFS[ch.tf])
+    tr = sim(o, h, l, c, ch.k, ch.atr if atr is None else atr, bias, prm["N"], prm["R"], prm["hours"] == "03-12", 1375, 200, TFS[ch.tf],
+             prm.get("stop", "zone") == "tap", prm.get("be", "off") == "1R")
     pnl = np.zeros(len(ch.udays))
     if len(tr):
         g = (tr[:, 0] * (tr[:, 2] / tr[:, 1] - 1) - cost) * 100
@@ -284,7 +289,7 @@ def slot_shuffle(ch, rng):
     return o, h, l, c, fvg, ema, wilder_atr(h, l, c)
 
 
-def familywise(nshuf=1000):
+def familywise(nshuf=300):
     """Max over all picks of the later-period Sharpe on slot-shuffled data vs each pick's real one (round 7)."""
     pk = pd.read_csv(OUT / "picks.csv")
     cache = {}; mins = {}
@@ -296,7 +301,7 @@ def familywise(nshuf=1000):
         if key not in cache:
             cache[key] = Chart(mins[r.market], r.market, r.tf)
         ch = cache[key]
-        prm = {"N": int(r.N), "R": float(r.R), "bias": r.bias, "hours": r.hours}
+        prm = {"N": int(r.N), "R": float(r.R), "bias": r.bias, "hours": r.hours, "stop": r.stop, "be": r.be}
         _, pnl = run_one(ch, prm, COSTS[0]); real.append(sharpe(pnl[ch.dper >= 1]))
     pk["oos_real"] = np.round(real, 3)
     rng = np.random.default_rng(20220103)
@@ -306,7 +311,7 @@ def familywise(nshuf=1000):
             o, h, l, c, fvg, ema, atr = slot_shuffle(ch, rng)
             for j, (_, r) in enumerate(pk.iterrows()):
                 if r.market == mk and r.tf == tf:
-                    prm = {"N": int(r.N), "R": float(r.R), "bias": r.bias, "hours": r.hours}
+                    prm = {"N": int(r.N), "R": float(r.R), "bias": r.bias, "hours": r.hours, "stop": r.stop, "be": r.be}
                     _, pnl = run_one(ch, prm, COSTS[0], o, h, l, c, fvg, ema, atr)
                     sims[i, j] = sharpe(pnl[ch.dper >= 1])
         if i % 100 == 99:
@@ -315,7 +320,7 @@ def familywise(nshuf=1000):
     pk["single_p"] = [(1 + (sims[:, j] >= pk.oos_real.iloc[j]).sum()) / (1 + nshuf) for j in range(len(pk))]
     pk["familywise_p"] = [(1 + (mx >= v).sum()) / (1 + nshuf) for v in pk.oos_real]
     pk.to_csv(OUT / "picks_tested.csv", index=False)
-    print(pk[["market", "tf", "N", "R", "bias", "hours", "p1_sharpe", "p2_sharpe", "p3_sharpe", "oos_real", "single_p", "familywise_p"]].to_string())
+    print(pk[["market", "tf", "N", "R", "bias", "hours", "stop", "be", "p1_sharpe", "p2_sharpe", "p3_sharpe", "oos_real", "single_p", "familywise_p"]].to_string())
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["run"]:

@@ -41,3 +41,16 @@ Preliminary look (2026-12-13, NOT the declared test): while the long minute hist
 (swing 3, target 2R, 4h fair value gap direction, all hours) were run on Yahoo's recent futures bars (5-minute: last
 60 days; 1-hour: last 2.4 years) for NQ, ES and gold, charts 5m-4h: preliminary_yahoo.csv. Small samples (3-44
 trades), so nothing is judged from it; it mainly shows the gap between real exits and the video's way of counting.
+
+Addendum 2 (2026-12-14, at the user's request "try different ratios and stuff to find the best risk to reward",
+written before the long minute history is looked at; only the Yahoo preliminary look above has been seen):
+the grid gets wider, and everything else (picking on period 1 by the robust score, the holds rule, the family-wise
+shuffle test over all 24 picks) stays the same.
+- Target R: [1, 1.5, 2, 2.5, 3, 4] (4 added).
+- Stop: [zone (as above: under the lower of the area's low and the tap low); tap (under the tap low only, a
+  tighter stop)], each minus 0.1 x ATR(14).
+- Break-even: [off; on (once price has gone 1R in the trade's favour, the stop moves to the entry price from the
+  next bar)].
+So 3 x 6 x 3 x 2 x 2 x 2 = 432 versions per chart and market. Periods: p1 = Dec 2012 - Sep 2021 (gold: from 2013),
+p2 = Oct 2021 - Jul 2024, p3 = Aug 2024 - 6 Nov 2026, as in the lab's other rounds. Days after 6 Nov 2026 are
+not read. The shuffle test uses 300 shuffles (not 1000) to fit the time; p-values are then in steps of 1/301.
