@@ -18,3 +18,12 @@ rules, position sizing) and, where found, trading-mindset / discipline rules.
   pre-FOMC drift, turn of month, Halloween.
 - Social/video: CE50 opening range, 2 Breaks 1 Tap (FVG), Daily Fair Value Gap, noise-band momentum, wickless candles,
   first-candle rule, late-day momentum, European-open overnight drift, prior-day/overnight/first-hour ranges, weekend gap.
+
+## Addendum 2026-12-15 (user request, before any round-3 data was read)
+- Take MANY ideas forward, not just one or two: aim for 12-20 ideas from the three scouts.
+- For every idea, also search the exits and risk: risk-to-reward targets (e.g. 1R, 1.5R, 2R, 3R, 4R, no target),
+  stop placement (structure / ATR multiples), break-even moves, trailing exits and time stops, and session/trend
+  filters the source leaves vague. Grids may be larger than the round-1/2 limit of 50 versions per idea, but each
+  idea's grid is declared before its data is read, the pick is made on p1 only by the robust (neighbour-averaged)
+  score, every version is logged in ../TRIALS.csv, and the luck tests (family-wise slot shuffle, deflated Sharpe,
+  Bonferroni) count every version tried. The pass bar does not change.
