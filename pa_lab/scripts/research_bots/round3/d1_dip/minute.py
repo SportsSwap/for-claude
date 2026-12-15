@@ -38,7 +38,7 @@ def load_minutes(sym):
     return m[["ts_event", "open", "high", "low", "close"]]
 
 
-def daily_and_path(m, tick=0.25, min_rth=300):
+def daily_and_path(m, tick=0.25, min_rth=300, tz=NY, open_min=570, close_min=960, min_share=None):
     """Daily regular-hours bars (09:30-15:59 NY, >= min_rth minutes) and the path dict: ts (ns), po/ph/pl/pc of every
     minute, seg[i]..seg[i+1]-1 = the minutes after day i-1's close minute up to and including day i's close minute."""
     m = m.sort_values("ts_event", kind="stable").reset_index(drop=True)
@@ -46,10 +46,12 @@ def daily_and_path(m, tick=0.25, min_rth=300):
     if tick:
         o, h, l, c = ((x / tick).round() * tick for x in (o, h, l, c))
         h = np.maximum(h, np.maximum(o, c)); l = np.minimum(l, np.minimum(o, c))
-    loc = pd.to_datetime(m["ts_event"], utc=True).dt.tz_convert(NY).dt.tz_localize(None).to_numpy()
+    loc = pd.to_datetime(m["ts_event"], utc=True).dt.tz_convert(tz).dt.tz_localize(None).to_numpy()
     day = loc.astype("datetime64[D]")
     mod = ((loc - day) // np.timedelta64(1, "m")).astype(np.int64)
-    rth = (mod >= 570) & (mod < 960)
+    rth = (mod >= open_min) & (mod < close_min)
+    if min_share is not None:
+        min_rth = int(np.ceil(min_share * (close_min - open_min)))
     idx = np.flatnonzero(rth)
     g = pd.DataFrame({"day": day[idx], "i": idx, "h": h[idx], "l": l[idx]}).groupby("day")
     a = g.agg(n=("i", "size"), first=("i", "min"), last=("i", "max"), high=("h", "max"), low=("l", "min"))

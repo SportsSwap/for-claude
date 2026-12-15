@@ -75,3 +75,13 @@ def test_minute_path_random_walk_no_edge():
         rs.append(t.pts.to_numpy() / t.atr.to_numpy())
     r = np.concatenate(rs)
     assert abs(r.mean()) < 3 * r.std() / np.sqrt(len(r))
+
+
+def test_other_market_session_uses_its_own_timezone():
+    m = lc.random_walk_bars(4, seed=6, start="2020-03-02", session="24h")[["ts_event", "open", "high", "low", "close"]]
+    d, P = mn.daily_and_path(m, tick=None, tz="Europe/Berlin", open_min=540, close_min=1050, min_share=0.8)
+    loc = m.ts_event.dt.tz_convert("Europe/Berlin")
+    mod = loc.dt.hour * 60 + loc.dt.minute
+    r = m[(loc.dt.date == pd.Timestamp("2020-03-03").date()) & (mod >= 540) & (mod < 1050)]
+    row = d[d.date == pd.Timestamp("2020-03-03")].iloc[0]
+    assert row.open == pytest.approx(r.open.iloc[0]) and row.close == pytest.approx(r.close.iloc[-1])

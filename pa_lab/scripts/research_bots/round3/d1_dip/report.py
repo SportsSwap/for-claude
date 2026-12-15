@@ -79,7 +79,7 @@ def year_rows(tr, M, label):
     out = []
     for y in sorted(set(yrs[M.lab])):
         dm = M.lab & (yrs == y); tm = dm[tr.i_in.to_numpy()]
-        um = pd.to_datetime(tr.date_out).dt.year.to_numpy() == y
+        um = pd.to_datetime(tr.date_in).dt.year.to_numpy() == y
         out.append({"market": label, "year": int(y), "trades": int(tm.sum()), "sum_pct": float(net[tm].sum()),
                     "sharpe": lc.sharpe(daily[dm]), "usd_1_contract": float(usd[um].sum())})
     return out
@@ -214,7 +214,7 @@ def write_md(info, per, yrs, bh, filt, touch, vres):
                  f"{m['longest_losing_streak']}; without the best 1% of trades ${m['without_top1pct']:,.0f}; win rate "
                  f"{m['win']:.0%}; buys {m['buys']['trades']} (${m['buys']['usd']:,.0f}), sells {m['sells']['trades']} "
                  f"(${m['sells']['usd']:,.0f}); units {m.get('units_total', 0):.0f}, ${m.get('usd_per_unit', 0):,.0f} per unit.")
-    L += ["", "Per year:", "", dl.md(yrs, 2), "", f"Exit reasons (NQ): {info['how']}", ""]
+    L += ["", "Per year (trades, % and dollars by ENTRY year; Sharpe from daily pnl booked on exit days in that year):", "", dl.md(yrs, 2), "", f"Exit reasons (NQ): {info['how']}", ""]
     if touch is not None:
         L += ["## Target touch-fill variant (price stopped ON the target counts as filled)", "", dl.md(touch.drop(columns="cost")), ""]
     if len(filt):
