@@ -5,9 +5,9 @@ random p2+p3 day; NQ and ES take the SAME source date (their link is kept). Stat
 the daily-bar simulator, per version (NQ for ideas 1-6, pooled NQ+ES for 7-8). Family-wise = max over ALL versions
 of all eight ideas in each shuffle.
 
-    LAB_UNLOCK=final_test python -I scripts/research_bots/round3/d1_dip/luck.py real
-    LAB_UNLOCK=final_test python -I scripts/research_bots/round3/d1_dip/luck.py sims --seed0 0 --n 250   # chunks
-    python -I scripts/research_bots/round3/d1_dip/luck.py combine
+    LAB_UNLOCK=final_test python -I scripts/research_bots/round3/d1_dip/d1luck.py real
+    LAB_UNLOCK=final_test python -I scripts/research_bots/round3/d1_dip/d1luck.py sims --seed0 0 --n 250   # chunks
+    python -I scripts/research_bots/round3/d1_dip/d1luck.py combine
 """
 import argparse
 import sys
@@ -20,7 +20,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import d1lib as dl  # noqa: E402
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
+import d1ideas as ide  # noqa: E402
 
 P2 = pd.Timestamp("2021-10-01")
 SCR = Path("/tmp/claude-0/s/721108676186/scratchpad/d1luck")

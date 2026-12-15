@@ -24,8 +24,8 @@ slot-shuffle p <= 0.05, 2 of 3 confirmation markets, beats buy-and-hold. Buy-and
 ## Luck tests for the two that passed the p1 screen
 | | t-test p (raw / Bonferroni 83,328) | deflated Sharpe (chance true Sharpe > 0) | slot shuffle, family-wise over all versions |
 |---|---|---|---|
-| 17 TTM pick | 0.58 / 1.0 | 1% | SHUFFLE_TTM |
-| 18 Brooks pick | 0.13 / 1.0 | ~0% | SHUFFLE_BROOKS |
+| 17 TTM pick | 0.58 / 1.0 | 1% | p = 1.0 (20 shuffles; pick p2+p3 Sharpe -0.34 vs shuffled max 0.78-1.5) |
+| 18 Brooks pick | 0.13 / 1.0 | ~0% | p = 1.0 (20 shuffles; pick -0.01 vs shuffled max 0.89-1.8) |
 Random-walk run of the simulator: no edge (tests/test_r3_s2_grid.py::test_random_walk_shows_no_edge). Confirmation
 markets were not used (nothing reached that step), so results/confirmation_markets/TRIALS.md is unchanged.
 
@@ -49,3 +49,11 @@ markets were not used (nothing reached that step), so results/confirmation_marke
 - Per idea: DECLARATION.md, RESULTS.md, report.json, grid_USATECHIDXUSD.parquet, grid_USA500IDXUSD.parquet,
   pick_trades.csv; shuffle/ for 17 and 18; shuffle_summary.json.
 - Near-miss Pine (not for trading, not added to PA Lab): brooks_h2/candidate.pine.
+
+Note on the shuffle: even the single BEST p2+p3 result among all versions on the real data (TTM 1.28, Brooks 1.52) is
+no better than the best version on shuffled (structure-free) data (average 1.26 / 1.28). In other words, the good
+out-of-sample versions one can find after the fact are what luck alone produces from a grid this size. Only 20
+shuffles were run because the picks' own out-of-sample Sharpes were already at or below zero (p cannot be small).
+Note for the lab assistant: running the whole tests/ folder in one pytest process gives collection/import errors in
+other testers' new files (test_r3_s1_*, test_r3_d1_minute, test_r3_d2_ideas: module-name clashes such as `ind`,
+`bars`); each passes when run on its own. The S2 files use unique module names (s2_*) and pass alone and together.

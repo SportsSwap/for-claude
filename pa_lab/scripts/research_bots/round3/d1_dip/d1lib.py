@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[3]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(LAB / "scripts")); sys.path.insert(0, str(LAB))
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
+import d1ideas as ide  # noqa: E402
 import lab_checks as lc  # noqa: E402
 
 OUT = LAB / "results" / "research_bots" / "round3" / "d1_dip"

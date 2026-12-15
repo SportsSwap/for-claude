@@ -16,7 +16,7 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import d1lib as dl  # noqa: E402
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
+import d1ideas as ide  # noqa: E402
 import stage2 as s2  # noqa: E402
 
 lc = dl.lc

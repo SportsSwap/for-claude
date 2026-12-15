@@ -43,8 +43,8 @@ remove the weaker trades (consistent with Brooks' teaching), but the edge left i
 
 ## Luck tests
 t-test on R per trade: p = 0.13 before allowance (Bonferroni over 83,328 versions: 1.0); out-of-sample alone p = 0.49.
-Deflated Sharpe ~0 (would need Sharpe ~3.5 to survive the search). Slot shuffle: see ../SCOREBOARD.md (p about 1:
-out-of-sample Sharpe -0.01). S&P unchanged: p1 -0.27, p2 -0.02, p3 +0.47, whole span -$111 on 1 MES - no confirmation.
+Deflated Sharpe ~0 (would need Sharpe ~3.5 to survive the search). Slot shuffle (family-wise over all 26,880 versions, 20 shuffles): p = 1.0
+(out-of-sample Sharpe -0.01 vs shuffled best 0.89-1.8). S&P unchanged: p1 -0.27, p2 -0.02, p3 +0.47, whole span -$111 on 1 MES - no confirmation.
 Confirmation markets not run (it failed before that step).
 
 ## Worth knowing (seen after the fact - NOT a pick, would need its own fresh test)

@@ -1,0 +1,22 @@
+{
+ "ttm": {
+  "shuffles": 20,
+  "pick_real_p23": -0.34293806552886963,
+  "single_p": 0.9523809523809523,
+  "familywise_p": 1.0,
+  "null_max_mean": 1.261868953704834,
+  "null_max_min": 0.7751396894454956,
+  "real_max_over_versions": 1.2826390266418457,
+  "familywise_p_both_ideas": 1.0
+ },
+ "brooks": {
+  "shuffles": 20,
+  "pick_real_p23": -0.011239048093557358,
+  "single_p": 0.6666666666666666,
+  "familywise_p": 1.0,
+  "null_max_mean": 1.2836912870407104,
+  "null_max_min": 0.8859958648681641,
+  "real_max_over_versions": 1.5153052806854248,
+  "familywise_p_both_ideas": 1.0
+ }
+}

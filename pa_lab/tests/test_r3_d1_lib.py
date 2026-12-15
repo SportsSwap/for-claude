@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "research_bots" / "round3" / "d1_dip"))
 import d1lib as dl  # noqa: E402
-import ideas as ide  # noqa: E402
+import d1ideas as ide  # noqa: E402
 
 
 def test_metrics_window_cost_and_sharpe():

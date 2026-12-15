@@ -16,8 +16,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import d1lib as dl  # noqa: E402
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
-import minute as mn  # noqa: E402
+import d1ideas as ide  # noqa: E402
+import d1minute as mn  # noqa: E402
 
 MARKETS = {"DAX": ("DEUIDXEUR", "Europe/Berlin", 540, 1050), "Nikkei": ("JPNIDXJPY", "Asia/Tokyo", 540, 900),
            "Russell": ("USSC2000IDXUSD", "America/New_York", 570, 960)}

@@ -1,4 +1,4 @@
-"""Tests for R3-D1's minute -> daily bars and price path (scripts/research_bots/round3/d1_dip/minute.py)."""
+"""Tests for R3-D1's minute -> daily bars and price path (scripts/research_bots/round3/d1_dip/d1minute.py)."""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "research_bots" / "round3" / "d1_dip")); sys.path.insert(0, str(ROOT / "scripts"))
 import lab_checks as lc  # noqa: E402
-import minute as mn  # noqa: E402
+import d1minute as mn  # noqa: E402
 import dipcore as dc  # noqa: E402
 
 NY = "America/New_York"

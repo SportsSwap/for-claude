@@ -1,4 +1,4 @@
-"""Tests for R3-D1's day-shuffle null and fast daily pnl (scripts/research_bots/round3/d1_dip/luck.py)."""
+"""Tests for R3-D1's day-shuffle null and fast daily pnl (scripts/research_bots/round3/d1_dip/d1luck.py)."""
 import sys
 from pathlib import Path
 
@@ -9,8 +9,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "research_bots" / "round3" / "d1_dip"))
 import d1lib as dl  # noqa: E402
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
-import luck as lk  # noqa: E402
+import d1ideas as ide  # noqa: E402
+import d1luck as lk  # noqa: E402
 
 
 def bars(n=300, seed=0):

@@ -13,7 +13,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import d1lib as dl  # noqa: E402
-import ideas as ide  # noqa: E402
+import d1ideas as ide  # noqa: E402
 
 START, END = pd.Timestamp("1993-01-04"), pd.Timestamp("2012-11-30")
 COSTS = [("0.005%", {"pct_cost": 0.00005}), ("1.12pts", {"pts_cost": 1.12})]

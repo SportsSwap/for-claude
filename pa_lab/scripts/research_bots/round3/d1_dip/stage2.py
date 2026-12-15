@@ -16,8 +16,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import d1lib as dl  # noqa: E402
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
-import minute as mn  # noqa: E402
+import d1ideas as ide  # noqa: E402
+import d1minute as mn  # noqa: E402
 
 PERIODS = [("p1", "2012-12-01", "2021-10-01"), ("p2", "2021-10-01", "2024-08-01"), ("p3", "2024-08-01", "2026-11-07")]
 WINDOW = "stage2 Dukascopy minutes NQ+ES 2012-12..2026-11-06 (p1 pick, p2/p3 shown)"

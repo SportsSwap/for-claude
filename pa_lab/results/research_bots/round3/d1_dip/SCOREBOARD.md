@@ -25,11 +25,11 @@ Orders for all of these are at the 16:00 New York close = about 08:00 Sydney in 
 ## Checks done
 
 - Declarations before data: COMMON_RULES.md + each <idea>/DECLARATION.md (one addendum, clarifications only, before any data).
-- Simulators: 61 unit tests (tests/test_r3_d1_core.py, _ideas.py, _lib.py, _minute.py, _luck.py); random-walk runs show no edge (synthetic_gate.md, synthetic_minute.md); an independent plain-pandas re-run of the IBS pick matched (p1 Sharpe 2.09 without the 6 x ATR stop vs 1.84 with it; p2 1.16 vs 1.03; p3 1.52 vs 1.83).
+- Simulators: 62 unit tests (tests/test_r3_d1_core.py, _ideas.py, _lib.py, _minute.py, _luck.py); random-walk runs show no edge (synthetic_gate.md, synthetic_minute.md); an independent plain-pandas re-run of the IBS pick matched (p1 Sharpe 2.09 without the 6 x ATR stop vs 1.84 with it; p2 1.16 vs 1.03; p3 1.52 vs 1.83).
 - Dukascopy closes match Yahoo index closes (median difference -0.01% NQ, -0.004% ES).
 - Logged 7,641 rows in ../../TRIALS.csv (gate + stage 2 + 1 confirmation run); TRIALS.csv held 279,793 rows at the end. Confirmation run logged in results/confirmation_markets/TRIALS.md (row 2, IBS).
 - Lab-window minutes were read only under LAB_UNLOCK=final_test; nothing after 2026-11-06 was read (Yahoo files were cut at 2026-11-06 before saving).
 
 ## Files
 
-Code scripts/research_bots/round3/d1_dip/ (dipcore.py simulator, ideas.py rules and grids, gate.py, stage2.py, report.py, luck.py, confirm.py, synthetic_minute.py, fetch.py, scoreboard.py). Results here: gate_verdicts.csv, stage2_screen.csv, shuffle_test.csv / SHUFFLE_TEST.md, synthetic_*.md, and per idea DECLARATION.md, GATE.md, gate.csv, stage2_versions.csv, STAGE2.md, pick_summary.json, pick_trades_*.csv, RESULTS.md (ibs also CONFIRM.md and candidate.pine = NEAR-MISS Pine).
+Code scripts/research_bots/round3/d1_dip/ (dipcore.py simulator, d1ideas.py rules and grids, gate.py, stage2.py, report.py, d1luck.py, d1minute.py, confirm.py, synthetic_minute.py, fetch.py, scoreboard.py). Results here: gate_verdicts.csv, stage2_screen.csv, shuffle_test.csv / SHUFFLE_TEST.md, synthetic_*.md, and per idea DECLARATION.md, GATE.md, gate.csv, stage2_versions.csv, STAGE2.md, pick_summary.json, pick_trades_*.csv, RESULTS.md (ibs also CONFIRM.md and candidate.pine = NEAR-MISS Pine).

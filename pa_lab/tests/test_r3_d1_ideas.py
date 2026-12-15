@@ -1,4 +1,4 @@
-"""Tests for R3-D1's idea rules and declared version grids (scripts/research_bots/round3/d1_dip/ideas.py)."""
+"""Tests for R3-D1's idea rules and declared version grids (scripts/research_bots/round3/d1_dip/d1ideas.py)."""
 import sys
 from pathlib import Path
 
@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "research_bots" / "round3" / "d1_dip"))
 import dipcore as dc  # noqa: E402
-import ideas as ide  # noqa: E402
+import d1ideas as ide  # noqa: E402
 
 
 def frame(rows, start="2020-01-06"):

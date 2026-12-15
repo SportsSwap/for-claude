@@ -41,7 +41,7 @@ kept ones; the daily-agreement filter removed 259 trades worth -$1,108 (kept +$9
 ## Luck tests
 t-test on R per trade: p = 0.58 before any allowance (Bonferroni over 83,328 versions: 1.0). Deflated Sharpe: 1% chance
 the true Sharpe is above 0 (it would need about 1.4 to survive picking from 27,648 versions). Slot-shuffle
-(family-wise over all versions): see ../SCOREBOARD.md - the pick's out-of-sample Sharpe is negative, so p is about 1.
+(family-wise over all 27,648 versions, 20 shuffles): p = 1.0 - the pick's out-of-sample Sharpe (-0.34) is below every shuffle's best (0.78-1.5).
 S&P unchanged: p1 Sharpe -0.04, p2 -0.16, p3 +0.74 (no confirmation). No version is near the pass bar, so the
 confirmation markets were not run.
 
