@@ -55,7 +55,8 @@ def test_short_days_dropped_and_tick_rounding():
 def test_splice_warmup_keeps_path_aligned(mins):
     d, P = mn.daily_and_path(mins, tick=None)
     warm = pd.DataFrame({"date": pd.bdate_range("2020-02-24", periods=5), "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5})
-    d2, P2 = mn.splice(warm, d, P)
+    d2, P2, nw = mn.splice(warm, d, P)
+    assert nw == 5
     assert len(d2) == len(d) + 5 and len(P2["seg"]) == len(d2) + 1
     assert P2["seg"][1] - P2["seg"][0] == 1 and P2["po"][0] == 1.0
     j = 5 + 2

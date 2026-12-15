@@ -293,12 +293,235 @@ def cmd_screen(args):
         print([l for l in Lns if l.startswith("- Pick")])
 
 
+
+
+# ------------------------------------------------------------------ full run (screen survivors only)
+def picks_from_screen(idea):
+    df = pd.read_csv(L.OUT / idea / "screen_p1_all_versions.csv")
+    out = {}
+    for mk in L.MARKETS:
+        x = df[df.market == mk]
+        pk = x.loc[x.robust.idxmax()]
+        if pk.real_sharpe >= 0.3 and pk.real_trades >= 30:
+            out[mk] = int(pk.k)
+    return out
+
+
+def shuffled(D, rng):
+    """Slot-shuffle null on daily bars from Oct 2021 on (COMMON_RULES): every later day takes a random later day's moves."""
+    n = len(D)
+    start = int(np.searchsorted(D.dates, L.P2_START))
+    o2, h2, l2, c2 = L.lc.slot_shuffle(D.o, D.h, D.l, D.c, np.zeros(n, np.int64), np.zeros(n, np.int64), start, rng)
+    D2 = D.with_prices(o2, h2, l2, c2)
+    return D2
+
+
+def p23_sharpes(idea, D, pts, vers):
+    m = L.period_mask(D.dates, "p2") | L.period_mask(D.dates, "p3")
+    runs = grid_runs(idea, D, engine="daily", vers=vers)
+    return np.array([L.lc.sharpe(net_daily(D, runs[k], pts=pts)[m]) for k in range(len(vers))])
+
+
+def per_period_rows(D, tr, pts):
+    rows = []
+    bh = np.r_[0, D.c[1:] / D.c[:-1] - 1] * 100
+    for nm in ("p1", "p2", "p3", "all"):
+        m = L.period_mask(D.dates, nm)
+        r = {"period": nm, "bh_sharpe": L.lc.sharpe(bh[m])}
+        for lab, kw in (("real", {"pts": pts}), ("0.005%", {"pct": 0.005}), ("0.02%", {"pct": 0.02})):
+            st = row_stats(D, tr, net_daily(D, tr, **kw), m)
+            if lab == "real":
+                r.update({"trades": st["trades"], "sharpe_real": st["sharpe"], "sum_pct_real": st["sum_pct"],
+                          "dd_pct_real": st["dd_pct"], "avg_gross_pct": st["avg_gross_pct"]})
+            else:
+                r[f"sharpe_{lab}"] = st["sharpe"]; r[f"sum_pct_{lab}"] = st["sum_pct"]
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def removed_by_filter(idea, D, prm, fam, pts, usd):
+    """CLAUDE.md item 6: the trades a filter removes (the same version with the filter switched off)."""
+    key = {"mag": "off", "trend": "none", "regime": "none"}
+    f = [k for k in key if k in prm and prm[k] != key[k]]
+    if not f:
+        return None
+    off = dict(prm); off[f[0]] = key[f[0]]
+    a1, b1, s1 = L.merge(*I.plan(idea, fam, D, prm)); a0, b0, s0 = L.merge(*I.plan(idea, fam, D, off))
+    kept = set(zip(a1.tolist(), s1.tolist()))
+    tr = L.run(D, a0, b0, s0, prm.get("stop"), prm.get("tgt"), engine="minute" if (prm.get("stop") or prm.get("tgt")) else "daily")
+    tf = L.trade_frame(D, tr, pts, usd)
+    rem = np.array([(int(a), int(s)) not in kept for a, s in zip(tr["a"], tr["side"])])
+    rows = []
+    for nm in ("p1", "p2", "p3"):
+        m = L.period_mask(D.dates, nm)[tf.exit_i.to_numpy()]
+        for lab, msk in (("kept", ~rem & m), ("removed", rem & m)):
+            x = tf[msk]
+            rows.append({"period": nm, "trades": lab, "n": len(x), "usd": x.usd.sum(),
+                         "avg_usd": x.usd.mean() if len(x) else np.nan, "win": (x.usd > 0).mean() if len(x) else np.nan})
+    return f"Filter `{f[0]}={prm[f[0]]}` vs `{f[0]}={key[f[0]]}` (same other settings, real cost):", pd.DataFrame(rows)
+
+
+def placebo_fomc(D, vers, pts, nsim, rng):
+    real_fomc = D.extra["fomc"]
+    m = L.period_mask(D.dates, "p2") | L.period_mask(D.dates, "p3")
+    sims = np.zeros((nsim, len(vers)))
+    for i in range(nsim):
+        sh = int(rng.choice([x for x in range(-15, 16) if x != 0]))
+        f = real_fomc.copy()
+        late = f >= L.P2_START
+        f[late] = np.busday_offset(f[late], sh, roll="forward", holidays=L._HOL)
+        D2 = D.with_prices(D.o, D.h, D.l, D.c)
+        D2.extra = {"fomc": f}
+        D2.extra["wk"] = I.fomc_weeks(D2.dates, f)
+        runs = grid_runs("fomc_cycle", D2, engine="daily", vers=vers)
+        sims[i] = [L.lc.sharpe(net_daily(D2, runs[k], pts=pts)[m]) for k in range(len(vers))]
+    return sims
+
+
+def fomc_week_table(D):
+    wk = I.fomc_weeks(D.dates, D.extra["fomc"])
+    r = np.r_[np.nan, D.c[1:] / D.c[:-1] - 1] * 100
+    rows = []
+    for nm in ("p1", "p2", "p3"):
+        m = L.period_mask(D.dates, nm)
+        row = {"period": nm}
+        for w in range(-1, 8):
+            x = r[m & (wk == w)]
+            row[f"wk{w}"] = np.nanmean(x) * 5 if len(x) else np.nan
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def cmd_full(args):
+    idea = args.idea
+    vers = I.versions(idea)
+    picks = picks_from_screen(idea)
+    out = L.OUT / idea
+    nb = 6 * len(vers)                       # Bonferroni: versions x (2 screen markets + 4 gate markets)
+    Lns = [f"# {idea}: full results p1-p3 and luck tests (screen survivors only)", "",
+           f"Generated {dt.date.today()} by run_d2.py full. Rules: DECLARATION.md, ../COMMON_RULES.md. Real cost = "
+           "MNQ 1.12 pts ($2/pt) / MES 0.75 pts ($5/pt) a round trip. Sharpe from all days' mark-to-market pnl.", "",
+           f"Markets passing the p1 screen: {', '.join(picks) or 'none'}.", ""]
+    allrows, verdicts = [], {}
+    rng = np.random.default_rng(20261215)
+    for mk, kpick in picks.items():
+        sym, pts, usd = L.MARKETS[mk]
+        D = lab_data(idea, mk, str(L.LAST_DAY))
+        runs = grid_runs(idea, D)
+        for k, tr in runs.items():
+            r = {"market": mk, "version": I.vname(vers[k][0], vers[k][2]), "pick": k == kpick}
+            for nm in ("p1", "p2", "p3", "all"):
+                msk = L.period_mask(D.dates, nm)
+                r[f"{nm}_sharpe"] = L.lc.sharpe(net_daily(D, tr, pts=pts)[msk])
+                r[f"{nm}_sum_pct"] = float(net_daily(D, tr, pts=pts)[msk].sum())
+            r["all_sum_pct_0.02"] = float(net_daily(D, tr, pct=0.02)[L.period_mask(D.dates, "all")].sum())
+            allrows.append(r)
+        V = pd.DataFrame([x for x in allrows if x["market"] == mk])
+        fam, ix, prm = vers[kpick]
+        tr = runs[kpick]
+        pp = per_period_rows(D, tr, pts)
+        tf = L.trade_frame(D, tr, pts, usd)
+        tf = tf[L.period_mask(D.dates, "all")[tf.exit_i.to_numpy()]]
+        Lns += [f"## {mk} ({'MNQ' if mk == 'NQ' else 'MES'}): pick {I.vname(fam, prm)}", "",
+                L.md(pp, 3), "",
+                f"Versions positive at real cost: p1 {int((V.p1_sharpe > 0).sum())}, p2 {int((V.p2_sharpe > 0).sum())}, "
+                f"p3 {int((V.p3_sharpe > 0).sum())} of {len(V)}; with Sharpe >= 0.5 in both p2 and p3: "
+                f"{int(((V.p2_sharpe >= 0.5) & (V.p3_sharpe >= 0.5)).sum())}.", ""]
+        # dollars
+        drows = []
+        for nm in ("p1", "p2", "p3", "all"):
+            x = tf[L.period_mask(D.dates, nm)[tf.exit_i.to_numpy()]]
+            d = L.dollars(x)
+            d["cost_share"] = pts / x.pts.mean() if len(x) and x.pts.mean() > 0 else np.nan
+            drows.append({"period": nm, **d})
+        Lns += ["### Dollars, 1 contract, real cost", "", L.md(pd.DataFrame(drows), 1), ""]
+        yr = tf.groupby(pd.to_datetime(tf.exit_date).dt.year).agg(trades=("usd", "size"), usd=("usd", "sum"),
+                                                                 win=("usd", lambda s: (s > 0).mean()))
+        Lns += ["### Per year (real cost, $ on 1 contract)", "", L.md(yr.reset_index(), 2), ""]
+        # touch variant
+        if prm.get("tgt"):
+            a, b, s = I.plan(idea, fam, D, prm)
+            t2 = L.run(D, a, b, s, prm.get("stop"), prm.get("tgt"), engine="minute", touch=True)
+            Lns += [f"Touch-fill target variant (\"price stopped on the line\"): all-period Sharpe "
+                    f"{L.lc.sharpe(net_daily(D, t2, pts=pts)[L.period_mask(D.dates, 'all')]):.2f} vs "
+                    f"{pp.sharpe_real.iloc[-1]:.2f}; targets hit {int((tr['how'] == 2).sum())} (through) / "
+                    f"{int((t2['how'] == 2).sum())} (touch).", ""]
+        # filter
+        rf = removed_by_filter(idea, D, prm, fam, pts, usd)
+        if rf:
+            Lns += ["### What the filter removes (CLAUDE.md item 6)", "", rf[0], "", L.md(rf[1], 1), ""]
+        # late execution
+        a, b, s = I.plan(idea, fam, D, prm)
+        lr = L.late_run(D, a, b, s)
+        late_usd = (lr["pts"] - pts) * usd
+        on_time = (lr["side"] * (D.c[lr["b"]] - D.c[lr["a"]]) - pts) * usd
+        Lns += [f"One hour late (entries and exits at the 16:59 NY minute close, no stops): {len(late_usd)} trades, "
+                f"${late_usd.sum():,.0f} total vs ${float(np.sum(on_time)):,.0f} at the 16:00 closes without stops.", ""]
+        # luck tests
+        t = L.lc.ttest_R(tf.R_net.to_numpy(), nb)
+        t23 = L.lc.ttest_R(tf.R_net[pd.to_datetime(tf.exit_date) >= pd.Timestamp("2021-10-01")].to_numpy(), nb)
+        mc = L.lc.trade_order_mc(tf.R_net.to_numpy(), n=10000, seed=1)
+        p1m = L.period_mask(D.dates, "p1")
+        dsr, sr0 = L.deflated_sharpe(V.loc[V.pick, "p1_sharpe"].iloc[0], int(p1m.sum()), len(vers) * 2,
+                                     float(V.p1_sharpe.std()))
+        Lns += ["### Luck tests", "",
+                f"- t-test on net R per trade (1R = ATR(14)), all periods: t {t['t']:.2f}, p {t['p']:.4f}, Bonferroni x{nb} "
+                f"p {t['p_bonf']:.3f}; p2+p3 only: t {t23['t']:.2f}, p {t23['p']:.4f}, Bonferroni p {t23['p_bonf']:.3f}.",
+                f"- Trade-order reshuffle (10,000): drawdown in R real {mc['dd_real']:.1f}, median {mc['dd_median']:.1f}, "
+                f"95% {mc['dd_p95']:.1f}, worst {mc['dd_worst']:.1f}; final {mc['final_R']:.1f} R over {mc['trades']} trades.",
+                f"- Deflated Sharpe of the p1 pick (trials {len(vers) * 2}, sd of p1 Sharpe across versions "
+                f"{V.p1_sharpe.std():.2f}): probability the true Sharpe > 0 = {dsr:.3f} (expected best-of-trials Sharpe "
+                f"from luck {sr0:.2f})."]
+        nsh = args.nshuf
+        real23 = p23_sharpes(idea, D, pts, vers)
+        sims = np.zeros((nsh, len(vers)))
+        t0 = time.time()
+        for i in range(nsh):
+            sims[i] = p23_sharpes(idea, shuffled(D, rng), pts, vers)
+            if (i + 1) % 100 == 0:
+                print(f"  {mk} shuffles {i + 1}/{nsh} {time.time() - t0:.0f}s", flush=True)
+                np.save(out / f"shuffle_sims_{mk}.npy", sims[:i + 1])
+        single, famp = L.lc.familywise_p(real23, sims)
+        np.save(out / f"shuffle_sims_{mk}.npy", sims)
+        Lns += [f"- Slot shuffle ({nsh} shuffles of the daily bars from Oct 2021 on; stat = p2+p3 Sharpe at real cost, "
+                f"daily-bar exits): pick real {real23[kpick]:.2f}, shuffle median {np.median(sims[:, kpick]):.2f}, "
+                f"95% {np.percentile(sims[:, kpick], 95):.2f}; single p {single[kpick]:.3f}; family-wise p (max over all "
+                f"{len(vers)} versions) {famp[kpick]:.3f}."]
+        fam_p = famp[kpick]
+        if idea == "fomc_cycle":
+            ps = placebo_fomc(D, vers, pts, min(nsh, 1000), rng)
+            s1, f1 = L.lc.familywise_p(real23, ps)
+            Lns += [f"- Placebo FOMC calendar (meetings from Oct 2021 on moved by the same random -15..+15 trading days): "
+                    f"single p {s1[kpick]:.3f}, family-wise p {f1[kpick]:.3f}."]
+            Lns += ["", "### Average 5-day return (%) by FOMC-cycle week (reported, not judged)", "", L.md(fomc_week_table(D), 3)]
+        Lns.append("")
+        p2, p3, al = pp.set_index("period").loc["p2"], pp.set_index("period").loc["p3"], pp.set_index("period").loc["all"]
+        checks = {"Sharpe >= 0.5 in p2": p2.sharpe_real >= 0.5, "Sharpe >= 0.5 in p3": p3.sharpe_real >= 0.5,
+                  "profit p2": p2.sum_pct_real > 0, "profit p3": p3.sum_pct_real > 0,
+                  "profit at 0.02% (all)": al["sum_pct_0.02%"] > 0, ">= 30 trades p2": p2.trades >= 30,
+                  ">= 30 trades p3": p3.trades >= 30, "family-wise shuffle p <= 0.05": fam_p <= 0.05,
+                  "beats holding the index p2+p3 (Sharpe)": (p2.sharpe_real > p2.bh_sharpe) and (p3.sharpe_real > p3.bh_sharpe)}
+        failed = [k for k, v in checks.items() if not v]
+        verdicts[mk] = ("HOLDS UP (before confirmation markets)" if not failed else "FAILS: " + "; ".join(failed))
+        Lns += [f"**Verdict {mk}: {verdicts[mk]}.**", ""]
+        print(mk, verdicts[mk], flush=True)
+        tf.to_csv(out / f"trades_pick_{mk}.csv", index=False)
+    if allrows:
+        pd.DataFrame(allrows).to_csv(out / "full_all_versions.csv", index=False)
+    (out / "full.md").write_text("\n".join(Lns) + "\n")
+    if not args.nolog:
+        L.log_trials(idea, [f"{mk} {I.vname(f, p)}" for mk in picks for f, ix, p in vers],
+                     "full p1-p3 Dukascopy 2012-12..2026-11-06 (screen survivors), shuffle/placebo nulls")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["synthetic", "gate", "screen"])
+    ap.add_argument("cmd", choices=["synthetic", "gate", "screen", "full"])
+    ap.add_argument("--nshuf", type=int, default=1000)
+    ap.add_argument("--nolog", action="store_true")
     ap.add_argument("idea", nargs="?")
     a = ap.parse_args(argv)
-    {"synthetic": cmd_synthetic, "gate": cmd_gate, "screen": cmd_screen}[a.cmd](a)
+    {"synthetic": cmd_synthetic, "gate": cmd_gate, "screen": cmd_screen, "full": cmd_full}[a.cmd](a)
 
 
 if __name__ == "__main__":

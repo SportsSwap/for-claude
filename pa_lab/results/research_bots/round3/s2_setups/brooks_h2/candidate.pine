@@ -1,0 +1,129 @@
+// NEAR-MISS - failed the out-of-sample test (lost money Oct 2021 - Jul 2024, p2+p3 Sharpe -0.01 < 0.5),
+// the luck tests (Bonferroni, deflated Sharpe, slot shuffle) and S&P. UNTESTED in TradingView - lab candidate.
+// Lab: results/research_bots/round3/s2_setups/brooks_h2/RESULTS.md (tester R3-S2, 2026-12-15).
+// Rule = the lab's p1 pick: Al Brooks High 2 / Low 2 on 2-hour bars (MNQ1!/NQ1! full-session chart), EMA-touch and
+// strong-signal-bar filters on, 1R target, stop beyond the second leg's low, stop to break-even once 1R is touched.
+// The lab did NOT find this good enough to trade. It is here only so you can look at the signals on a chart.
+//@version=6
+strategy("NEAR-MISS - failed out-of-sample & luck tests: Brooks H2/L2 2h (UNTESTED in TradingView - lab candidate)",
+     shorttitle="H2L2 near-miss", overlay=true, initial_capital=10000, default_qty_type=strategy.fixed,
+     default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0.62, slippage=1)
+
+emaLen   = input.int(20, "EMA length")
+swingLen = input.int(20, "Swing-high/low lookback (bars)")
+targetR  = input.float(1.0, "Target (R)")
+useBE    = input.bool(true, "Stop to break-even after 1R")
+capBars  = input.int(100, "Safety exit after N bars")
+tick     = syminfo.mintick
+
+ema20 = ta.ema(close, emaLen)
+hh = ta.highest(high, swingLen)
+ll = ta.lowest(low, swingLen)
+strongBull = close > open and close >= (high + low) / 2
+strongBear = close < open and close <= (high + low) / 2
+
+// ---- long side: swing high, legs, High 1 / High 2
+var bool  lValid = false
+var float lSH = na
+var int   lCnt = 0
+var bool  lArmed = false
+var float lLeg = na
+var bool  lTouched = false
+longSignal = false
+if high >= hh or (lValid and high > lSH)
+    lValid := true
+    lSH := high
+    lCnt := 0
+    lArmed := false
+    lLeg := na
+    lTouched := false
+else if lValid
+    if lCnt >= 1
+        lLeg := na(lLeg) ? low : math.min(lLeg, low)
+    if low <= ema20
+        lTouched := true
+    if high > high[1]
+        if lArmed
+            lCnt += 1
+            lArmed := false
+            if lCnt == 1
+                lLeg := na
+    else
+        lArmed := true
+        if lCnt == 1 and ema20 > ema20[5] and lTouched and strongBull and not na(lLeg)
+            longSignal := true
+
+// ---- short side (mirror): swing low, Low 1 / Low 2
+var bool  sValid = false
+var float sSL = na
+var int   sCnt = 0
+var bool  sArmed = false
+var float sLeg = na
+var bool  sTouched = false
+shortSignal = false
+if low <= ll or (sValid and low < sSL)
+    sValid := true
+    sSL := low
+    sCnt := 0
+    sArmed := false
+    sLeg := na
+    sTouched := false
+else if sValid
+    if sCnt >= 1
+        sLeg := na(sLeg) ? high : math.max(sLeg, high)
+    if high >= ema20
+        sTouched := true
+    if low < low[1]
+        if sArmed
+            sCnt += 1
+            sArmed := false
+            if sCnt == 1
+                sLeg := na
+    else
+        sArmed := true
+        if sCnt == 1 and ema20 < ema20[5] and sTouched and strongBear and not na(sLeg)
+            shortSignal := true
+
+// ---- orders: a stop order 1 tick beyond the signal bar, live for the next bar only
+var float planLvl = na
+var float planStop = na
+var float curStop = na
+var float riskPts = na
+var int   entryBar = na
+flat = strategy.position_size == 0
+if flat
+    strategy.cancel("L")
+    strategy.cancel("S")
+    if longSignal
+        planLvl := high + tick
+        planStop := lLeg - tick
+        riskPts := planLvl - planStop
+        curStop := planStop
+        strategy.entry("L", strategy.long, stop=planLvl)
+        strategy.exit("LX", "L", stop=planStop, limit=planLvl + targetR * riskPts)
+    else if shortSignal
+        planLvl := low - tick
+        planStop := sLeg + tick
+        riskPts := planStop - planLvl
+        curStop := planStop
+        strategy.entry("S", strategy.short, stop=planLvl)
+        strategy.exit("SX", "S", stop=planStop, limit=planLvl - targetR * riskPts)
+
+if strategy.position_size != 0 and (na(strategy.position_size[1]) or strategy.position_size[1] == 0)
+    entryBar := bar_index
+if strategy.position_size > 0
+    if useBE and high >= strategy.position_avg_price + riskPts
+        curStop := math.max(curStop, strategy.position_avg_price)
+    strategy.exit("LX", "L", stop=curStop, limit=planLvl + targetR * riskPts)
+    if bar_index - entryBar >= capBars
+        strategy.close("L")
+if strategy.position_size < 0
+    if useBE and low <= strategy.position_avg_price - riskPts
+        curStop := math.min(curStop, strategy.position_avg_price)
+    strategy.exit("SX", "S", stop=curStop, limit=planLvl - targetR * riskPts)
+    if bar_index - entryBar >= capBars
+        strategy.close("S")
+
+plot(ema20, "EMA 20", color=color.orange)
+plotshape(longSignal, "H2 signal bar", shape.triangleup, location.belowbar, color.green, size=size.tiny)
+plotshape(shortSignal, "L2 signal bar", shape.triangledown, location.abovebar, color.red, size=size.tiny)

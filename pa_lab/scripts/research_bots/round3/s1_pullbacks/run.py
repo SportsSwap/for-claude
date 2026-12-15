@@ -128,18 +128,6 @@ def cmd_rwgrid():
     log("saved", len(g))
 
 
-if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "base":
-        b = load_base(sys.argv[2]); log(sys.argv[2], len(b))
-    elif cmd == "grid":
-        cmd_grid(sys.argv[2])
-    elif cmd == "rwgrid":
-        cmd_rwgrid()
-    else:
-        raise SystemExit(__doc__)
-
-
 # ------------------------------------------------------------------ picks (p1 only)
 def dims_of(r):
     return tuple(int(getattr(r, k)) for k in DIMS)
@@ -257,3 +245,214 @@ def md(df, nd=3):
     for r in df.itertuples(index=False):
         lines.append("| " + " | ".join(f(x) for x in r) + " |")
     return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ slot-shuffle null
+def cmd_shuffle(n, seed, sym="USATECHIDXUSD"):
+    """n slot-shuffles of the whole span; every version recomputed; one row per shuffle appended to a csv."""
+    import luck as L
+    base = load_base(sym)
+    f = CACHE / f"shuffle_{sym}_{seed}.csv"
+    done = len(pd.read_csv(f)) if f.exists() else 0
+    for i in range(done, n):
+        rng = np.random.default_rng([seed, i])
+        g, _ = run_grid(L.shuffled_base(base, rng), COSTS[sym][0], verbose=False)
+        row = {"seed": seed, "i": i, **L.shuffle_stats(g, DIMS, SIZES)}
+        pd.DataFrame([row]).to_csv(f, mode="a", header=not f.exists(), index=False)
+        log(f"shuffle {i + 1}/{n}", {k: round(v, 3) for k, v in row.items() if k.startswith(("max", "repick_max"))})
+
+
+
+# ------------------------------------------------------------------ report
+NICE = {"holy_grail": "Idea 12 - Raschke Holy Grail", "dna_ema_ha": "Idea 13 - Trader DNA 10/30 EMA + Heikin-Ashi",
+        "dna_cci": "Idea 13b - Trader DNA CCI sister", "chew_50ema": "Idea 14 - Chew 50 EMA two-touch + engulfing",
+        "raschke_anti": "Idea 15 - Raschke Anti", "hoffman_irb": "Idea 16 - Hoffman inventory retracement bar"}
+
+
+def describe(r):
+    t = M.TARGETS[int(r.target)]
+    return (f"{S.TFS[int(r.tf)]}-minute bars; idea switch A {'on' if r.A else 'off'}; higher-timeframe bias "
+            f"{'on' if r.htf else 'off'}; cash-session filter {'on' if r.sess else 'off'}; target "
+            f"{'none' if t == 0 else f'{t:g}R'}; stop {M.STOP_NAMES[int(r.stop)]}; break-even at 1R "
+            f"{'on' if r.be else 'off'}; trailing {M.TRAILS[int(r.trail)]}; time stop "
+            f"{'on (' + str(S.SPEC[r.idea][2]) + ' bars)' if r.tstop else 'off'}")
+
+
+def prior_trials():
+    t = pd.read_csv(LAB / "results" / "research_bots" / "TRIALS.csv")
+    return int((t.bot != "R3-S1").sum())
+
+
+def shuffle_sims(sym="USATECHIDXUSD"):
+    fs = sorted(CACHE.glob(f"shuffle_{sym}_*.csv"))
+    return pd.concat([pd.read_csv(f) for f in fs], ignore_index=True) if fs else None
+
+
+def holdout_ok(pr):
+    q = lambda c, p, k: float(pr[(pr.cost == c) & (pr.period == p)][k].iloc[0])
+    return all(q("real", p, "sharpe") >= 0.5 and q("real", p, "sum_pct") > 0 and q("0.02%", p, "sum_pct") > 0
+               for p in ("p2", "p3"))
+
+
+def cmd_report():
+    import luck as L
+    gN = pd.read_parquet(CACHE / "grid_USATECHIDXUSD.parquet")
+    gS = pd.read_parquet(CACHE / "grid_USA500IDXUSD.parquet")
+    gR = pd.read_parquet(CACHE / "grid_RW.parquet")
+    pk, ptf, cnt = picks(gN)
+    pkS, _, cntS = picks(gS)
+    pkR, _, cntR = picks(gR)
+    OUT.mkdir(parents=True, exist_ok=True)
+    keep = ["idea", *DIMS, "robust_p1", "p1_sh_real", "p2_sh_real", "p3_sh_real", "p23_sh_real", "p1_trades",
+            "p2_trades", "p3_trades", "p1_sum_real", "p2_sum_real", "p3_sum_real", "p2_sum_hi", "p3_sum_hi"]
+    pk[keep].to_csv(OUT / "picks_nasdaq.csv", index=False)
+    ptf[keep].to_csv(OUT / "best_per_bar_size_nasdaq.csv", index=False)
+    cnt.to_csv(OUT / "version_counts_nasdaq.csv", index=False)
+    pkS[keep].to_csv(OUT / "picks_sp500_own_info_only.csv", index=False)
+    pkR[keep].to_csv(OUT / "random_walk_picks.csv", index=False)
+    cntR.to_csv(OUT / "random_walk_counts.csv", index=False)
+    n_trials = len(gN) + prior_trials()
+    sd_p1 = float(gN.p1_sh_real.std())
+    sims = shuffle_sims()
+    baseN, baseS = load_base("USATECHIDXUSD"), load_base("USA500IDXUSD")
+    mkN, mkS = S.Market(baseN), S.Market(baseS)
+    score = []
+    for _, r in pk.iterrows():
+        idea = r.idea
+        od = OUT / idea
+        od.mkdir(exist_ok=True)
+        book, s, tr = run_version(baseN, mkN, r)
+        pr = period_rows(book, tr, 1.12)
+        _, _, trT = run_version(baseN, mkN, r, through=False)
+        prT = period_rows(book, trT, 1.12)
+        dreal = M.daily_pnl(book, tr, cost_pts=1.12)
+        Rr = ((tr.side * (tr.exit - tr.entry) - 1.12) / tr.risk).to_numpy()
+        yr = lc.per_year(book.sess_dates, dreal, tr.entry_day.to_numpy(), Rr)
+        rep, usd = dollars(tr, 1.12, 2.0)
+        fs = filter_split(baseN, mkN, r, 1.12, 2.0)
+        p2s = lc.lab_periods()[1][1]
+        oos = (tr.entry_day >= p2s).to_numpy()
+        tt_all, tt_oos = lc.ttest_R(Rr, n_trials), lc.ttest_R(Rr[oos], n_trials)
+        mc = lc.trade_order_mc(usd, n=10000, seed=1)
+        per = periods_of(book.sess_dates)
+        x = dreal[per == 0]
+        from scipy.stats import kurtosis, skew
+        dsr, sr0 = L.deflated_sharpe(float(r.p1_sh_real), int(len(x)), n_trials, sd_p1, float(skew(x)),
+                                     float(kurtosis(x, fisher=False)))
+        bookS, _, trS = run_version(baseS, mkS, r)
+        prS = period_rows(bookS, trS, 0.75)
+        repS, _ = dollars(trS, 0.75, 5.0)
+        bh = buy_hold(book)
+        screen = r.p1_sh_real >= 0.3 and r.p1_trades >= 30
+        hold = holdout_ok(pr)
+        luck = {}
+        if sims is not None:
+            n = len(sims)
+            real = float(r.p23_sh_real)
+            luck = {"shuffles": n, "p23_sharpe_real": real,
+                    "familywise_p_all_versions": (1 + (sims.max_all >= real).sum()) / (1 + n),
+                    "familywise_p_eligible_versions": (1 + (sims.max_eligible >= real).sum()) / (1 + n),
+                    "repick_p_max_of_six": (1 + (sims.repick_max >= real).sum()) / (1 + n),
+                    "repick_p_this_idea": (1 + (sims[f"repick_{idea}"] >= real).sum()) / (1 + n),
+                    "shuffle_max_all_median": float(sims.max_all.median()),
+                    "shuffle_repick_max_median": float(sims.repick_max.median())}
+        if not screen:
+            verdict = "DEAD at the p1 screen (Sharpe < 0.3 or < 30 trades)"
+        elif not hold:
+            verdict = "FAILS: not Sharpe >= 0.5 and profitable in both p2 and p3 (real cost and 0.02%)"
+        elif not luck:
+            verdict = "passes periods/costs; shuffle test pending"
+        elif luck["familywise_p_all_versions"] > 0.05:
+            verdict = f"FAILS the luck test (family-wise shuffle p = {luck['familywise_p_all_versions']:.3f} > 0.05)"
+        else:
+            verdict = "passes Nasdaq tests; confirmation markets next"
+        summ = {"idea": idea, "version": name_of(r), "robust_p1": float(r.robust_p1), "verdict": verdict,
+                "ttest_all": tt_all, "ttest_p2p3": tt_oos, "trade_order_mc_usd": mc,
+                "deflated_sharpe_prob": dsr, "sharpe_expected_from_luck_p1": sr0, "n_trials": n_trials,
+                "luck": luck, "buy_hold_sharpe": bh, "dollars_mnq": rep, "dollars_mes_sp500": repS,
+                "exit_reasons": tr.reason.value_counts().to_dict()}
+        json.dump(summ, open(od / "summary.json", "w"), indent=1, default=float)
+        tr.to_csv(od / "trades_nasdaq_pick.csv", index=False)
+        a = rep["all"]
+        L_ = [f"# {NICE[idea]}: results (R3-S1, generated {dt.date.today().isoformat()})", "",
+              f"Rules: DECLARATION.md here and ../COMMON_DECLARATION.md. {len(gN[gN.idea == idea]):,} versions run on "
+              "Nasdaq-100 (and the same on the S&P 500). The pick was made on p1 (Dec 2012 - Sep 2021) only.", "",
+              f"**Verdict: {verdict}.**", "",
+              f"**The p1 pick:** {describe(r)}.", f"Robust p1 score (Sharpe averaged with its grid neighbours): "
+              f"{r.robust_p1:.2f}; its own p1 Sharpe {r.p1_sh_real:.2f}.", "",
+              "## Plain words", "",
+              f"- One MNQ contract, real costs ($2.24 a round trip incl. 1 tick slippage each side): "
+              f"{a['trades']} trades 2012-2026, total ${a['total']:,.0f}; p1 ${rep['p1']['total']:,.0f}, "
+              f"p2 ${rep['p2']['total']:,.0f}, p3 ${rep['p3']['total']:,.0f}.",
+              f"- Worst month ${a['worst_month']:,.0f}; worst drop ${a['max_dd']:,.0f}; longest losing streak "
+              f"{a['longest_losing_streak']} trades; without the best 1% of trades ${a['without_top1pct']:,.0f}.",
+              f"- Buys ${a['buys']['usd']:,.0f} ({a['buys']['trades']} trades), sells ${a['sells']['usd']:,.0f} "
+              f"({a['sells']['trades']} trades).",
+              f"- Simply holding the Nasdaq had a Sharpe of {bh['p1']:.2f} / {bh['p2']:.2f} / {bh['p3']:.2f} "
+              "in p1 / p2 / p3.", "",
+              "## Periods (daily Sharpe, sum of daily % pnl, trades, win rate, avg R)", "", md(pr), "",
+              "## Touch variant (targets fill when price only touches the level)", "",
+              md(prT[prT.cost == "real"]), "",
+              "## Per year (real MNQ cost)", "", md(yr), "",
+              "## Dollars per year, 1 MNQ", "",
+              md(pd.DataFrame([{"year": k, "usd": v} for k, v in a["per_year"].items()]), 0), "",
+              "## Buys vs sells by period ($, 1 MNQ)", "",
+              md(pd.DataFrame([{"period": p, "buys_usd": rep[p]["buys"]["usd"], "buy_trades": rep[p]["buys"]["trades"],
+                                "sells_usd": rep[p]["sells"]["usd"], "sell_trades": rep[p]["sells"]["trades"]}
+                               for p in ("p1", "p2", "p3")]), 0), "",
+              "## What the filters removed (CLAUDE.md item 6; trades of the filter-off run)", "",
+              md(fs) if len(fs) else "No filter switched on in the pick.", "",
+              "## Same version, unchanged, on the S&P 500 (MES cost 0.75 points, $5/point)", "",
+              md(prS[prS.cost.isin(["real", "0.02%"])]), "",
+              f"S&P dollars per 1 MES: total ${repS['all']['total']:,.0f}, p1 ${repS['p1']['total']:,.0f}, "
+              f"p2 ${repS['p2']['total']:,.0f}, p3 ${repS['p3']['total']:,.0f}.", "",
+              "## Luck tests", "",
+              f"- t-test on R per trade (real cost), all trades: t = {tt_all['t']:.2f}, p = {tt_all['p']:.4f}, "
+              f"Bonferroni x{n_trials:,} p = {tt_all['p_bonf']:.3f}; p2+p3 only: t = {tt_oos['t']:.2f}, "
+              f"p = {tt_oos['p']:.4f}, Bonferroni p = {tt_oos['p_bonf']:.3f}.",
+              f"- Deflated Sharpe (p1, {n_trials:,} trials incl. earlier TRIALS.csv rows): probability the true "
+              f"Sharpe > 0 = {dsr:.3f}; luck alone would give a best p1 Sharpe of about {sr0:.2f}.",
+              f"- Trade-order reshuffle (10,000) worst drop in $: median {mc['dd_median']:,.0f}, 95% "
+              f"{mc['dd_p95']:,.0f}, worst {mc['dd_worst']:,.0f}; actual {mc['dd_real']:,.0f}.",
+              (f"- Slot-shuffle null ({luck['shuffles']} shuffles, every one of {len(gN):,} versions re-run): real "
+               f"p2+p3 Sharpe {luck['p23_sharpe_real']:.2f}; family-wise p (max over all versions) = "
+               f"{luck['familywise_p_all_versions']:.3f} (shuffle max median {luck['shuffle_max_all_median']:.2f}); "
+               f"over versions with 30+ p1 trades p = {luck['familywise_p_eligible_versions']:.3f}; re-pick null "
+               f"(p1 pick re-made in every shuffle, max of the six ideas) p = {luck['repick_p_max_of_six']:.3f}, "
+               f"this idea alone p = {luck['repick_p_this_idea']:.3f}." if luck else "- Slot-shuffle: pending."),
+              "", "## Exit reasons", "", md(pd.DataFrame([tr.reason.value_counts().to_dict()]), 0), "",
+              "## Versions", "",
+              md(cnt[cnt.idea == idea].drop(columns="idea")), "",
+              "Best robust version per bar size (information only; the pick is the best over all bar sizes):", "",
+              md(ptf[ptf.idea == idea][keep[1:]], 2), ""]
+        (od / "RESULTS.md").write_text("\n".join(L_))
+        q = lambda c, p: float(pr[(pr.cost == c) & (pr.period == p)].sharpe.iloc[0])
+        score.append({"idea": NICE[idea], "pick": describe(r), "p1_sharpe": q("real", "p1"),
+                      "p2_sharpe": q("real", "p2"), "p3_sharpe": q("real", "p3"),
+                      "usd_per_year": a["total"] / ((book.sess_dates[-1] - book.sess_dates[0]) / 365.25),
+                      "p1_usd": rep["p1"]["total"], "p2_usd": rep["p2"]["total"], "p3_usd": rep["p3"]["total"],
+                      "buys_usd": a["buys"]["usd"], "sells_usd": a["sells"]["usd"],
+                      "sp500_p2_sh": float(prS[(prS.cost == "real") & (prS.period == "p2")].sharpe.iloc[0]),
+                      "sp500_p3_sh": float(prS[(prS.cost == "real") & (prS.period == "p3")].sharpe.iloc[0]),
+                      "fw_p": luck.get("familywise_p_all_versions", np.nan),
+                      "repick_p": luck.get("repick_p_max_of_six", np.nan), "dsr": dsr, "verdict": verdict})
+        log(idea, verdict)
+    sc = pd.DataFrame(score)
+    sc.to_csv(OUT / "scoreboard.csv", index=False)
+    print(sc.drop(columns="pick").round(3).to_string())
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "base":
+        b = load_base(sys.argv[2]); log(sys.argv[2], len(b))
+    elif cmd == "grid":
+        cmd_grid(sys.argv[2])
+    elif cmd == "rwgrid":
+        cmd_rwgrid()
+    elif cmd == "shuffle":
+        cmd_shuffle(int(sys.argv[2]), int(sys.argv[3]))
+    elif cmd in ("report", "luck", "confirm", "trials"):
+        globals()["cmd_" + cmd](*sys.argv[2:])
+    else:
+        raise SystemExit(__doc__)

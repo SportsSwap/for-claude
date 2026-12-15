@@ -56,5 +56,38 @@ def run(idea, s0, s1, real=False):
         print(idea, seed, f"{time.time() - t0:.0f}s max {df.sh_real_p23.max():.3f}", flush=True)
 
 
+def summary():
+    """Family-wise and single p for each idea's pick, and across the shuffled ideas (same seeds), -> shuffle_summary.json"""
+    import json
+    import pandas as pd
+    res, maxes = {}, {}
+    for idea in ("ttm", "brooks"):
+        out = R.OUT / R.FOLDER[idea] / "shuffle"
+        files = sorted(out.glob("seed_*.npy"))
+        if not files:
+            continue
+        sims = np.vstack([np.load(f) for f in files])
+        real = np.load(out / "real_on_slice.npy")
+        d = pd.read_parquet(R.grid_path(idea, SYM))
+        i = int(d[d.n_p1 >= 30].robust_p1.idxmax())
+        mx = sims.max(axis=1)
+        maxes[idea] = {int(f.stem.split("_")[1]): m for f, m in zip(files, mx)}
+        res[idea] = {"shuffles": len(files), "pick_real_p23": float(real[i]),
+                     "single_p": float((1 + (sims[:, i] >= real[i]).sum()) / (1 + len(files))),
+                     "familywise_p": float((1 + (mx >= real[i]).sum()) / (1 + len(files))),
+                     "null_max_mean": float(mx.mean()), "null_max_min": float(mx.min()),
+                     "real_max_over_versions": float(real.max())}
+    common = sorted(set.intersection(*[set(v) for v in maxes.values()])) if maxes else []
+    if common:
+        mx2 = np.array([max(maxes[k][s] for k in maxes) for s in common])
+        for idea in res:
+            res[idea]["familywise_p_both_ideas"] = float((1 + (mx2 >= res[idea]["pick_real_p23"]).sum()) / (1 + len(mx2)))
+    json.dump(res, open(R.OUT / "shuffle_summary.json", "w"), indent=1)
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "summary":
+        summary()
+        sys.exit()
     run(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), len(sys.argv) > 4 and sys.argv[4] == "real")
