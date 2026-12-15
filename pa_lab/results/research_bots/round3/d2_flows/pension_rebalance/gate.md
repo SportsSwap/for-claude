@@ -1,0 +1,414 @@
+# pension_rebalance: Yahoo daily gate 1993-2012
+
+Generated 2026-12-15 by scripts/research_bots/round3/d2_flows/run_d2.py gate. Rules: DECLARATION.md, ../COMMON_RULES.md. Daily bars to 2012-11-30, pnl in % of price, Sharpe from all days' mark-to-market pnl.
+
+**Verdict: PASSES the Yahoo gate.** Versions positive on QQQ at 0.02%: 186 of 186; on SPY: 186 of 186.
+
+## Main (paper) version
+
+| market | cost_pct | trades | sharpe | sum_pct | dd_pct | avg_gross_pct | buys | buys_sum_pct | sells_sum_pct |
+|---|---|---|---|---|---|---|---|---|---|
+| QQQ | 0.020 | 164 | 0.325 | 63.746 | 29.125 | 0.405 | 69 | 42.016 | 21.082 |
+| QQQ | 0.005 | 164 | 0.338 | 66.206 | 28.975 | 0.405 | 69 | 43.051 | 22.507 |
+| SPY | 0.020 | 238 | 0.541 | 101.851 | 20.389 | 0.451 | 99 | 86.027 | 16.540 |
+| SPY | 0.005 | 238 | 0.560 | 105.421 | 20.104 | 0.451 | 99 | 87.512 | 18.625 |
+| ^NDX | 0.020 | 238 | 0.190 | 53.521 | 65.384 | 0.241 | 95 | 61.681 | -9.105 |
+| ^NDX | 0.005 | 238 | 0.202 | 57.091 | 64.769 | 0.241 | 95 | 63.106 | -6.960 |
+| ^GSPC | 0.020 | 238 | 0.465 | 85.489 | 23.042 | 0.384 | 99 | 78.783 | 7.759 |
+| ^GSPC | 0.005 | 238 | 0.484 | 89.059 | 22.199 | 0.384 | 99 | 80.268 | 9.844 |
+
+- QQQ: versions positive 186/186, median Sharpe 0.37, best 0.64 (A:W=4,last=hold,rev=on,mag=on,stop=None,tgt=None)
+- SPY: versions positive 186/186, median Sharpe 0.50, best 0.77 (C:entry=s+1,exit=third,stop=3,tgt=None)
+- ^NDX: versions positive 172/186, median Sharpe 0.31, best 0.81 (B:x=0.015,stop=None,tgt=None)
+- ^GSPC: versions positive 186/186, median Sharpe 0.49, best 0.77 (A:W=4,last=hold,rev=on,mag=on,stop=3,tgt=2)
+
+Bond-leg check (SPY, W=5): synthetic 10-year bond from ^TNX and IEF give the same signal sign in 98% of 123 months (Sep 2002 - Nov 2012).
+
+## Families (QQQ and SPY, 0.02%): median Sharpe and share of versions positive
+
+| fam | market | versions | median_sharpe | positive |
+|---|---|---|---|---|
+| A | QQQ | 144 | 0.391 | 1.000 |
+| A | SPY | 144 | 0.458 | 1.000 |
+| B | QQQ | 18 | 0.484 | 1.000 |
+| B | SPY | 18 | 0.546 | 1.000 |
+| C | QQQ | 24 | 0.248 | 1.000 |
+| C | SPY | 24 | 0.641 | 1.000 |
+
+## All versions at 0.02% (QQQ and SPY)
+
+| market | version | trades | sharpe | sum_pct | dd_pct | avg_gross_pct | buys_sum_pct | sells_sum_pct |
+|---|---|---|---|---|---|---|---|---|
+| QQQ | A:W=3,last=hold,rev=off,mag=off,stop=None,tgt=None | 164 | 0.157 | 23.750 | 35.675 | 0.164 | -3.640 | 27.217 |
+| QQQ | A:W=3,last=hold,rev=off,mag=off,stop=None,tgt=2 | 164 | 0.158 | 23.881 | 35.675 | 0.164 | -3.640 | 27.334 |
+| QQQ | A:W=3,last=hold,rev=off,mag=off,stop=3,tgt=None | 164 | 0.137 | 20.852 | 35.675 | 0.145 | -3.640 | 24.210 |
+| QQQ | A:W=3,last=hold,rev=off,mag=off,stop=3,tgt=2 | 164 | 0.137 | 20.852 | 35.675 | 0.145 | -3.640 | 24.210 |
+| QQQ | A:W=3,last=hold,rev=off,mag=off,stop=2,tgt=None | 164 | 0.148 | 22.180 | 38.118 | 0.156 | -4.404 | 26.784 |
+| QQQ | A:W=3,last=hold,rev=off,mag=off,stop=2,tgt=2 | 164 | 0.149 | 22.311 | 38.118 | 0.157 | -4.404 | 26.901 |
+| QQQ | A:W=3,last=hold,rev=off,mag=on,stop=None,tgt=None | 74 | 0.327 | 35.876 | 25.109 | 0.500 | 21.825 | 13.708 |
+| QQQ | A:W=3,last=hold,rev=off,mag=on,stop=None,tgt=2 | 74 | 0.327 | 35.876 | 25.109 | 0.500 | 21.825 | 13.708 |
+| QQQ | A:W=3,last=hold,rev=off,mag=on,stop=3,tgt=None | 74 | 0.327 | 35.876 | 25.109 | 0.500 | 21.825 | 13.708 |
+| QQQ | A:W=3,last=hold,rev=off,mag=on,stop=3,tgt=2 | 74 | 0.327 | 35.876 | 25.109 | 0.500 | 21.825 | 13.708 |
+| QQQ | A:W=3,last=hold,rev=off,mag=on,stop=2,tgt=None | 74 | 0.303 | 32.803 | 27.552 | 0.465 | 19.200 | 13.708 |
+| QQQ | A:W=3,last=hold,rev=off,mag=on,stop=2,tgt=2 | 74 | 0.303 | 32.803 | 27.552 | 0.465 | 19.200 | 13.708 |
+| QQQ | A:W=3,last=hold,rev=on,mag=off,stop=None,tgt=None | 327 | 0.329 | 60.204 | 25.820 | 0.204 | 35.240 | 24.791 |
+| QQQ | A:W=3,last=hold,rev=on,mag=off,stop=None,tgt=2 | 327 | 0.330 | 60.335 | 25.820 | 0.204 | 35.240 | 24.908 |
+| QQQ | A:W=3,last=hold,rev=on,mag=off,stop=3,tgt=None | 327 | 0.312 | 57.306 | 25.820 | 0.194 | 35.240 | 21.784 |
+| QQQ | A:W=3,last=hold,rev=on,mag=off,stop=3,tgt=2 | 327 | 0.312 | 57.306 | 25.820 | 0.194 | 35.240 | 21.784 |
+| QQQ | A:W=3,last=hold,rev=on,mag=off,stop=2,tgt=None | 327 | 0.324 | 58.750 | 28.264 | 0.200 | 34.557 | 24.393 |
+| QQQ | A:W=3,last=hold,rev=on,mag=off,stop=2,tgt=2 | 327 | 0.325 | 58.881 | 28.264 | 0.201 | 34.557 | 24.510 |
+| QQQ | A:W=3,last=hold,rev=on,mag=on,stop=None,tgt=None | 148 | 0.436 | 56.918 | 26.611 | 0.402 | 52.409 | 4.167 |
+| QQQ | A:W=3,last=hold,rev=on,mag=on,stop=None,tgt=2 | 148 | 0.436 | 56.918 | 26.611 | 0.402 | 52.409 | 4.167 |
+| QQQ | A:W=3,last=hold,rev=on,mag=on,stop=3,tgt=None | 148 | 0.436 | 56.918 | 26.611 | 0.402 | 52.409 | 4.167 |
+| QQQ | A:W=3,last=hold,rev=on,mag=on,stop=3,tgt=2 | 148 | 0.436 | 56.918 | 26.611 | 0.402 | 52.409 | 4.167 |
+| QQQ | A:W=3,last=hold,rev=on,mag=on,stop=2,tgt=None | 148 | 0.417 | 53.845 | 29.054 | 0.385 | 49.784 | 4.167 |
+| QQQ | A:W=3,last=hold,rev=on,mag=on,stop=2,tgt=2 | 148 | 0.417 | 53.845 | 29.054 | 0.385 | 49.784 | 4.167 |
+| QQQ | A:W=3,last=skip,rev=off,mag=off,stop=None,tgt=None | 164 | 0.174 | 22.768 | 29.131 | 0.159 | -0.931 | 23.694 |
+| QQQ | A:W=3,last=skip,rev=off,mag=off,stop=None,tgt=2 | 164 | 0.172 | 22.574 | 29.131 | 0.158 | -0.931 | 23.501 |
+| QQQ | A:W=3,last=skip,rev=off,mag=off,stop=3,tgt=None | 164 | 0.174 | 22.768 | 29.131 | 0.159 | -0.931 | 23.694 |
+| QQQ | A:W=3,last=skip,rev=off,mag=off,stop=3,tgt=2 | 164 | 0.174 | 22.768 | 29.131 | 0.159 | -0.931 | 23.694 |
+| QQQ | A:W=3,last=skip,rev=off,mag=off,stop=2,tgt=None | 164 | 0.181 | 23.514 | 29.131 | 0.163 | 0.337 | 23.165 |
+| QQQ | A:W=3,last=skip,rev=off,mag=off,stop=2,tgt=2 | 164 | 0.180 | 23.321 | 29.131 | 0.162 | 0.337 | 22.972 |
+| QQQ | A:W=3,last=skip,rev=off,mag=on,stop=None,tgt=None | 74 | 0.242 | 23.515 | 22.619 | 0.341 | 13.726 | 10.054 |
+| QQQ | A:W=3,last=skip,rev=off,mag=on,stop=None,tgt=2 | 74 | 0.242 | 23.515 | 22.619 | 0.341 | 13.726 | 10.054 |
+| QQQ | A:W=3,last=skip,rev=off,mag=on,stop=3,tgt=None | 74 | 0.242 | 23.515 | 22.619 | 0.341 | 13.726 | 10.054 |
+| QQQ | A:W=3,last=skip,rev=off,mag=on,stop=3,tgt=2 | 74 | 0.242 | 23.515 | 22.619 | 0.341 | 13.726 | 10.054 |
+| QQQ | A:W=3,last=skip,rev=off,mag=on,stop=2,tgt=None | 74 | 0.257 | 24.631 | 22.619 | 0.356 | 14.845 | 10.054 |
+| QQQ | A:W=3,last=skip,rev=off,mag=on,stop=2,tgt=2 | 74 | 0.257 | 24.631 | 22.619 | 0.356 | 14.845 | 10.054 |
+| QQQ | A:W=3,last=skip,rev=on,mag=off,stop=None,tgt=None | 327 | 0.356 | 59.221 | 22.847 | 0.201 | 37.949 | 21.268 |
+| QQQ | A:W=3,last=skip,rev=on,mag=off,stop=None,tgt=2 | 327 | 0.355 | 59.028 | 22.847 | 0.201 | 37.949 | 21.075 |
+| QQQ | A:W=3,last=skip,rev=on,mag=off,stop=3,tgt=None | 327 | 0.356 | 59.221 | 22.847 | 0.201 | 37.949 | 21.268 |
+| QQQ | A:W=3,last=skip,rev=on,mag=off,stop=3,tgt=2 | 327 | 0.356 | 59.221 | 22.847 | 0.201 | 37.949 | 21.268 |
+| QQQ | A:W=3,last=skip,rev=on,mag=off,stop=2,tgt=None | 327 | 0.363 | 60.085 | 22.847 | 0.204 | 39.298 | 20.774 |
+| QQQ | A:W=3,last=skip,rev=on,mag=off,stop=2,tgt=2 | 327 | 0.362 | 59.891 | 22.847 | 0.203 | 39.298 | 20.582 |
+| QQQ | A:W=3,last=skip,rev=on,mag=on,stop=None,tgt=None | 148 | 0.371 | 44.558 | 24.106 | 0.323 | 44.310 | 0.513 |
+| QQQ | A:W=3,last=skip,rev=on,mag=on,stop=None,tgt=2 | 148 | 0.371 | 44.558 | 24.106 | 0.323 | 44.310 | 0.513 |
+| QQQ | A:W=3,last=skip,rev=on,mag=on,stop=3,tgt=None | 148 | 0.371 | 44.558 | 24.106 | 0.323 | 44.310 | 0.513 |
+| QQQ | A:W=3,last=skip,rev=on,mag=on,stop=3,tgt=2 | 148 | 0.371 | 44.558 | 24.106 | 0.323 | 44.310 | 0.513 |
+| QQQ | A:W=3,last=skip,rev=on,mag=on,stop=2,tgt=None | 148 | 0.384 | 45.673 | 24.106 | 0.330 | 45.429 | 0.513 |
+| QQQ | A:W=3,last=skip,rev=on,mag=on,stop=2,tgt=2 | 148 | 0.384 | 45.673 | 24.106 | 0.330 | 45.429 | 0.513 |
+| QQQ | A:W=4,last=hold,rev=off,mag=off,stop=None,tgt=None | 164 | 0.410 | 71.933 | 34.979 | 0.459 | 43.532 | 28.412 |
+| QQQ | A:W=4,last=hold,rev=off,mag=off,stop=None,tgt=2 | 164 | 0.409 | 71.651 | 34.979 | 0.457 | 43.532 | 28.120 |
+| QQQ | A:W=4,last=hold,rev=off,mag=off,stop=3,tgt=None | 164 | 0.391 | 68.890 | 34.979 | 0.439 | 43.532 | 25.259 |
+| QQQ | A:W=4,last=hold,rev=off,mag=off,stop=3,tgt=2 | 164 | 0.391 | 68.890 | 34.979 | 0.439 | 43.532 | 25.259 |
+| QQQ | A:W=4,last=hold,rev=off,mag=off,stop=2,tgt=None | 164 | 0.344 | 59.898 | 35.544 | 0.385 | 41.680 | 18.252 |
+| QQQ | A:W=4,last=hold,rev=off,mag=off,stop=2,tgt=2 | 164 | 0.342 | 59.616 | 35.544 | 0.384 | 41.680 | 17.960 |
+| QQQ | A:W=4,last=hold,rev=off,mag=on,stop=None,tgt=None | 76 | 0.539 | 71.625 | 28.860 | 0.964 | 49.544 | 22.214 |
+| QQQ | A:W=4,last=hold,rev=off,mag=on,stop=None,tgt=2 | 76 | 0.539 | 71.625 | 28.860 | 0.964 | 49.544 | 22.214 |
+| QQQ | A:W=4,last=hold,rev=off,mag=on,stop=3,tgt=None | 76 | 0.539 | 71.625 | 28.860 | 0.964 | 49.544 | 22.214 |
+| QQQ | A:W=4,last=hold,rev=off,mag=on,stop=3,tgt=2 | 76 | 0.539 | 71.625 | 28.860 | 0.964 | 49.544 | 22.214 |
+| QQQ | A:W=4,last=hold,rev=off,mag=on,stop=2,tgt=None | 76 | 0.493 | 65.398 | 29.426 | 0.885 | 46.606 | 19.097 |
+| QQQ | A:W=4,last=hold,rev=off,mag=on,stop=2,tgt=2 | 76 | 0.493 | 65.398 | 29.426 | 0.885 | 46.606 | 19.097 |
+| QQQ | A:W=4,last=hold,rev=on,mag=off,stop=None,tgt=None | 327 | 0.558 | 113.225 | 23.318 | 0.366 | 84.831 | 28.405 |
+| QQQ | A:W=4,last=hold,rev=on,mag=off,stop=None,tgt=2 | 327 | 0.557 | 112.943 | 23.318 | 0.365 | 84.831 | 28.113 |
+| QQQ | A:W=4,last=hold,rev=on,mag=off,stop=3,tgt=None | 327 | 0.541 | 110.182 | 23.318 | 0.357 | 84.831 | 25.252 |
+| QQQ | A:W=4,last=hold,rev=on,mag=off,stop=3,tgt=2 | 327 | 0.541 | 110.182 | 23.318 | 0.357 | 84.831 | 25.252 |
+| QQQ | A:W=4,last=hold,rev=on,mag=off,stop=2,tgt=None | 327 | 0.501 | 101.307 | 23.884 | 0.330 | 83.060 | 18.281 |
+| QQQ | A:W=4,last=hold,rev=on,mag=off,stop=2,tgt=2 | 327 | 0.500 | 101.025 | 23.884 | 0.329 | 83.060 | 17.988 |
+| QQQ | A:W=4,last=hold,rev=on,mag=on,stop=None,tgt=None | 152 | 0.639 | 98.119 | 27.579 | 0.666 | 83.409 | 14.843 |
+| QQQ | A:W=4,last=hold,rev=on,mag=on,stop=None,tgt=2 | 152 | 0.639 | 98.119 | 27.579 | 0.666 | 83.409 | 14.843 |
+| QQQ | A:W=4,last=hold,rev=on,mag=on,stop=3,tgt=None | 152 | 0.639 | 98.119 | 27.579 | 0.666 | 83.409 | 14.843 |
+| QQQ | A:W=4,last=hold,rev=on,mag=on,stop=3,tgt=2 | 152 | 0.639 | 98.119 | 27.579 | 0.666 | 83.409 | 14.843 |
+| QQQ | A:W=4,last=hold,rev=on,mag=on,stop=2,tgt=None | 152 | 0.599 | 91.892 | 28.145 | 0.627 | 80.471 | 11.726 |
+| QQQ | A:W=4,last=hold,rev=on,mag=on,stop=2,tgt=2 | 152 | 0.599 | 91.892 | 28.145 | 0.627 | 80.471 | 11.726 |
+| QQQ | A:W=4,last=skip,rev=off,mag=off,stop=None,tgt=None | 164 | 0.468 | 73.957 | 29.385 | 0.467 | 47.340 | 25.947 |
+| QQQ | A:W=4,last=skip,rev=off,mag=off,stop=None,tgt=2 | 164 | 0.465 | 73.352 | 29.385 | 0.463 | 47.340 | 25.346 |
+| QQQ | A:W=4,last=skip,rev=off,mag=off,stop=3,tgt=None | 164 | 0.468 | 73.957 | 29.385 | 0.467 | 47.340 | 25.947 |
+| QQQ | A:W=4,last=skip,rev=off,mag=off,stop=3,tgt=2 | 164 | 0.468 | 73.957 | 29.385 | 0.467 | 47.340 | 25.947 |
+| QQQ | A:W=4,last=skip,rev=off,mag=off,stop=2,tgt=None | 164 | 0.438 | 69.266 | 29.876 | 0.437 | 47.575 | 20.886 |
+| QQQ | A:W=4,last=skip,rev=off,mag=off,stop=2,tgt=2 | 164 | 0.435 | 68.660 | 29.876 | 0.434 | 47.575 | 20.285 |
+| QQQ | A:W=4,last=skip,rev=off,mag=on,stop=None,tgt=None | 76 | 0.452 | 55.480 | 31.825 | 0.753 | 43.755 | 11.931 |
+| QQQ | A:W=4,last=skip,rev=off,mag=on,stop=None,tgt=2 | 76 | 0.452 | 55.480 | 31.825 | 0.753 | 43.755 | 11.931 |
+| QQQ | A:W=4,last=skip,rev=off,mag=on,stop=3,tgt=None | 76 | 0.452 | 55.480 | 31.825 | 0.753 | 43.755 | 11.931 |
+| QQQ | A:W=4,last=skip,rev=off,mag=on,stop=3,tgt=2 | 76 | 0.452 | 55.480 | 31.825 | 0.753 | 43.755 | 11.931 |
+| QQQ | A:W=4,last=skip,rev=off,mag=on,stop=2,tgt=None | 76 | 0.439 | 53.956 | 32.316 | 0.733 | 43.396 | 10.763 |
+| QQQ | A:W=4,last=skip,rev=off,mag=on,stop=2,tgt=2 | 76 | 0.439 | 53.956 | 32.316 | 0.733 | 43.396 | 10.763 |
+| QQQ | A:W=4,last=skip,rev=on,mag=off,stop=None,tgt=None | 327 | 0.612 | 115.249 | 21.296 | 0.370 | 88.640 | 25.940 |
+| QQQ | A:W=4,last=skip,rev=on,mag=off,stop=None,tgt=2 | 327 | 0.610 | 114.644 | 21.296 | 0.369 | 88.640 | 25.339 |
+| QQQ | A:W=4,last=skip,rev=on,mag=off,stop=3,tgt=None | 327 | 0.612 | 115.249 | 21.296 | 0.370 | 88.640 | 25.940 |
+| QQQ | A:W=4,last=skip,rev=on,mag=off,stop=3,tgt=2 | 327 | 0.612 | 115.249 | 21.296 | 0.370 | 88.640 | 25.940 |
+| QQQ | A:W=4,last=skip,rev=on,mag=off,stop=2,tgt=None | 327 | 0.588 | 110.675 | 21.787 | 0.356 | 88.955 | 20.914 |
+| QQQ | A:W=4,last=skip,rev=on,mag=off,stop=2,tgt=2 | 327 | 0.585 | 110.069 | 21.787 | 0.354 | 88.955 | 20.313 |
+| QQQ | A:W=4,last=skip,rev=on,mag=on,stop=None,tgt=None | 152 | 0.566 | 81.974 | 31.260 | 0.561 | 77.619 | 4.561 |
+| QQQ | A:W=4,last=skip,rev=on,mag=on,stop=None,tgt=2 | 152 | 0.566 | 81.974 | 31.260 | 0.561 | 77.619 | 4.561 |
+| QQQ | A:W=4,last=skip,rev=on,mag=on,stop=3,tgt=None | 152 | 0.566 | 81.974 | 31.260 | 0.561 | 77.619 | 4.561 |
+| QQQ | A:W=4,last=skip,rev=on,mag=on,stop=3,tgt=2 | 152 | 0.566 | 81.974 | 31.260 | 0.561 | 77.619 | 4.561 |
+| QQQ | A:W=4,last=skip,rev=on,mag=on,stop=2,tgt=None | 152 | 0.555 | 80.450 | 31.751 | 0.551 | 77.261 | 3.393 |
+| QQQ | A:W=4,last=skip,rev=on,mag=on,stop=2,tgt=2 | 152 | 0.555 | 80.450 | 31.751 | 0.551 | 77.261 | 3.393 |
+| QQQ | A:W=5,last=hold,rev=off,mag=off,stop=None,tgt=None | 164 | 0.325 | 63.746 | 29.125 | 0.405 | 42.016 | 21.082 |
+| QQQ | A:W=5,last=hold,rev=off,mag=off,stop=None,tgt=2 | 164 | 0.337 | 66.155 | 29.125 | 0.419 | 42.016 | 23.409 |
+| QQQ | A:W=5,last=hold,rev=off,mag=off,stop=3,tgt=None | 164 | 0.328 | 64.402 | 29.125 | 0.409 | 42.633 | 21.082 |
+| QQQ | A:W=5,last=hold,rev=off,mag=off,stop=3,tgt=2 | 164 | 0.328 | 64.402 | 29.125 | 0.409 | 42.633 | 21.082 |
+| QQQ | A:W=5,last=hold,rev=off,mag=off,stop=2,tgt=None | 164 | 0.197 | 38.463 | 31.012 | 0.252 | 30.440 | 7.647 |
+| QQQ | A:W=5,last=hold,rev=off,mag=off,stop=2,tgt=2 | 164 | 0.210 | 40.872 | 31.012 | 0.266 | 30.440 | 9.974 |
+| QQQ | A:W=5,last=hold,rev=off,mag=on,stop=None,tgt=None | 82 | 0.366 | 54.686 | 17.078 | 0.676 | 59.632 | -5.876 |
+| QQQ | A:W=5,last=hold,rev=off,mag=on,stop=None,tgt=2 | 82 | 0.366 | 54.686 | 17.078 | 0.676 | 59.632 | -5.876 |
+| QQQ | A:W=5,last=hold,rev=off,mag=on,stop=3,tgt=None | 82 | 0.366 | 54.686 | 17.078 | 0.676 | 59.632 | -5.876 |
+| QQQ | A:W=5,last=hold,rev=off,mag=on,stop=3,tgt=2 | 82 | 0.366 | 54.686 | 17.078 | 0.676 | 59.632 | -5.876 |
+| QQQ | A:W=5,last=hold,rev=off,mag=on,stop=2,tgt=None | 82 | 0.305 | 45.753 | 19.282 | 0.567 | 55.832 | -10.943 |
+| QQQ | A:W=5,last=hold,rev=off,mag=on,stop=2,tgt=2 | 82 | 0.305 | 45.753 | 19.282 | 0.567 | 55.832 | -10.943 |
+| QQQ | A:W=5,last=hold,rev=on,mag=off,stop=None,tgt=None | 327 | 0.445 | 98.389 | 22.097 | 0.319 | 79.950 | 17.790 |
+| QQQ | A:W=5,last=hold,rev=on,mag=off,stop=None,tgt=2 | 327 | 0.456 | 100.798 | 22.097 | 0.326 | 79.950 | 20.117 |
+| QQQ | A:W=5,last=hold,rev=on,mag=off,stop=3,tgt=None | 327 | 0.448 | 99.044 | 22.097 | 0.321 | 80.568 | 17.790 |
+| QQQ | A:W=5,last=hold,rev=on,mag=off,stop=3,tgt=2 | 327 | 0.448 | 99.044 | 22.097 | 0.321 | 80.568 | 17.790 |
+| QQQ | A:W=5,last=hold,rev=on,mag=off,stop=2,tgt=None | 327 | 0.333 | 73.222 | 22.097 | 0.243 | 68.456 | 4.391 |
+| QQQ | A:W=5,last=hold,rev=on,mag=off,stop=2,tgt=2 | 327 | 0.344 | 75.631 | 22.097 | 0.250 | 68.456 | 6.717 |
+| QQQ | A:W=5,last=hold,rev=on,mag=on,stop=None,tgt=None | 164 | 0.479 | 81.108 | 17.519 | 0.509 | 97.645 | -17.466 |
+| QQQ | A:W=5,last=hold,rev=on,mag=on,stop=None,tgt=2 | 164 | 0.479 | 81.108 | 17.519 | 0.509 | 97.645 | -17.466 |
+| QQQ | A:W=5,last=hold,rev=on,mag=on,stop=3,tgt=None | 164 | 0.479 | 81.108 | 17.519 | 0.509 | 97.645 | -17.466 |
+| QQQ | A:W=5,last=hold,rev=on,mag=on,stop=3,tgt=2 | 164 | 0.479 | 81.108 | 17.519 | 0.509 | 97.645 | -17.466 |
+| QQQ | A:W=5,last=hold,rev=on,mag=on,stop=2,tgt=None | 164 | 0.425 | 72.175 | 19.890 | 0.455 | 93.845 | -22.534 |
+| QQQ | A:W=5,last=hold,rev=on,mag=on,stop=2,tgt=2 | 164 | 0.425 | 72.175 | 19.890 | 0.455 | 93.845 | -22.534 |
+| QQQ | A:W=5,last=skip,rev=off,mag=off,stop=None,tgt=None | 164 | 0.300 | 54.334 | 22.579 | 0.352 | 41.075 | 13.380 |
+| QQQ | A:W=5,last=skip,rev=off,mag=off,stop=None,tgt=2 | 164 | 0.311 | 56.211 | 22.630 | 0.363 | 41.075 | 15.192 |
+| QQQ | A:W=5,last=skip,rev=off,mag=off,stop=3,tgt=None | 164 | 0.300 | 54.334 | 22.579 | 0.352 | 41.075 | 13.380 |
+| QQQ | A:W=5,last=skip,rev=off,mag=off,stop=3,tgt=2 | 164 | 0.300 | 54.334 | 22.579 | 0.352 | 41.075 | 13.380 |
+| QQQ | A:W=5,last=skip,rev=off,mag=off,stop=2,tgt=None | 164 | 0.247 | 44.508 | 23.804 | 0.292 | 36.898 | 7.688 |
+| QQQ | A:W=5,last=skip,rev=off,mag=off,stop=2,tgt=2 | 164 | 0.257 | 46.384 | 23.855 | 0.303 | 36.898 | 9.501 |
+| QQQ | A:W=5,last=skip,rev=off,mag=on,stop=None,tgt=None | 82 | 0.371 | 51.518 | 16.798 | 0.652 | 63.792 | -11.963 |
+| QQQ | A:W=5,last=skip,rev=off,mag=on,stop=None,tgt=2 | 82 | 0.371 | 51.518 | 16.798 | 0.652 | 63.792 | -11.963 |
+| QQQ | A:W=5,last=skip,rev=off,mag=on,stop=3,tgt=None | 82 | 0.371 | 51.518 | 16.798 | 0.652 | 63.792 | -11.963 |
+| QQQ | A:W=5,last=skip,rev=off,mag=on,stop=3,tgt=2 | 82 | 0.371 | 51.518 | 16.798 | 0.652 | 63.792 | -11.963 |
+| QQQ | A:W=5,last=skip,rev=off,mag=on,stop=2,tgt=None | 82 | 0.355 | 49.454 | 17.632 | 0.626 | 62.947 | -13.226 |
+| QQQ | A:W=5,last=skip,rev=off,mag=on,stop=2,tgt=2 | 82 | 0.355 | 49.454 | 17.632 | 0.626 | 62.947 | -13.226 |
+| QQQ | A:W=5,last=skip,rev=on,mag=off,stop=None,tgt=None | 327 | 0.428 | 88.977 | 24.121 | 0.292 | 79.009 | 10.088 |
+| QQQ | A:W=5,last=skip,rev=on,mag=off,stop=None,tgt=2 | 327 | 0.437 | 90.854 | 24.172 | 0.298 | 79.009 | 11.900 |
+| QQQ | A:W=5,last=skip,rev=on,mag=off,stop=3,tgt=None | 327 | 0.428 | 88.977 | 24.121 | 0.292 | 79.009 | 10.088 |
+| QQQ | A:W=5,last=skip,rev=on,mag=off,stop=3,tgt=2 | 327 | 0.428 | 88.977 | 24.121 | 0.292 | 79.009 | 10.088 |
+| QQQ | A:W=5,last=skip,rev=on,mag=off,stop=2,tgt=None | 327 | 0.382 | 79.267 | 26.499 | 0.263 | 74.914 | 4.432 |
+| QQQ | A:W=5,last=skip,rev=on,mag=off,stop=2,tgt=2 | 327 | 0.391 | 81.144 | 26.550 | 0.268 | 74.914 | 6.245 |
+| QQQ | A:W=5,last=skip,rev=on,mag=on,stop=None,tgt=None | 164 | 0.486 | 77.940 | 17.135 | 0.497 | 101.805 | -23.554 |
+| QQQ | A:W=5,last=skip,rev=on,mag=on,stop=None,tgt=2 | 164 | 0.486 | 77.940 | 17.135 | 0.497 | 101.805 | -23.554 |
+| QQQ | A:W=5,last=skip,rev=on,mag=on,stop=3,tgt=None | 164 | 0.486 | 77.940 | 17.135 | 0.497 | 101.805 | -23.554 |
+| QQQ | A:W=5,last=skip,rev=on,mag=on,stop=3,tgt=2 | 164 | 0.486 | 77.940 | 17.135 | 0.497 | 101.805 | -23.554 |
+| QQQ | A:W=5,last=skip,rev=on,mag=on,stop=2,tgt=None | 164 | 0.471 | 75.876 | 17.970 | 0.484 | 100.960 | -24.817 |
+| QQQ | A:W=5,last=skip,rev=on,mag=on,stop=2,tgt=2 | 164 | 0.471 | 75.876 | 17.970 | 0.484 | 100.960 | -24.817 |
+| QQQ | B:x=0.005,stop=None,tgt=None | 703 | 0.436 | 137.802 | 38.280 | 0.204 | 114.727 | 14.490 |
+| QQQ | B:x=0.005,stop=None,tgt=2 | 703 | 0.436 | 137.802 | 38.280 | 0.204 | 114.727 | 14.490 |
+| QQQ | B:x=0.005,stop=3,tgt=None | 703 | 0.341 | 106.327 | 41.237 | 0.164 | 87.869 | 13.679 |
+| QQQ | B:x=0.005,stop=3,tgt=2 | 703 | 0.341 | 106.327 | 41.237 | 0.164 | 87.869 | 13.679 |
+| QQQ | B:x=0.005,stop=2,tgt=None | 703 | 0.137 | 41.364 | 42.133 | 0.077 | 35.099 | 4.863 |
+| QQQ | B:x=0.005,stop=2,tgt=2 | 703 | 0.137 | 41.364 | 42.133 | 0.077 | 35.099 | 4.863 |
+| QQQ | B:x=0.01,stop=None,tgt=None | 294 | 0.555 | 111.769 | 35.294 | 0.391 | 103.701 | 5.474 |
+| QQQ | B:x=0.01,stop=None,tgt=2 | 294 | 0.555 | 111.769 | 35.294 | 0.391 | 103.701 | 5.474 |
+| QQQ | B:x=0.01,stop=3,tgt=None | 294 | 0.509 | 100.206 | 35.294 | 0.360 | 94.415 | 5.474 |
+| QQQ | B:x=0.01,stop=3,tgt=2 | 294 | 0.509 | 100.206 | 35.294 | 0.360 | 94.415 | 5.474 |
+| QQQ | B:x=0.01,stop=2,tgt=None | 294 | 0.484 | 96.296 | 35.294 | 0.344 | 89.715 | 5.474 |
+| QQQ | B:x=0.01,stop=2,tgt=2 | 294 | 0.484 | 96.296 | 35.294 | 0.344 | 89.715 | 5.474 |
+| QQQ | B:x=0.015,stop=None,tgt=None | 84 | 0.490 | 69.477 | 20.538 | 0.844 | 49.973 | 19.224 |
+| QQQ | B:x=0.015,stop=None,tgt=2 | 84 | 0.490 | 69.477 | 20.538 | 0.844 | 49.973 | 19.224 |
+| QQQ | B:x=0.015,stop=3,tgt=None | 84 | 0.490 | 69.477 | 20.538 | 0.844 | 49.973 | 19.224 |
+| QQQ | B:x=0.015,stop=3,tgt=2 | 84 | 0.490 | 69.477 | 20.538 | 0.844 | 49.973 | 19.224 |
+| QQQ | B:x=0.015,stop=2,tgt=None | 84 | 0.399 | 59.049 | 20.538 | 0.720 | 39.545 | 19.224 |
+| QQQ | B:x=0.015,stop=2,tgt=2 | 84 | 0.399 | 59.049 | 20.538 | 0.720 | 39.545 | 19.224 |
+| QQQ | C:entry=s+1,exit=first,stop=None,tgt=None | 163 | 0.262 | 53.204 | 65.212 | 0.339 | 52.029 | 0.000 |
+| QQQ | C:entry=s+1,exit=first,stop=None,tgt=2 | 163 | 0.260 | 52.801 | 65.212 | 0.337 | 51.606 | 0.000 |
+| QQQ | C:entry=s+1,exit=first,stop=3,tgt=None | 163 | 0.246 | 50.008 | 67.652 | 0.322 | 49.227 | 0.000 |
+| QQQ | C:entry=s+1,exit=first,stop=3,tgt=2 | 163 | 0.246 | 50.008 | 67.652 | 0.322 | 49.227 | 0.000 |
+| QQQ | C:entry=s+1,exit=first,stop=2,tgt=None | 163 | 0.253 | 49.567 | 68.882 | 0.323 | 49.318 | 0.000 |
+| QQQ | C:entry=s+1,exit=first,stop=2,tgt=2 | 163 | 0.251 | 49.164 | 68.882 | 0.320 | 48.895 | 0.000 |
+| QQQ | C:entry=s+1,exit=third,stop=None,tgt=None | 163 | 0.373 | 93.952 | 62.852 | 0.574 | 90.287 | 0.000 |
+| QQQ | C:entry=s+1,exit=third,stop=None,tgt=2 | 163 | 0.368 | 92.798 | 62.852 | 0.566 | 89.063 | 0.000 |
+| QQQ | C:entry=s+1,exit=third,stop=3,tgt=None | 163 | 0.379 | 94.615 | 64.745 | 0.579 | 91.117 | 0.000 |
+| QQQ | C:entry=s+1,exit=third,stop=3,tgt=2 | 163 | 0.379 | 94.615 | 64.745 | 0.579 | 91.117 | 0.000 |
+| QQQ | C:entry=s+1,exit=third,stop=2,tgt=None | 163 | 0.350 | 82.546 | 76.688 | 0.509 | 79.626 | 0.000 |
+| QQQ | C:entry=s+1,exit=third,stop=2,tgt=2 | 163 | 0.345 | 81.392 | 76.688 | 0.501 | 78.402 | 0.000 |
+| QQQ | C:entry=s,exit=first,stop=None,tgt=None | 163 | 0.039 | 7.140 | 69.397 | 0.055 | 5.722 | 0.000 |
+| QQQ | C:entry=s,exit=first,stop=None,tgt=2 | 163 | 0.039 | 7.140 | 69.397 | 0.055 | 5.722 | 0.000 |
+| QQQ | C:entry=s,exit=first,stop=3,tgt=None | 163 | 0.025 | 4.505 | 71.549 | 0.041 | 3.361 | 0.000 |
+| QQQ | C:entry=s,exit=first,stop=3,tgt=2 | 163 | 0.025 | 4.505 | 71.549 | 0.041 | 3.361 | 0.000 |
+| QQQ | C:entry=s,exit=first,stop=2,tgt=None | 163 | 0.049 | 8.730 | 73.567 | 0.069 | 7.918 | 0.000 |
+| QQQ | C:entry=s,exit=first,stop=2,tgt=2 | 163 | 0.049 | 8.730 | 73.567 | 0.069 | 7.918 | 0.000 |
+| QQQ | C:entry=s,exit=third,stop=None,tgt=None | 163 | 0.203 | 47.887 | 66.083 | 0.297 | 45.106 | 0.000 |
+| QQQ | C:entry=s,exit=third,stop=None,tgt=2 | 163 | 0.207 | 48.852 | 66.083 | 0.303 | 46.129 | 0.000 |
+| QQQ | C:entry=s,exit=third,stop=3,tgt=None | 163 | 0.199 | 46.436 | 67.906 | 0.288 | 43.764 | 0.000 |
+| QQQ | C:entry=s,exit=third,stop=3,tgt=2 | 163 | 0.199 | 46.436 | 67.906 | 0.288 | 43.764 | 0.000 |
+| QQQ | C:entry=s,exit=third,stop=2,tgt=None | 163 | 0.249 | 55.485 | 70.882 | 0.341 | 52.288 | 0.000 |
+| QQQ | C:entry=s,exit=third,stop=2,tgt=2 | 163 | 0.253 | 56.450 | 70.882 | 0.347 | 53.311 | 0.000 |
+| SPY | A:W=3,last=hold,rev=off,mag=off,stop=None,tgt=None | 238 | 0.336 | 47.647 | 21.074 | 0.219 | 36.243 | 11.044 |
+| SPY | A:W=3,last=hold,rev=off,mag=off,stop=None,tgt=2 | 238 | 0.340 | 48.119 | 21.074 | 0.221 | 36.243 | 11.500 |
+| SPY | A:W=3,last=hold,rev=off,mag=off,stop=3,tgt=None | 238 | 0.370 | 50.752 | 14.652 | 0.231 | 38.686 | 11.590 |
+| SPY | A:W=3,last=hold,rev=off,mag=off,stop=3,tgt=2 | 238 | 0.386 | 53.041 | 14.652 | 0.241 | 38.686 | 13.803 |
+| SPY | A:W=3,last=hold,rev=off,mag=off,stop=2,tgt=None | 238 | 0.380 | 50.736 | 11.427 | 0.232 | 37.311 | 13.211 |
+| SPY | A:W=3,last=hold,rev=off,mag=off,stop=2,tgt=2 | 238 | 0.384 | 51.208 | 11.427 | 0.234 | 37.311 | 13.667 |
+| SPY | A:W=3,last=hold,rev=off,mag=on,stop=None,tgt=None | 116 | 0.383 | 42.860 | 16.560 | 0.393 | 36.737 | 6.543 |
+| SPY | A:W=3,last=hold,rev=off,mag=on,stop=None,tgt=2 | 116 | 0.383 | 42.860 | 16.560 | 0.393 | 36.737 | 6.543 |
+| SPY | A:W=3,last=hold,rev=off,mag=on,stop=3,tgt=None | 116 | 0.449 | 48.243 | 10.787 | 0.437 | 42.218 | 6.144 |
+| SPY | A:W=3,last=hold,rev=off,mag=on,stop=3,tgt=2 | 116 | 0.449 | 48.243 | 10.787 | 0.437 | 42.218 | 6.144 |
+| SPY | A:W=3,last=hold,rev=off,mag=on,stop=2,tgt=None | 116 | 0.381 | 40.087 | 12.793 | 0.368 | 37.765 | 2.639 |
+| SPY | A:W=3,last=hold,rev=off,mag=on,stop=2,tgt=2 | 116 | 0.381 | 40.087 | 12.793 | 0.368 | 37.765 | 2.639 |
+| SPY | A:W=3,last=hold,rev=on,mag=off,stop=None,tgt=None | 475 | 0.312 | 53.536 | 26.407 | 0.132 | 72.321 | -19.146 |
+| SPY | A:W=3,last=hold,rev=on,mag=off,stop=None,tgt=2 | 475 | 0.315 | 54.008 | 26.407 | 0.133 | 72.321 | -18.689 |
+| SPY | A:W=3,last=hold,rev=on,mag=off,stop=3,tgt=None | 475 | 0.338 | 56.641 | 20.845 | 0.138 | 74.765 | -18.600 |
+| SPY | A:W=3,last=hold,rev=on,mag=off,stop=3,tgt=2 | 475 | 0.351 | 58.930 | 20.845 | 0.143 | 74.765 | -16.387 |
+| SPY | A:W=3,last=hold,rev=on,mag=off,stop=2,tgt=None | 475 | 0.337 | 55.649 | 17.057 | 0.137 | 72.128 | -16.693 |
+| SPY | A:W=3,last=hold,rev=on,mag=off,stop=2,tgt=2 | 475 | 0.340 | 56.121 | 17.057 | 0.138 | 72.128 | -16.237 |
+| SPY | A:W=3,last=hold,rev=on,mag=on,stop=None,tgt=None | 232 | 0.464 | 63.552 | 23.090 | 0.296 | 63.022 | 0.951 |
+| SPY | A:W=3,last=hold,rev=on,mag=on,stop=None,tgt=2 | 232 | 0.464 | 63.552 | 23.090 | 0.296 | 63.022 | 0.951 |
+| SPY | A:W=3,last=hold,rev=on,mag=on,stop=3,tgt=None | 232 | 0.517 | 68.936 | 17.318 | 0.318 | 68.503 | 0.552 |
+| SPY | A:W=3,last=hold,rev=on,mag=on,stop=3,tgt=2 | 232 | 0.517 | 68.936 | 17.318 | 0.318 | 68.503 | 0.552 |
+| SPY | A:W=3,last=hold,rev=on,mag=on,stop=2,tgt=None | 232 | 0.461 | 60.676 | 16.169 | 0.283 | 64.050 | -3.057 |
+| SPY | A:W=3,last=hold,rev=on,mag=on,stop=2,tgt=2 | 232 | 0.461 | 60.676 | 16.169 | 0.283 | 64.050 | -3.057 |
+| SPY | A:W=3,last=skip,rev=off,mag=off,stop=None,tgt=None | 238 | 0.086 | 10.199 | 23.474 | 0.062 | 23.094 | -13.176 |
+| SPY | A:W=3,last=skip,rev=off,mag=off,stop=None,tgt=2 | 238 | 0.086 | 10.199 | 23.474 | 0.062 | 23.094 | -13.176 |
+| SPY | A:W=3,last=skip,rev=off,mag=off,stop=3,tgt=None | 238 | 0.085 | 9.966 | 23.474 | 0.061 | 22.957 | -13.205 |
+| SPY | A:W=3,last=skip,rev=off,mag=off,stop=3,tgt=2 | 238 | 0.085 | 9.966 | 23.474 | 0.061 | 22.957 | -13.205 |
+| SPY | A:W=3,last=skip,rev=off,mag=off,stop=2,tgt=None | 238 | 0.130 | 15.075 | 20.224 | 0.082 | 25.396 | -10.532 |
+| SPY | A:W=3,last=skip,rev=off,mag=off,stop=2,tgt=2 | 238 | 0.130 | 15.075 | 20.224 | 0.082 | 25.396 | -10.532 |
+| SPY | A:W=3,last=skip,rev=off,mag=on,stop=None,tgt=None | 116 | 0.107 | 10.016 | 16.414 | 0.107 | 20.378 | -10.335 |
+| SPY | A:W=3,last=skip,rev=off,mag=on,stop=None,tgt=2 | 116 | 0.107 | 10.016 | 16.414 | 0.107 | 20.378 | -10.335 |
+| SPY | A:W=3,last=skip,rev=off,mag=on,stop=3,tgt=None | 116 | 0.107 | 9.987 | 16.442 | 0.106 | 20.378 | -10.364 |
+| SPY | A:W=3,last=skip,rev=off,mag=on,stop=3,tgt=2 | 116 | 0.107 | 9.987 | 16.442 | 0.106 | 20.378 | -10.364 |
+| SPY | A:W=3,last=skip,rev=off,mag=on,stop=2,tgt=None | 116 | 0.119 | 11.023 | 14.767 | 0.115 | 21.107 | -10.066 |
+| SPY | A:W=3,last=skip,rev=off,mag=on,stop=2,tgt=2 | 116 | 0.119 | 11.023 | 14.767 | 0.115 | 21.107 | -10.066 |
+| SPY | A:W=3,last=skip,rev=on,mag=off,stop=None,tgt=None | 475 | 0.105 | 16.088 | 33.898 | 0.053 | 59.173 | -43.365 |
+| SPY | A:W=3,last=skip,rev=on,mag=off,stop=None,tgt=2 | 475 | 0.105 | 16.088 | 33.898 | 0.053 | 59.173 | -43.365 |
+| SPY | A:W=3,last=skip,rev=on,mag=off,stop=3,tgt=None | 475 | 0.104 | 15.855 | 34.102 | 0.053 | 59.036 | -43.394 |
+| SPY | A:W=3,last=skip,rev=on,mag=off,stop=3,tgt=2 | 475 | 0.104 | 15.855 | 34.102 | 0.053 | 59.036 | -43.394 |
+| SPY | A:W=3,last=skip,rev=on,mag=off,stop=2,tgt=None | 475 | 0.132 | 19.988 | 28.621 | 0.062 | 60.213 | -40.436 |
+| SPY | A:W=3,last=skip,rev=on,mag=off,stop=2,tgt=2 | 475 | 0.132 | 19.988 | 28.621 | 0.062 | 60.213 | -40.436 |
+| SPY | A:W=3,last=skip,rev=on,mag=on,stop=None,tgt=None | 232 | 0.251 | 30.708 | 20.462 | 0.152 | 46.663 | -15.927 |
+| SPY | A:W=3,last=skip,rev=on,mag=on,stop=None,tgt=2 | 232 | 0.251 | 30.708 | 20.462 | 0.152 | 46.663 | -15.927 |
+| SPY | A:W=3,last=skip,rev=on,mag=on,stop=3,tgt=None | 232 | 0.251 | 30.680 | 20.490 | 0.152 | 46.663 | -15.956 |
+| SPY | A:W=3,last=skip,rev=on,mag=on,stop=3,tgt=2 | 232 | 0.251 | 30.680 | 20.490 | 0.152 | 46.663 | -15.956 |
+| SPY | A:W=3,last=skip,rev=on,mag=on,stop=2,tgt=None | 232 | 0.259 | 31.612 | 18.815 | 0.156 | 47.392 | -15.762 |
+| SPY | A:W=3,last=skip,rev=on,mag=on,stop=2,tgt=2 | 232 | 0.259 | 31.612 | 18.815 | 0.156 | 47.392 | -15.762 |
+| SPY | A:W=4,last=hold,rev=off,mag=off,stop=None,tgt=None | 238 | 0.670 | 113.765 | 18.664 | 0.500 | 88.861 | 25.400 |
+| SPY | A:W=4,last=hold,rev=off,mag=off,stop=None,tgt=2 | 238 | 0.671 | 113.520 | 18.664 | 0.499 | 88.861 | 25.103 |
+| SPY | A:W=4,last=hold,rev=off,mag=off,stop=3,tgt=None | 238 | 0.692 | 115.280 | 11.909 | 0.505 | 90.444 | 25.094 |
+| SPY | A:W=4,last=hold,rev=off,mag=off,stop=3,tgt=2 | 238 | 0.709 | 118.105 | 11.909 | 0.517 | 90.444 | 27.804 |
+| SPY | A:W=4,last=hold,rev=off,mag=off,stop=2,tgt=None | 238 | 0.694 | 113.477 | 10.992 | 0.498 | 89.364 | 24.388 |
+| SPY | A:W=4,last=hold,rev=off,mag=off,stop=2,tgt=2 | 238 | 0.695 | 113.232 | 10.992 | 0.497 | 89.364 | 24.090 |
+| SPY | A:W=4,last=hold,rev=off,mag=on,stop=None,tgt=None | 116 | 0.610 | 83.156 | 15.225 | 0.747 | 78.982 | 5.347 |
+| SPY | A:W=4,last=hold,rev=off,mag=on,stop=None,tgt=2 | 116 | 0.610 | 83.156 | 15.225 | 0.747 | 78.982 | 5.347 |
+| SPY | A:W=4,last=hold,rev=off,mag=on,stop=3,tgt=None | 116 | 0.670 | 88.930 | 9.152 | 0.794 | 84.990 | 4.737 |
+| SPY | A:W=4,last=hold,rev=off,mag=on,stop=3,tgt=2 | 116 | 0.670 | 88.930 | 9.152 | 0.794 | 84.990 | 4.737 |
+| SPY | A:W=4,last=hold,rev=off,mag=on,stop=2,tgt=None | 116 | 0.623 | 81.793 | 9.152 | 0.731 | 81.924 | 0.557 |
+| SPY | A:W=4,last=hold,rev=off,mag=on,stop=2,tgt=2 | 116 | 0.623 | 81.793 | 9.152 | 0.731 | 81.924 | 0.557 |
+| SPY | A:W=4,last=hold,rev=on,mag=off,stop=None,tgt=None | 475 | 0.695 | 135.632 | 20.227 | 0.307 | 132.829 | 3.299 |
+| SPY | A:W=4,last=hold,rev=on,mag=off,stop=None,tgt=2 | 475 | 0.695 | 135.387 | 20.227 | 0.306 | 132.829 | 3.002 |
+| SPY | A:W=4,last=hold,rev=on,mag=off,stop=3,tgt=None | 475 | 0.713 | 137.147 | 13.859 | 0.309 | 134.411 | 2.993 |
+| SPY | A:W=4,last=hold,rev=on,mag=off,stop=3,tgt=2 | 475 | 0.728 | 139.971 | 13.859 | 0.315 | 134.411 | 5.703 |
+| SPY | A:W=4,last=hold,rev=on,mag=off,stop=2,tgt=None | 475 | 0.707 | 134.368 | 13.278 | 0.303 | 132.070 | 2.573 |
+| SPY | A:W=4,last=hold,rev=on,mag=off,stop=2,tgt=2 | 475 | 0.708 | 134.123 | 13.278 | 0.303 | 132.070 | 2.275 |
+| SPY | A:W=4,last=hold,rev=on,mag=on,stop=None,tgt=None | 232 | 0.710 | 111.930 | 20.801 | 0.508 | 107.813 | 5.290 |
+| SPY | A:W=4,last=hold,rev=on,mag=on,stop=None,tgt=2 | 232 | 0.710 | 111.930 | 20.801 | 0.508 | 107.813 | 5.290 |
+| SPY | A:W=4,last=hold,rev=on,mag=on,stop=3,tgt=None | 232 | 0.762 | 117.703 | 14.434 | 0.531 | 113.821 | 4.679 |
+| SPY | A:W=4,last=hold,rev=on,mag=on,stop=3,tgt=2 | 232 | 0.762 | 117.703 | 14.434 | 0.531 | 113.821 | 4.679 |
+| SPY | A:W=4,last=hold,rev=on,mag=on,stop=2,tgt=None | 232 | 0.720 | 110.464 | 13.793 | 0.499 | 110.755 | 0.397 |
+| SPY | A:W=4,last=hold,rev=on,mag=on,stop=2,tgt=2 | 232 | 0.720 | 110.464 | 13.793 | 0.499 | 110.755 | 0.397 |
+| SPY | A:W=4,last=skip,rev=off,mag=off,stop=None,tgt=None | 238 | 0.510 | 77.075 | 20.610 | 0.344 | 75.669 | 1.549 |
+| SPY | A:W=4,last=skip,rev=off,mag=off,stop=None,tgt=2 | 238 | 0.500 | 75.312 | 20.610 | 0.337 | 75.669 | -0.205 |
+| SPY | A:W=4,last=skip,rev=off,mag=off,stop=3,tgt=None | 238 | 0.481 | 72.825 | 21.377 | 0.327 | 71.682 | 1.424 |
+| SPY | A:W=4,last=skip,rev=off,mag=off,stop=3,tgt=2 | 238 | 0.479 | 72.375 | 21.377 | 0.325 | 71.682 | 0.977 |
+| SPY | A:W=4,last=skip,rev=off,mag=off,stop=2,tgt=None | 238 | 0.483 | 72.241 | 20.539 | 0.325 | 70.178 | 2.336 |
+| SPY | A:W=4,last=skip,rev=off,mag=off,stop=2,tgt=2 | 238 | 0.474 | 70.478 | 20.539 | 0.317 | 70.178 | 0.582 |
+| SPY | A:W=4,last=skip,rev=off,mag=on,stop=None,tgt=None | 116 | 0.408 | 49.592 | 12.271 | 0.451 | 63.374 | -13.375 |
+| SPY | A:W=4,last=skip,rev=off,mag=on,stop=None,tgt=2 | 116 | 0.408 | 49.592 | 12.271 | 0.451 | 63.374 | -13.375 |
+| SPY | A:W=4,last=skip,rev=off,mag=on,stop=3,tgt=None | 116 | 0.402 | 48.853 | 13.038 | 0.445 | 62.647 | -13.348 |
+| SPY | A:W=4,last=skip,rev=off,mag=on,stop=3,tgt=2 | 116 | 0.402 | 48.853 | 13.038 | 0.445 | 62.647 | -13.348 |
+| SPY | A:W=4,last=skip,rev=off,mag=on,stop=2,tgt=None | 116 | 0.373 | 44.965 | 10.866 | 0.412 | 58.681 | -13.238 |
+| SPY | A:W=4,last=skip,rev=off,mag=on,stop=2,tgt=2 | 116 | 0.373 | 44.965 | 10.866 | 0.412 | 58.681 | -13.238 |
+| SPY | A:W=4,last=skip,rev=on,mag=off,stop=None,tgt=None | 475 | 0.552 | 98.941 | 23.091 | 0.229 | 119.636 | -20.552 |
+| SPY | A:W=4,last=skip,rev=on,mag=off,stop=None,tgt=2 | 475 | 0.544 | 97.179 | 23.091 | 0.225 | 119.636 | -22.306 |
+| SPY | A:W=4,last=skip,rev=on,mag=off,stop=3,tgt=None | 475 | 0.528 | 94.691 | 23.858 | 0.220 | 115.649 | -20.677 |
+| SPY | A:W=4,last=skip,rev=on,mag=off,stop=3,tgt=2 | 475 | 0.526 | 94.242 | 23.858 | 0.219 | 115.649 | -21.124 |
+| SPY | A:W=4,last=skip,rev=on,mag=off,stop=2,tgt=None | 475 | 0.523 | 93.131 | 21.935 | 0.217 | 112.884 | -19.479 |
+| SPY | A:W=4,last=skip,rev=on,mag=off,stop=2,tgt=2 | 475 | 0.515 | 91.369 | 21.935 | 0.213 | 112.884 | -21.233 |
+| SPY | A:W=4,last=skip,rev=on,mag=on,stop=None,tgt=None | 232 | 0.540 | 78.366 | 15.820 | 0.360 | 92.204 | -13.432 |
+| SPY | A:W=4,last=skip,rev=on,mag=on,stop=None,tgt=2 | 232 | 0.540 | 78.366 | 15.820 | 0.360 | 92.204 | -13.432 |
+| SPY | A:W=4,last=skip,rev=on,mag=on,stop=3,tgt=None | 232 | 0.535 | 77.627 | 16.587 | 0.357 | 91.478 | -13.405 |
+| SPY | A:W=4,last=skip,rev=on,mag=on,stop=3,tgt=2 | 232 | 0.535 | 77.627 | 16.587 | 0.357 | 91.478 | -13.405 |
+| SPY | A:W=4,last=skip,rev=on,mag=on,stop=2,tgt=None | 232 | 0.510 | 73.635 | 14.415 | 0.339 | 87.512 | -13.399 |
+| SPY | A:W=4,last=skip,rev=on,mag=on,stop=2,tgt=2 | 232 | 0.510 | 73.635 | 14.415 | 0.339 | 87.512 | -13.399 |
+| SPY | A:W=5,last=hold,rev=off,mag=off,stop=None,tgt=None | 238 | 0.541 | 101.851 | 20.389 | 0.451 | 86.027 | 16.540 |
+| SPY | A:W=5,last=hold,rev=off,mag=off,stop=None,tgt=2 | 238 | 0.552 | 103.610 | 20.389 | 0.458 | 86.027 | 18.192 |
+| SPY | A:W=5,last=hold,rev=off,mag=off,stop=3,tgt=None | 238 | 0.543 | 98.525 | 18.304 | 0.438 | 83.555 | 15.936 |
+| SPY | A:W=5,last=hold,rev=off,mag=off,stop=3,tgt=2 | 238 | 0.551 | 99.918 | 18.304 | 0.444 | 83.555 | 17.246 |
+| SPY | A:W=5,last=hold,rev=off,mag=off,stop=2,tgt=None | 238 | 0.577 | 102.893 | 16.652 | 0.455 | 92.484 | 11.123 |
+| SPY | A:W=5,last=hold,rev=off,mag=off,stop=2,tgt=2 | 238 | 0.589 | 104.653 | 16.652 | 0.462 | 92.484 | 12.775 |
+| SPY | A:W=5,last=hold,rev=off,mag=on,stop=None,tgt=None | 116 | 0.442 | 64.740 | 19.027 | 0.586 | 69.878 | -4.260 |
+| SPY | A:W=5,last=hold,rev=off,mag=on,stop=None,tgt=2 | 116 | 0.454 | 66.409 | 19.027 | 0.600 | 69.878 | -2.632 |
+| SPY | A:W=5,last=hold,rev=off,mag=on,stop=3,tgt=None | 116 | 0.481 | 68.828 | 13.805 | 0.618 | 74.425 | -5.042 |
+| SPY | A:W=5,last=hold,rev=off,mag=on,stop=3,tgt=2 | 116 | 0.488 | 69.822 | 13.805 | 0.626 | 74.425 | -4.089 |
+| SPY | A:W=5,last=hold,rev=off,mag=on,stop=2,tgt=None | 116 | 0.478 | 67.851 | 11.965 | 0.609 | 75.545 | -7.189 |
+| SPY | A:W=5,last=hold,rev=off,mag=on,stop=2,tgt=2 | 116 | 0.490 | 69.520 | 11.965 | 0.623 | 75.545 | -5.561 |
+| SPY | A:W=5,last=hold,rev=on,mag=off,stop=None,tgt=None | 475 | 0.567 | 119.980 | 27.578 | 0.274 | 128.125 | -7.430 |
+| SPY | A:W=5,last=hold,rev=on,mag=off,stop=None,tgt=2 | 475 | 0.577 | 121.739 | 27.578 | 0.278 | 128.125 | -5.778 |
+| SPY | A:W=5,last=hold,rev=on,mag=off,stop=3,tgt=None | 475 | 0.567 | 116.654 | 25.126 | 0.268 | 125.654 | -8.034 |
+| SPY | A:W=5,last=hold,rev=on,mag=off,stop=3,tgt=2 | 475 | 0.575 | 118.047 | 25.126 | 0.270 | 125.654 | -6.723 |
+| SPY | A:W=5,last=hold,rev=on,mag=off,stop=2,tgt=None | 475 | 0.590 | 119.829 | 23.351 | 0.274 | 133.321 | -12.779 |
+| SPY | A:W=5,last=hold,rev=on,mag=off,stop=2,tgt=2 | 475 | 0.601 | 121.588 | 23.351 | 0.277 | 133.321 | -11.127 |
+| SPY | A:W=5,last=hold,rev=on,mag=on,stop=None,tgt=None | 232 | 0.550 | 90.987 | 21.276 | 0.416 | 94.284 | -2.419 |
+| SPY | A:W=5,last=hold,rev=on,mag=on,stop=None,tgt=2 | 232 | 0.561 | 92.655 | 21.276 | 0.423 | 94.284 | -0.792 |
+| SPY | A:W=5,last=hold,rev=on,mag=on,stop=3,tgt=None | 232 | 0.585 | 95.075 | 16.054 | 0.432 | 98.830 | -3.202 |
+| SPY | A:W=5,last=hold,rev=on,mag=on,stop=3,tgt=2 | 232 | 0.591 | 96.068 | 16.054 | 0.436 | 98.830 | -2.249 |
+| SPY | A:W=5,last=hold,rev=on,mag=on,stop=2,tgt=None | 232 | 0.573 | 92.836 | 14.214 | 0.422 | 98.689 | -5.348 |
+| SPY | A:W=5,last=hold,rev=on,mag=on,stop=2,tgt=2 | 232 | 0.584 | 94.505 | 14.214 | 0.429 | 98.689 | -3.721 |
+| SPY | A:W=5,last=skip,rev=off,mag=off,stop=None,tgt=None | 238 | 0.423 | 72.507 | 21.564 | 0.326 | 76.683 | -3.832 |
+| SPY | A:W=5,last=skip,rev=off,mag=off,stop=None,tgt=2 | 238 | 0.418 | 71.370 | 21.669 | 0.321 | 76.683 | -4.978 |
+| SPY | A:W=5,last=skip,rev=off,mag=off,stop=3,tgt=None | 238 | 0.386 | 64.798 | 26.184 | 0.296 | 70.459 | -4.808 |
+| SPY | A:W=5,last=skip,rev=off,mag=off,stop=3,tgt=2 | 238 | 0.383 | 64.172 | 26.184 | 0.293 | 70.459 | -5.430 |
+| SPY | A:W=5,last=skip,rev=off,mag=off,stop=2,tgt=None | 238 | 0.431 | 71.050 | 23.990 | 0.322 | 76.763 | -4.976 |
+| SPY | A:W=5,last=skip,rev=off,mag=off,stop=2,tgt=2 | 238 | 0.426 | 69.912 | 23.990 | 0.317 | 76.763 | -6.122 |
+| SPY | A:W=5,last=skip,rev=off,mag=on,stop=None,tgt=None | 116 | 0.287 | 38.185 | 18.321 | 0.352 | 56.953 | -18.395 |
+| SPY | A:W=5,last=skip,rev=off,mag=on,stop=None,tgt=2 | 116 | 0.293 | 38.953 | 18.321 | 0.359 | 56.953 | -17.646 |
+| SPY | A:W=5,last=skip,rev=off,mag=on,stop=3,tgt=None | 116 | 0.258 | 34.341 | 21.266 | 0.320 | 54.324 | -19.554 |
+| SPY | A:W=5,last=skip,rev=off,mag=on,stop=3,tgt=2 | 116 | 0.258 | 34.341 | 21.266 | 0.320 | 54.324 | -19.554 |
+| SPY | A:W=5,last=skip,rev=off,mag=on,stop=2,tgt=None | 116 | 0.279 | 36.801 | 18.205 | 0.341 | 56.066 | -18.870 |
+| SPY | A:W=5,last=skip,rev=off,mag=on,stop=2,tgt=2 | 116 | 0.285 | 37.569 | 18.205 | 0.347 | 56.066 | -18.122 |
+| SPY | A:W=5,last=skip,rev=on,mag=off,stop=None,tgt=None | 475 | 0.460 | 90.636 | 25.945 | 0.212 | 118.781 | -27.802 |
+| SPY | A:W=5,last=skip,rev=on,mag=off,stop=None,tgt=2 | 475 | 0.456 | 89.499 | 26.180 | 0.209 | 118.781 | -28.948 |
+| SPY | A:W=5,last=skip,rev=on,mag=off,stop=3,tgt=None | 475 | 0.429 | 82.927 | 30.075 | 0.196 | 112.558 | -28.778 |
+| SPY | A:W=5,last=skip,rev=on,mag=off,stop=3,tgt=2 | 475 | 0.426 | 82.301 | 30.075 | 0.195 | 112.558 | -29.400 |
+| SPY | A:W=5,last=skip,rev=on,mag=off,stop=2,tgt=None | 475 | 0.460 | 87.985 | 28.307 | 0.207 | 117.600 | -28.878 |
+| SPY | A:W=5,last=skip,rev=on,mag=off,stop=2,tgt=2 | 475 | 0.456 | 86.848 | 29.247 | 0.204 | 117.600 | -30.024 |
+| SPY | A:W=5,last=skip,rev=on,mag=on,stop=None,tgt=None | 232 | 0.419 | 64.432 | 17.931 | 0.299 | 81.359 | -16.554 |
+| SPY | A:W=5,last=skip,rev=on,mag=on,stop=None,tgt=2 | 232 | 0.424 | 65.199 | 17.931 | 0.303 | 81.359 | -15.805 |
+| SPY | A:W=5,last=skip,rev=on,mag=on,stop=3,tgt=None | 232 | 0.394 | 60.587 | 20.215 | 0.283 | 78.730 | -17.713 |
+| SPY | A:W=5,last=skip,rev=on,mag=on,stop=3,tgt=2 | 232 | 0.394 | 60.587 | 20.215 | 0.283 | 78.730 | -17.713 |
+| SPY | A:W=5,last=skip,rev=on,mag=on,stop=2,tgt=None | 232 | 0.403 | 61.786 | 17.416 | 0.288 | 79.211 | -17.029 |
+| SPY | A:W=5,last=skip,rev=on,mag=on,stop=2,tgt=2 | 232 | 0.408 | 62.554 | 17.416 | 0.291 | 79.211 | -16.281 |
+| SPY | B:x=0.005,stop=None,tgt=None | 691 | 0.456 | 118.485 | 25.349 | 0.186 | 110.131 | 4.656 |
+| SPY | B:x=0.005,stop=None,tgt=2 | 691 | 0.455 | 118.185 | 25.349 | 0.186 | 110.131 | 4.358 |
+| SPY | B:x=0.005,stop=3,tgt=None | 691 | 0.235 | 57.889 | 51.267 | 0.104 | 67.413 | -9.314 |
+| SPY | B:x=0.005,stop=3,tgt=2 | 691 | 0.235 | 57.889 | 51.267 | 0.104 | 67.413 | -9.314 |
+| SPY | B:x=0.005,stop=2,tgt=None | 691 | 0.265 | 64.096 | 46.933 | 0.112 | 71.061 | -7.801 |
+| SPY | B:x=0.005,stop=2,tgt=2 | 691 | 0.264 | 63.795 | 46.933 | 0.111 | 71.061 | -8.098 |
+| SPY | B:x=0.01,stop=None,tgt=None | 181 | 0.720 | 97.244 | 14.058 | 0.551 | 79.395 | 16.663 |
+| SPY | B:x=0.01,stop=None,tgt=2 | 181 | 0.720 | 97.244 | 14.058 | 0.551 | 79.395 | 16.663 |
+| SPY | B:x=0.01,stop=3,tgt=None | 181 | 0.670 | 89.002 | 21.400 | 0.509 | 71.889 | 16.663 |
+| SPY | B:x=0.01,stop=3,tgt=2 | 181 | 0.670 | 89.002 | 21.400 | 0.509 | 71.889 | 16.663 |
+| SPY | B:x=0.01,stop=2,tgt=None | 181 | 0.678 | 90.518 | 19.884 | 0.516 | 73.140 | 16.663 |
+| SPY | B:x=0.01,stop=2,tgt=2 | 181 | 0.678 | 90.518 | 19.884 | 0.516 | 73.140 | 16.663 |
+| SPY | B:x=0.015,stop=None,tgt=None | 37 | 0.546 | 53.304 | 7.423 | 1.450 | 42.955 | 9.948 |
+| SPY | B:x=0.015,stop=None,tgt=2 | 37 | 0.546 | 53.304 | 7.423 | 1.450 | 42.955 | 9.948 |
+| SPY | B:x=0.015,stop=3,tgt=None | 37 | 0.546 | 53.304 | 7.423 | 1.450 | 42.955 | 9.948 |
+| SPY | B:x=0.015,stop=3,tgt=2 | 37 | 0.546 | 53.304 | 7.423 | 1.450 | 42.955 | 9.948 |
+| SPY | B:x=0.015,stop=2,tgt=None | 37 | 0.546 | 53.304 | 7.423 | 1.450 | 42.955 | 9.948 |
+| SPY | B:x=0.015,stop=2,tgt=2 | 37 | 0.546 | 53.304 | 7.423 | 1.450 | 42.955 | 9.948 |
+| SPY | C:entry=s+1,exit=first,stop=None,tgt=None | 237 | 0.647 | 127.268 | 18.522 | 0.550 | 125.604 | 0.000 |
+| SPY | C:entry=s+1,exit=first,stop=None,tgt=2 | 237 | 0.649 | 127.806 | 18.522 | 0.552 | 126.148 | 0.000 |
+| SPY | C:entry=s+1,exit=first,stop=3,tgt=None | 237 | 0.653 | 125.306 | 17.355 | 0.543 | 124.024 | 0.000 |
+| SPY | C:entry=s+1,exit=first,stop=3,tgt=2 | 237 | 0.653 | 125.306 | 17.355 | 0.543 | 124.024 | 0.000 |
+| SPY | C:entry=s+1,exit=first,stop=2,tgt=None | 237 | 0.624 | 116.238 | 20.506 | 0.506 | 115.216 | 0.000 |
+| SPY | C:entry=s+1,exit=first,stop=2,tgt=2 | 237 | 0.627 | 116.775 | 20.506 | 0.508 | 115.760 | 0.000 |
+| SPY | C:entry=s+1,exit=third,stop=None,tgt=None | 237 | 0.701 | 158.677 | 23.737 | 0.681 | 156.762 | 0.000 |
+| SPY | C:entry=s+1,exit=third,stop=None,tgt=2 | 237 | 0.699 | 158.070 | 23.737 | 0.679 | 156.137 | 0.000 |
+| SPY | C:entry=s+1,exit=third,stop=3,tgt=None | 237 | 0.767 | 167.810 | 20.635 | 0.721 | 166.072 | 0.000 |
+| SPY | C:entry=s+1,exit=third,stop=3,tgt=2 | 237 | 0.767 | 167.810 | 20.635 | 0.721 | 166.072 | 0.000 |
+| SPY | C:entry=s+1,exit=third,stop=2,tgt=None | 237 | 0.693 | 146.593 | 21.046 | 0.634 | 145.573 | 0.000 |
+| SPY | C:entry=s+1,exit=third,stop=2,tgt=2 | 237 | 0.691 | 145.986 | 20.601 | 0.632 | 144.948 | 0.000 |
+| SPY | C:entry=s,exit=first,stop=None,tgt=None | 237 | 0.575 | 99.222 | 20.039 | 0.433 | 97.819 | 0.000 |
+| SPY | C:entry=s,exit=first,stop=None,tgt=2 | 237 | 0.586 | 101.132 | 20.039 | 0.441 | 99.832 | 0.000 |
+| SPY | C:entry=s,exit=first,stop=3,tgt=None | 237 | 0.594 | 99.550 | 20.039 | 0.435 | 98.465 | 0.000 |
+| SPY | C:entry=s,exit=first,stop=3,tgt=2 | 237 | 0.594 | 99.550 | 20.039 | 0.435 | 98.465 | 0.000 |
+| SPY | C:entry=s,exit=first,stop=2,tgt=None | 237 | 0.558 | 91.207 | 19.120 | 0.402 | 90.495 | 0.000 |
+| SPY | C:entry=s,exit=first,stop=2,tgt=2 | 237 | 0.570 | 93.116 | 19.120 | 0.410 | 92.508 | 0.000 |
+| SPY | C:entry=s,exit=third,stop=None,tgt=None | 237 | 0.636 | 130.631 | 20.117 | 0.565 | 129.235 | 0.000 |
+| SPY | C:entry=s,exit=third,stop=None,tgt=2 | 237 | 0.632 | 129.541 | 20.117 | 0.561 | 128.110 | 0.000 |
+| SPY | C:entry=s,exit=third,stop=3,tgt=None | 237 | 0.678 | 134.905 | 18.906 | 0.585 | 133.953 | 0.000 |
+| SPY | C:entry=s,exit=third,stop=3,tgt=2 | 237 | 0.678 | 134.905 | 18.906 | 0.585 | 133.953 | 0.000 |
+| SPY | C:entry=s,exit=third,stop=2,tgt=None | 237 | 0.631 | 120.823 | 23.792 | 0.528 | 120.390 | 0.000 |
+| SPY | C:entry=s,exit=third,stop=2,tgt=2 | 237 | 0.627 | 119.733 | 23.792 | 0.523 | 119.265 | 0.000 |
+

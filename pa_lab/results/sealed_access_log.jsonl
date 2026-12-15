@@ -510,3 +510,21 @@
 {"utc": "2026-12-14T18:27:25+00:00", "event": "unlock_open", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
 {"utc": "2026-12-14T18:27:26+00:00", "event": "unlock_close", "step": "final_test", "pid": 2716, "argv": ["scripts/research_bots/bot_a/supertrend_runs.py", "confirm"]}
 {"utc": "2026-12-14T18:27:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 2717, "argv": ["scripts/research_bots/audit/supertrend_independent.py", "--confirm"]}
+{"utc": "2026-12-15T09:02:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 3174, "argv": ["-c"]}
+{"utc": "2026-12-15T09:02:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 3173, "argv": ["-c"]}
+{"utc": "2026-12-15T09:02:05+00:00", "event": "unlock_close", "step": "final_test", "pid": 3173, "argv": ["-c"]}
+{"utc": "2026-12-15T09:02:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 3206, "argv": ["-c"]}
+{"utc": "2026-12-15T09:02:14+00:00", "event": "unlock_close", "step": "final_test", "pid": 3206, "argv": ["-c"]}
+{"utc": "2026-12-15T09:02:18+00:00", "event": "unlock_open", "step": "final_test", "pid": 3224, "argv": ["scripts/research_bots/round3/s1_pullbacks/run.py", "base", "USATECHIDXUSD"]}
+{"utc": "2026-12-15T09:02:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 3174, "argv": ["-c"]}
+{"utc": "2026-12-15T09:02:38+00:00", "event": "unlock_close", "step": "final_test", "pid": 3224, "argv": ["scripts/research_bots/round3/s1_pullbacks/run.py", "base", "USATECHIDXUSD"]}
+{"utc": "2026-12-15T09:02:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 3284, "argv": ["scripts/research_bots/round3/s1_pullbacks/run.py", "base", "USA500IDXUSD"]}
+{"utc": "2026-12-15T09:03:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 3284, "argv": ["scripts/research_bots/round3/s1_pullbacks/run.py", "base", "USA500IDXUSD"]}
+{"utc": "2026-12-15T09:03:39+00:00", "event": "unlock_open", "step": "final_test", "pid": 3403, "argv": ["run_s2.py", "grid", "USATECHIDXUSD"]}
+{"utc": "2026-12-15T09:03:39+00:00", "event": "unlock_close", "step": "final_test", "pid": 3403, "argv": ["run_s2.py", "grid", "USATECHIDXUSD"]}
+{"utc": "2026-12-15T09:03:44+00:00", "event": "unlock_open", "step": "final_test", "pid": 3437, "argv": ["run_s2.py", "grid", "USA500IDXUSD"]}
+{"utc": "2026-12-15T09:03:44+00:00", "event": "unlock_close", "step": "final_test", "pid": 3437, "argv": ["run_s2.py", "grid", "USA500IDXUSD"]}
+{"utc": "2026-12-15T09:04:58+00:00", "event": "unlock_open", "step": "final_test", "pid": 3677, "argv": ["scripts/research_bots/round3/d2_flows/run_d2.py", "screen", "fomc_cycle"]}
+{"utc": "2026-12-15T09:04:59+00:00", "event": "unlock_close", "step": "final_test", "pid": 3677, "argv": ["scripts/research_bots/round3/d2_flows/run_d2.py", "screen", "fomc_cycle"]}
+{"utc": "2026-12-15T09:05:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 3677, "argv": ["scripts/research_bots/round3/d2_flows/run_d2.py", "screen", "fomc_cycle"]}
+{"utc": "2026-12-15T09:05:14+00:00", "event": "unlock_close", "step": "final_test", "pid": 3677, "argv": ["scripts/research_bots/round3/d2_flows/run_d2.py", "screen", "fomc_cycle"]}
