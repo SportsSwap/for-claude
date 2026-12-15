@@ -442,6 +442,27 @@ def cmd_report():
     print(sc.drop(columns="pick").round(3).to_string())
 
 
+
+def cmd_trials():
+    """Append one TRIALS.csv row per version (bot R3-S1) in a single write; refuses to log twice."""
+    import csv
+    import io
+    f = LAB / "results" / "research_bots" / "TRIALS.csv"
+    if (pd.read_csv(f).bot == "R3-S1").any():
+        raise SystemExit("R3-S1 rows already in TRIALS.csv")
+    g = pd.read_parquet(CACHE / "grid_USATECHIDXUSD.parquet")
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    win = "USATECHIDXUSD all periods, pick on p1 only; same version also on USA500IDXUSD; 2012-12..2026-11-06"
+    today = dt.date.today().isoformat()
+    for r in g.itertuples(index=False):
+        nm = name_of(r)
+        w.writerow(["R3-S1", r.idea, nm.split("|", 1)[1], win, today])
+    with open(f, "a", newline="") as fh:
+        fh.write(buf.getvalue())
+    log("logged", len(g), "versions")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "base":
