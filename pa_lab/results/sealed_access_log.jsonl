@@ -544,3 +544,9 @@
 {"utc": "2026-12-15T09:53:57+00:00", "event": "unlock_close", "step": "final_test", "pid": 778, "argv": ["shuffle_s2.py", "ttm", "0", "20"]}
 {"utc": "2026-12-15T09:54:30+00:00", "event": "unlock_open", "step": "final_test", "pid": 779, "argv": ["shuffle_s2.py", "brooks", "0", "20"]}
 {"utc": "2026-12-15T09:54:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 779, "argv": ["shuffle_s2.py", "brooks", "0", "20"]}
+{"utc": "2026-12-15T10:03:31+00:00", "event": "unlock_open", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
+{"utc": "2026-12-15T10:03:33+00:00", "event": "unlock_close", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
+{"utc": "2026-12-15T10:03:34+00:00", "event": "unlock_open", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
+{"utc": "2026-12-15T10:03:36+00:00", "event": "unlock_close", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
+{"utc": "2026-12-15T10:03:36+00:00", "event": "unlock_open", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
+{"utc": "2026-12-15T10:03:38+00:00", "event": "unlock_close", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}

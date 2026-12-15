@@ -7,3 +7,7 @@ Each market used once per strategy. "Confirms" = profitable at 0.02% a round tri
 
 Two independent codes agree (Bot A: results/research_bots/bot_a/supertrend_confirm/; auditor:
 results/research_bots/audit/confirm_markets.md). Data limits: Dukascopy DAX starts 2013-09-30, Russell 2019-03-20.
+
+| # | Date | Strategy (unchanged) | DAX | Nikkei | Russell | Verdict |
+|---|---|---|---|---|---|---|
+| 2 | 2026-12-15 | R3-D1 IBS dip buy, daily (IBS < 0.2 at the close; out at the first close above the 5-day average or after 15 days; 6 x ATR stop) - run as the round-3 D1 near-miss (it failed the D1 shuffle and deflated-Sharpe tests) | +1.0% (Sharpe 0.01), 2013-10..2026-11 | +127.5% (0.63), 2012-12..2026-11 | +55.9% (0.46), 2019-03..2026-11 | CONFIRMS by the rule (3 of 3 profitable; DAX only barely) - results/research_bots/round3/d1_dip/ibs/CONFIRM.md |

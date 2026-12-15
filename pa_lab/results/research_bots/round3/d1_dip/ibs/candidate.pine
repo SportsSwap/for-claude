@@ -1,0 +1,38 @@
+//@version=6
+// NEAR-MISS - failed the family-wise day-shuffle test (p 0.77) and the deflated Sharpe (0.76 < 0.95).
+// UNTESTED in TradingView - lab candidate. Tester R3-D1, round 3, 2026-12-15. Do NOT trade with real money.
+// Rule (lab p1 pick): daily bars of the CASH index session (09:30-16:00 New York; use NDX or QQQ, not NQ1!'s
+// 23-hour bar). At the close: IBS = (close - low) / (high - low) < 0.20 -> buy at that close. Sell at the first close
+// above the 5-day average, or at the close of the 15th day. Emergency stop 6 x ATR(14) below the entry (rarely hit).
+// Lab result on Nasdaq-100 minutes at real MNQ cost: Sharpe p1 1.84, p2 1.03, p3 1.83; ~$3,300 a year on 1 MNQ;
+// worst drop ~$4,000. Orders at the 16:00 NY close = about 08:00 Sydney (summer) / 06:00 (winter).
+strategy("NEAR-MISS IBS dip buy (failed shuffle + deflated Sharpe) - UNTESTED in TradingView - lab candidate",
+     overlay = true, process_orders_on_close = true, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.24, slippage = 1)
+
+ibsMax  = input.float(0.20, "Buy when IBS is below", step = 0.05)
+maLen   = input.int(5, "Exit: close above this SMA")
+maxDays = input.int(15, "Exit at the latest after (days)")
+stopAtr = input.float(6.0, "Emergency stop (x ATR14)")
+
+rng = high - low
+ibs = rng > 0 ? (close - low) / rng : na
+atr14 = ta.sma(ta.tr(true), 14)
+sma5 = ta.sma(close, maLen)
+
+var float stopPx = na
+var int entryBar = na
+
+flat = strategy.position_size == 0
+if flat and not na(ibs) and ibs < ibsMax and not na(atr14)
+    strategy.entry("IBS", strategy.long)
+    stopPx := close - stopAtr * atr14
+    entryBar := bar_index
+
+if strategy.position_size > 0
+    strategy.exit("stop", "IBS", stop = stopPx)
+    if bar_index > entryBar and (close > sma5 or bar_index - entryBar >= maxDays)
+        strategy.close("IBS", comment = "exit")
+
+plotshape(flat and not na(ibs) and ibs < ibsMax, "IBS signal", shape.triangleup, location.belowbar, color.teal, size = size.tiny)
+plot(strategy.position_size > 0 ? stopPx : na, "Emergency stop", color.red, style = plot.style_linebr)

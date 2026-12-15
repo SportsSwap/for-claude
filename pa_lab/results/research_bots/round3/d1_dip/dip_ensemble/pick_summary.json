@@ -43,8 +43,8 @@
   "dd_p95": 28.73360843406753,
   "dd_worst": 50.51098911900212
  },
- "dsr": 0.20858685898015622,
- "dsr_sr0": 1.5793192425174445,
+ "dsr": 0.2084851426647073,
+ "dsr_sr0": 1.5794419056403382,
  "hold_sharpe_all": 0.9150627885173903,
  "pick_sharpe_all": 1.0112941266630133,
  "checks": {
@@ -52,7 +52,7 @@
   "profitable in p2 and p3 (real cost)": true,
   ">= 30 trades in each period": true,
   "profitable at 0.02% (whole span)": true,
-  "Bonferroni t-test p <= 0.05 (x275,498)": false,
+  "Bonferroni t-test p <= 0.05 (x275,972)": false,
   "deflated Sharpe probability >= 0.95": false,
   "beats holding NQ (whole-span Sharpe)": true
  },
@@ -141,5 +141,5 @@
   "stop": 102,
   "time": 8
  },
- "n_trials": 275498
+ "n_trials": 275972
 }

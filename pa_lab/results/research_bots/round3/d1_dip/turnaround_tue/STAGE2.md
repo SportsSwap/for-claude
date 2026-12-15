@@ -12,7 +12,7 @@ Versions positive in p1 / p2 / p3 (NQ, real cost): 425 / 422 / 217 of 426.
 - FAIL: profitable in p2 and p3 (real cost)
 - FAIL: >= 30 trades in each period
 - PASS: profitable at 0.02% (whole span)
-- FAIL: Bonferroni t-test p <= 0.05 (x275,498)
+- FAIL: Bonferroni t-test p <= 0.05 (x275,972)
 - FAIL: deflated Sharpe probability >= 0.95
 - PASS: beats holding NQ (whole-span Sharpe)
 
@@ -70,7 +70,7 @@ Other costs:
 - **NQ (1 MNQ)**: 53 trades, total $10,513, about $809 a year; worst month $-1,477; worst drop $1,586; longest losing streak 2; without the best 1% of trades $9,326; win rate 85%; buys 53 ($10,513), sells 0 ($0); units 53, $198 per unit.
 - **ES (1 MES)**: 42 trades, total $5,738, about $522 a year; worst month $-661; worst drop $661; longest losing streak 1; without the best 1% of trades $5,173; win rate 88%; buys 42 ($5,738), sells 0 ($0); units 42, $137 per unit.
 
-Per year:
+Per year (trades, % and dollars by ENTRY year; Sharpe from daily pnl booked on exit days in that year):
 
 | market | year | trades | sum_pct | sharpe | usd_1_contract |
 |---|---|---|---|---|---|
@@ -109,6 +109,6 @@ Exit reasons (NQ): {'exit': 52, 'time': 1}
 
 ## Luck tests
 
-- t-test on R per trade (net points / ATR14): n 53, t 4.25, p 8.9e-05, Bonferroni x275,498 (all D1 versions + every other row in TRIALS.csv) p 1.
+- t-test on R per trade (net points / ATR14): n 53, t 4.25, p 8.9e-05, Bonferroni x275,972 (all D1 versions + every other row in TRIALS.csv) p 1.
 - Trade-order reshuffle (10,000): worst drop in R real 3.4, median 3.3, 95% 5.9, worst 7.8 (final 32.9 R).
-- Deflated Sharpe (p1, 275,498 trials): probability 0.040 (bar 0.95); Sharpe needed just to beat the best-of-trials luck 1.58.
+- Deflated Sharpe (p1, 275,972 trials): probability 0.040 (bar 0.95); Sharpe needed just to beat the best-of-trials luck 1.58.

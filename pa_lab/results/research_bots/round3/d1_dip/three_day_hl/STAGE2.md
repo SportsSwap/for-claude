@@ -12,7 +12,7 @@ Versions positive in p1 / p2 / p3 (NQ, real cost): 282 / 265 / 259 of 284.
 - PASS: profitable in p2 and p3 (real cost)
 - FAIL: >= 30 trades in each period
 - PASS: profitable at 0.02% (whole span)
-- FAIL: Bonferroni t-test p <= 0.05 (x275,498)
+- FAIL: Bonferroni t-test p <= 0.05 (x275,972)
 - FAIL: deflated Sharpe probability >= 0.95
 - FAIL: beats holding NQ (whole-span Sharpe)
 
@@ -70,7 +70,7 @@ Other costs:
 - **NQ (1 MNQ)**: 74 trades, total $16,451, about $1,175 a year; worst month $-1,769; worst drop $5,349; longest losing streak 3; without the best 1% of trades $13,223; win rate 68%; buys 74 ($16,451), sells 0 ($0); units 74, $222 per unit.
 - **ES (1 MES)**: 77 trades, total $8,411, about $601 a year; worst month $-1,146; worst drop $2,307; longest losing streak 5; without the best 1% of trades $6,925; win rate 55%; buys 77 ($8,411), sells 0 ($0); units 77, $109 per unit.
 
-Per year:
+Per year (trades, % and dollars by ENTRY year; Sharpe from daily pnl booked on exit days in that year):
 
 | market | year | trades | sum_pct | sharpe | usd_1_contract |
 |---|---|---|---|---|---|
@@ -78,23 +78,23 @@ Per year:
 | NQ | 2013 | 3 | 6.96 | 1.91 | 431.28 |
 | NQ | 2014 | 6 | 12.61 | 1.54 | 984.88 |
 | NQ | 2015 | 8 | 6.23 | 0.92 | 534.29 |
-| NQ | 2016 | 6 | 6.27 | 0.64 | 332.16 |
-| NQ | 2017 | 4 | 10.76 | 2.21 | 1524.05 |
+| NQ | 2016 | 6 | 6.27 | 0.64 | 603.99 |
+| NQ | 2017 | 4 | 10.76 | 2.21 | 1252.22 |
 | NQ | 2018 | 6 | 1.89 | 0.25 | 240.63 |
 | NQ | 2019 | 1 | -1.28 | -1.01 | -202.24 |
 | NQ | 2020 | 6 | 19.20 | 1.60 | 4071.81 |
 | NQ | 2021 | 6 | 18.83 | 2.10 | 5086.45 |
 | NQ | 2022 | 1 | -3.38 | -1.00 | -1054.10 |
 | NQ | 2023 | 7 | -2.88 | -0.40 | -1031.11 |
-| NQ | 2024 | 8 | 7.25 | 0.89 | 2239.07 |
-| NQ | 2025 | 5 | -4.51 | -0.78 | -1897.80 |
+| NQ | 2024 | 8 | 7.25 | 0.89 | 2383.83 |
+| NQ | 2025 | 5 | -4.51 | -0.78 | -2042.56 |
 | NQ | 2026 | 7 | 8.66 | 1.00 | 5191.46 |
-| ES | 2012 | 1 | 2.67 | 0.00 | 0.00 |
-| ES | 2013 | 6 | 8.56 | 2.26 | 892.41 |
+| ES | 2012 | 1 | 2.67 | 0.00 | 190.00 |
+| ES | 2013 | 6 | 8.56 | 2.26 | 702.41 |
 | ES | 2014 | 4 | 1.48 | 0.33 | 155.98 |
 | ES | 2015 | 7 | -1.42 | -0.32 | -157.77 |
-| ES | 2016 | 6 | -1.15 | -0.43 | -247.50 |
-| ES | 2017 | 3 | 3.83 | 1.67 | 577.05 |
+| ES | 2016 | 6 | -1.15 | -0.43 | -121.25 |
+| ES | 2017 | 3 | 3.83 | 1.67 | 450.80 |
 | ES | 2018 | 6 | -3.02 | -0.76 | -417.86 |
 | ES | 2019 | 3 | 3.80 | 0.98 | 539.11 |
 | ES | 2020 | 6 | 1.43 | 0.21 | 262.68 |
@@ -102,8 +102,8 @@ Per year:
 | ES | 2022 | 3 | -7.97 | -1.73 | -1824.11 |
 | ES | 2023 | 8 | -0.97 | -0.17 | -239.64 |
 | ES | 2024 | 6 | 6.67 | 1.00 | 1771.96 |
-| ES | 2025 | 6 | 13.18 | 1.65 | 3701.16 |
-| ES | 2026 | 5 | 1.16 | 0.47 | 722.86 |
+| ES | 2025 | 6 | 13.18 | 1.65 | 3997.41 |
+| ES | 2026 | 5 | 1.16 | 0.47 | 426.61 |
 
 Exit reasons (NQ): {'stop': 20, 'target': 27, 'time': 27}
 
@@ -125,6 +125,6 @@ Exit reasons (NQ): {'stop': 20, 'target': 27, 'time': 27}
 
 ## Luck tests
 
-- t-test on R per trade (net points / ATR14): n 74, t 3.49, p 0.00083, Bonferroni x275,498 (all D1 versions + every other row in TRIALS.csv) p 1.
+- t-test on R per trade (net points / ATR14): n 74, t 3.49, p 0.00083, Bonferroni x275,972 (all D1 versions + every other row in TRIALS.csv) p 1.
 - Trade-order reshuffle (10,000): worst drop in R real 6.9, median 7.3, 95% 12.0, worst 22.1 (final 62.5 R).
-- Deflated Sharpe (p1, 275,498 trials): probability 0.105 (bar 0.95); Sharpe needed just to beat the best-of-trials luck 1.58.
+- Deflated Sharpe (p1, 275,972 trials): probability 0.105 (bar 0.95); Sharpe needed just to beat the best-of-trials luck 1.58.

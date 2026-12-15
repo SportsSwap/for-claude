@@ -12,7 +12,7 @@ Versions positive in p1 / p2 / p3 (NQ, real cost): 576 / 615 / 572 of 632.
 - PASS: profitable in p2 and p3 (real cost)
 - PASS: >= 30 trades in each period
 - PASS: profitable at 0.02% (whole span)
-- PASS: Bonferroni t-test p <= 0.05 (x275,498)
+- PASS: Bonferroni t-test p <= 0.05 (x275,972)
 - FAIL: deflated Sharpe probability >= 0.95
 - PASS: beats holding NQ (whole-span Sharpe)
 
@@ -70,40 +70,40 @@ Other costs:
 - **NQ (1 MNQ)**: 411 trades, total $49,606, about $3,307 a year; worst month $-2,735; worst drop $3,966; longest losing streak 5; without the best 1% of trades $42,895; win rate 75%; buys 411 ($49,606), sells 0 ($0); units 411, $121 per unit.
 - **ES (1 MES)**: 391 trades, total $21,551, about $1,437 a year; worst month $-1,756; worst drop $3,087; longest losing streak 3; without the best 1% of trades $18,290; win rate 72%; buys 391 ($21,551), sells 0 ($0); units 391, $55 per unit.
 
-Per year:
+Per year (trades, % and dollars by ENTRY year; Sharpe from daily pnl booked on exit days in that year):
 
 | market | year | trades | sum_pct | sharpe | usd_1_contract |
 |---|---|---|---|---|---|
 | NQ | 2012 | 3 | 2.38 | 4.29 | 124.78 |
 | NQ | 2013 | 21 | 17.58 | 2.13 | 1000.46 |
-| NQ | 2014 | 26 | 20.09 | 2.78 | 1545.50 |
-| NQ | 2015 | 32 | -4.06 | 0.35 | 350.96 |
-| NQ | 2016 | 30 | 15.88 | 0.51 | 472.87 |
-| NQ | 2017 | 20 | 15.09 | 2.64 | 1578.70 |
-| NQ | 2018 | 31 | 3.42 | 0.42 | 704.39 |
+| NQ | 2014 | 26 | 20.09 | 2.78 | 1467.26 |
+| NQ | 2015 | 32 | -4.06 | 0.35 | -431.47 |
+| NQ | 2016 | 30 | 15.88 | 0.51 | 1357.80 |
+| NQ | 2017 | 20 | 15.09 | 2.64 | 1782.70 |
+| NQ | 2018 | 31 | 3.42 | 0.42 | 476.13 |
 | NQ | 2019 | 25 | 9.97 | 1.31 | 1367.50 |
 | NQ | 2020 | 38 | 76.34 | 4.47 | 13927.38 |
-| NQ | 2021 | 34 | 20.35 | 3.22 | 5657.08 |
-| NQ | 2022 | 36 | 5.69 | 0.28 | 315.69 |
-| NQ | 2023 | 35 | 24.74 | 2.83 | 7027.84 |
-| NQ | 2024 | 33 | 18.68 | 2.00 | 5710.08 |
-| NQ | 2025 | 25 | 11.10 | 1.55 | 5349.00 |
-| NQ | 2026 | 22 | 8.41 | 1.73 | 4473.48 |
+| NQ | 2021 | 34 | 20.35 | 3.22 | 5780.34 |
+| NQ | 2022 | 36 | 5.69 | 0.28 | 192.43 |
+| NQ | 2023 | 35 | 24.74 | 2.83 | 6503.10 |
+| NQ | 2024 | 33 | 18.68 | 2.00 | 6825.08 |
+| NQ | 2025 | 25 | 11.10 | 1.55 | 4629.00 |
+| NQ | 2026 | 22 | 8.41 | 1.73 | 4603.22 |
 | ES | 2012 | 3 | 1.01 | 3.56 | 71.25 |
 | ES | 2013 | 18 | 12.36 | 1.53 | 932.50 |
-| ES | 2014 | 21 | 5.06 | 1.15 | 506.25 |
-| ES | 2015 | 33 | -0.95 | 0.70 | 681.96 |
-| ES | 2016 | 28 | 12.98 | 0.40 | 371.25 |
-| ES | 2017 | 24 | 7.94 | 2.77 | 913.75 |
-| ES | 2018 | 25 | -14.12 | -1.46 | -1863.57 |
+| ES | 2014 | 21 | 5.06 | 1.15 | 425.00 |
+| ES | 2015 | 33 | -0.95 | 0.70 | -136.79 |
+| ES | 2016 | 28 | 12.98 | 0.40 | 1307.50 |
+| ES | 2017 | 24 | 7.94 | 2.77 | 968.75 |
+| ES | 2018 | 25 | -14.12 | -1.46 | -1954.82 |
 | ES | 2019 | 24 | 4.52 | 0.65 | 559.11 |
 | ES | 2020 | 32 | 8.98 | 0.54 | 1486.07 |
-| ES | 2021 | 36 | 16.85 | 3.79 | 3535.00 |
-| ES | 2022 | 33 | 14.81 | 0.90 | 2676.25 |
+| ES | 2021 | 36 | 16.85 | 3.79 | 3606.25 |
+| ES | 2022 | 33 | 14.81 | 0.90 | 2605.00 |
 | ES | 2023 | 32 | 6.16 | 0.76 | 1245.00 |
 | ES | 2024 | 36 | 18.18 | 3.19 | 4798.75 |
-| ES | 2025 | 25 | 12.62 | 2.26 | 3567.50 |
-| ES | 2026 | 21 | 4.85 | 1.51 | 2070.00 |
+| ES | 2025 | 25 | 12.62 | 2.26 | 3855.00 |
+| ES | 2026 | 21 | 4.85 | 1.51 | 1782.50 |
 
 Exit reasons (NQ): {'exit': 407, 'stop': 4}
 
@@ -120,6 +120,6 @@ Exit reasons (NQ): {'exit': 407, 'stop': 4}
 
 ## Luck tests
 
-- t-test on R per trade (net points / ATR14): n 411, t 6.01, p 4.2e-09, Bonferroni x275,498 (all D1 versions + every other row in TRIALS.csv) p 0.00114.
+- t-test on R per trade (net points / ATR14): n 411, t 6.01, p 4.2e-09, Bonferroni x275,972 (all D1 versions + every other row in TRIALS.csv) p 0.00115.
 - Trade-order reshuffle (10,000): worst drop in R real 7.9, median 9.6, 95% 15.0, worst 28.6 (final 144.5 R).
-- Deflated Sharpe (p1, 275,498 trials): probability 0.760 (bar 0.95); Sharpe needed just to beat the best-of-trials luck 1.58.
+- Deflated Sharpe (p1, 275,972 trials): probability 0.760 (bar 0.95); Sharpe needed just to beat the best-of-trials luck 1.58.

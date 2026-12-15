@@ -52,8 +52,8 @@ One hour late (entries and exits at the 16:59 NY minute close, no stops): 226 tr
 - t-test on net R per trade (1R = ATR(14)), all periods: t 2.71, p 0.0072, Bonferroni x288 p 1.000; p2+p3 only: t 0.13, p 0.8970, Bonferroni p 1.000.
 - Trade-order reshuffle (10,000): drawdown in R real 11.6, median 10.4, 95% 16.6, worst 30.7; final 53.4 R over 226 trades.
 - Deflated Sharpe of the p1 pick (trials 96, sd of p1 Sharpe across versions 0.35): probability the true Sharpe > 0 = 0.670 (expected best-of-trials Sharpe from luck 0.87).
-- Slot shuffle (5 shuffles of the daily bars from Oct 2021 on; stat = p2+p3 Sharpe at real cost, daily-bar exits): pick real 0.07, shuffle median 0.39, 95% 0.92; single p 0.833; family-wise p (max over all 48 versions) 1.000.
-- Placebo FOMC calendar (meetings from Oct 2021 on moved by the same random -15..+15 trading days): single p 0.833, family-wise p 1.000.
+- Slot shuffle (1000 shuffles of the daily bars from Oct 2021 on; stat = p2+p3 Sharpe at real cost, daily-bar exits): pick real 0.07, shuffle median 0.33, 95% 1.14; single p 0.711; family-wise p (max over all 48 versions) 0.924.
+- Placebo FOMC calendar (meetings from Oct 2021 on moved by the same random -15..+15 trading days): single p 0.776, family-wise p 0.962.
 
 ### Average 5-day return (%) by FOMC-cycle week (reported, not judged)
 
@@ -113,8 +113,8 @@ One hour late (entries and exits at the 16:59 NY minute close, no stops): 226 tr
 - t-test on net R per trade (1R = ATR(14)), all periods: t 2.52, p 0.0125, Bonferroni x288 p 1.000; p2+p3 only: t 0.49, p 0.6284, Bonferroni p 1.000.
 - Trade-order reshuffle (10,000): drawdown in R real 9.2, median 11.1, 95% 17.6, worst 30.0; final 49.4 R over 226 trades.
 - Deflated Sharpe of the p1 pick (trials 96, sd of p1 Sharpe across versions 0.36): probability the true Sharpe > 0 = 0.424 (expected best-of-trials Sharpe from luck 0.90).
-- Slot shuffle (5 shuffles of the daily bars from Oct 2021 on; stat = p2+p3 Sharpe at real cost, daily-bar exits): pick real 0.19, shuffle median 0.02, 95% 0.89; single p 0.333; family-wise p (max over all 48 versions) 0.667.
-- Placebo FOMC calendar (meetings from Oct 2021 on moved by the same random -15..+15 trading days): single p 1.000, family-wise p 1.000.
+- Slot shuffle (1000 shuffles of the daily bars from Oct 2021 on; stat = p2+p3 Sharpe at real cost, daily-bar exits): pick real 0.19, shuffle median 0.36, 95% 1.11; single p 0.637; family-wise p (max over all 48 versions) 0.864.
+- Placebo FOMC calendar (meetings from Oct 2021 on moved by the same random -15..+15 trading days): single p 0.625, family-wise p 0.973.
 
 ### Average 5-day return (%) by FOMC-cycle week (reported, not judged)
 
