@@ -1,0 +1,95 @@
+//@version=6
+// NEAR-MISS - failed the luck test (slot-shuffle family-wise p > 0.05) and did not confirm on the S&P 500.
+// UNTESTED in TradingView - lab candidate from R3-S1 (results/research_bots/round3/s1_pullbacks/hoffman_irb/).
+// Not for real money. Lab result (Nasdaq CFD 2012-2026, real MNQ costs): Sharpe p1 0.90 / p2 0.72 / p3 1.42,
+// about $920 a year on 1 MNQ, worst drop about $1,800 - but a random reshuffle of the market can produce that
+// much by luck when 103,680 versions are tried, so it is NOT a proven edge.
+// Rules (lab pick, chosen on 2013-2021 only): 30-minute chart (NQ/MNQ, New York time).
+//  Long setup bar: (high - max(open, close)) >= 45% of the bar's range; EMA20 - EMA20[5 bars ago] >= 0.5 x ATR(14);
+//  last completed 2-hour bar has EMA10 > EMA30; the setup bar closes between 09:45 and 16:00 New York.
+//  Buy stop 1 tick above the setup bar's high for the next 3 bars (fills only 09:30-16:00 NY); cancelled if price
+//  trades 1 tick below the setup bar's low first or a newer setup appears. Short = mirror.
+//  Stop 2 x ATR(14) from the fill; target 1R; after each bar the stop is raised to 1 tick below the EMA20 if tighter;
+//  out at the close of the 10th session if still open.
+strategy("NEAR-MISS - failed luck test: Hoffman IRB 30m (UNTESTED in TradingView - lab candidate)", overlay = true,
+     pyramiding = 0, default_qty_type = strategy.fixed, default_qty_value = 1,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.62, slippage = 1)
+
+tick = syminfo.mintick
+ema20 = ta.ema(close, 20)
+atr14 = ta.atr(14)
+// last COMPLETED 2-hour bar (no look-ahead): value of the previous 2h bar, read with lookahead on
+htfDiff = request.security(syminfo.tickerid, "120", (ta.ema(close, 10) - ta.ema(close, 30))[1], lookahead = barmerge.lookahead_on)
+
+nyMin(t) => hour(t, "America/New_York") * 60 + minute(t, "America/New_York")
+endMin = nyMin(time_close)
+sigTime = endMin >= 585 and endMin <= 960
+nextBarInCash = endMin >= 570 and endMin < 960      // the next 30m bar starts 09:30-15:30 NY
+
+rng = high - low
+irbLong = rng > 0 and (high - math.max(open, close)) >= 0.45 * rng and ema20 - ema20[5] >= 0.5 * atr14 and htfDiff > 0
+irbShort = rng > 0 and (math.min(open, close) - low) >= 0.45 * rng and ema20[5] - ema20 >= 0.5 * atr14 and htfDiff < 0
+
+var float pendLevel = na
+var float pendCancel = na
+var float pendAtr = na
+var int pendSide = 0
+var int pendLeft = 0
+var float stopPx = na
+var float tgtPx = na
+var int sessCount = 0
+
+flat = strategy.position_size == 0
+
+// pending order bookkeeping (cancel on break of the setup bar's other extreme, or after 3 bars)
+if pendSide != 0
+    pendLeft -= 1
+    broke = pendSide > 0 ? low <= pendCancel : high >= pendCancel
+    if broke or pendLeft <= 0 or not flat
+        pendSide := 0
+        strategy.cancel("L")
+        strategy.cancel("S")
+
+// new setup (replaces any pending order)
+if flat and sigTime and (irbLong or irbShort)
+    pendSide := irbLong ? 1 : -1
+    pendLevel := irbLong ? high + tick : low - tick
+    pendCancel := irbLong ? low - tick : high + tick
+    pendAtr := atr14
+    pendLeft := 3
+    strategy.cancel("L")
+    strategy.cancel("S")
+
+if flat and pendSide != 0
+    if nextBarInCash
+        // the bracket is attached with the order so the fill bar is protected too (re-set from the real fill later)
+        if pendSide > 0
+            strategy.entry("L", strategy.long, stop = pendLevel)
+            strategy.exit("XL", "L", stop = pendLevel - 2.0 * pendAtr, limit = pendLevel + 2.0 * pendAtr)
+        else
+            strategy.entry("S", strategy.short, stop = pendLevel)
+            strategy.exit("XS", "S", stop = pendLevel + 2.0 * pendAtr, limit = pendLevel - 2.0 * pendAtr)
+    else
+        strategy.cancel("L")
+        strategy.cancel("S")
+
+// exits
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    fillPx = strategy.position_avg_price
+    side = strategy.position_size > 0 ? 1 : -1
+    stopPx := fillPx - side * 2.0 * pendAtr
+    tgtPx := fillPx + (fillPx - stopPx)
+    sessCount := 1
+    pendSide := 0
+if strategy.position_size != 0
+    if session.isfirstbar and strategy.position_size[1] != 0
+        sessCount += 1
+    // EMA trail, applied after the bar closes (acts from the next bar)
+    if strategy.position_size > 0
+        stopPx := math.max(stopPx, ema20 - tick)
+    else
+        stopPx := math.min(stopPx, ema20 + tick)
+    strategy.exit("XL", "L", stop = stopPx, limit = tgtPx)
+    strategy.exit("XS", "S", stop = stopPx, limit = tgtPx)
+    if session.islastbar and sessCount >= 10
+        strategy.close_all(comment = "10 sessions")
