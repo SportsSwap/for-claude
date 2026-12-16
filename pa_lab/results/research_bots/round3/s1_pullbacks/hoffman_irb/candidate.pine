@@ -1,5 +1,6 @@
 //@version=6
-// NEAR-MISS - failed the luck test (slot-shuffle family-wise p > 0.05) and did not confirm on the S&P 500.
+// NEAR-MISS - failed the luck test (200 slot shuffles: family-wise p = 1.00 over all 103,680 versions; re-pick p = 0.075)
+// and did not confirm on the S&P 500 (p3 Sharpe 0.06).
 // UNTESTED in TradingView - lab candidate from R3-S1 (results/research_bots/round3/s1_pullbacks/hoffman_irb/).
 // Not for real money. Lab result (Nasdaq CFD 2012-2026, real MNQ costs): Sharpe p1 0.90 / p2 0.72 / p3 1.42,
 // about $920 a year on 1 MNQ, worst drop about $1,800 - but a random reshuffle of the market can produce that

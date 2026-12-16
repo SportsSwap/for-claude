@@ -1,4 +1,4 @@
-# Idea 16 - Hoffman inventory retracement bar: results (R3-S1, generated 2026-12-15)
+# Idea 16 - Hoffman inventory retracement bar: results (R3-S1, generated 2026-12-16)
 
 Rules: DECLARATION.md here and ../COMMON_DECLARATION.md. 17,280 versions run on Nasdaq-100 (and the same on the S&P 500). The pick was made on p1 (Dec 2012 - Sep 2021) only.
 
@@ -121,10 +121,10 @@ S&P dollars per 1 MES: total $987, p1 $4, p2 $1,042, p3 $-60.
 
 ## Luck tests
 
-- t-test on R per trade (real cost), all trades: t = 2.61, p = 0.0094, Bonferroni x279,318 p = 1.000; p2+p3 only: t = 2.38, p = 0.0181, Bonferroni p = 1.000.
-- Deflated Sharpe (p1, 279,318 trials incl. earlier TRIALS.csv rows): probability the true Sharpe > 0 = 0.000; luck alone would give a best p1 Sharpe of about 2.72.
+- t-test on R per trade (real cost), all trades: t = 2.61, p = 0.0094, Bonferroni x279,793 p = 1.000; p2+p3 only: t = 2.38, p = 0.0181, Bonferroni p = 1.000.
+- Deflated Sharpe (p1, 279,793 trials incl. earlier TRIALS.csv rows): probability the true Sharpe > 0 = 0.000; luck alone would give a best p1 Sharpe of about 2.72.
 - Trade-order reshuffle (10,000) worst drop in $: median 1,784, 95% 2,803, worst 5,329; actual 1,835.
-- Slot-shuffle null (1 shuffles, every one of 103,680 versions re-run): real p2+p3 Sharpe 1.02; family-wise p (max over all versions) = 1.000 (shuffle max median 1.39); over versions with 30+ p1 trades p = 1.000; re-pick null (p1 pick re-made in every shuffle, max of the six ideas) p = 0.500, this idea alone p = 0.500.
+- Slot-shuffle null (200 shuffles, every one of 103,680 versions re-run): real p2+p3 Sharpe 1.02; family-wise p (max over all versions) = 1.000 (shuffle max median 1.49); over versions with 30+ p1 trades p = 1.000; re-pick null (p1 pick re-made in every shuffle, max of the six ideas) p = 0.075, this idea alone p = 0.025.
 
 ## Exit reasons
 
