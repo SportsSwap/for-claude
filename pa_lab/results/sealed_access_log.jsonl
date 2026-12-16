@@ -550,3 +550,5 @@
 {"utc": "2026-12-15T10:03:36+00:00", "event": "unlock_close", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
 {"utc": "2026-12-15T10:03:36+00:00", "event": "unlock_open", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
 {"utc": "2026-12-15T10:03:38+00:00", "event": "unlock_close", "step": "final_test", "pid": 3135, "argv": ["scripts/research_bots/round3/d1_dip/confirm.py", "ibs"]}
+{"utc": "2026-12-16T09:39:25+00:00", "event": "unlock_open", "step": "final_test", "pid": 3053, "argv": ["-c"]}
+{"utc": "2026-12-16T09:39:26+00:00", "event": "unlock_close", "step": "final_test", "pid": 3053, "argv": ["-c"]}
