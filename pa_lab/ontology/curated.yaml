@@ -17,6 +17,8 @@ meta:
     - "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses."
     - "The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests."
     - "Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?"
+    - "New strategies are tested only up to 31 Dec 2025. All of 2026 is kept unseen for the user's own TradingView test (the user, 2026-12-16)."
+    - "Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16)."
   user_likes:
     - "The Supertrend Day Trade and the Daily Fair Value Gap - the research bots were asked to find more like these two."
     - "Results checked on TradingView (real CME futures) next to the lab's long-history tests."
@@ -54,6 +56,10 @@ markets:
   - {id: dax, name: DAX (confirmation market)}
   - {id: nikkei, name: Nikkei 225 (confirmation market)}
   - {id: russell, name: Russell 2000 (confirmation market)}
+  - {id: iwm, name: IWM (Russell 2000 ETF; M2K micro future)}
+  - {id: xlp, name: XLP (consumer staples ETF)}
+  - {id: spy_gld_tlt, name: SPY + GLD + TLT (stocks / gold / bonds ETFs)}
+  - {id: crypto8, name: 8 crypto coins (Binance majors), note: "BTC ETH BNB SOL XRP ADA DOGE LTC"}
 
 timeframes:
   - {id: m1, name: 1 minute, group: day trade}
@@ -66,6 +72,8 @@ timeframes:
   - {id: h1, name: 1 hour, group: swing}
   - {id: h2, name: 2 hours, group: swing}
   - {id: h4, name: 4 hours, group: swing}
+  - {id: h8, name: 8 hours, group: swing}
+  - {id: wk, name: Weekly (hold weeks), group: swing}
   - {id: d1, name: Daily (hold days), group: swing}
   - {id: mo, name: Monthly (hold months), group: position}
   - {id: overnight, name: Overnight hold, group: swing}
@@ -84,6 +92,7 @@ checks:
   - {id: min_trades, name: 30 trades per period, plain: "Too few trades cannot be judged."}
   - {id: confirm_markets, name: Confirmation markets (2 of 3), plain: "Profitable unchanged on at least 2 of DAX, Nikkei, Russell 2000."}
   - {id: beats_hold, name: Beats holding the index, plain: "Must do better (risk-adjusted) than simply holding the index."}
+  - {id: beats_macd, name: Beats MACD(12,144,9), plain: "Round 4: higher Sharpe in the test years than a plain MACD(12,144,9) rule on the same market and costs."}
   - {id: backward_check, name: Backward check 2013-2021, plain: "Unchanged rules on the older years the lab had never used (D48-D50)."}
   - {id: second_market, name: Works on the S&P 500 too, plain: "The same rule should not fall apart on the second US index."}
   - {id: audit_match, name: Independent re-run matches, plain: "The auditor rebuilds it from the rule text alone and must get the same numbers."}
@@ -115,6 +124,10 @@ ingredients:
   - {id: long_only, name: Long only, kind: entry, plain: "Buys only, no sells."}
   - {id: vol_sizing, name: Size by volatility, kind: sizing, plain: "Exposure shrinks when recent volatility is high."}
   - {id: scale_in, name: Scale in (second unit), kind: sizing, plain: "Add a unit if the dip deepens."}
+  - {id: calendar_window, name: Calendar window, kind: entry, plain: "Trade only on set calendar days (turn of the month, late June)."}
+  - {id: oversold_osc, name: Oversold oscillator trigger, kind: entry, plain: "Buy when a short oscillator is very low (RSI(2), MFI(2), close far below recent highs)."}
+  - {id: indicator_cross, name: Indicator cross trigger, kind: entry, plain: "Enter when indicators cross (MACD, Vortex, RSI vs its average, EMA 34/55)."}
+  - {id: volume_filter, name: Volume above average, kind: filter, plain: "Trade only when volume is above its 20-bar average."}
 
 creators:
   # social / video
@@ -124,6 +137,7 @@ creators:
   - {id: bardfx, name: bard.fx, kind: video creator}
   - {id: strategy_video_maker, name: '"How to find trading strategies" video', kind: video creator}
   - {id: the_user, name: The user (own rules / screenshots), kind: the user}
+  - {id: r4_youtube, name: Round-4 YouTube creators (not named), kind: video creator, note: "13 YouTube ideas sent by the user on 16 Dec 2026; the files do not name the channels."}
   - {id: raschke, name: Linda Raschke, kind: trader / author}
   - {id: connors, name: Larry Connors (& Cesar Alvarez), kind: author / website}
   - {id: brooks, name: Al Brooks, kind: YouTube / author}
@@ -178,6 +192,20 @@ sources:
   - {id: strategy_search_video, name: '"How to find trading strategies" video', kind: video, by: [strategy_video_maker], file: results/strategy_search/DECLARATION.md}
   - {id: noise_band_post, name: QQQ noise-band options rules (screenshots), kind: post / screenshots, by: [the_user], note: "The user's rules from screenshots (decisions.md D64)."}
   - {id: pa_rulebook, name: Price-action rulebook (the lab's first project), kind: lab rules, by: [the_user], file: rulebook.md, note: "Every price-action rule as dials; the funnel picked the 15m breakout and the Daily FVG."}
+  # round 4: 13 YouTube videos sent by the user (16 Dec 2026); rules as sent in results/research_bots/round4/ROUND4_IDEAS.md
+  - {id: yt_connors_rsi2, name: "YouTube: Connors RSI(2) on the Nasdaq-100", kind: video, by: [r4_youtube, connors], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 1); the rule is Larry Connors'."}
+  - {id: yt_turn_of_month, name: "YouTube: turn of the month on SPY", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 2)."}
+  - {id: yt_rubber_band, name: "YouTube: rubber band (SPY daily)", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 3)."}
+  - {id: yt_mfi2, name: "YouTube: QQQ 2-day MFI below 10", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 4)."}
+  - {id: yt_iwm_june, name: "YouTube: IWM end of June", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 5)."}
+  - {id: yt_faber_3asset, name: "YouTube: Faber monthly SPY / GLD / TLT", kind: video, by: [r4_youtube, faber], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 6); a Faber-style moving-average rule."}
+  - {id: yt_xlp_rsi2, name: "YouTube: XLP weekly RSI(2)", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 7)."}
+  - {id: yt_vortex_macd, name: "YouTube: Vortex + MACD 4h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 8)."}
+  - {id: yt_bb_squeeze, name: "YouTube: Bollinger squeeze 8h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 9)."}
+  - {id: yt_rsi_ema9, name: "YouTube: RSI vs its EMA9, 4h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 10)."}
+  - {id: yt_vwap_macd, name: "YouTube: rolling VWAP + MACD 4h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 11)."}
+  - {id: yt_ema_34_55, name: "YouTube: EMA 34/55/200 4h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 12)."}
+  - {id: yt_3green, name: "YouTube: 3 green candles 8h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 13)."}
   # creators (round 3 scout_social / scout_sites)
   - {id: holy_grail_src, name: "Holy Grail (Street Smarts, 1995)", kind: book / video, by: [raschke, connors]}
   - {id: anti_src, name: Raschke "Anti" setup, kind: video / book, by: [raschke]}
@@ -243,6 +271,7 @@ studies:
   - {id: r3_d2, name: "Round 3 D2: flows and calendar", folder: results/research_bots/round3/d2_flows, date: 15 Dec 2026, summary: "3 published flow/calendar effects. Real in the papers' years, faded after 2021.", files: [results/research_bots/round3/d2_flows/SCOREBOARD.md], code: [scripts/research_bots/round3/d2_flows]}
   - {id: r3_s1, name: "Round 3 S1: trend pullbacks", folder: results/research_bots/round3/s1_pullbacks, date: 16 Dec 2026, summary: "6 pullback setups, 103,680 versions, 15m-4h. Nothing holds up; Hoffman IRB best near-miss.", files: [results/research_bots/round3/s1_pullbacks/SCOREBOARD.md], code: [scripts/research_bots/round3/s1_pullbacks]}
   - {id: r3_s2, name: "Round 3 S2: other setups", folder: results/research_bots/round3/s2_setups, date: 15 Dec 2026, summary: "TTM Squeeze, Brooks H2, ICT Silver Bullet; 83,328 versions per market. All failed.", files: [results/research_bots/round3/s2_setups/SCOREBOARD.md], code: [scripts/research_bots/round3/s2_setups]}
+  - {id: r4, name: "Round 4: 13 YouTube ideas", folder: results/research_bots/round4, date: 16 Dec 2026, summary: "13 YouTube strategies sent by the user: 7 daily / weekly / monthly ETF rules (tester R4-E, 144 versions) and 6 crypto 4h / 8h indicator systems also run on MNQ (tester R4-C, 494 versions). Video rules judged as sent, with fees and slippage; train to 2022, test 2023-2025, plus p1/p2/p3; each must beat buy-and-hold AND MACD(12,144,9). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. None beat simply holding MNQ; two passed all but the luck test (IWM end of June, Vortex + MACD crypto).", files: [results/research_bots/round4/BRIEF.md, results/research_bots/round4/ROUND4_IDEAS.md, results/research_bots/round4/etf/RANKING.md, results/research_bots/round4/crypto4h/RANKING.md, results/research_bots/round4/etf/DECLARATION.md, results/research_bots/round4/crypto4h/DECLARATION.md], code: [scripts/research_bots/round4/etf, scripts/research_bots/round4/crypto4h]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -1008,6 +1037,227 @@ strategies:
     summary: "Overnight sweep, then the first gap after 10:00 NY. Dead at the first screen. The sweep helped a little in 2013-21, not reliably after."
     scoreboard: {file: results/research_bots/round3/s2_setups/SCOREBOARD.md, row: "19 ICT Silver Bullet"}
     files: [results/research_bots/round3/s2_setups/silver_bullet/RESULTS.md]
+  # ---------------- Round 4 (13 YouTube ideas; data to 31 Dec 2025, 2026 kept for the user's TradingView test) ----------------
+  - id: r4_iwm_june
+    name: IWM end of June
+    study: r4
+    verdict: near_miss
+    caveat: "PASSED all but the luck test (the user's 2026-12-16 rule: that is not a scrap). Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [yt_iwm_june]
+    markets: [iwm]
+    timeframes: [d1]
+    uses: [calendar_window, close_entry, long_only]
+    passed: [p2p3_profit, stress_cost, beats_hold, beats_macd, luck_shuffle]
+    failed: [t_test, deflated_sharpe]
+    sharpe: {p1: 0.49, p2: 0.26, p3: 0.61}
+    sharpe_note: "IWM ETF, not MNQ (0.02% a side). Whole span 0.50; test 2023-25 0.92 vs holding 0.71 / MACD 0.41. About $69 a year on 1 micro Russell (M2K), not MNQ."
+    summary: "Buy at the close of the first trading day after 23 June, sell at the close of the first trading day of July. Positive in every period and at the stress cost, and the only ETF idea that beat both baselines. But only 26 trades (3 in the test years); t-test with allowance p 0.08, deflated Sharpe 0.29 (shuffled market p 0.04 passes). About +1.5% of capital a year: a small seasonal add-on at most."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "5. IWM end of June"}
+    files: [results/research_bots/round4/etf/idea5_iwm_june/RESULTS.md, results/research_bots/round4/etf/RANKING.md, results/research_bots/round4/etf/DECLARATION.md]
+    code: [scripts/research_bots/round4/etf]
+    scripts: [results/research_bots/round4/etf/idea5_iwm_june/candidate.pine]
+  - id: r4_vortex_macd
+    name: Vortex + MACD 4h (crypto)
+    study: r4
+    verdict: near_miss
+    caveat: "PASSED all but the luck test on crypto (the user's 2026-12-16 rule: that is not a scrap). On MNQ it makes money but below holding. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [yt_vortex_macd]
+    markets: [crypto8, nq]
+    timeframes: [h4]
+    uses: [indicator_cross, trend_filter, volume_filter, atr_stop, opposite_signal, close_entry, long_only]
+    passed: [p2p3_profit, real_cost, stress_cost, beats_hold, beats_macd, t_test]
+    failed: [luck_shuffle]
+    sharpe: {p1: 0.79, p2: 0.29, p3: 0.60}
+    sharpe_note: "Sharpe and $ = video rule on MNQ (volume filter off; $ is the period-weighted average, about $1,250 a year). Crypto video: train 1.52, test 1.31 (pick with 2-ATR stop 1.46) vs holding 1.08 / MACD 0.92; crypto p1/p2/p3 1.85 / 0.27 / 1.88."
+    dollars_per_year: 1250
+    summary: "Close above EMA200, Vortex VI+ above VI-, a Vortex or MACD bull cross in the last 3 bars, volume above its 20-bar average; out when VI- stays above VI+ for 2 bars or close below EMA200; 1.5 ATR stop. The only crypto idea to beat both baselines (worst drop 17% vs 54% holding in the test years) and it survives the higher cost; the volume filter removed weaker trades. Fails only the family-wise luck test: shuffled crypto markets matched it 38% of the time over the 12 judged versions. Weak in Oct 2021-Jul 2024; 2021 alone is half the crypto profit. Info only: with Dukascopy volume on, its MNQ pick beat holding - worth a TradingView check with real CME volume."
+    scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "8 Vortex+MACD | video: long, 4h, stop=1.5ATR, target=none, exit=video | 1.52"}
+    files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md, results/research_bots/round4/crypto4h/DECLARATION.md]
+    code: [scripts/research_bots/round4/crypto4h]
+    scripts: [results/research_bots/round4/crypto4h/candidate.pine]
+  - id: r4_mfi2
+    name: QQQ 2-day MFI below 10
+    study: r4
+    verdict: near_miss
+    caveat: "Best MNQ money of round 4 but just under the baselines in 2023-25. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [yt_mfi2]
+    markets: [qqq, nq]
+    timeframes: [d1]
+    uses: [oversold_osc, close_entry, exit_strength, time_stop, long_only]
+    passed: [p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost]
+    failed: [beats_hold, beats_macd]
+    sharpe: {p1: 0.97, p2: 0.85, p3: 0.55}
+    sharpe_note: "MNQ traded on the QQQ signal at the 16:00 close. Whole span 0.88; test 2023-25 1.08 vs MACD 1.12 and holding 1.52. QQQ itself 0.59."
+    dollars_per_year: 2073
+    summary: "MFI(2) below 10 at the close, buy at that close; out at the close above the prior day's high or after 10 days. All 15 versions positive; 1 MNQ $4,375 a year in 2023-25, worst drop $4,474, worst month -$1,851, 4 losses in a row; still $20,012 of $27,104 without the best 1% of trades. Closest near-miss for an MNQ trader."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "4. QQQ 2-day MFI"}
+    files: [results/research_bots/round4/etf/idea4_mfi2/RESULTS.md, results/research_bots/round4/etf/RANKING.md]
+    code: [scripts/research_bots/round4/etf]
+  - id: r4_faber_3asset
+    name: Faber SPY / GLD / TLT 3 vs 10 months
+    study: r4
+    verdict: failed
+    near_miss_of: faber_gtaa
+    sources: [yt_faber_3asset]
+    markets: [spy_gld_tlt]
+    timeframes: [mo]
+    uses: [trend_filter, long_only]
+    passed: [beats_macd, stress_cost]
+    failed: [beats_hold]
+    why: "equal-thirds buy-and-hold did better in 2023-25 (1.35 vs 1.70)"
+    sharpe: {p1: 0.73, p2: 0.40, p3: 1.61}
+    sharpe_note: "ETF basket, not MNQ. Whole span 0.88, test 2023-25 1.35."
+    summary: "Hold each third if its 3-month average is above its 10-month average, else cash. Worst drop 14% vs 23% holding, but holding the three equally made more for the risk. Lowers drops, not returns. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "6. Faber SPY/GLD/TLT"}
+    files: [results/research_bots/round4/etf/idea6_faber_spy_gld_tlt/RESULTS.md, results/research_bots/round4/etf/RANKING.md]
+  - id: r4_rubber_band
+    name: Rubber band (SPY daily)
+    study: r4
+    verdict: failed
+    sources: [yt_rubber_band]
+    markets: [spy, nq]
+    timeframes: [d1]
+    uses: [oversold_osc, close_entry, exit_strength, long_only]
+    passed: [p2p3_profit, real_cost, stress_cost]
+    failed: [beats_hold, beats_macd]
+    why: "well below holding in 2023-25 (SPY 0.74 vs 1.43)"
+    sharpe: {p1: 0.47, p2: 0.65, p3: 1.14}
+    sharpe_note: "MNQ video rule; whole span 0.60. SPY 0.58, 77% winners."
+    dollars_per_year: 1433
+    summary: "Buy at the close when it is 2.5 x the 5-day average range below the 5-day high; out at a close above the prior high. Positive in every period but far below holding. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "3. Rubber band"}
+    files: [results/research_bots/round4/etf/idea3_rubber_band/RESULTS.md, results/research_bots/round4/etf/RANKING.md]
+  - id: r4_connors_rsi2
+    name: Connors RSI(2) (Nasdaq-100)
+    study: r4
+    verdict: failed
+    sources: [yt_connors_rsi2]
+    markets: [qqq, nq]
+    timeframes: [d1]
+    uses: [oversold_osc, trend_filter, exit_strength, long_only]
+    passed: [p2p3_profit, real_cost, stress_cost]
+    failed: [beats_hold, beats_macd]
+    why: "far below holding QQQ / MNQ in 2023-25"
+    sharpe: {p1: 0.55, p2: 0.54, p3: 0.94}
+    sharpe_note: "MNQ video rule; whole span 0.58. QQQ 0.41."
+    dollars_per_year: 811
+    summary: "Close above SMA200 and below SMA5, RSI(2) under 10, buy next open; out at a close above SMA5. All 15 versions positive, but the SMA200 filter REMOVED the better trades (+1.1% a trade removed vs +0.4% kept). The 4-stock member version (Sharpe 1.0) uses today's members only - survivorship-biased, not a result. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "1. Connors RSI(2)"}
+    files: [results/research_bots/round4/etf/idea1_connors_rsi2/RESULTS.md, results/research_bots/round4/etf/RANKING.md]
+  - id: r4_turn_of_month
+    name: Turn of the month (SPY, video rule)
+    study: r4
+    verdict: failed
+    near_miss_of: turn_of_month
+    sources: [yt_turn_of_month]
+    markets: [spy, nq]
+    timeframes: [d1]
+    uses: [calendar_window, close_entry, long_only]
+    failed: [p3_sharpe, p2p3_profit, beats_hold, beats_macd]
+    why: "lost money from Aug 2024 (p3 SPY -0.49, MNQ -0.17)"
+    sharpe: {p1: 0.88, p2: 0.71, p3: -0.17}
+    sharpe_note: "MNQ video rule; SPY 0.74 / 0.66 / -0.49."
+    dollars_per_year: 1429
+    summary: "Buy the close of the 5th-last trading day, sell the close of the 3rd trading day. Fine until 2024, then lost. Matches the lab's earlier finding that this effect has faded. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "2. Turn of the month"}
+    files: [results/research_bots/round4/etf/idea2_turn_of_month/RESULTS.md, results/research_bots/round4/etf/RANKING.md]
+  - id: r4_xlp_rsi2
+    name: XLP weekly RSI(2)
+    study: r4
+    verdict: failed
+    sources: [yt_xlp_rsi2]
+    markets: [xlp]
+    timeframes: [wk]
+    uses: [oversold_osc, close_entry, exit_strength, long_only]
+    failed: [p3_sharpe, p2p3_profit, beats_hold, beats_macd]
+    why: "good before 2021, lost in 2023-25 (test -0.42)"
+    sharpe: {p1: 1.14, p2: 0.77, p3: -0.27}
+    sharpe_note: "XLP ETF, not MNQ."
+    summary: "2-week RSI(2) under 15, buy the weekly close; out when it is above 20. Strong 2013-2021, then lost money. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/etf/RANKING.md, row: "7. XLP weekly"}
+    files: [results/research_bots/round4/etf/idea7_xlp_weekly_rsi2/RESULTS.md, results/research_bots/round4/etf/RANKING.md]
+  - id: r4_ema_34_55
+    name: EMA 34/55/200 4h (crypto)
+    study: r4
+    verdict: failed
+    sources: [yt_ema_34_55]
+    markets: [crypto8, nq]
+    timeframes: [h4]
+    uses: [indicator_cross, trend_filter, atr_stop, opposite_signal, close_entry]
+    passed: [beats_macd]
+    failed: [beats_hold, first_screen, p3_sharpe, p2p3_profit]
+    why: "crypto just under holding (1.02 vs 1.08); MNQ lost from Aug 2024"
+    sharpe: {p1: 0.25, p2: 0.22, p3: -0.59}
+    sharpe_note: "MNQ video rule (long/short); $ is the period-weighted average. Crypto train 1.19, test 1.02, worst drop 82%."
+    dollars_per_year: 275
+    summary: "Long/short on the 34/55 EMA cross with price on the same side of EMA200 and EMA55, out on the cross back, 2 ATR stop. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "12 EMA 34/55/200 | video: ls, 4h, stop=2ATR, target=none, exit=video | 1.19"}
+    files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md]
+  - id: r4_bb_squeeze
+    name: Bollinger squeeze 8h (crypto)
+    study: r4
+    verdict: failed
+    sources: [yt_bb_squeeze]
+    markets: [crypto8, nq]
+    timeframes: [h8]
+    uses: [vol_filter, trend_filter, atr_stop, close_entry, long_only]
+    failed: [beats_hold, beats_macd, first_screen, real_cost]
+    why: "crypto just under holding and the 8h MACD; loses on MNQ"
+    sharpe: {p1: -0.32, p2: -1.01, p3: -0.07}
+    sharpe_note: "MNQ video rule (24 trades in 13 years); $ is the period-weighted average. Crypto train 1.21, test 1.05 (29 of 30 versions positive) vs holding 1.08 / 8h MACD 1.24."
+    dollars_per_year: -343
+    summary: "Close above EMA200 and the upper band after a squeeze, ROC(10) above 4%; out below the middle band; 2 ATR stop. Steady on crypto, dead on MNQ. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "9 BB squeeze | video: long, 8h, stop=2ATR, target=none, exit=video | 1.21"}
+    files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md]
+  - id: r4_rsi_ema9
+    name: RSI vs its EMA9 4h (crypto)
+    study: r4
+    verdict: failed
+    sources: [yt_rsi_ema9]
+    markets: [crypto8, nq]
+    timeframes: [h4]
+    uses: [indicator_cross, trend_filter, atr_stop, close_entry, long_only]
+    failed: [beats_hold, p2_sharpe, p2p3_profit]
+    why: "crypto below holding with very deep drops; MNQ lost in p2"
+    sharpe: {p1: 0.69, p2: -0.00, p3: 0.80}
+    sharpe_note: "MNQ video rule; $ is the period-weighted average. Crypto train 1.19, test 0.94 (only 12 of 30 versions positive in test), worst drop 70%."
+    dollars_per_year: 1083
+    summary: "Above EMA200, RSI(14) crosses its EMA9 with the EMA9 above 50 (or RSI above 56 then back to 44-55); out when EMA20 falls below EMA50; 1.5 ATR stop. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "10 RSI vs its EMA9 | video: long, 4h, stop=1.5ATR, target=none, exit=video | 1.19"}
+    files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md]
+  - id: r4_3green
+    name: 3 green candles 8h (crypto)
+    study: r4
+    verdict: failed
+    sources: [yt_3green]
+    markets: [crypto8, nq]
+    timeframes: [h8]
+    uses: [trend_filter, close_entry, opposite_signal, long_only]
+    failed: [beats_hold, beats_macd, p2_sharpe, p2p3_profit]
+    why: "strong before 2023, weak since; MNQ p2 negative"
+    sharpe: {p1: 0.37, p2: -0.09, p3: 0.34}
+    sharpe_note: "MNQ video rule (loses without its best 1% of trades); $ is the period-weighted average. Crypto train 1.47, test 0.75 vs holding 1.08 / 8h MACD 1.24."
+    dollars_per_year: 576
+    summary: "Three green 8h candles above a rising EMA200; out when RVGI(10) goes below 0. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "13 3 green candles | video: long, 8h, stop=none, target=none, exit=video | 1.47"}
+    files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md]
+  - id: r4_vwap_macd
+    name: Rolling VWAP + MACD 4h (crypto)
+    study: r4
+    verdict: failed
+    sources: [yt_vwap_macd]
+    markets: [crypto8, nq]
+    timeframes: [h4]
+    uses: [indicator_cross, volume_filter, trend_filter, atr_stop, close_entry]
+    passed: [beats_macd]
+    failed: [beats_hold, first_screen, p2p3_profit]
+    why: "weakest crypto idea (test 0.69); MNQ video version loses"
+    sharpe: {p1: 0.03, p2: -0.15, p3: -0.16}
+    sharpe_note: "MNQ video rule (long/short); $ is the period-weighted average. Crypto train 0.76, test 0.69; the train pick fell to 0.06 in test."
+    dollars_per_year: -81
+    summary: "Long/short when the close crosses a rolling VWAP with a recent MACD cross, rising histogram, RSI above 50, high volume and the EMA200 side; out after 2 closes back through VWAP; 3 ATR stop. Info only: with Dukascopy volume on, its MNQ long pick beat holding. Data to 31 Dec 2025; 2026 kept for the user's TradingView test."
+    scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "11 Rolling VWAP+MACD | video: ls, 4h, stop=3ATR, target=none, exit=video | 0.76"}
+    files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md]
 
 lessons:
   - id: wide_stops
@@ -1045,22 +1295,24 @@ lessons:
       - {strategy: chew_50ema, note: "Cash-hours filter: losers in p1, winners in p2+p3."}
       - {strategy: pension_rebalance, note: "Big-months filter stopped helping after 2021."}
       - {strategy: ce50, note: "The video's outside-close filter: p2 Sharpe fell to 0.11."}
+      - {strategy: r4_connors_rsi2, note: "The SMA200 filter removed the better trades (+1.1% a trade removed vs +0.4% kept)."}
+      - {strategy: r4_vortex_macd, says: against, note: "Its volume filter removed weaker trades (+0.17R vs +0.38R kept); without it the crypto test Sharpe fell to 0.94."}
   - id: drift_is_not_edge
     name: Long-only results are often just the market going up
     plain: "Dip and calendar rules on US indices made money in almost every version, but a shuffled market that keeps the upward drift does nearly as well. Always split buys vs sells and compare with holding the index."
     ingredients: [long_only]
     sources: [tsb_tests]
-    evidence: [ibs, dip_ensemble, ss_rounds_1_4, chew_50ema, fomc_cycle, tsmom, rsi25]
+    evidence: [ibs, dip_ensemble, ss_rounds_1_4, chew_50ema, fomc_cycle, tsmom, rsi25, r4_connors_rsi2, r4_rubber_band, r4_mfi2, r4_vortex_macd]
   - id: decay_after_publication
     name: Published effects fade after publication
     plain: "Paper effects were real in the papers' years and faded after 2021 or after publication (expect ~1/3 to ~58% less)."
     sources: [hlz_2016]
-    evidence: [fomc_cycle, pension_rebalance, mac_reversal, pre_fomc, turn_of_month, overnight_drift, late_day_momentum, halloween]
+    evidence: [fomc_cycle, pension_rebalance, mac_reversal, pre_fomc, turn_of_month, overnight_drift, late_day_momentum, halloween, r4_turn_of_month, r4_xlp_rsi2, r4_3green]
   - id: many_versions_luck
     name: Try enough versions and luck looks like skill
     plain: "With 100,000+ versions, a reshuffled patternless market produces picks just as good (S1: best shuffled p2+p3 Sharpe 1.06-2.06). Random-walk picks still passed the p1 screen with Sharpes 0.36-0.90."
     sources: [bailey_2014, hlz_2016]
-    evidence: [hoffman_irb, chew_50ema, brooks_h2, two_breaks, ibs, vix_dip]
+    evidence: [hoffman_irb, chew_50ema, brooks_h2, two_breaks, ibs, vix_dip, r4_vortex_macd, r4_iwm_june]
   - id: video_claims_overstate
     name: Video claims overstate
     plain: "'88% win rate' was 45-60%; '+224R in 5 weeks' counted each trade at its best price; JadeCap '70%' tested at 41%. Only ~10 of 70 creator strategies made money when someone else coded them."
@@ -1106,6 +1358,15 @@ lessons:
       - {strategy: hoffman_irb}
       - {strategy: chew_50ema}
       - {strategy: ibs, says: against, note: "Held on Nikkei and Russell unchanged."}
+      - {strategy: r4_vortex_macd, note: "Beat holding on crypto, below holding on MNQ."}
+      - {strategy: r4_bb_squeeze, note: "Steady on crypto, loses on MNQ."}
+      - {strategy: r4_ema_34_55, note: "Near holding on crypto, lost on MNQ from Aug 2024."}
+  - id: less_drop_less_return
+    name: Smaller drops are not an edge - beat the baselines
+    plain: "Most round-4 rules made money with far smaller drops (6-24% vs 36-83%) but sat in cash, so in 2023-25 holding beat all but one. Compare with buy-and-hold and MACD(12,144,9)."
+    ingredients: [trend_filter, long_only]
+    evidence: [r4_mfi2, r4_rubber_band, r4_connors_rsi2, r4_faber_3asset, faber_gtaa, vol_managed_qqq,
+      {strategy: r4_iwm_june, says: against, note: "Beat both baselines in 2023-25, but on only 3 trades."}]
 
 rules:
   - id: day_trading_loses

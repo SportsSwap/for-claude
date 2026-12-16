@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-16 09:38)
+# PA Lab memory - short index (2026-12-16 10:00)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 
@@ -8,6 +8,8 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses.
 - The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests.
 - Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?
+- New strategies are tested only up to 31 Dec 2025. All of 2026 is kept unseen for the user's own TradingView test (the user, 2026-12-16).
+- Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16).
 
 ## The user likes / doesn't like
 
@@ -35,6 +37,9 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Hoffman Inventory Retracement Bar: NEAR-MISS · 30 minutes, 2 hours · Sharpe 0.90/0.72/1.42 · $923/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe, t-test with allowance
 - Chew 50 EMA two-touch + engulfing: NEAR-MISS · 1 hour · Sharpe 0.90/0.68/1.12 · $1,238/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe
 - Al Brooks High 2 / Low 2: NEAR-MISS · 2 hours · Sharpe 0.81/-0.70/1.04 · $339/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, Works on the S&P 500 too, Luck test (shuffled market)
+- IWM end of June: NEAR-MISS · Daily (hold days) · Sharpe 0.49/0.26/0.61 · missed: t-test with allowance, Deflated Sharpe
+- Vortex + MACD 4h (crypto): NEAR-MISS · 4 hours · Sharpe 0.79/0.29/0.60 · $1,250/yr · missed: Luck test (shuffled market)
+- QQQ 2-day MFI below 10: NEAR-MISS · Daily (hold days) · Sharpe 0.97/0.85/0.55 · $2,073/yr · missed: Beats holding the index, Beats MACD(12
 - Supertrend Day Trade on 20m bars: NEAR-MISS · 10 minutes, 20 minutes, 30 minutes · Sharpe 0.76/1.80/0.44 · $1,250/yr · missed: Sharpe 0.5 in p3
 - Pension 60/40 month-end rebalancing: NEAR-MISS · Daily (hold days) · Sharpe 0.85/0.76/0.31 · $815/yr · missed: Sharpe 0.5 in p3, 30 trades per period, Luck test (shuffled market), Beats holding the index
 - QQQ noise band (intraday momentum): NEAR-MISS · 1 minute, 5 minutes · missed: Works on the S&P 500 too
@@ -85,6 +90,16 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Raschke Anti (4 hours): Sharpe 0.5 in p3, Luck test (shuffled market)
 - TTM Squeeze swing (1 hour, 2 hours, 4 hours): Profitable in p2 and p3, Luck test (shuffled market)
 - ICT Silver Bullet (1 minute, 5 minutes): First screen (p1 Sharpe 0.3), Survives real MNQ costs
+- Faber SPY / GLD / TLT 3 vs 10 months (Monthly (hold months)): equal-thirds buy-and-hold did better in 2023-25 (1.35 vs 1.70)
+- Rubber band (SPY daily) (Daily (hold days)): well below holding in 2023-25 (SPY 0.74 vs 1.43)
+- Connors RSI(2) (Nasdaq-100) (Daily (hold days)): far below holding QQQ / MNQ in 2023-25
+- Turn of the month (SPY, video rule) (Daily (hold days)): lost money from Aug 2024 (p3 SPY -0.49, MNQ -0.17)
+- XLP weekly RSI(2) (Weekly (hold weeks)): good before 2021, lost in 2023-25 (test -0.42)
+- EMA 34/55/200 4h (crypto) (4 hours): crypto just under holding (1.02 vs 1.08); MNQ lost from Aug 2024
+- Bollinger squeeze 8h (crypto) (8 hours): crypto just under holding and the 8h MACD; loses on MNQ
+- RSI vs its EMA9 4h (crypto) (4 hours): crypto below holding with very deep drops; MNQ lost in p2
+- 3 green candles 8h (crypto) (8 hours): strong before 2023, weak since; MNQ p2 negative
+- Rolling VWAP + MACD 4h (crypto) (4 hours): weakest crypto idea (test 0.69); MNQ video version loses
 
 ## Listed, not tested yet
 
@@ -111,3 +126,4 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Sizing by volatility smooths, does not create, an edge
 - Yesterday's high/low is not a level that pays
 - One market is not enough
+- Smaller drops are not an edge - beat the baselines

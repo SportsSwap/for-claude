@@ -253,10 +253,17 @@ def memory_text(graph):
         return [nodes[e[other]] for e in es if e["type"] == etype and (ttype is None or nodes[e[other]]["type"] == ttype)]
 
     names = lambda xs: ", ".join(x["name"] for x in xs)
+
+    def by_verdict(xs):
+        """'PASSED: a; NEAR-MISS: b, c' - each verdict label once, to keep the file short."""
+        return "; ".join(f"{VLABEL[v]}: {names([x for x in xs if x['verdict'] == v])}"
+                         for v in VLABEL if any(x["verdict"] == v for x in xs))
+
     meta = graph.get("meta", {})
     L = [f"# PA Lab memory ({meta.get('built', '')})", "",
          "Full details behind MEMORY.md (the short index). Built by pa_lab/scripts/make_ontology.py from "
-         "pa_lab/ontology/curated.yaml. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year.", ""]
+         "pa_lab/ontology/curated.yaml. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year. "
+         "File paths are under pa_lab/.", ""]
     if meta.get("memory_notes"):
         L += ["## Notes from the user", ""] + [f"- {x}" for x in meta["memory_notes"]] + [""]
     if meta.get("user_likes") or meta.get("user_dislikes"):
@@ -277,9 +284,9 @@ def memory_text(graph):
             good = [x for x in users if x["verdict"] in ("passed", "near_miss")]
             rest = [x for x in users if x["verdict"] not in ("passed", "near_miss")]
             L.append(f"- **{b['name']}** ({b.get('kind', '')}): {b.get('plain', '')} Used by: "
-                     + (", ".join(f"{x['name']} ({VLABEL[x['verdict']]})" for x in good) or "no passed or near-miss yet")
-                     + (f"; also in {len(rest)} failed ({', '.join(x['name'] for x in rest[:4])}"
-                        + (", ..." if len(rest) > 4 else "") + ")" if rest else ""))
+                     + (by_verdict(good) or "no passed or near-miss yet")
+                     + (f"; also in {len(rest)} failed ({', '.join(x['name'] for x in rest[:3])}"
+                        + (", ..." if len(rest) > 3 else "") + ")" if rest else ""))
         L.append("")
     for v in ["passed", "near_miss", "failed", "not_tested"]:
         group = [s for s in strategies if s["verdict"] == v]
@@ -299,16 +306,16 @@ def memory_text(graph):
             if failed:
                 bits.append("failed: " + names(failed))
             src = linked(s["id"], "came_from")
-            if src:
+            if src and v in ("passed", "not_tested"):  # the rest: see "Sources already used"
                 bits.append("from: " + names(src))
             L.append(f"- **{s['name']}** - " + " · ".join(b for b in bits if b))
             text = " ".join(x for x in [s.get("caveat"), s.get("summary"), s.get("sharpe_note")] if x)
             if text:
-                cap = 150 if v == "failed" else 420  # keep the file short enough to read every session
+                cap = 130 if v == "failed" else 420  # keep the file short enough to read every session
                 L.append(f"  {text[:cap]}{'...' if len(text) > cap else ''}")
             files = (s.get("files") or [])[:1]
             if files:
-                L.append(f"  File: pa_lab/{files[0]}")
+                L.append(f"  File: {files[0]}")
         L.append("")
     lessons = [n for n in graph["nodes"] if n["type"] == "lesson"]
     if lessons:
@@ -329,8 +336,7 @@ def memory_text(graph):
         L += ["## Sources already used", ""]
         for n in sources:
             strs = linked(n["id"], "came_from", "strategy", incoming=True)
-            L.append(f"- {n['name']}" + (f" -> {', '.join(f'{x['name']} ({VLABEL[x['verdict']]})' for x in strs)}"
-                                         if strs else ""))
+            L.append(f"- {n['name']}" + (f" -> {by_verdict(strs)}" if strs else ""))
         L.append("")
     return "\n".join(L)
 
