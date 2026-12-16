@@ -40,7 +40,8 @@ Shared code for these checks: pa_lab/scripts/lab_checks.py.
 - Commits end with the session's Co-Authored-By / Claude-Session lines. No PRs unless asked.
 
 ## The project map is a guide, not a rulebook (the user, 2026-12-16)
-- Map: https://claude.ai/artifact/413yTjqNoCfMuAwWj2Xt7W ; summary pa_lab/ontology/MEMORY.md (built by
+- Map: https://claude.ai/artifact/413yTjqNoCfMuAwWj2Xt7W ; short index pa_lab/ontology/MEMORY.md (read it first;
+  open MEMORY_DETAILS.md only when the index points to something relevant) (built by
   pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml; steps in pa_lab/ontology/README.md).
 - Use it like a connected "neural map" alongside your own judgement: what was tested, what failed and why, what
   the user likes and doesn't, and which parts of past strategies (filters, exits, timing, markets) could make a new

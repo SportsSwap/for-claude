@@ -24,7 +24,7 @@ The map: https://claude.ai/artifact/413yTjqNoCfMuAwWj2Xt7W (private to the user 
 | `curated.yaml` | The facts, written by hand from the results files (strategies, sources, creators, lessons, rules). |
 | `map_template.html` | The page; the graph is put into it at build time. |
 | `graph.json`, `map.html` | Built by the script. Do not edit by hand. |
-| `MEMORY.md` | Built by the script: the whole map as short text, with the user's notes at the top, for Claude chats to read before testing a new idea (Claude has no memory between chats; this file is the memory). Do not edit by hand: change `memory_notes` or the facts in `curated.yaml`. |
+| `MEMORY.md`, `MEMORY_DETAILS.md` | Built by the script. MEMORY.md is the short index (about 2,500 tokens: the user's notes and likes, best strategies, one line per tried-and-dropped idea); MEMORY_DETAILS.md is the whole map as text, with the user's notes at the top, for Claude chats to read before testing a new idea (Claude has no memory between chats; this file is the memory). Do not edit by hand: change `memory_notes` or the facts in `curated.yaml`. |
 | `../scripts/make_ontology.py` | The builder. Tests: `../tests/test_make_ontology.py`. |
 
 The script also reads, without changing anything: each strategy's scoreboard row (and warns if it is gone),

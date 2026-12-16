@@ -255,8 +255,8 @@ def memory_text(graph):
     names = lambda xs: ", ".join(x["name"] for x in xs)
     meta = graph.get("meta", {})
     L = [f"# PA Lab memory ({meta.get('built', '')})", "",
-         "Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Read this before testing a new "
-         "idea. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year.", ""]
+         "Full details behind MEMORY.md (the short index). Built by pa_lab/scripts/make_ontology.py from "
+         "pa_lab/ontology/curated.yaml. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year.", ""]
     if meta.get("memory_notes"):
         L += ["## Notes from the user", ""] + [f"- {x}" for x in meta["memory_notes"]] + [""]
     if meta.get("user_likes") or meta.get("user_dislikes"):
@@ -335,6 +335,52 @@ def memory_text(graph):
     return "\n".join(L)
 
 
+def memory_index(graph):
+    """The short memory: read first. Best ideas up top; tried-and-failed ones as one line each."""
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    out_ = {}
+    for e in graph["edges"]:
+        out_.setdefault(e["source"], []).append(e)
+    linked = lambda nid, et: [nodes[e["target"]] for e in out_.get(nid, []) if e["type"] == et]
+    names = lambda xs: ", ".join(x["name"] for x in xs)
+    meta = graph.get("meta", {})
+    S = [n for n in graph["nodes"] if n["type"] == "strategy"]
+    L = [f"# PA Lab memory - short index ({meta.get('built', '')})", "",
+         "A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. "
+         "Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).", ""]
+    if meta.get("memory_notes"):
+        L += ["## Notes", ""] + [f"- {x}" for x in meta["memory_notes"]] + [""]
+    if meta.get("user_likes") or meta.get("user_dislikes"):
+        L += ["## The user likes / doesn't like", ""]
+        L += [f"- Likes: {x}" for x in meta.get("user_likes") or []]
+        L += [f"- Doesn't like: {x}" for x in meta.get("user_dislikes") or []] + [""]
+    best = [s for s in S if s["verdict"] in ("passed", "near_miss")]
+    best.sort(key=lambda s: (s["verdict"] != "passed", -((s.get("sharpe") or {}).get("p3") or -9)))
+    L += ["## Best so far (passed / near-miss)", ""]
+    for s in best:
+        sh = s.get("sharpe") or {}
+        bits = [VLABEL[s["verdict"]], names(linked(s["id"], "uses_timeframe"))]
+        if sh:
+            bits.append("Sharpe " + "/".join(f"{sh[p]:.2f}" if sh.get(p) is not None else "-" for p in ["p1", "p2", "p3"]))
+        if s.get("dollars_per_year") is not None:
+            bits.append(f"${s['dollars_per_year']:,}/yr")
+        f = linked(s["id"], "failed")
+        if f:
+            bits.append("missed: " + names(f))
+        L.append(f"- {s['name']}: " + " · ".join(b for b in bits if b))
+    L += ["", "## Tried - doesn't work as tested (don't re-run unchanged; parts may still be reused)", ""]
+    for s in [s for s in S if s["verdict"] == "failed"]:
+        why = s.get("why") or names(linked(s["id"], "failed")[:2]) or "failed"
+        L.append(f"- {s['name']} ({names(linked(s['id'], 'uses_timeframe'))}): {why}")
+    nt = [s for s in S if s["verdict"] == "not_tested"]
+    if nt:
+        L += ["", "## Listed, not tested yet", ""] + [f"- {s['name']}: {(s.get('summary') or '')[:120]}" for s in nt]
+    lessons = [n for n in graph["nodes"] if n["type"] == "lesson"]
+    if lessons:
+        L += ["", "## Patterns seen (details in MEMORY_DETAILS.md)", ""] + [f"- {n['name']}" for n in lessons]
+    return "\n".join(L) + "\n"
+
+
 # ---------- page ----------
 
 def render_html(graph, template):
@@ -348,7 +394,8 @@ def main():
     graph = build_graph(curated, schema, lab=LAB)
     (ONT / "graph.json").write_text(json.dumps(graph, indent=1, ensure_ascii=False) + "\n")
     (ONT / "map.html").write_text(render_html(graph, (ONT / "map_template.html").read_text()))
-    (ONT / "MEMORY.md").write_text(memory_text(graph))
+    (ONT / "MEMORY.md").write_text(memory_index(graph))
+    (ONT / "MEMORY_DETAILS.md").write_text(memory_text(graph))
     n = Counter(x["type"] for x in graph["nodes"])
     v = Counter(x["verdict"] for x in graph["nodes"] if x["type"] == "strategy")
     print(f"map: {len(graph['nodes'])} nodes, {len(graph['edges'])} links; " +
@@ -356,7 +403,7 @@ def main():
     print("verdicts: " + ", ".join(f"{k} {c}" for k, c in sorted(v.items())))
     for w in graph["meta"]["warnings"]:
         print("WARNING:", w)
-    print(f"wrote {ONT / 'graph.json'}, {ONT / 'map.html'} and {ONT / 'MEMORY.md'}")
+    print(f"wrote {ONT / 'graph.json'}, {ONT / 'map.html'}, MEMORY.md and MEMORY_DETAILS.md")
     return 0
 
 
