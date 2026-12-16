@@ -27,6 +27,9 @@ pa_lab/scripts/make_scripts_page.py). Plain words in replies; they are not a pro
    (b) trade-order reshuffle Monte Carlo (10,000) for the drawdown range; (c) the slot-shuffle market-structure
    null (round 7; family-wise max over all picks); (d) a random-walk run of the simulator must show no edge.
 8. **Holds up** only if Sharpe >= 0.5 and positive in p2 and p3, positive at 0.02% cost, and shuffle p <= 0.05.
+   (the user, 2026-12-16) Failing ONLY the luck test does not mean scrap it: a strategy that passes everything
+   else is likely decent and the user still wants it fully backtested, with its script (labelled with the luck
+   result) and dollar results. Use judgement; always report the luck result honestly.
 9. **Pine script.** Untested scripts carry "UNTESTED - needs to be backtested" in the title. When tested, put the
    tested script on the page with the result and its settings and REMOVE the untested one (the user, 2026-12-14).
    NEVER overwrite or change existing PA Lab code or the scripts page without asking: show new Pine code to the
