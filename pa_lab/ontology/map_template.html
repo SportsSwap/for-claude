@@ -1,0 +1,388 @@
+<title>PA Lab project map</title>
+<meta name="claude:search" content="An interactive map of every trading strategy the PA Lab tested, where each idea came from, which test it failed, and the patterns and trading rules found across the research. Click any dot in the network graph to see its rules, results and files; filter by verdict, timeframe, market or source. Like a knowledge graph or mind map of a backtesting lab.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#241829;--line:#3a2a40;--ink:#fbf8fc;--mute:#b9aec0;--rose:#ff8fa3;--dusk:#8f7aa8;
+--pass:#4fd18b;--near:#f5b942;--fail:#8a7f90;--nt:#5a4f60}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px)}
+h2{font-weight:500;font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+h3{font-weight:500;font-size:18px;margin-bottom:6px}
+a{color:var(--rose)}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header p{color:var(--mute);max-width:70ch;margin:10px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.fig b{display:block;font:300 34px/1 "Inter Tight",sans-serif}
+.fig span{color:var(--mute);font-size:13px}
+.fig.pass b{color:var(--pass)}.fig.near b{color:var(--near)}.fig.fail b{color:var(--fail)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:22px;border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:10px 14px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;min-height:44px}
+nav a.on{color:var(--ink);border-color:var(--rose)}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 10px}
+input{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:14px}
+.chip[aria-pressed=false]{opacity:.45}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.bar label{color:var(--mute);font-size:13px}
+#mapbox{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#150b19}
+#graph{width:100%;height:min(72vh,760px);display:block;touch-action:none}
+#detail{border-left:1px solid var(--line);background:var(--panel);padding:16px;overflow:auto;max-height:min(72vh,760px)}
+#detail .k{color:var(--mute);font-size:13px;margin:12px 0 4px}
+#detail ul{margin:4px 0;padding-left:18px}
+#detail li{margin:2px 0}
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;color:#1a0f1f}
+.v-passed{background:var(--pass)}.v-near_miss{background:var(--near)}.v-failed{background:var(--fail)}.v-not_tested{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.caveat{border-left:3px solid var(--near);padding:6px 10px;background:#2e2026;margin:10px 0;font-size:14px}
+.link{background:none;border:0;color:var(--rose);padding:0;min-height:0;text-align:left;text-decoration:underline;cursor:pointer;font-size:15px}
+.sh{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3em;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.sh .t{height:12px;background:#33243a;border-radius:3px;position:relative}
+.sh .t i{position:absolute;top:0;bottom:0;border-radius:3px}
+.sh .t .z{position:absolute;left:33.3%;top:-3px;bottom:-3px;border-left:1px solid var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend svg{vertical-align:middle}
+.hint{color:var(--mute);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;cursor:pointer;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{margin:6px 0;color:#e6dfe9}
+.ev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ev button{min-height:32px;font-size:13px;padding:3px 9px;display:inline-flex;gap:6px;align-items:center}
+.ev button.against{border-style:dashed}
+.rows .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.stackbar{display:flex;height:16px;border-radius:4px;overflow:hidden;background:#33243a}
+.stackbar i{display:block;height:100%}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+footer{color:var(--mute);font-size:13px}
+code{overflow-wrap:anywhere;background:#2a1d30;padding:1px 5px;border-radius:4px}
+@media(max-width:860px){#mapbox{grid-template-columns:minmax(0,1fr)}#detail{border-left:0;border-top:1px solid var(--line);max-height:none}#graph{height:62vh}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}.rows .r{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<div class="band"><div class="wrap">
+<header>
+  <h1 id="headline">PA Lab project map</h1>
+  <p>Every strategy the lab tested, where the idea came from, which test it failed, and what the tests taught. Click any dot to see its details. Sharpe numbers are at real MNQ cost unless the note says otherwise.</p>
+  <div class="figs" id="figs"></div>
+</header>
+<nav id="tabs">
+  <a href="#map" data-v="map">Map</a>
+  <a href="#strategies" data-v="strategies">Strategies</a>
+  <a href="#works" data-v="works">What works</a>
+  <a href="#rules" data-v="rules">Rules &amp; mindset</a>
+  <a href="#sources" data-v="sources">Sources</a>
+</nav>
+</div></div>
+
+<section class="band" id="v-map" style="padding-top:0"><div class="wrap">
+  <div class="bar" id="vchips"></div>
+  <details id="more"><summary class="hint" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Search and filters</summary>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search (e.g. IBS, Raschke, 4 hours)" aria-label="Search the map" style="flex:1 1 220px">
+    <select id="ftf" aria-label="Timeframe"><option value="">Any timeframe</option></select>
+    <select id="fmk" aria-label="Market"><option value="">Any market</option></select>
+    <select id="fsk" aria-label="Source type"><option value="">Any source type</option></select>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <div class="bar" id="tchips"></div>
+  </details>
+  <div id="mapbox">
+    <svg id="graph" role="img" aria-label="Network graph of strategies, sources, tests and lessons"></svg>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="hint">Drag to move, pinch or scroll to zoom. Strategy dots are coloured by verdict; other kinds by shape. Hidden kinds can be switched on above.</p>
+</div></section>
+
+<section class="band" id="v-strategies" hidden><div class="wrap">
+  <h2>All strategies</h2>
+  <p class="hint">Click a column to sort, a name to open it on the map. $ a year = 1 MNQ contract, real costs, where measured.</p>
+  <div class="scroll"><table class="stack" id="stable"></table></div>
+</div></section>
+
+<section class="band" id="v-works" hidden><div class="wrap">
+  <h2 id="works-h">What works, and what does not</h2>
+  <div class="cols">
+    <div><h3>Which test stops strategies</h3><p class="hint">How many tested strategies failed each check.</p><div class="rows" id="w-checks"></div></div>
+    <div><h3>Timeframes</h3><p class="hint">Verdicts of strategies run on each bar size: <span style="color:var(--pass)">passed</span>, <span style="color:var(--near)">near-miss</span>, <span style="color:var(--fail)">failed</span>.</p><div class="rows" id="w-tf"></div></div>
+    <div><h3>Building blocks</h3><p class="hint">Verdicts of strategies that use each exit, filter or entry.</p><div class="rows" id="w-ing"></div></div>
+    <div><h3>Where ideas came from</h3><p class="hint">Verdicts by the kind of source.</p><div class="rows" id="w-src"></div></div>
+  </div>
+  <h2 style="margin-top:36px">Patterns across the tests</h2>
+  <div class="grid" id="w-lessons"></div>
+</div></section>
+
+<section class="band" id="v-rules" hidden><div class="wrap">
+  <h2>Trading rules and mindset from the research</h2>
+  <p class="hint">Each rule with the research behind it and the lab tests that bear it out.</p>
+  <div class="grid" id="rules"></div>
+</div></section>
+
+<section class="band" id="v-sources" hidden><div class="wrap">
+  <h2>Sources and creators</h2>
+  <p class="hint">Every video, post, paper, book and website, with the strategies it gave and how they did.</p>
+  <div class="grid" id="srcs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const G = /*GRAPH_JSON*/;
+const VC={passed:'#4fd18b',near_miss:'#f5b942',failed:'#8a7f90',not_tested:'#5a4f60'};
+const VN={passed:'Passed',near_miss:'Near-miss',failed:'Failed',not_tested:'Not tested'};
+const TYPES={strategy:['Strategies','circle','#ffffff'],study:['Test rounds','square','#8f7aa8'],source:['Sources','triangle','#ff8fa3'],
+ creator:['Creators / authors','wye','#ffb3c1'],check:['Tests (checks)','cross','#e9e3ef'],lesson:['Patterns','star','#7fe3d4'],
+ rule:['Rules & mindset','star','#f5a3ff'],market:['Markets','diamond','#79c0ff'],timeframe:['Timeframes','diamond','#b8dcff'],
+ ingredient:['Building blocks','circle','#b79cff'],script:['Pine scripts','square','#c9c1d1']};
+const SYM={circle:d3.symbolCircle,square:d3.symbolSquare,triangle:d3.symbolTriangle,wye:d3.symbolWye,cross:d3.symbolCross,star:d3.symbolStar,diamond:d3.symbolDiamond};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=new Map(G.nodes.map(n=>[n.id,n]));
+const adj=new Map(G.nodes.map(n=>[n.id,[]]));
+for(const e of G.edges){adj.get(e.source).push({n:e.target,t:e.type,out:true});adj.get(e.target).push({n:e.source,t:e.type,out:false});}
+const S=G.nodes.filter(n=>n.type==='strategy');
+const nb=(id,type,etype)=>adj.get(id).filter(a=>(!type||byId.get(a.n).type===type)&&(!etype||a.t===etype)).map(a=>byId.get(a.n));
+const vcount=list=>{const c={passed:0,near_miss:0,failed:0,not_tested:0};for(const s of list)c[s.verdict]++;return c};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// header
+const vc=vcount(S);
+document.getElementById('headline').textContent=`${S.length} strategies tested or listed: ${vc.passed} passed, ${vc.near_miss} near-misses`;
+const trials=Object.values(G.meta.trials||{}).reduce((a,b)=>a+b,0);
+document.getElementById('figs').innerHTML=[
+ ['pass',vc.passed,'passed'],['near',vc.near_miss,'near-misses'],['fail',vc.failed,'failed'],['',vc.not_tested,'not tested'],
+ ['',G.nodes.filter(n=>n.type==='source').length,'sources'],['',trials.toLocaleString(),'versions logged by the research bots']
+].map(([c,b,s])=>`<div class="fig ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+// ---------- filters ----------
+const state={verd:new Set(Object.keys(VN)),types:new Set(['strategy','study','source','creator','lesson','rule','check']),tf:'',mk:'',sk:'',q:''};
+try{const t=JSON.parse(store.get('palab-map-types')||'null');if(Array.isArray(t))state.types=new Set(t)}catch(e){}
+const vch=document.getElementById('vchips');
+vch.innerHTML='<label>Verdict</label>'+Object.keys(VN).map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="true"><span class="dot" style="background:${VC[v]};${v==='not_tested'?'border:1px dashed #b9aec0':''}"></span>${VN[v]} (${vc[v]})</button>`).join('');
+const tch=document.getElementById('tchips');
+tch.innerHTML='<label>Show</label>'+Object.entries(TYPES).map(([t,[name]])=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${state.types.has(t)}">${legendIcon(t)}${esc(name)}</button>`).join('');
+function legendIcon(t){const [,sh,col]=TYPES[t];const p=d3.symbol(SYM[sh],60)();return `<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="${p}" fill="${col}"/></svg>`}
+const opts=(id,items)=>{document.getElementById(id).insertAdjacentHTML('beforeend',items.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join(''))};
+opts('ftf',G.nodes.filter(n=>n.type==='timeframe').map(n=>[n.id,n.name]));
+opts('fmk',G.nodes.filter(n=>n.type==='market').map(n=>[n.id,n.name]));
+const kinds=[...new Set(G.nodes.filter(n=>n.type==='source').map(srcKind))].sort();
+opts('fsk',kinds.map(k=>[k,k]));
+function srcKind(n){const k=(n.kind||'').toLowerCase();if(k.includes('paper'))return 'Research paper';if(k.includes('instagram')||k.includes('video')||k.includes('youtube')||k.includes('reel')||k.includes('post'))return 'Video / social post';if(k.includes('website'))return 'Strategy website';if(k.includes('book'))return 'Book';if(k.includes('lab'))return "Lab's own rules";return 'Other (podcast, article)'}
+
+function stratVisible(s){
+ if(!state.verd.has(s.verdict))return false;
+ if(state.tf&&!nb(s.id,'timeframe').some(x=>x.id===state.tf))return false;
+ if(state.mk&&!nb(s.id,'market').some(x=>x.id===state.mk))return false;
+ if(state.sk&&!nb(s.id,'source').some(x=>srcKind(x)===state.sk))return false;
+ return true}
+function visibleSet(){
+ const vis=new Set(), vs=new Set(S.filter(stratVisible).map(s=>s.id));
+ const filtering=state.tf||state.mk||state.sk||state.verd.size<4;
+ for(const n of G.nodes){
+  if(!state.types.has(n.type))continue;
+  if(n.type==='strategy'){if(vs.has(n.id))vis.add(n.id);continue}
+  if(!filtering){vis.add(n.id);continue}
+  // when filtering: keep only what touches a visible strategy (creators through their sources)
+  const touch=n.type==='creator'?nb(n.id,'source').some(src=>nb(src.id,'strategy').some(s=>vs.has(s.id)))
+    :nb(n.id,'strategy').some(s=>vs.has(s.id));
+  if(touch)vis.add(n.id);
+ }
+ return vis}
+
+// ---------- graph ----------
+const svg=d3.select('#graph'), root=svg.append('g');
+const gl=root.append('g').attr('stroke','#5b4763').attr('stroke-opacity',.45);
+const gn=root.append('g'), gt=root.append('g').attr('font-size',10).attr('fill','#efe7f2').attr('pointer-events','none');
+let sim, nodesD=[], linksD=[], selected=null, k=1;
+const zoom=d3.zoom().scaleExtent([.2,5]).on('zoom',ev=>{root.attr('transform',ev.transform);k=ev.transform.k;labels()});
+svg.call(zoom);
+const pos=new Map();
+function radius(n){return n.type==='strategy'?6+Math.sqrt(n.degree)*1.6:n.type==='study'?9:n.type==='lesson'||n.type==='rule'?7:5}
+function draw(){
+ const vis=visibleSet();
+ if(selected&&!vis.has(selected))selected=null;
+ nodesD=G.nodes.filter(n=>vis.has(n.id)).map(n=>Object.assign(pos.get(n.id)||{},{n,id:n.id}));
+ const idx=new Map(nodesD.map(d=>[d.id,d]));
+ linksD=G.edges.filter(e=>idx.has(e.source)&&idx.has(e.target)).map(e=>({source:idx.get(e.source),target:idx.get(e.target),t:e.type}));
+ const W=svg.node().clientWidth||800,H=svg.node().clientHeight||600;
+ gl.selectAll('line').data(linksD).join('line').attr('stroke-dasharray',d=>d.t==='evidence_against'?'3 3':null)
+   .attr('stroke',d=>d.t==='failed'?'#6d5a73':d.t==='passed'?'#3f8f63':'#5b4763');
+ const sel=gn.selectAll('path').data(nodesD,d=>d.id).join('path')
+   .attr('d',d=>d3.symbol(SYM[TYPES[d.n.type][1]],Math.PI*radius(d.n)**2)())
+   .attr('fill',d=>d.n.type==='strategy'?(d.n.verdict==='not_tested'?'#1a0f1f':VC[d.n.verdict]):TYPES[d.n.type][2])
+   .attr('stroke',d=>d.n.type==='strategy'&&d.n.verdict==='not_tested'?'#b9aec0':'#1a0f1f')
+   .attr('stroke-dasharray',d=>d.n.verdict==='not_tested'?'2 2':null)
+   .attr('stroke-width',1.2).style('cursor','pointer')
+   .on('click',(ev,d)=>{ev.stopPropagation();select(d.id)})
+   .call(d3.drag().on('start',(ev,d)=>{if(!ev.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
+     .on('drag',(ev,d)=>{d.fx=ev.x;d.fy=ev.y}).on('end',(ev,d)=>{if(!ev.active)sim.alphaTarget(0);d.fx=null;d.fy=null}));
+ sel.selectAll('title').data(d=>[d]).join('title').text(d=>d.n.name);
+ gt.selectAll('text').data(nodesD,d=>d.id).join('text').text(d=>short(d.n.name)).attr('dx',d=>radius(d.n)+3).attr('dy',3);
+ if(sim)sim.stop();
+ sim=d3.forceSimulation(nodesD)
+  .force('link',d3.forceLink(linksD).distance(l=>l.t==='part_of'?50:l.t==='came_from'||l.t==='made_by'?40:70).strength(l=>l.t==='part_of'?.5:.15))
+  .force('charge',d3.forceManyBody().strength(d=>d.n.type==='strategy'?-120:-60).distanceMax(400))
+  .force('collide',d3.forceCollide(d=>radius(d.n)+3))
+  .force('x',d3.forceX(W/2).strength(.04)).force('y',d3.forceY(H/2).strength(.06))
+  .alphaDecay(.04)
+  .on('tick',()=>{
+    gl.selectAll('line').attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    gn.selectAll('path').attr('transform',d=>`translate(${d.x},${d.y})`);
+    gt.selectAll('text').attr('x',d=>d.x).attr('y',d=>d.y);
+  }).on('end',()=>nodesD.forEach(d=>pos.set(d.id,{x:d.x,y:d.y})));
+ if(!pos.size&&matchMedia('(prefers-reduced-motion: reduce)').matches){sim.tick(250);sim.stop();sim.on('tick')()}
+ highlight();labels();
+}
+const short=s=>s.length>28?s.slice(0,26)+'…':s;
+function labels(){
+ const q=state.q, near=selected?new Set([selected,...adj.get(selected).map(a=>a.n)]):null;
+ gt.selectAll('text').attr('display',d=>{
+  if(near)return near.has(d.id)?null:'none';
+  if(q)return match(d.n)?null:'none';
+  if(k>1.6)return null;
+  return (d.n.type==='study'||d.n.type==='lesson'||(d.n.type==='strategy'&&d.n.verdict!=='failed'))?null:'none'});
+}
+const match=n=>state.q&&[n.name,n.summary,n.plain,n.kind,n.key].join(' ').toLowerCase().includes(state.q);
+function highlight(){
+ const near=selected?new Set([selected,...adj.get(selected).map(a=>a.n)]):null;
+ gn.selectAll('path').attr('opacity',d=>near?(near.has(d.id)?1:.15):state.q?(match(d.n)?1:.15):1)
+   .attr('stroke',d=>d.id===selected?'#ff8fa3':(d.n.verdict==='not_tested'?'#b9aec0':'#1a0f1f')).attr('stroke-width',d=>d.id===selected?3:1.2);
+ gl.selectAll('line').attr('stroke-opacity',d=>near?((d.source.id===selected||d.target.id===selected)?.9:.05):.45);
+ labels();
+}
+svg.on('click',()=>{selected=null;highlight();showDetail(null)});
+
+// ---------- detail ----------
+const fileUrl=p=>(G.meta.repo_blob||'')+p;
+function sharpeRows(sh){
+ if(!sh)return '';
+ return ['p1','p2','p3'].filter(p=>sh[p]!=null).map(p=>{const v=sh[p],x=Math.max(-1,Math.min(2,v)),l=(Math.min(0,x)+1)/3*100,w=Math.abs(x)/3*100;
+  return `<div class="sh"><span>${p}</span><span class="t"><span class="z"></span><i style="left:${l}%;width:${w}%;background:${v>=0.5?'var(--pass)':v>=0?'var(--near)':'var(--fail)'}"></i></span><span>${v.toFixed(2)}</span></div>`}).join('')}
+const per={p1:'Dec 2012 - Sep 2021',p2:'Oct 2021 - Jul 2024',p3:'Aug 2024 - 6 Nov 2026'};
+function list(title,nodes){if(!nodes.length)return '';return `<div class="k">${esc(title)}</div><ul>${nodes.map(n=>`<li><button type="button" class="link" data-go="${esc(n.id)}">${esc(n.name)}</button>${n.type==='strategy'?` <span class="badge v-${n.verdict}">${VN[n.verdict]}</span>`:''}</li>`).join('')}</ul>`}
+function files(n){const fs=[...(n.files||[]),...(n.code||[])];if(!fs.length)return '';return `<div class="k">Files</div><ul>${fs.map(p=>`<li><a href="${esc(fileUrl(p))}" target="_blank" rel="noopener">${esc(p)}</a></li>`).join('')}</ul>`}
+function showDetail(id){
+ const el=document.getElementById('detail');
+ if(!id){el.innerHTML=`<h3>Pick a dot</h3><p class="hint">Click any dot to see what it is, how it did and what it connects to. Try the big green dot (the Supertrend Day Trade) or an amber near-miss.</p>
+  <div class="k">Near-misses</div><ul>${S.filter(s=>s.verdict==='near_miss'||s.verdict==='passed').map(s=>`<li><button type="button" class="link" data-go="${esc(s.id)}">${esc(s.name)}</button> <span class="badge v-${s.verdict}">${VN[s.verdict]}</span></li>`).join('')}</ul>`;return}
+ const n=byId.get(id), T=TYPES[n.type][0];
+ const SING={strategy:'Strategy',study:'Test round',source:'Source',creator:'Creator / author',check:'Test (check)',lesson:'Pattern',rule:'Rule / mindset',market:'Market',timeframe:'Timeframe',ingredient:'Building block',script:'Pine script'};
+ let h=`<p class="hint">${esc(SING[n.type]||T)}</p><h3>${esc(n.name)}</h3>`;
+ if(n.type==='strategy'){
+  h+=`<p><span class="badge v-${n.verdict}">${VN[n.verdict]}</span></p>`;
+  if(n.caveat)h+=`<div class="caveat">${esc(n.caveat)}</div>`;
+  if(n.summary)h+=`<p>${esc(n.summary)}</p>`;
+  if(n.sharpe){h+=`<div class="k">Sharpe by period (line = 0)</div>${sharpeRows(n.sharpe)}`;if(n.sharpe_note)h+=`<p class="hint">${esc(n.sharpe_note)}</p>`}
+  if(n.dollars_per_year!=null)h+=`<div class="k">1 MNQ, a year</div><p style="margin:0;font:300 26px 'Inter Tight',sans-serif;color:${n.dollars_per_year>0?'var(--pass)':'var(--mute)'}">${n.dollars_per_year<0?'−':''}$${Math.abs(n.dollars_per_year).toLocaleString()}</p>`;
+  h+=list('Failed',nb(id,'check','failed'))+list('Passed',nb(id,'check','passed'));
+  h+=list('Idea came from',nb(id,'source'))+list('Tested in',nb(id,'study'))+list('Markets',nb(id,'market'))+list('Timeframes',nb(id,'timeframe'));
+  h+=list('Building blocks',nb(id,'ingredient'))+list('Related strategies',nb(id,'strategy'))+list('Evidence for',[...nb(id,'lesson'),...nb(id,'rule')])+list('Pine scripts',nb(id,'script'));
+  if(n.scoreboard_row)h+=`<div class="k">Scoreboard says</div><ul>${Object.entries(n.scoreboard_row).filter(([k,v])=>v&&k).map(([k,v])=>`<li><span class="hint">${esc(k)}:</span> ${esc(v)}</li>`).join('')}</ul>`;
+ } else {
+  for(const f of ['plain','summary','claim','note','about','stats'])if(n[f])h+=`<p>${f==='claim'?'Claimed: ':''}${esc(n[f])}</p>`;
+  if(n.type==='script')h+=`<p><span class="badge ${n.on_pa_lab?'v-passed':'v-not_tested'}">${n.on_pa_lab?'On the PA Lab scripts page':'Candidate only - not on PA Lab'}</span></p>${n.status?`<p class="hint">${esc(n.status)}</p>`:''}`;
+  if(n.url)h+=`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">Open the source</a></p>`;
+  if(n.file)h+=`<p><a href="${esc(fileUrl(n.file))}" target="_blank" rel="noopener">${esc(n.file)}</a></p>`;
+  const strs=nb(id,'strategy');
+  if(n.type==='creator'){const srcs=nb(id,'source');h+=list('Sources',srcs);h+=list('Strategies from these sources',[...new Set(srcs.flatMap(s=>nb(s.id,'strategy')))])}
+  else h+=list(n.type==='check'?'Strategies':'Strategies',strs);
+  h+=list('Made by',nb(id,'creator'))+list('Building blocks',nb(id,'ingredient'))+list('Sources',n.type!=='creator'?nb(id,'source'):[])+list('Lessons and rules',[...nb(id,'lesson'),...nb(id,'rule')]);
+  if(n.evidence_notes)h+=`<div class="k">Notes on the evidence</div><ul>${n.evidence_notes.map(e=>`<li>${esc(byId.get(e.strategy).name)}${e.says==='against'?' (goes against)':''}: ${esc(e.note)}</li>`).join('')}</ul>`;
+ }
+ h+=files(n);
+ el.innerHTML=h;
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){ev.preventDefault();go(b.dataset.go)}});
+function go(id){const n=byId.get(id);if(!state.types.has(n.type)){state.types.add(n.type);syncChips();draw()}
+ if(n.type==='strategy'&&!state.verd.has(n.verdict)){state.verd.add(n.verdict);syncChips();draw()}
+ if(location.hash!=='#map')location.hash='#map';select(id);
+ const d=nodesD.find(x=>x.id===id);if(d&&d.x!=null){const W=svg.node().clientWidth,H=svg.node().clientHeight;svg.transition().duration(500).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(Math.max(k,1.3)).translate(-d.x,-d.y))}}
+function select(id){selected=id;highlight();showDetail(id);if(innerWidth<860)document.getElementById('detail').scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+function syncChips(){vch.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',state.verd.has(b.dataset.v)));
+ tch.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',state.types.has(b.dataset.t)))}
+vch.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;state.verd.has(v)?state.verd.delete(v):state.verd.add(v);syncChips();draw()});
+tch.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;state.types.has(t)?state.types.delete(t):state.types.add(t);store.set('palab-map-types',JSON.stringify([...state.types]));syncChips();draw()});
+for(const [id,key] of [['ftf','tf'],['fmk','mk'],['fsk','sk']])document.getElementById(id).addEventListener('change',e=>{state[key]=e.target.value;draw()});
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();if(state.q)selected=null;highlight()});
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=nodesD.find(d=>match(d.n));if(m)go(m.id)}});
+document.getElementById('reset').addEventListener('click',()=>{state.verd=new Set(Object.keys(VN));state.tf=state.mk=state.sk=state.q='';['ftf','fmk','fsk','q'].forEach(i=>document.getElementById(i).value='');selected=null;syncChips();draw();showDetail(null);svg.transition().call(zoom.transform,d3.zoomIdentity)});
+document.getElementById('legend').innerHTML=Object.entries(VN).map(([v,l])=>`<span><span class="dot" style="background:${v==='not_tested'?'transparent':VC[v]};${v==='not_tested'?'border:1px dashed #b9aec0':''}"></span> ${l} strategy</span>`).join('')+
+ Object.keys(TYPES).filter(t=>t!=='strategy').map(t=>`<span>${legendIcon(t)} ${esc(TYPES[t][0])}</span>`).join('')+'<span>dashed line = goes against a pattern</span>';
+
+// ---------- strategies table ----------
+let sortKey='verdict',sortDir=1;
+const VO={passed:0,near_miss:1,failed:2,not_tested:3};
+const cols=[['name','Strategy'],['verdict','Verdict'],['p1','p1'],['p2','p2'],['p3','p3'],['usd','$ a year'],['tf','Timeframe'],['failed','Failed']];
+function val(s,k){if(k==='verdict')return VO[s.verdict]*100-(s.sharpe?.p3??-9);if(['p1','p2','p3'].includes(k))return s.sharpe?.[k]??-99;if(k==='usd')return s.dollars_per_year??-1e9;if(k==='name')return s.name.toLowerCase();return ''}
+function table(){
+ const rows=[...S].sort((a,b)=>{const x=val(a,sortKey),y=val(b,sortKey);return (x>y?1:x<y?-1:0)*sortDir});
+ const num=v=>v==null?'':v.toFixed(2);
+ document.getElementById('stable').innerHTML=`<thead><tr>${cols.map(([k,l])=>`<th data-k="${k}" aria-sort="${k===sortKey?(sortDir>0?'ascending':'descending'):'none'}">${l}</th>`).join('')}</tr></thead><tbody>`+
+  rows.map(s=>`<tr><td><button type="button" class="link" data-go="${esc(s.id)}">${esc(s.name)}</button></td><td><span class="badge v-${s.verdict}">${VN[s.verdict]}</span></td>
+  <td class="n">${num(s.sharpe?.p1)}</td><td class="n">${num(s.sharpe?.p2)}</td><td class="n">${num(s.sharpe?.p3)}</td>
+  <td class="n">${s.dollars_per_year==null?'':(s.dollars_per_year<0?'−$':'$')+Math.abs(s.dollars_per_year).toLocaleString()}</td>
+  <td>${esc(nb(s.id,'timeframe').map(t=>t.name).join(', '))}</td><td>${esc(nb(s.id,'check','failed').map(c=>c.name).join('; '))}</td></tr>`).join('')+'</tbody>';
+}
+document.getElementById('stable').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(k==='tf'||k==='failed')return;sortDir=k===sortKey?-sortDir:(k==='name'||k==='verdict'?1:-1);sortKey=k;table()});
+
+// ---------- what works ----------
+function stack(c,total){return `<span class="stackbar" title="${c.passed} passed, ${c.near_miss} near-miss, ${c.failed} failed">${['passed','near_miss','failed'].map(v=>c[v]?`<i style="width:${c[v]/total*100}%;background:${VC[v]}"></i>`:'').join('')}</span>`}
+function rowsBy(elId,nodes,getStrats,max){
+ const data=nodes.map(n=>{const ss=getStrats(n).filter(s=>s.verdict!=='not_tested');return {n,ss,c:vcount(ss)}}).filter(d=>d.ss.length).sort((a,b)=>((b.c.passed+b.c.near_miss)/b.ss.length-(a.c.passed+a.c.near_miss)/a.ss.length)||b.ss.length-a.ss.length);
+ const top=Math.max(...data.map(d=>d.ss.length));
+ document.getElementById(elId).innerHTML=data.slice(0,max||99).map(d=>`<div class="r"><button type="button" class="link" data-go="${esc(d.n.id)}">${esc(d.n.name)}</button><span style="width:${d.ss.length/top*100}%">${stack(d.c,d.ss.length)}</span><span class="hint">${d.ss.length}</span></div>`).join('');
+}
+function works(){
+ const checks=G.nodes.filter(n=>n.type==='check').map(n=>({n,c:nb(n.id,'strategy','failed').length})).filter(d=>d.c).sort((a,b)=>b.c-a.c);
+ const top=Math.max(...checks.map(d=>d.c));
+ document.getElementById('w-checks').innerHTML=checks.map(d=>`<div class="r"><button type="button" class="link" data-go="${esc(d.n.id)}">${esc(d.n.name)}</button><span class="stackbar" style="width:${d.c/top*100}%"><i style="width:100%;background:var(--rose)"></i></span><span class="hint">${d.c}</span></div>`).join('');
+ rowsBy('w-tf',G.nodes.filter(n=>n.type==='timeframe'),n=>nb(n.id,'strategy'));
+ rowsBy('w-ing',G.nodes.filter(n=>n.type==='ingredient'),n=>nb(n.id,'strategy'));
+ const groups={};for(const s of G.nodes.filter(n=>n.type==='source'))(groups[srcKind(s)]??=[]).push(s);
+ const top2=Math.max(...Object.values(groups).map(g=>new Set(g.flatMap(s=>nb(s.id,'strategy'))).size));
+ document.getElementById('w-src').innerHTML=Object.entries(groups).map(([k,g])=>{const ss=[...new Set(g.flatMap(s=>nb(s.id,'strategy')))].filter(s=>s.verdict!=='not_tested');return ss.length?`<div class="r"><span>${esc(k)}</span><span style="width:${ss.length/top2*100}%">${stack(vcount(ss),ss.length)}</span><span class="hint">${ss.length}</span></div>`:''}).join('');
+ document.getElementById('w-lessons').innerHTML=G.nodes.filter(n=>n.type==='lesson').map(n=>{
+  const ev=adj.get(n.id).filter(a=>a.t==='evidence_for'||a.t==='evidence_against');
+  return `<div class="card"><h3>${esc(n.name)}</h3><p>${esc(n.plain)}</p><div class="ev">${ev.map(a=>{const s=byId.get(a.n);return `<button type="button" class="${a.t==='evidence_against'?'against':''}" data-go="${esc(s.id)}" title="${a.t==='evidence_against'?'goes against':'supports'}"><span class="dot" style="background:${VC[s.verdict]}"></span>${esc(s.name)}</button>`}).join('')}</div>
+  ${nb(n.id,'source').length?`<p class="hint">Research: ${nb(n.id,'source').map(s=>esc(s.name)).join('; ')}</p>`:''}</div>`}).join('');
+}
+function cards(elId,nodes){document.getElementById(elId).innerHTML=nodes.map(n=>{
+  const ev=nb(n.id,'strategy'), src=nb(n.id,'source'), by=nb(n.id,'creator');
+  return `<div class="card"><p class="hint">${esc(n.type==='rule'?(n.kind==='mindset'?'Mindset':'Discipline'):srcKind(n)+(n.year?' · '+n.year:''))}</p><h3><button type="button" class="link" style="font-size:18px" data-go="${esc(n.id)}">${esc(n.name)}</button></h3>
+  ${n.plain?`<p>${esc(n.plain)}</p>`:''}${n.claim?`<p>Claimed: ${esc(n.claim)}</p>`:''}${n.note?`<p class="hint">${esc(n.note)}</p>`:''}
+  ${by.length?`<p class="hint">By ${by.map(c=>esc(c.name)).join(', ')}</p>`:''}
+  ${src.length?`<p class="hint">Research: ${src.map(s=>esc(s.name)).join('; ')}</p>`:''}
+  ${ev.length?`<div class="ev">${ev.map(s=>`<button type="button" data-go="${esc(s.id)}"><span class="dot" style="background:${VC[s.verdict]}"></span>${esc(s.name)}</button>`).join('')}</div>`:''}</div>`}).join('')}
+
+// ---------- views ----------
+const views=['map','strategies','works','rules','sources'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'map';
+ for(const x of views)document.getElementById('v-'+x).hidden=x!==v;
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(v==='map'&&!nodesD.length)draw()}
+addEventListener('hashchange',route);
+table();works();
+cards('rules',G.nodes.filter(n=>n.type==='rule').sort((a,b)=>a.kind<b.kind?1:-1));
+cards('srcs',G.nodes.filter(n=>n.type==='source').sort((a,b)=>srcKind(a).localeCompare(srcKind(b))||a.name.localeCompare(b.name)));
+document.getElementById('foot').innerHTML=`Built ${esc(G.meta.built)} from the lab's results files by <code>pa_lab/scripts/make_ontology.py</code>. ${G.nodes.length} items, ${G.edges.length} links. Periods: p1 ${per.p1}, p2 ${per.p2}, p3 ${per.p3}. ${(G.meta.unmapped_studies||[]).length?`Not on the map yet: ${esc(G.meta.unmapped_studies.join(', '))}.`:'Every declared study is on the map.'} Not financial advice.`;
+if(innerWidth>=860)document.getElementById('more').open=true;
+showDetail(null);route();
+new ResizeObserver(()=>{if(sim&&!document.getElementById('v-map').hidden){sim.force('x',d3.forceX(svg.node().clientWidth/2).strength(.04)).force('y',d3.forceY(svg.node().clientHeight/2).strength(.06)).alpha(.1).restart()}}).observe(svg.node());
+}
+</script>

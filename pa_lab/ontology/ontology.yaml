@@ -1,0 +1,37 @@
+# PA Lab project map - the schema (what kinds of things are on the map and how they connect).
+# The facts live in curated.yaml; scripts/make_ontology.py checks them against this file.
+
+node_types:
+  strategy:   A trading idea the lab tested (or listed but did not test), with its p1 pick and verdict.
+  study:      A testing round or group that tested several strategies (e.g. Bot B, round-3 tester D1).
+  source:     Where an idea came from - a video, Instagram post, paper, book or strategy website.
+  creator:    The person, channel, author or website behind a source.
+  check:      One of the lab's pass-bar tests (periods, costs, luck tests, confirmation markets ...).
+  market:     A market the strategy was run on.
+  timeframe:  A bar size / holding style.
+  ingredient: A building block - an exit, stop, target, filter, entry type or sizing rule.
+  lesson:     A pattern seen across many tests - what tends to help or hurt.
+  rule:       A trading or mindset rule found in the research, with its evidence.
+  script:     A Pine script (TradingView) - on the PA Lab scripts page or a candidate only.
+
+verdicts:
+  passed:     Passed the lab's pass bar.
+  near_miss:  Good in the periods but failed a luck test, or missed one bar narrowly.
+  failed:     Failed the pass bar or died at the first screen.
+  not_tested: Listed as an idea but not run (reason given).
+
+edge_types:
+  came_from:      strategy/rule/lesson -> source (where the idea or evidence came from)
+  made_by:        source -> creator
+  part_of:        strategy -> study
+  tested_on:      strategy -> market
+  uses_timeframe: strategy -> timeframe
+  uses:           strategy -> ingredient (its exits, stops, filters)
+  passed:         strategy -> check
+  failed:         strategy -> check
+  near_miss_of:   strategy -> strategy (a variant or retest of another strategy)
+  evidence_for:   strategy -> lesson/rule (this test is evidence for that pattern or rule)
+  evidence_against: strategy -> lesson (this test goes against that pattern)
+  about:          lesson -> ingredient
+  has_script:     strategy -> script
+  on_pa_lab:      script -> study:pa_lab_page (the script is on the PA Lab scripts page)
