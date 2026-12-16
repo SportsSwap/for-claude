@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "research_bots" / "round3" / "s1_pullbacks"))
-import sim as M  # noqa: E402
+import s1_sim as M  # noqa: E402
 
 T = 0.25
 

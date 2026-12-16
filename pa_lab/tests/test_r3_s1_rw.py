@@ -7,9 +7,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "research_bots" / "round3" / "s1_pullbacks"))
 import lab_checks as lc  # noqa: E402
-import bars as B  # noqa: E402
-import signals as S  # noqa: E402
-import sim as M  # noqa: E402
+import s1_bars as B  # noqa: E402
+import s1_signals as S  # noqa: E402
+import s1_sim as M  # noqa: E402
 
 
 def test_random_walk_has_no_edge_before_costs():

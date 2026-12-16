@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "research_bots" / "round3" / "s1_pullbacks"))
-import ind as I  # noqa: E402
+import s1_ind as I  # noqa: E402
 
 
 def walk(n=400, seed=3):

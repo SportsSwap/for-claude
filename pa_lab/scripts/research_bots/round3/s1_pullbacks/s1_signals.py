@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 from numba import njit
 
-import bars as B
-import ind as I
+import s1_bars as B
+import s1_ind as I
 
 TICK = 0.25
 TFS = (15, 30, 45, 60, 120, 240)

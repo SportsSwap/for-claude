@@ -8,8 +8,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "research_bots" / "round3" / "s1_pullbacks"))
 import lab_checks as lc  # noqa: E402
-import luck as L  # noqa: E402
-import bars as B  # noqa: E402
+import s1_luck as L  # noqa: E402
+import s1_bars as B  # noqa: E402
 
 
 def test_robust_nd_equals_lab_checks_robust():

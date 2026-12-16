@@ -19,9 +19,9 @@ HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[3]
 for p in (HERE, LAB, LAB / "scripts", LAB / "scripts" / "two_breaks" / "round2", LAB / "scripts" / "research_bots" / "bot_a"):
     sys.path.insert(0, str(p))
-import bars as B      # noqa: E402
-import signals as S   # noqa: E402
-import sim as M       # noqa: E402
+import s1_bars as B      # noqa: E402
+import s1_signals as S   # noqa: E402
+import s1_sim as M       # noqa: E402
 import lab_checks as lc  # noqa: E402
 
 OUT = LAB / "results" / "research_bots" / "round3" / "s1_pullbacks"
@@ -250,7 +250,7 @@ def md(df, nd=3):
 # ------------------------------------------------------------------ slot-shuffle null
 def cmd_shuffle(n, seed, sym="USATECHIDXUSD"):
     """n slot-shuffles of the whole span; every version recomputed; one row per shuffle appended to a csv."""
-    import luck as L
+    import s1_luck as L
     base = load_base(sym)
     f = CACHE / f"shuffle_{sym}_{seed}.csv"
     done = len(pd.read_csv(f)) if f.exists() else 0
@@ -295,7 +295,7 @@ def holdout_ok(pr):
 
 
 def cmd_report():
-    import luck as L
+    import s1_luck as L
     gN = pd.read_parquet(CACHE / "grid_USATECHIDXUSD.parquet")
     gS = pd.read_parquet(CACHE / "grid_USA500IDXUSD.parquet")
     gR = pd.read_parquet(CACHE / "grid_RW.parquet")

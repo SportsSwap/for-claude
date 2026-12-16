@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "research_bots" / "round3" / "s1_pullbacks"))
-import bars as B  # noqa: E402
+import s1_bars as B  # noqa: E402
 
 NY = "America/New_York"
 
