@@ -1,0 +1,1183 @@
+# PA Lab project map - hand-curated facts. scripts/make_ontology.py merges these with what it reads from the repo
+# (scoreboard rows, Pine files, the PA Lab scripts page, TRIALS.csv) and checks every link.
+#
+# TO ADD A NEW STRATEGY: copy one entry under `strategies:`, fill it in from the new RESULTS.md / SCOREBOARD.md,
+# add any new source / creator, then run `python3 pa_lab/scripts/make_ontology.py`. The script prints a warning for
+# every results folder with a DECLARATION.md that is not on the map yet.
+#
+# Numbers: Sharpe at REAL MNQ cost (1.12 points a round trip) unless the note says otherwise; p1 = Dec 2012 - Sep 2021,
+# p2 = Oct 2021 - Jul 2024, p3 = Aug 2024 - 6 Nov 2026. dollars_per_year = 1 MNQ contract, whole span, real cost.
+
+meta:
+  title: PA Lab project map
+  repo_blob: "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/"
+  updated: "2026-12-16"
+  folders_covered_elsewhere:
+    - results/first_candle_rule
+    - results/wickless
+    - results/confirmation_markets
+    - results/research_bots/round3/s1_pullbacks
+    - results/research_bots/round3/s2_setups
+    - results/research_bots/round3/d1_dip
+    - results/research_bots/round3/d2_flows
+    - results/research_bots/bot_b
+    - results/research_bots/bot_a
+
+markets:
+  - {id: nq, name: Nasdaq-100 (MNQ / NQ)}
+  - {id: es, name: S&P 500 (MES / ES)}
+  - {id: qqq, name: QQQ (ETF)}
+  - {id: spy, name: SPY (ETF)}
+  - {id: tqqq, name: TQQQ / SPXL (3x ETFs)}
+  - {id: etf5, name: 5 asset-class ETFs (SPY EFA IEF VNQ DBC)}
+  - {id: dax, name: DAX (confirmation market)}
+  - {id: nikkei, name: Nikkei 225 (confirmation market)}
+  - {id: russell, name: Russell 2000 (confirmation market)}
+
+timeframes:
+  - {id: m1, name: 1 minute, group: day trade}
+  - {id: m3, name: 3 minutes, group: day trade}
+  - {id: m5, name: 5 minutes, group: day trade}
+  - {id: m10, name: 10 minutes, group: day trade}
+  - {id: m15, name: 15 minutes, group: day trade}
+  - {id: m20, name: 20 minutes, group: day trade}
+  - {id: m30, name: 30 minutes, group: day trade}
+  - {id: h1, name: 1 hour, group: swing}
+  - {id: h2, name: 2 hours, group: swing}
+  - {id: h4, name: 4 hours, group: swing}
+  - {id: d1, name: Daily (hold days), group: swing}
+  - {id: mo, name: Monthly (hold months), group: position}
+  - {id: overnight, name: Overnight hold, group: swing}
+
+checks:
+  - {id: gate_1993, name: Old-years gate (Yahoo 1993-2012), plain: "Must make money on years nobody mined (1993-2012) before minute data is touched."}
+  - {id: first_screen, name: First screen (p1 Sharpe 0.3), plain: "The pick chosen on 2013-2021 needs a Sharpe of at least 0.3 at real MNQ cost, or it is dead."}
+  - {id: p2_sharpe, name: Sharpe 0.5 in p2, plain: "Sharpe at least 0.5 in Oct 2021 - Jul 2024 (years the pick never saw)."}
+  - {id: p3_sharpe, name: Sharpe 0.5 in p3, plain: "Sharpe at least 0.5 in Aug 2024 - Nov 2026."}
+  - {id: p2p3_profit, name: Profitable in p2 and p3, plain: "Must make money in both later periods."}
+  - {id: real_cost, name: Survives real MNQ costs, plain: "About $1.24 commission + 1 tick slippage each side (1.12 Nasdaq points a round trip)."}
+  - {id: stress_cost, name: Survives 0.02% cost, plain: "Still profitable at 4x the normal cost assumption."}
+  - {id: luck_shuffle, name: Luck test (shuffled market), plain: "A reshuffled, patternless market must not do as well (p 0.05 or less, counting every version tried)."}
+  - {id: t_test, name: t-test with allowance, plain: "Average result per trade must stand out from zero after allowing for every version tried (Bonferroni)."}
+  - {id: deflated_sharpe, name: Deflated Sharpe, plain: "Sharpe adjusted for the number of trials must give at least 95% chance of a real edge."}
+  - {id: min_trades, name: 30 trades per period, plain: "Too few trades cannot be judged."}
+  - {id: confirm_markets, name: Confirmation markets (2 of 3), plain: "Profitable unchanged on at least 2 of DAX, Nikkei, Russell 2000."}
+  - {id: beats_hold, name: Beats holding the index, plain: "Must do better (risk-adjusted) than simply holding the index."}
+  - {id: backward_check, name: Backward check 2013-2021, plain: "Unchanged rules on the older years the lab had never used (D48-D50)."}
+  - {id: second_market, name: Works on the S&P 500 too, plain: "The same rule should not fall apart on the second US index."}
+  - {id: audit_match, name: Independent re-run matches, plain: "The auditor rebuilds it from the rule text alone and must get the same numbers."}
+  - {id: random_dirs, name: Beats random directions, plain: "Taking the same trades in random directions must do worse."}
+
+ingredients:
+  - {id: atr_stop, name: ATR stop, kind: exit, plain: "Stop a set number of ATRs from the entry."}
+  - {id: wide_stop, name: Wide emergency stop only, kind: exit, plain: "A far-away disaster stop (e.g. 6 x ATR); the real exit is something else."}
+  - {id: tight_stop, name: Tight / setup-bar stop, kind: exit, plain: "Stop just beyond the signal bar or a small fraction of ATR."}
+  - {id: sweep_stop, name: Stop beyond the sweep extreme, kind: exit, plain: "Stop placed past the high/low that was swept."}
+  - {id: r_target, name: Fixed R target (1-4R), kind: exit, plain: "Take profit at a multiple of the risk."}
+  - {id: no_target, name: No target / let it run, kind: exit, plain: "Exit only on a stop, signal or time."}
+  - {id: exit_strength, name: Exit on strength, kind: exit, plain: "Out when the close is above the 5-day average / prior high / RSI recovers."}
+  - {id: time_stop, name: Time stop, kind: exit, plain: "Out after N bars or days if nothing happened."}
+  - {id: session_exit, name: Out by the close (day trade), kind: exit, plain: "Flat at 16:00 New York."}
+  - {id: break_even, name: Break-even stop, kind: exit, plain: "Move the stop to the entry after 1R."}
+  - {id: trailing, name: Trailing stop, kind: exit, plain: "Stop follows price (EMA, ATR or swing)."}
+  - {id: opposite_signal, name: Exit on opposite signal, kind: exit, plain: "Close (and maybe reverse) on the opposite signal."}
+  - {id: trend_filter, name: Trend filter (EMA / SMA), kind: filter, plain: "Only buy above (sell below) a long moving average."}
+  - {id: htf_filter, name: Higher-timeframe agreement, kind: filter, plain: "The bigger chart must point the same way."}
+  - {id: vol_filter, name: Volatility filter, kind: filter, plain: "Trade only when volatility (VIX / range) is high or low."}
+  - {id: time_window, name: Time-of-day window, kind: filter, plain: "Only take trades in set hours (e.g. 09:30-13:45 New York)."}
+  - {id: news_filter, name: Skip news days, kind: filter, plain: "No trades on CPI / jobs / FOMC days."}
+  - {id: close_location, name: Close location (IBS), kind: filter, plain: "Where the bar closed inside its range."}
+  - {id: sweep_first, name: Liquidity sweep first, kind: filter, plain: "Price must first run a prior high/low."}
+  - {id: stop_entry, name: Stop entry (price must resume), kind: entry, plain: "Enter on a buy/sell stop beyond the trigger bar."}
+  - {id: limit_entry, name: Limit entry at a level, kind: entry, plain: "Resting limit order at a level (FVG edge, wickless open, yesterday's high)."}
+  - {id: close_entry, name: Enter at the bar's close, kind: entry, plain: "Enter at the close of the signal bar."}
+  - {id: long_only, name: Long only, kind: entry, plain: "Buys only, no sells."}
+  - {id: vol_sizing, name: Size by volatility, kind: sizing, plain: "Exposure shrinks when recent volatility is high."}
+  - {id: scale_in, name: Scale in (second unit), kind: sizing, plain: "Add a unit if the dip deepens."}
+
+creators:
+  # social / video
+  - {id: tradingnoir, name: tradingnoir, kind: video creator}
+  - {id: ticker_trading, name: ticker_trading.y, kind: Instagram creator}
+  - {id: the_quant_room, name: the_quant_room, kind: video creator}
+  - {id: bardfx, name: bard.fx, kind: video creator}
+  - {id: strategy_video_maker, name: '"How to find trading strategies" video', kind: video creator}
+  - {id: the_user, name: The user (own rules / screenshots), kind: the user}
+  - {id: raschke, name: Linda Raschke, kind: trader / author}
+  - {id: connors, name: Larry Connors (& Cesar Alvarez), kind: author / website}
+  - {id: brooks, name: Al Brooks, kind: YouTube / author}
+  - {id: hoffman, name: Rob Hoffman, kind: YouTube / author}
+  - {id: trader_dna, name: Trader DNA, kind: YouTube creator}
+  - {id: ezekiel_chew, name: Ezekiel Chew (Asia Forex Mentor), kind: YouTube creator}
+  - {id: carter, name: John Carter, kind: YouTube / author}
+  - {id: ict_jadecap, name: ICT / JadeCap, kind: YouTube creator}
+  - {id: crabel, name: Toby Crabel, kind: author}
+  - {id: larry_williams, name: Larry Williams, kind: trader / author}
+  - {id: tsb, name: "Trader's Second Brain", kind: website (independent tester), url: "https://traderssecondbrain.com/strategies"}
+  - {id: quantpedia, name: Quantpedia, kind: website}
+  - {id: quantified, name: QuantifiedStrategies, kind: website}
+  - {id: davey, name: Kevin Davey, kind: system builder}
+  - {id: unger, name: Andrea Unger, kind: system builder}
+  - {id: douglas, name: Mark Douglas, kind: author}
+  - {id: basso_tharp, name: Tom Basso / Van Tharp, kind: system builders}
+  # academics
+  - {id: faber, name: Mebane Faber, kind: academic / fund manager}
+  - {id: antonacci, name: Gary Antonacci, kind: author}
+  - {id: moreira_muir, name: Moreira & Muir, kind: academics}
+  - {id: moskowitz, name: Moskowitz, Ooi & Pedersen, kind: academics}
+  - {id: cliff_cooper, name: Cliff, Cooper & Gulen, kind: academics}
+  - {id: lucca_moench, name: Lucca & Moench, kind: academics}
+  - {id: mcconnell_xu, name: McConnell & Xu, kind: academics}
+  - {id: bouman_jacobsen, name: Bouman & Jacobsen, kind: academics}
+  - {id: baltussen, name: Baltussen, Da, Lammers & Martens, kind: academics}
+  - {id: gao, name: Gao, Han, Li & Zhou, kind: academics}
+  - {id: boyarchenko, name: Boyarchenko, Larsen & Whelan, kind: academics}
+  - {id: harvey_mm, name: Harvey, Mazzoleni & Melone, kind: academics}
+  - {id: pagonidis, name: Alexander Pagonidis, kind: academic}
+  - {id: baltussen_vbd, name: Baltussen, van Bekkum & Da, kind: academics}
+  - {id: cieslak, name: Cieslak, Morse & Vissing-Jorgensen, kind: academics}
+  - {id: bollerslev, name: Bollerslev, Tauchen & Zhou, kind: academics}
+  - {id: chague, name: Chague, De-Losso & Giovannetti, kind: academics}
+  - {id: coval_shumway, name: Coval & Shumway, kind: academics}
+  - {id: liu_tsai, name: Liu, Tsai, Wang & Zhu, kind: academics}
+  - {id: odean, name: Odean / Barber & Odean / Locke & Mann, kind: academics}
+  - {id: venkatraman, name: Venkatraman et al., kind: academics}
+  - {id: kaminski_lo, name: Kaminski & Lo, kind: academics}
+  - {id: hlz, name: Harvey, Liu & Zhu; McLean & Pontiff, kind: academics}
+  - {id: novy_marx, name: Novy-Marx & Velikov, kind: academics}
+  - {id: bailey, name: Bailey, Borwein, Lopez de Prado & Zhu, kind: academics}
+  - {id: daniel_moskowitz, name: Daniel & Moskowitz; Barroso & Santa-Clara, kind: academics}
+
+sources:
+  # videos / posts the user sent
+  - {id: two_breaks_video, name: '"2 Breaks 1 Tap" video (+224R in 5 weeks)', kind: video, by: [tradingnoir], claim: "+224R in 5 weeks", file: results/two_breaks/DECLARATION.md}
+  - {id: ce50_reel, name: CE50 opening-range reel, kind: Instagram reel, by: [ticker_trading], claim: "NQ 1-minute, outside-close filter held up of 10 tried", file: results/ce50/DECLARATION.md}
+  - {id: first_candle_video, name: First Candle Rule video, kind: video, by: [the_quant_room], file: results/first_candle_rule/declaration.md}
+  - {id: wickless_video, name: '"88%+ winrate entry model" (wickless candles)', kind: video, by: [bardfx], claim: "88%+ win rate", file: results/wickless/declaration.md}
+  - {id: strategy_search_video, name: '"How to find trading strategies" video', kind: video, by: [strategy_video_maker], file: results/strategy_search/DECLARATION.md}
+  - {id: noise_band_post, name: QQQ noise-band options rules (screenshots), kind: post / screenshots, by: [the_user], note: "The user's rules from screenshots (decisions.md D64)."}
+  - {id: pa_rulebook, name: Price-action rulebook (the lab's first project), kind: lab rules, by: [the_user], file: rulebook.md, note: "Every price-action rule as dials; the funnel picked the 15m breakout and the Daily FVG."}
+  # creators (round 3 scout_social / scout_sites)
+  - {id: holy_grail_src, name: "Holy Grail (Street Smarts, 1995)", kind: book / video, by: [raschke, connors]}
+  - {id: anti_src, name: Raschke "Anti" setup, kind: video / book, by: [raschke]}
+  - {id: turtle_soup_src, name: "Turtle Soup Plus One (Street Smarts, 1995)", kind: book, by: [raschke, connors]}
+  - {id: brooks_src, name: Al Brooks High 2 / Low 2, kind: YouTube / book, by: [brooks]}
+  - {id: hoffman_src, name: Hoffman Inventory Retracement Bar, kind: YouTube, by: [hoffman]}
+  - {id: dna_src, name: Trader DNA 10/30 EMA + Heikin-Ashi, kind: YouTube, by: [trader_dna]}
+  - {id: chew_src, name: Chew 50 EMA two-touch + engulfing, kind: YouTube, by: [ezekiel_chew]}
+  - {id: ttm_src, name: TTM Squeeze, kind: YouTube / book, by: [carter]}
+  - {id: silver_bullet_src, name: ICT Silver Bullet (JadeCap version), kind: YouTube, by: [ict_jadecap], claim: "70% win rate (41% when tested by others)"}
+  - {id: nr7_src, name: "NR7 / narrow-range day (Crabel 1990)", kind: book, by: [crabel]}
+  - {id: oops_src, name: '"Oops" gap reversal', kind: book, by: [larry_williams]}
+  - {id: connors_dips, name: "Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)", kind: books / website, by: [connors]}
+  - {id: turnaround_src, name: Turnaround Tuesday with IBS, kind: website, by: [quantified]}
+  - {id: tsb_tests, name: "Trader's Second Brain: 70 creator strategies coded and tested", kind: website, by: [tsb], url: "https://traderssecondbrain.com/strategies", note: "Only ~10 of 70 made money, nearly all on Nasdaq 2023-26."}
+  - {id: quantpedia_pullback, name: Quantpedia multi-asset pullback study, kind: website, by: [quantpedia], note: "Mean-reversion edge concentrated in the first day; pooling weak edges helps."}
+  - {id: davey_src, name: Davey Strategy Factory interviews, kind: podcast / book, by: [davey]}
+  - {id: unger_src, name: Unger interviews, kind: podcast, by: [unger]}
+  - {id: douglas_src, name: Trading in the Zone, kind: book, by: [douglas]}
+  - {id: basso_src, name: Basso coin-flip test, kind: article, by: [basso_tharp]}
+  # papers
+  - {id: faber_2007, name: Faber 2007 - Tactical Asset Allocation (GTAA), kind: paper, by: [faber], year: 2007}
+  - {id: antonacci_2012, name: Antonacci 2012 - Dual Momentum (GEM), kind: paper, by: [antonacci], year: 2012}
+  - {id: moreira_muir_2017, name: Moreira & Muir 2017 - Volatility-Managed Portfolios, kind: paper, by: [moreira_muir], year: 2017}
+  - {id: tsmom_2012, name: Moskowitz, Ooi & Pedersen 2012 - Time Series Momentum, kind: paper, by: [moskowitz], year: 2012}
+  - {id: overnight_2008, name: Cliff, Cooper & Gulen 2008 - overnight returns, kind: paper, by: [cliff_cooper], year: 2008}
+  - {id: prefomc_2011, name: Lucca & Moench 2011/15 - Pre-FOMC drift, kind: paper, by: [lucca_moench], year: 2011}
+  - {id: tom_2008, name: McConnell & Xu 2008 - Turn of the month, kind: paper, by: [mcconnell_xu], year: 2008}
+  - {id: halloween_2002, name: Bouman & Jacobsen 2002 - Halloween indicator, kind: paper, by: [bouman_jacobsen], year: 2002}
+  - {id: baltussen_2021, name: Baltussen et al. 2021 - Hedging demand and intraday momentum, kind: paper, by: [baltussen], year: 2021}
+  - {id: gao_2018, name: Gao et al. 2018 - Market intraday momentum, kind: paper, by: [gao], year: 2018}
+  - {id: boyarchenko_2023, name: Boyarchenko et al. 2023 - Overnight drift, kind: paper, by: [boyarchenko], year: 2023}
+  - {id: pension_2025, name: Harvey, Mazzoleni & Melone 2025 - Unintended consequences of rebalancing, kind: paper, by: [harvey_mm], year: 2025}
+  - {id: ibs_2013, name: Pagonidis 2013 - The IBS effect, kind: paper, by: [pagonidis], year: 2013}
+  - {id: mac5_2019, name: Baltussen, van Bekkum & Da 2019 - Index serial dependence, kind: paper, by: [baltussen_vbd], year: 2019}
+  - {id: fomc_cycle_2019, name: Cieslak et al. 2019 - Stock returns over the FOMC cycle, kind: paper, by: [cieslak], year: 2019}
+  - {id: vrp_2009, name: Bollerslev et al. 2009 - Variance risk premia, kind: paper, by: [bollerslev], year: 2009}
+  - {id: chague_2019, name: '"Day Trading for a Living?" (Chague et al. 2019)', kind: paper, by: [chague], year: 2019}
+  - {id: coval_2005, name: Coval & Shumway 2005 - afternoon risk after morning losses, kind: paper, by: [coval_shumway], year: 2005}
+  - {id: liu_2010, name: Liu et al. 2010 - house-money effect, kind: paper, by: [liu_tsai], year: 2010}
+  - {id: disposition, name: Disposition effect and over-trading papers, kind: paper, by: [odean]}
+  - {id: sleep_2011, name: Venkatraman et al. 2011 - sleep loss and risk, kind: paper, by: [venkatraman], year: 2011}
+  - {id: kaminski_lo_2014, name: "Kaminski & Lo 2014 - When do stop-loss rules stop losses?", kind: paper, by: [kaminski_lo], year: 2014}
+  - {id: hlz_2016, name: Harvey-Liu-Zhu 2016 / McLean-Pontiff 2016 - higher bar, decay after publication, kind: paper, by: [hlz], year: 2016}
+  - {id: novy_marx_2016, name: Novy-Marx & Velikov 2016 - anomalies and trading costs, kind: paper, by: [novy_marx], year: 2016}
+  - {id: bailey_2014, name: Bailey et al. 2014 - probability of backtest overfitting, kind: paper, by: [bailey], year: 2014}
+  - {id: momentum_crashes, name: Momentum crashes papers (2015/2016), kind: paper, by: [daniel_moskowitz]}
+
+studies:
+  - {id: pa_funnel, name: Price-action funnel and final test, folder: results/final, date: Nov 2026, summary: "The lab's first project: every price-action rule as dials, a funnel over thousands of versions, one sealed final test. Two survivors (15m breakout, Daily FVG) that later failed the backward check.", files: [decisions.md, rulebook.md, results/final_rehearsal/dials_held_in_common.csv]}
+  - {id: tqqq_study, name: TQQQ lab, folder: tqqq_lab, date: Nov 2026, summary: "Rebuilt 3x ETFs from index minutes and re-ran the funnel and the NQ signals on them. Nothing carried over (D42-D45).", files: [decisions.md]}
+  - {id: noise_band_study, name: QQQ noise band, folder: results/noise_band, date: Nov 2026, summary: "The user's noise-band rules (D64-D75).", files: [decisions.md]}
+  - {id: first_candle_study, name: First Candle Rule, folder: results/first_candle_rule, date: 25 Nov 2026, files: [results/first_candle_rule/declaration.md]}
+  - {id: wickless_study, name: Wickless candles, folder: results/wickless, date: 5 Dec 2026, summary: "9,216 + 1,176 versions on 1m to 1D.", files: [results/wickless/declaration.md]}
+  - {id: strategy_search, name: "Strategy search rounds 1-7", folder: results/strategy_search, date: Dec 2026, summary: "~36,000 versions of chart, calendar and indicator rules on Nasdaq and S&P; one survivor (Supertrend NQ 15m).", files: [results/strategy_search/README.md], code: [scripts/strategy_search]}
+  - {id: paper_study, name: Published strategies (as published), folder: results/paper_strategies, date: 13 Dec 2026, summary: "8 papers, judged only on years after publication.", files: [results/paper_strategies/README.md], code: [scripts/paper_strategies]}
+  - {id: two_breaks_study, name: 2 Breaks 1 Tap, folder: results/two_breaks, date: 13-14 Dec 2026, summary: "Round 1: 432 versions per chart; round 2: 207,360 versions. No edge.", files: [results/two_breaks/DECLARATION.md, results/two_breaks/round2/README.md], code: [scripts/two_breaks]}
+  - {id: ce50_study, name: CE50 opening range, folder: results/ce50, date: 14 Dec 2026, files: [results/ce50/DECLARATION.md, results/ce50/preliminary/summary.md], code: [scripts/ce50/ce50.py]}
+  - {id: bot_a, name: "Research Bot A (intraday)", folder: results/research_bots/bot_a, date: 14 Dec 2026, summary: "10 intraday ideas, like the Supertrend Day Trade. Nothing passed.", files: [results/research_bots/bot_a/SCOREBOARD.md, results/research_bots/bot_a/IDEAS.md], code: [scripts/research_bots/bot_a]}
+  - {id: bot_b, name: "Research Bot B (higher-timeframe levels)", folder: results/research_bots/bot_b, date: 14 Dec 2026, summary: "10 level ideas, like the Daily FVG; 97 versions; all died at their first gate.", files: [results/research_bots/bot_b/SCOREBOARD.md, results/research_bots/bot_b/IDEAS.md], code: [scripts/research_bots/bot_b]}
+  - {id: audit, name: Auditor (independent re-runs), folder: results/research_bots/audit, date: 14 Dec 2026, files: [results/research_bots/audit/AUDIT.md], code: [scripts/research_bots/audit]}
+  - {id: r3_d1, name: "Round 3 D1: daily buy-the-dip", folder: results/research_bots/round3/d1_dip, date: 15 Dec 2026, summary: "8 dip ideas, 3,820 versions. None passed; IBS best near-miss.", files: [results/research_bots/round3/d1_dip/SCOREBOARD.md], code: [scripts/research_bots/round3/d1_dip]}
+  - {id: r3_d2, name: "Round 3 D2: flows and calendar", folder: results/research_bots/round3/d2_flows, date: 15 Dec 2026, summary: "3 published flow/calendar effects. Real in the papers' years, faded after 2021.", files: [results/research_bots/round3/d2_flows/SCOREBOARD.md], code: [scripts/research_bots/round3/d2_flows]}
+  - {id: r3_s1, name: "Round 3 S1: trend pullbacks", folder: results/research_bots/round3/s1_pullbacks, date: 16 Dec 2026, summary: "6 pullback setups, 103,680 versions, 15m-4h. Nothing holds up; Hoffman IRB best near-miss.", files: [results/research_bots/round3/s1_pullbacks/SCOREBOARD.md], code: [scripts/research_bots/round3/s1_pullbacks]}
+  - {id: r3_s2, name: "Round 3 S2: other setups", folder: results/research_bots/round3/s2_setups, date: 15 Dec 2026, summary: "TTM Squeeze, Brooks H2, ICT Silver Bullet; 83,328 versions per market. All failed.", files: [results/research_bots/round3/s2_setups/SCOREBOARD.md], code: [scripts/research_bots/round3/s2_setups]}
+
+strategies:
+  # ---------------- the lab's first project ----------------
+  - id: breakout_15m
+    name: 15-minute level breakout
+    study: pa_funnel
+    verdict: failed
+    sources: [pa_rulebook]
+    markets: [nq, es, tqqq]
+    timeframes: [m15]
+    uses: [close_entry, tight_stop, r_target, time_window, time_stop]
+    passed: [p2_sharpe, p3_sharpe]
+    failed: [backward_check, second_market]
+    sharpe: {p1: 0.17, p2: 1.27, p3: 0.72}
+    dollars_per_year: null
+    summary: "Close through a level of 3 swing points; stop beyond the swing; 1R target; out after 96 bars. Great 2022-2026 on the sealed final test (NQ +$112k on 941 trades), but lost money in most years before 2018 (2013-21 NQ Sharpe 0.17, ES -0.51). In TQQQ the edge vanished (-0.07)."
+    sharpe_note: "NQ full-size contract, lab costs; p2 here = Jan 2022-Jul 2024."
+    files: [tradingview/README.md, decisions.md]
+    scripts: [palab_breakout_15m.pine]
+  - id: daily_fvg
+    name: Daily Fair Value Gap (1h)
+    study: pa_funnel
+    verdict: failed
+    sources: [pa_rulebook]
+    markets: [nq, es, qqq, spy]
+    timeframes: [h1, d1]
+    uses: [limit_entry, atr_stop, r_target, time_stop, news_filter]
+    passed: [p2_sharpe, p3_sharpe]
+    failed: [backward_check, gate_1993]
+    sharpe: {p1: 0.09, p2: 1.13, p3: 1.01}
+    summary: "Limit order at the near edge of a 3-day fair value gap, stop past the far edge, 3R target, 96 hourly bars. Strong 2022-2026, about break-even 2013-2021, and made nothing on QQQ 1999-2012 / lost on SPY 1993-2012 (Bot B reference test). Liked by the user."
+    sharpe_note: "NQ full-size contract, lab costs."
+    files: [tradingview/README.md, results/research_bots/bot_b/fvg_reference/daily_screen.md]
+    scripts: [palab_daily_fvg_1h.pine, palab_daily_fvg_1h_4x.pine, palab_daily_fvg_1h_5x.pine, palab_daily_fvg_etf_1h.pine]
+  - id: tqqq_funnel
+    name: Funnel and walk-forward on TQQQ
+    study: tqqq_study
+    verdict: failed
+    sources: [pa_rulebook]
+    markets: [tqqq]
+    timeframes: [m15, h1]
+    failed: [p2p3_profit]
+    summary: "12,916 funnel versions and 5,216 walk-forward versions on rebuilt TQQQ: nothing carried over (D44-D45)."
+    files: [decisions.md]
+  # ---------------- user's own rules and videos ----------------
+  - id: noise_band
+    name: QQQ noise band (intraday momentum)
+    study: noise_band_study
+    verdict: near_miss
+    sources: [noise_band_post]
+    markets: [qqq, nq, spy]
+    timeframes: [m1, m5]
+    uses: [time_window, trailing, atr_stop, session_exit]
+    passed: [random_dirs]
+    failed: [second_market]
+    summary: "Breakout of a 20-day noise band around the open, checked every 10 minutes. The direction call is real on QQQ (beats random directions every test): as written +7.7% / +36.7% / +12.6%, best from 2013-21 +30.4% / +21.0% / +8.7%, worst drop 8.4%. But buying 1-3 day options on it lost in most years, and on SPY it was flat or losing."
+    sharpe_note: "Results are % sums on QQQ shares, not Sharpe."
+    files: [tradingview/README.md, decisions.md]
+    scripts: [palab_noise_band.pine, palab_noise_band_test.pine]
+  - id: first_candle
+    name: First Candle Rule
+    study: first_candle_study
+    verdict: failed
+    sources: [first_candle_video]
+    markets: [nq, es]
+    timeframes: [m1, m5]
+    uses: [close_entry, tight_stop, r_target, time_window, session_exit]
+    failed: [p3_sharpe, random_dirs, second_market, p2p3_profit]
+    summary: "09:30-09:35 range, FVG on the break, retest, engulfing candle, 3R. One NQ contract: -$25,327 (2013-Sep 21, 19% winners) / +$8,033 / -$4,385; random directions did as well (p 0.70); ES lost in all periods."
+    dollars_per_year: -1550
+    files: [results/first_candle_rule/declaration.md, decisions.md]
+    code: [scripts/first_candle_rule.py]
+    scripts: [palab_first_candle_rule.pine]
+  - id: wickless
+    name: Wickless candles (88% win-rate claim)
+    study: wickless_study
+    verdict: failed
+    sources: [wickless_video]
+    markets: [nq, es]
+    timeframes: [m1, m5, m15, h1, h4, d1]
+    uses: [limit_entry, trend_filter, r_target, tight_stop]
+    failed: [p2_sharpe, p3_sharpe, real_cost]
+    summary: "Limit order at a wickless candle's open in the trend. The video's version won 45-60% of trades, not 88% (about 89% of levels get tapped within 50 bars, probably where '88%' comes from). No version picked on the first period held up; every 1-minute and most 5-minute versions lost after costs; 4h/1D and wider stops were the least bad."
+    files: [results/wickless/declaration.md, decisions.md]
+    code: [scripts/wickless_backtest.py, scripts/wickless_rr.py]
+    scripts: [palab_wickless_1to1.pine, palab_wickless_3to1.pine]
+  - id: two_breaks
+    name: 2 Breaks 1 Tap
+    study: two_breaks_study
+    verdict: failed
+    sources: [two_breaks_video]
+    markets: [nq, es]
+    timeframes: [m1, m5, m15, m30, h1, h4]
+    uses: [close_entry, htf_filter, r_target, break_even, time_window, tight_stop]
+    failed: [luck_shuffle, deflated_sharpe, p2_sharpe, real_cost]
+    sharpe: {p1: 0.24, p2: 0.68, p3: 0.70}
+    sharpe_note: "Round-1 best pick (the only one of 16 that held up, ~64 trades in 2021-26); luck test p 0.68."
+    summary: "Break of structure, dip back into the zone, enter on the second break; 4h FVG direction. The video's settings never made money with real exits (its '+224R' counts each trade at its best price). Round 2 tried 207,360 versions on MNQ/MES: none held up; closest MNQ 1h +$2,634 on 63 trades, deflated-Sharpe probability 0.3%."
+    files: [results/two_breaks/DECLARATION.md, results/two_breaks/round2/README.md, results/two_breaks/round2/picks_judged.csv]
+    code: [scripts/two_breaks/two_breaks.py, scripts/two_breaks/round2]
+    scripts: [palab_two_breaks.pine, palab_two_breaks_lab.pine, palab_two_breaks_tried_better.pine]
+  - id: ce50
+    name: CE50 opening range (Nasdaq)
+    study: ce50_study
+    verdict: near_miss
+    sources: [ce50_reel]
+    markets: [nq, es]
+    timeframes: [m1, m3]
+    uses: [close_entry, trailing, session_exit, time_window]
+    passed: [luck_shuffle, stress_cost]
+    failed: [real_cost, second_market, p2_sharpe]
+    sharpe: {p1: 0.52, p2: 0.55, p3: 1.42}
+    sharpe_note: "No-filter version at 0.005% lab cost. With the video's outside-close filter p2 was only 0.11."
+    dollars_per_year: 1670
+    summary: "08:30-09:30 range and its middle; the 09:30-09:33 candle's close decides buy/sell; stop past the range, trailed behind 15m swings; out 16:00. Passed at lab costs (luck test p 0.023), all 36 versions positive, but at REAL MNQ cost about +$23,400 over 2013-26 with $20,100 of it in 2023-26; 2013-22 only +$2,200. Without the best 1% of trades it loses. S&P failed."
+    files: [results/ce50/DECLARATION.md, results/ce50/preliminary/summary.md, results/ce50/preliminary/shuffle_test.md]
+    code: [scripts/ce50/ce50.py]
+    scripts: [palab_ce50_tested.pine]
+  # ---------------- strategy search ----------------
+  - id: ss_rounds_1_4
+    name: "Chart and calendar rules (search rounds 1-4)"
+    study: strategy_search
+    verdict: failed
+    sources: [strategy_search_video]
+    markets: [nq, es]
+    timeframes: [d1, h1, m5]
+    uses: [trend_filter, long_only]
+    failed: [luck_shuffle, beats_hold]
+    summary: "11+5 families (EMA cross, Donchian, momentum, RSI, Bollinger, ORB, intraday momentum, gaps, pairs, dips, down streaks, FOMC/NFP/CPI, pre-holiday), ~5,300 versions, 142 picks. 32 'held up', all long only, and none beat a shuffled market that keeps the drift. Closest: S&P buy after 3 down days (p 0.0068 vs a 0.0045 bar)."
+    files: [results/strategy_search/README.md, results/strategy_search/DECLARATION.md, results/strategy_search/picks.csv]
+    code: [scripts/strategy_search]
+    scripts: [results/strategy_search/palab_down_days_TEST.pine]
+  - id: ss_round5_indicators
+    name: "12 indicators with ATR stops (search round 5)"
+    study: strategy_search
+    verdict: failed
+    sources: [strategy_search_video]
+    markets: [nq, es]
+    timeframes: [m5, m15, h1, h4, d1]
+    uses: [atr_stop, r_target, trend_filter]
+    failed: [luck_shuffle]
+    summary: "~31,000 versions, 168 picks, 19 held up, 10 beat buy-and-hold; then the slot shuffle (rounds 6-7) left one survivor: the Supertrend Day Trade."
+    files: [results/strategy_search/README.md, results/strategy_search/DECLARATION_R5.md, results/strategy_search/picks_r5.csv, results/strategy_search/round7.csv]
+    code: [scripts/strategy_search]
+  - id: supertrend_nq_15m
+    name: Supertrend Day Trade (NQ 15m)
+    study: strategy_search
+    verdict: passed
+    caveat: "Passed every test of the strategy search and the independent audit matched, but it did NOT confirm on DAX, Nikkei or Russell (0 of 3) - a check added on 14 Dec. Treat as the lab's best candidate, paper trade first."
+    sources: [strategy_search_video]
+    markets: [nq, es, dax, nikkei, russell]
+    timeframes: [m15]
+    uses: [close_entry, trend_filter, atr_stop, opposite_signal, time_window, session_exit]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, luck_shuffle, audit_match]
+    failed: [confirm_markets, second_market]
+    sharpe: {p1: 0.93, p2: 1.41, p3: 1.12}
+    sharpe_note: "Real MNQ cost, auditor's rule-as-written run (lab: 1.12 / 1.49 / 1.24 at 0.005%)."
+    dollars_per_year: 1565
+    summary: "Supertrend(10, 3) flip at a 15-minute close, buy above / sell below the 200 EMA, stop 1 x ATR(14), exit on the opposite signal or 16:00, entries 09:30-13:45. ~79 trades a year, 36% winners, family-wise shuffle p 0.027. 1 MNQ: +$21,908 2013-Nov 2026, worst drop $2,275, worst month -$1,246, 14 losses in a row; 55% of the profit from 11 trades; sells earned most ($15,378 vs buys $6,530)."
+    files: [results/strategy_search/README.md, results/research_bots/audit/AUDIT.md, results/confirmation_markets/TRIALS.md]
+    code: [scripts/strategy_search, scripts/research_bots/audit]
+    scripts: [palab_supertrend_day.pine]
+  - id: supertrend_nq_5m
+    name: Supertrend Day Trade on 5m bars
+    study: strategy_search
+    verdict: failed
+    near_miss_of: supertrend_nq_15m
+    sources: [strategy_search_video]
+    markets: [nq]
+    timeframes: [m5]
+    uses: [close_entry, trend_filter, atr_stop, session_exit]
+    failed: [first_screen, real_cost]
+    sharpe: {p1: -0.39, p2: 0.74, p3: 0.39}
+    summary: "Same rule on 5-minute bars: about 186 trades a year and costs eat it."
+    files: [results/research_bots/bot_a/supertrend_bar_sizes/RESULTS.md]
+  - id: supertrend_filtered
+    name: Supertrend Day Trade with filters
+    study: strategy_search
+    verdict: not_tested
+    near_miss_of: supertrend_nq_15m
+    sources: [gao_2018, baltussen_2021]
+    markets: [nq]
+    timeframes: [m15]
+    uses: [vol_filter, htf_filter, vol_sizing]
+    summary: "The survivor plus a busy-day filter, a first-half-hour direction filter and risk sizing. Waiting for round 8."
+    scripts: [palab_supertrend_day_filtered.pine]
+  # ---------------- published papers ----------------
+  - id: vol_managed_qqq
+    name: Volatility-managed QQQ
+    study: paper_study
+    verdict: near_miss
+    sources: [moreira_muir_2017]
+    markets: [qqq, spy]
+    timeframes: [mo]
+    uses: [vol_sizing, long_only]
+    passed: [beats_hold]
+    failed: [luck_shuffle, second_market]
+    summary: "Monthly exposure = c / last month's variance (cap 2x). QQQ 2016-2026 +20.4% a year, Sharpe 0.83, worst drop -24% vs holding +18.2%, 0.76, -35%. Better on all three but bootstrap p 0.31; on SPY it did not beat holding."
+    files: [results/paper_strategies/README.md, results/paper_strategies/results.csv]
+    code: [scripts/paper_strategies/run_papers.py]
+    scripts: [palab_volmanaged_qqq.pine]
+  - id: faber_gtaa
+    name: Faber GTAA 10-month MA
+    study: paper_study
+    verdict: near_miss
+    sources: [faber_2007]
+    markets: [etf5]
+    timeframes: [mo]
+    uses: [trend_filter, long_only]
+    failed: [beats_hold, luck_shuffle]
+    summary: "2008-2026: 4.9% a year, Sharpe 0.47, worst drop -15% vs holding 6.0%, 0.38, -46%. Far smaller drops, bootstrap p 0.26."
+    files: [results/paper_strategies/README.md]
+  - id: dual_momentum
+    name: Antonacci Dual Momentum (GEM)
+    study: paper_study
+    verdict: failed
+    sources: [antonacci_2012]
+    markets: [spy, etf5]
+    timeframes: [mo]
+    uses: [long_only]
+    failed: [beats_hold]
+    summary: "2013-2026: 8.0%, Sharpe 0.47 vs SPY 14.1%, 0.77."
+    files: [results/paper_strategies/README.md]
+  - id: tsmom
+    name: 12-month time-series momentum
+    study: paper_study
+    verdict: failed
+    sources: [tsmom_2012]
+    markets: [spy, qqq]
+    timeframes: [mo]
+    uses: [trend_filter, long_only]
+    failed: [beats_hold]
+    summary: "SPY 10.2% / 0.60 vs 14.1% / 0.77; QQQ 16.7% / 0.81 vs 18.8% / 0.84."
+    files: [results/paper_strategies/README.md]
+  - id: overnight_only
+    name: Overnight-only holding
+    study: paper_study
+    verdict: failed
+    sources: [overnight_2008]
+    markets: [spy, qqq]
+    timeframes: [overnight]
+    failed: [real_cost, beats_hold]
+    summary: "Loses after 0.05% costs; even near zero cost below holding."
+    files: [results/paper_strategies/README.md]
+  - id: pre_fomc
+    name: Pre-FOMC drift
+    study: paper_study
+    verdict: failed
+    sources: [prefomc_2011]
+    markets: [spy, qqq]
+    timeframes: [d1]
+    failed: [p2p3_profit]
+    summary: "2013-2026: SPY -0.3% / Sharpe -0.65; QQQ 0.8% / -0.22. Did not survive publication."
+    files: [results/paper_strategies/README.md]
+  - id: turn_of_month
+    name: Turn of the month
+    study: paper_study
+    verdict: failed
+    sources: [tom_2008]
+    markets: [spy, qqq]
+    timeframes: [d1]
+    failed: [beats_hold]
+    summary: "2009-2026: SPY 2.2% / 0.15; QQQ 4.0% / 0.33."
+    files: [results/paper_strategies/README.md]
+  - id: halloween
+    name: Halloween (Nov-Apr)
+    study: paper_study
+    verdict: failed
+    sources: [halloween_2002]
+    markets: [spy, qqq]
+    timeframes: [mo]
+    failed: [beats_hold]
+    summary: "2003-2026: SPY 6.0% / 0.38; QQQ 6.4% / 0.37."
+    files: [results/paper_strategies/README.md]
+  # ---------------- Bot A ----------------
+  - id: late_day_momentum
+    name: Late-day momentum
+    study: bot_a
+    verdict: failed
+    sources: [baltussen_2021]
+    markets: [nq]
+    timeframes: [m30]
+    uses: [session_exit, vol_filter]
+    failed: [first_screen, real_cost]
+    sharpe: {p1: 0.11}
+    summary: "First half hour predicts the last half hour. Too weak after costs in 2013-21; every version lost in 2024-26 (the last hour now tends to reverse)."
+    scoreboard: {file: results/research_bots/bot_a/SCOREBOARD.md, row: "Late-day momentum"}
+    files: [results/research_bots/bot_a/late_day_momentum/RESULTS.md]
+  - id: overnight_drift
+    name: Overnight drift at the European open
+    study: bot_a
+    verdict: failed
+    sources: [boyarchenko_2023]
+    markets: [nq]
+    timeframes: [overnight]
+    failed: [first_screen, real_cost]
+    sharpe: {p1: -0.42}
+    summary: "Real before costs in 2013-21 (Sharpe 1.28) but ~1.5 bp a night is less than the ~4 bp MNQ round trip; gone after 2020 even before costs."
+    scoreboard: {file: results/research_bots/bot_a/SCOREBOARD.md, row: "Overnight drift"}
+    files: [results/research_bots/bot_a/overnight_drift/RESULTS.md]
+  - id: supertrend_20m
+    name: Supertrend Day Trade on 20m bars
+    study: bot_a
+    verdict: near_miss
+    near_miss_of: supertrend_nq_15m
+    sources: [strategy_search_video]
+    markets: [nq]
+    timeframes: [m10, m20, m30]
+    uses: [close_entry, trend_filter, atr_stop, session_exit]
+    passed: [first_screen]
+    failed: [p3_sharpe]
+    sharpe: {p1: 0.76, p2: 1.80, p3: 0.44}
+    dollars_per_year: 1250
+    summary: "Robust pick across 10/20/30m was 20m; p3 Sharpe 0.44 just below 0.5. 1 MNQ +$17,496 over 2013-26. Shows the 15m rule holds on bigger bars (20m, 30m) but not smaller (10m p1 0.18)."
+    scoreboard: {file: results/research_bots/bot_a/SCOREBOARD.md, row: "10/20/30-minute"}
+    files: [results/research_bots/bot_a/supertrend_bar_sizes/RESULTS.md]
+  - id: supertrend_confirm
+    name: Supertrend Day Trade on DAX / Nikkei / Russell
+    study: bot_a
+    verdict: failed
+    near_miss_of: supertrend_nq_15m
+    sources: [strategy_search_video]
+    markets: [dax, nikkei, russell]
+    timeframes: [m15]
+    failed: [confirm_markets]
+    summary: "Unchanged rule: DAX -16.3% (Sharpe -0.26), Nikkei -13.6% (-0.30), Russell -25.5% (-0.60). 0 of 3. Two independent codes agree."
+    files: [results/confirmation_markets/TRIALS.md, results/research_bots/bot_a/supertrend_confirm/RESULTS.md, results/research_bots/audit/confirm_markets.md]
+  - id: same_half_hour
+    name: Same-half-hour periodicity
+    study: bot_a
+    verdict: not_tested
+    markets: [nq]
+    timeframes: [m30]
+    summary: "Not tested: the reason fails at the index level (negative in Baltussen et al. Table 4)."
+    scoreboard: {file: results/research_bots/bot_a/SCOREBOARD.md, row: "Same-half-hour"}
+  - id: vwap_trend
+    name: VWAP trend
+    study: bot_a
+    verdict: not_tested
+    markets: [nq]
+    timeframes: [m5]
+    summary: "Not tested: no real volume in the CFD data."
+    scoreboard: {file: results/research_bots/bot_a/SCOREBOARD.md, row: "VWAP trend"}
+  # ---------------- Bot B ----------------
+  - id: turtle_soup
+    name: Turtle Soup Plus One
+    study: bot_b
+    verdict: failed
+    sources: [turtle_soup_src]
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [stop_entry, sweep_first, atr_stop]
+    failed: [gate_1993]
+    summary: "Failed break of a 20-day low/high. QQQ 1999-2012 Sharpe -0.44, SPY -0.27; 0/1 of 12 versions positive."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "Turtle Soup"}
+    files: [results/research_bots/bot_b/turtle_soup/daily_screen.md]
+  - id: nr7_bracket
+    name: NR7 / inside-day bracket
+    study: bot_b
+    verdict: failed
+    sources: [nr7_src]
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [stop_entry, r_target]
+    failed: [gate_1993]
+    summary: "OCO bracket after the narrowest day of 7. QQQ Sharpe -0.17, SPY -0.14."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "nr7_bracket"}
+    files: [results/research_bots/bot_b/nr7_bracket/daily_screen.md]
+  - id: oops
+    name: Oops gap reversal
+    study: bot_b
+    verdict: failed
+    sources: [oops_src]
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [stop_entry, sweep_first]
+    failed: [gate_1993, second_market]
+    summary: "Gap beyond yesterday's extreme that comes back. QQQ Sharpe 0.34 but SPY -0.55."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "(oops)"}
+    files: [results/research_bots/bot_b/oops/daily_screen.md]
+  - id: pdhl_fade
+    name: Fade yesterday's high/low
+    study: bot_b
+    verdict: failed
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [limit_entry]
+    failed: [gate_1993]
+    summary: "Limit orders at yesterday's high/low. Sharpe -4.48 (QQQ), -3.70 (SPY): loses even before costs."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "pdhl_fade"}
+    files: [results/research_bots/bot_b/pdhl_fade/daily_screen.md]
+  - id: pdhl_break
+    name: Break yesterday's high/low
+    study: bot_b
+    verdict: failed
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [stop_entry]
+    failed: [gate_1993]
+    summary: "Stop orders through yesterday's high/low. Sharpe -0.75 / -0.67. Neither fading nor breaking yesterday's extremes pays."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "pdhl_break"}
+    files: [results/research_bots/bot_b/pdhl_break/daily_screen.md]
+  - id: week_nr
+    name: Narrow week bracket
+    study: bot_b
+    verdict: failed
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [stop_entry]
+    failed: [gate_1993]
+    summary: "Bracket the next week after a narrow week. QQQ -0.13, SPY -0.37."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "week_nr"}
+    files: [results/research_bots/bot_b/week_nr/daily_screen.md]
+  - id: fvg_reference
+    name: Daily FVG on 1993-2012
+    study: bot_b
+    verdict: failed
+    near_miss_of: daily_fvg
+    sources: [pa_rulebook]
+    markets: [qqq, spy]
+    timeframes: [d1]
+    uses: [limit_entry, r_target]
+    failed: [gate_1993]
+    summary: "Reference run of the lab's Daily FVG on never-used years: QQQ 1999-2012 Sharpe -0.00, SPY 1993-2012 -0.32. Its strong 2024-26 looks like the odd period."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "fvg_reference"}
+    files: [results/research_bots/bot_b/fvg_reference/daily_screen.md]
+  - id: on_range
+    name: Overnight range break/fade
+    study: bot_b
+    verdict: failed
+    markets: [nq]
+    timeframes: [m1, d1]
+    uses: [stop_entry, atr_stop, session_exit]
+    failed: [first_screen, real_cost]
+    sharpe: {p1: 0.12}
+    dollars_per_year: 548
+    summary: "Orders at 08:00 on the 18:00-07:59 range. Earns a little before costs (0.46 at 0.005%); real MNQ costs take it."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "on_range"}
+    files: [results/research_bots/bot_b/on_range/p1_screen.md]
+  - id: ib_range
+    name: First-hour range break/fade
+    study: bot_b
+    verdict: failed
+    markets: [nq]
+    timeframes: [m1]
+    uses: [stop_entry, r_target]
+    failed: [first_screen, real_cost]
+    sharpe: {p1: -0.12}
+    dollars_per_year: 27
+    summary: "Break of the first-hour range at 10:30: 0.51 at 0.005% cost but -0.12 at real cost."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "ib_range"}
+    files: [results/research_bots/bot_b/ib_range/p1_screen.md]
+  - id: weekend_gap
+    name: Weekend gap at the Sunday reopen
+    study: bot_b
+    verdict: failed
+    markets: [nq]
+    timeframes: [m1]
+    uses: [atr_stop]
+    failed: [first_screen]
+    sharpe: {p1: 0.23}
+    dollars_per_year: 259
+    summary: "Follow a gap of at least 0.1 ATR, out Monday 16:00. p1 0.23 < 0.3."
+    scoreboard: {file: results/research_bots/bot_b/SCOREBOARD.md, row: "weekend_gap"}
+    files: [results/research_bots/bot_b/weekend_gap/p1_screen.md]
+  - id: round_numbers
+    name: Round numbers
+    study: bot_b
+    verdict: not_tested
+    markets: [nq]
+    timeframes: [m5]
+    summary: "Not run: contested for indices, and limit fades already lost."
+    files: [results/research_bots/bot_b/IDEAS.md]
+  # ---------------- Round 3 D1 ----------------
+  - id: ibs
+    name: IBS (close near the day's low)
+    study: r3_d1
+    verdict: near_miss
+    sources: [ibs_2013, connors_dips]
+    markets: [nq, es, dax, nikkei, russell]
+    timeframes: [d1]
+    uses: [close_location, exit_strength, wide_stop, long_only, close_entry]
+    passed: [gate_1993, first_screen, p2_sharpe, p3_sharpe, real_cost, confirm_markets]
+    failed: [luck_shuffle, deflated_sharpe]
+    sharpe: {p1: 1.84, p2: 1.03, p3: 1.83}
+    dollars_per_year: 3307
+    summary: "Buy at the close when it is in the bottom 20% of the day's range; out at the first close above the 5-day average or after 15 days; 6 x ATR emergency stop. Best of all round 3. Profitable on Nikkei and Russell unchanged (DAX flat). Fails the day-shuffle family-wise test (p 0.77) and deflated Sharpe (0.76): part of it is just the market's upward drift."
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "1. IBS"}
+    files: [results/research_bots/round3/d1_dip/ibs/RESULTS.md, results/research_bots/round3/d1_dip/ibs/CONFIRM.md]
+    scripts: [results/research_bots/round3/d1_dip/ibs/candidate.pine]
+  - id: double7
+    name: Double 7s
+    study: r3_d1
+    verdict: failed
+    sources: [connors_dips]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [exit_strength, r_target, long_only]
+    failed: [p2_sharpe, luck_shuffle, deflated_sharpe, t_test]
+    sharpe: {p1: 1.43, p2: 0.06, p3: 1.07}
+    dollars_per_year: 3046
+    summary: "Buy a 7-day low, sell a 7-day high. Worst drop $12,868 on 1 MNQ."
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "2. Double 7s"}
+    files: [results/research_bots/round3/d1_dip/double7/RESULTS.md]
+  - id: three_day_hl
+    name: 3-Day High/Low and Multiple Days Down
+    study: r3_d1
+    verdict: failed
+    sources: [connors_dips]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [trend_filter, r_target, long_only]
+    failed: [p2_sharpe, p3_sharpe, min_trades, luck_shuffle, beats_hold]
+    sharpe: {p1: 1.27, p2: 0.11, p3: 0.19}
+    dollars_per_year: 1175
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "3. 3-Day"}
+    files: [results/research_bots/round3/d1_dip/three_day_hl/RESULTS.md]
+  - id: rsi25
+    name: RSI-25 with a second unit / TPS
+    study: r3_d1
+    verdict: failed
+    sources: [connors_dips]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [scale_in, exit_strength, long_only]
+    failed: [p2_sharpe, min_trades, luck_shuffle, beats_hold]
+    sharpe: {p1: 0.94, p2: 0.31, p3: 0.98}
+    dollars_per_year: 1413
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "4. RSI-25"}
+    files: [results/research_bots/round3/d1_dip/rsi25_tps/RESULTS.md]
+  - id: turnaround_tue
+    name: Turnaround Tuesday (+IBS)
+    study: r3_d1
+    verdict: failed
+    sources: [turnaround_src]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [close_location, exit_strength, long_only]
+    failed: [p3_sharpe, p2p3_profit, min_trades, luck_shuffle]
+    sharpe: {p1: 1.28, p2: 1.57, p3: -0.71}
+    dollars_per_year: 809
+    summary: "Only 2 trades in p3."
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "5. Turnaround"}
+    files: [results/research_bots/round3/d1_dip/turnaround_tue/RESULTS.md]
+  - id: nr7_long
+    name: NR7 long swing
+    study: r3_d1
+    verdict: failed
+    sources: [nr7_src]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [exit_strength, long_only]
+    failed: [p2_sharpe, p2p3_profit, luck_shuffle, beats_hold]
+    sharpe: {p1: 1.38, p2: -0.32, p3: 0.25}
+    dollars_per_year: 866
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "6. NR7"}
+    files: [results/research_bots/round3/d1_dip/nr7/RESULTS.md]
+  - id: dip_ensemble
+    name: Combined dip signal (NQ+ES)
+    study: r3_d1
+    verdict: failed
+    sources: [connors_dips, quantpedia_pullback]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [exit_strength, long_only, wide_stop]
+    failed: [p3_sharpe, luck_shuffle, deflated_sharpe]
+    sharpe: {p1: 1.30, p2: 0.84, p3: 0.31}
+    dollars_per_year: 1862
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "7. Combined"}
+    files: [results/research_bots/round3/d1_dip/dip_ensemble/RESULTS.md]
+  - id: vix_dip
+    name: Volatility filter on the dip signal
+    study: r3_d1
+    verdict: near_miss
+    near_miss_of: dip_ensemble
+    sources: [vrp_2009, connors_dips]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [vol_filter, exit_strength, long_only, wide_stop]
+    passed: [p2_sharpe, p3_sharpe, real_cost]
+    failed: [luck_shuffle, t_test, deflated_sharpe]
+    sharpe: {p1: 1.24, p2: 1.57, p3: 1.94}
+    dollars_per_year: 2048
+    summary: "Kept the better half of the combined dip trades, very strong 2021-26, worst drop only $2,217 - but ~70 trades a period cannot be told apart from luck (shuffle p 0.20)."
+    scoreboard: {file: results/research_bots/round3/d1_dip/SCOREBOARD.md, row: "8. Volatility"}
+    files: [results/research_bots/round3/d1_dip/vol_filter/RESULTS.md]
+  # ---------------- Round 3 D2 ----------------
+  - id: pension_rebalance
+    name: Pension 60/40 month-end rebalancing
+    study: r3_d2
+    verdict: near_miss
+    sources: [pension_2025]
+    markets: [es, nq]
+    timeframes: [d1]
+    uses: [vol_filter]
+    passed: [gate_1993, first_screen, p2_sharpe]
+    failed: [p3_sharpe, min_trades, luck_shuffle, beats_hold]
+    sharpe: {p1: 0.85, p2: 0.76, p3: 0.31}
+    sharpe_note: "MES (S&P) pick; on MNQ the pick had too few trades."
+    dollars_per_year: 815
+    summary: "Trade the stocks-vs-bonds month-to-date gap that pension funds must rebalance. Best near-miss of D2 on MES: +$901 / +$1,032 / +$507 a year, shuffle p 0.745."
+    scoreboard: {file: results/research_bots/round3/d2_flows/SCOREBOARD.md, row: "W=5, reversal day"}
+    files: [results/research_bots/round3/d2_flows/pension_rebalance/RESULTS.md]
+    scripts: [results/research_bots/round3/d2_flows/pension_rebalance/candidate.pine]
+  - id: fomc_cycle
+    name: FOMC even weeks 2/4/6
+    study: r3_d2
+    verdict: failed
+    sources: [fomc_cycle_2019]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [long_only]
+    passed: [gate_1993, first_screen]
+    failed: [p2_sharpe, p3_sharpe, p2p3_profit, luck_shuffle]
+    sharpe: {p1: 1.02, p2: 0.18, p3: -0.08}
+    dollars_per_year: 400
+    summary: "Real in 1993-2012 and 2013-21, faded after 2021 (placebo dates did as well)."
+    scoreboard: {file: results/research_bots/round3/d2_flows/SCOREBOARD.md, row: "FOMC even weeks"}
+    files: [results/research_bots/round3/d2_flows/fomc_cycle/RESULTS.md]
+  - id: mac_reversal
+    name: MAC(5) 4-day index reversal
+    study: r3_d2
+    verdict: failed
+    sources: [mac5_2019]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [vol_filter, atr_stop, long_only]
+    passed: [gate_1993, first_screen]
+    failed: [p2_sharpe, p3_sharpe, p2p3_profit, luck_shuffle]
+    sharpe: {p1: 1.08, p2: -0.37, p3: -0.31}
+    dollars_per_year: -137
+    summary: "Weighted 4-day contrarian rule. MNQ +$1,890 / -$1,211 / -$1,091 a year."
+    scoreboard: {file: results/research_bots/round3/d2_flows/SCOREBOARD.md, row: "always-in long-only"}
+    files: [results/research_bots/round3/d2_flows/mac_reversal/RESULTS.md]
+  # ---------------- Round 3 S1 ----------------
+  - id: holy_grail
+    name: Raschke Holy Grail
+    study: r3_s1
+    verdict: failed
+    sources: [holy_grail_src]
+    markets: [nq, es]
+    timeframes: [h4]
+    uses: [stop_entry, trend_filter, r_target, atr_stop, break_even, trailing]
+    failed: [p2_sharpe, second_market, luck_shuffle]
+    sharpe: {p1: 0.71, p2: 0.11, p3: 0.70}
+    dollars_per_year: 446
+    summary: "ADX > 30, first pullback to the 20 EMA, buy stop. 4h pick; S&P lost in p2 and p3."
+    scoreboard: {file: results/research_bots/round3/s1_pullbacks/SCOREBOARD.md, row: "12 Holy Grail"}
+    files: [results/research_bots/round3/s1_pullbacks/holy_grail/RESULTS.md]
+  - id: dna_ema_ha
+    name: Trader DNA 10/30 EMA + Heikin-Ashi
+    study: r3_s1
+    verdict: failed
+    sources: [dna_src]
+    markets: [nq, es]
+    timeframes: [h4]
+    uses: [htf_filter, r_target, tight_stop, break_even]
+    failed: [p2p3_profit, luck_shuffle]
+    sharpe: {p1: 0.45, p2: -0.17, p3: -0.69}
+    dollars_per_year: 95
+    scoreboard: {file: results/research_bots/round3/s1_pullbacks/SCOREBOARD.md, row: "13 Trader DNA"}
+    files: [results/research_bots/round3/s1_pullbacks/dna_ema_ha/RESULTS.md]
+  - id: dna_cci
+    name: Trader DNA CCI sister
+    study: r3_s1
+    verdict: failed
+    near_miss_of: dna_ema_ha
+    sources: [dna_src]
+    markets: [nq, es]
+    timeframes: [h4]
+    uses: [r_target, atr_stop, break_even, trailing]
+    failed: [p2_sharpe, p2p3_profit, luck_shuffle]
+    sharpe: {p1: 0.84, p2: -0.22, p3: 0.45}
+    dollars_per_year: 214
+    scoreboard: {file: results/research_bots/round3/s1_pullbacks/SCOREBOARD.md, row: "13b DNA CCI"}
+    files: [results/research_bots/round3/s1_pullbacks/dna_cci/RESULTS.md]
+  - id: chew_50ema
+    name: Chew 50 EMA two-touch + engulfing
+    study: r3_s1
+    verdict: near_miss
+    sources: [chew_src]
+    markets: [nq, es]
+    timeframes: [h1]
+    uses: [trend_filter, time_window, r_target, atr_stop, break_even, trailing, time_stop]
+    passed: [first_screen, p2_sharpe, p3_sharpe, real_cost]
+    failed: [luck_shuffle, second_market, deflated_sharpe]
+    sharpe: {p1: 0.90, p2: 0.68, p3: 1.12}
+    dollars_per_year: 1238
+    summary: "Good on Nasdaq in all three periods but long-biased (buys $13,251 / sells $3,993) and a reshuffled market's best version does as well (re-pick p 0.16). The cash-hours filter removed losers in p1 but winners after 2021 (p1 luck)."
+    scoreboard: {file: results/research_bots/round3/s1_pullbacks/SCOREBOARD.md, row: "14 Chew"}
+    files: [results/research_bots/round3/s1_pullbacks/chew_50ema/RESULTS.md]
+  - id: raschke_anti
+    name: Raschke Anti
+    study: r3_s1
+    verdict: failed
+    sources: [anti_src]
+    markets: [nq, es]
+    timeframes: [h4]
+    uses: [r_target, tight_stop, trailing, time_stop]
+    failed: [p3_sharpe, luck_shuffle]
+    sharpe: {p1: 0.94, p2: 0.95, p3: 0.02}
+    dollars_per_year: 320
+    scoreboard: {file: results/research_bots/round3/s1_pullbacks/SCOREBOARD.md, row: "15 Raschke Anti"}
+    files: [results/research_bots/round3/s1_pullbacks/raschke_anti/RESULTS.md]
+  - id: hoffman_irb
+    name: Hoffman Inventory Retracement Bar
+    study: r3_s1
+    verdict: near_miss
+    sources: [hoffman_src]
+    markets: [nq, es]
+    timeframes: [m30, h2]
+    uses: [trend_filter, htf_filter, time_window, r_target, atr_stop, trailing, stop_entry]
+    passed: [first_screen, p2_sharpe, p3_sharpe, real_cost]
+    failed: [luck_shuffle, second_market, deflated_sharpe, t_test]
+    sharpe: {p1: 0.90, p2: 0.72, p3: 1.42}
+    dollars_per_year: 923
+    summary: "30m bars, steep EMA slope, 2h trend agrees, cash hours, 1R, 2 ATR stop, EMA trail. Balanced buys/sells ($6,320 / $6,537); its filters removed losers in BOTH p1 and p2+p3. Still, luck re-pick p 0.075 (needs 0.05); S&P p3 flat. Best near-miss of S1."
+    scoreboard: {file: results/research_bots/round3/s1_pullbacks/SCOREBOARD.md, row: "16 Hoffman"}
+    files: [results/research_bots/round3/s1_pullbacks/hoffman_irb/RESULTS.md]
+    scripts: [results/research_bots/round3/s1_pullbacks/hoffman_irb/candidate.pine]
+  # ---------------- Round 3 S2 ----------------
+  - id: ttm_squeeze
+    name: TTM Squeeze swing
+    study: r3_s2
+    verdict: failed
+    sources: [ttm_src]
+    markets: [nq, es]
+    timeframes: [h1, h2, h4]
+    uses: [htf_filter, atr_stop, r_target, vol_filter]
+    failed: [p2p3_profit, luck_shuffle, t_test]
+    sharpe: {p1: 0.71, p2: -0.19, p3: -0.55}
+    dollars_per_year: 144
+    summary: "2h pick: +$550/yr 2013-21, -$1,550/yr Aug 2024-Nov 2026."
+    scoreboard: {file: results/research_bots/round3/s2_setups/SCOREBOARD.md, row: "17 TTM Squeeze swing"}
+    files: [results/research_bots/round3/s2_setups/ttm_squeeze/RESULTS.md]
+  - id: brooks_h2
+    name: Al Brooks High 2 / Low 2
+    study: r3_s2
+    verdict: near_miss
+    sources: [brooks_src]
+    markets: [nq, es]
+    timeframes: [h2]
+    uses: [trend_filter, stop_entry, r_target, break_even]
+    passed: [first_screen]
+    failed: [p2_sharpe, p2p3_profit, second_market, luck_shuffle]
+    sharpe: {p1: 0.81, p2: -0.70, p3: 1.04}
+    dollars_per_year: 339
+    summary: "Second entry beats first entry in every period (Brooks was right about that) but not enough to pay; p2 lost."
+    scoreboard: {file: results/research_bots/round3/s2_setups/SCOREBOARD.md, row: "18 Brooks H2/L2"}
+    files: [results/research_bots/round3/s2_setups/brooks_h2/RESULTS.md]
+    scripts: [results/research_bots/round3/s2_setups/brooks_h2/candidate.pine]
+  - id: silver_bullet
+    name: ICT Silver Bullet
+    study: r3_s2
+    verdict: failed
+    sources: [silver_bullet_src]
+    markets: [nq, es]
+    timeframes: [m1, m5]
+    uses: [sweep_first, sweep_stop, r_target, break_even, trailing, time_stop, time_window]
+    failed: [first_screen, real_cost]
+    sharpe: {p1: 0.27, p2: 0.60, p3: -0.55}
+    dollars_per_year: 20
+    summary: "Overnight sweep, then the first gap after 10:00 NY. Dead at the first screen. The sweep helped a little in 2013-21, not reliably after."
+    scoreboard: {file: results/research_bots/round3/s2_setups/SCOREBOARD.md, row: "19 ICT Silver Bullet"}
+    files: [results/research_bots/round3/s2_setups/silver_bullet/RESULTS.md]
+
+lessons:
+  - id: costs_kill_fast
+    name: Costs kill small bars
+    plain: "1-5 minute setups almost all die on real MNQ costs (1.12 points a round trip), especially 2013-2019 when NQ was ~3,000-8,000 and the same points were a bigger share of each trade. Longer bars and longer holds keep more of the edge."
+    ingredients: []
+    sources: [tsb_tests, novy_marx_2016]
+    evidence:
+      - {strategy: supertrend_nq_5m, note: "15m rule on 5m bars: p1 -0.39."}
+      - {strategy: silver_bullet, note: "5m, dead at first screen."}
+      - {strategy: wickless, note: "Every 1-minute version lost after costs."}
+      - {strategy: ce50, note: "Passed at 0.005%, ~zero 2013-22 at real cost."}
+      - {strategy: on_range, note: "0.46 before real cost, 0.12 after."}
+      - {strategy: ib_range}
+      - {strategy: overnight_drift}
+  - id: bigger_bars
+    name: Longer bars beat shorter bars
+    plain: "When the same rule was run on several bar sizes, the bigger ones held up better (Supertrend 20m/30m positive in every period, 10m not)."
+    sources: [tsb_tests]
+    evidence:
+      - {strategy: supertrend_20m}
+      - {strategy: supertrend_nq_5m}
+      - {strategy: ttm_squeeze, says: against, note: "2h-4h swing still lost after 2021."}
+  - id: wide_stops
+    name: Wide stops beat tight stops
+    plain: "2 x ATR stops beat 1 x ATR; stops smaller than ~1 ATR did worse (wickless); tight setup-bar stops with 3-4R targets were rarely near the top."
+    ingredients: [atr_stop, tight_stop, wide_stop]
+    sources: [kaminski_lo_2014]
+    evidence: [hoffman_irb, chew_50ema, wickless, silver_bullet, ttm_squeeze]
+  - id: no_stops_on_dips
+    name: No tight stops on mean reversion
+    plain: "Dip-buying works better with an exit on strength (close above the 5-day average) and only a wide emergency stop. A stop takes you out right before the bounce."
+    ingredients: [wide_stop, exit_strength, atr_stop]
+    sources: [kaminski_lo_2014, connors_dips]
+    evidence: [ibs, vix_dip, dip_ensemble]
+  - id: targets_modest
+    name: Targets - modest in pullbacks, wide in breakouts
+    plain: "Pullback picks kept choosing a 1-2R target with a trail; the S2 grid found bigger targets (3R, 4R or none) better on average. Above about 5R the target stops mattering (Daily FVG study)."
+    ingredients: [r_target, no_target, trailing]
+    evidence: [hoffman_irb, chew_50ema, holy_grail, ttm_squeeze, daily_fvg]
+  - id: be_trail_time
+    name: Break-even does nothing; 1R trails and time stops hurt (intraday setups)
+    plain: "In all three S2 ideas: break-even at 1R had no measurable effect; trailing by 1R and time stops hurt. (In the S1 pullbacks an EMA/ATR trail did recur in the picks.)"
+    ingredients: [break_even, trailing, time_stop]
+    evidence:
+      - {strategy: ttm_squeeze}
+      - {strategy: brooks_h2}
+      - {strategy: silver_bullet}
+      - {strategy: hoffman_irb, says: against, note: "EMA trail was part of the best S1 pick."}
+  - id: filters_must_keep_working
+    name: A filter must remove losers after the pick too
+    plain: "Filters chosen on 2013-2021 often removed losers then and winners later. Check the removed trades in p2+p3, not just p1."
+    ingredients: [time_window, vol_filter, trend_filter]
+    evidence:
+      - {strategy: hoffman_irb, says: against, note: "Its slope and cash-hours filters kept removing losers after 2021."}
+      - {strategy: chew_50ema, note: "Cash-hours filter: losers in p1, winners in p2+p3."}
+      - {strategy: pension_rebalance, note: "Big-months filter stopped helping after 2021."}
+      - {strategy: ce50, note: "The video's outside-close filter: p2 Sharpe fell to 0.11."}
+  - id: drift_is_not_edge
+    name: Long-only results are often just the market going up
+    plain: "Dip and calendar rules on US indices made money in almost every version, but a shuffled market that keeps the upward drift does nearly as well. Always split buys vs sells and compare with holding the index."
+    ingredients: [long_only]
+    sources: [tsb_tests]
+    evidence: [ibs, dip_ensemble, ss_rounds_1_4, chew_50ema, fomc_cycle, tsmom, rsi25]
+  - id: decay_after_publication
+    name: Published effects fade after publication
+    plain: "Paper effects were real in the papers' years and faded after 2021 or after publication (expect ~1/3 to ~58% less)."
+    sources: [hlz_2016]
+    evidence: [fomc_cycle, pension_rebalance, mac_reversal, pre_fomc, turn_of_month, overnight_drift, late_day_momentum, halloween]
+  - id: many_versions_luck
+    name: Try enough versions and luck looks like skill
+    plain: "With 100,000+ versions, a reshuffled patternless market produces picks just as good (S1: best shuffled p2+p3 Sharpe 1.06-2.06). Random-walk picks still passed the p1 screen with Sharpes 0.36-0.90."
+    sources: [bailey_2014, hlz_2016]
+    evidence: [hoffman_irb, chew_50ema, brooks_h2, two_breaks, ibs, vix_dip]
+  - id: video_claims_overstate
+    name: Video claims overstate
+    plain: "'88% win rate' was 45-60%; '+224R in 5 weeks' counted each trade at its best price; JadeCap '70%' tested at 41%. Only ~10 of 70 creator strategies made money when someone else coded them."
+    sources: [tsb_tests]
+    evidence: [wickless, two_breaks, silver_bullet, first_candle, ce50]
+  - id: old_years_matter
+    name: The older years are the real test
+    plain: "Rules that shone in 2022-2026 (Breakout 15m, Daily FVG) lost in 2013-2021 or 1993-2012. The 2023-26 Nasdaq boom flatters almost everything."
+    evidence: [breakout_15m, daily_fvg, fvg_reference, ce50, two_breaks]
+  - id: close_location
+    name: Where the bar closes matters more than the pattern
+    plain: "IBS (close near the low) was the only dip rule whose extra edge survived the t-test after a 275,000-trial allowance, and it held on Nikkei and Russell."
+    ingredients: [close_location]
+    sources: [ibs_2013]
+    evidence: [ibs, turnaround_tue]
+  - id: second_entry
+    name: Second entries beat first entries
+    plain: "Brooks' H2 beat H1 in every period - real, but not big enough to pay after costs."
+    ingredients: [stop_entry]
+    sources: [brooks_src]
+    evidence: [brooks_h2]
+  - id: sweep_helps_little
+    name: Liquidity sweep and stop beyond it help a little
+    plain: "In the Silver Bullet the sweep-first rule helped in 2013-21 and the stop beyond the sweep was the best stop; neither was reliable after 2021."
+    ingredients: [sweep_first, sweep_stop]
+    evidence: [silver_bullet, turtle_soup, oops]
+  - id: vol_sizing_smooths
+    name: Sizing by volatility smooths, does not create, an edge
+    plain: "Volatility-managed QQQ had smaller drops and a slightly better Sharpe than holding, but could be luck; the papers warn many vol-managed versions fail out of sample."
+    ingredients: [vol_sizing, vol_filter]
+    sources: [moreira_muir_2017, momentum_crashes]
+    evidence: [vol_managed_qqq, vix_dip]
+  - id: fixed_levels_dont_pay
+    name: Yesterday's high/low is not a level that pays
+    plain: "Both fading and breaking yesterday's high/low lost before costs on 1993-2012 QQQ/SPY."
+    ingredients: [limit_entry, stop_entry]
+    evidence: [pdhl_fade, pdhl_break, week_nr, nr7_bracket]
+  - id: one_market_is_not_enough
+    name: One market is not enough
+    plain: "The lab's best rule (Supertrend NQ 15m) lost on DAX, Nikkei and Russell; most S1/S2 picks fell apart on the S&P. IBS was the exception."
+    evidence:
+      - {strategy: supertrend_confirm}
+      - {strategy: hoffman_irb}
+      - {strategy: chew_50ema}
+      - {strategy: ibs, says: against, note: "Held on Nikkei and Russell unchanged."}
+
+rules:
+  - id: day_trading_loses
+    name: Assume discretionary day trading loses
+    kind: mindset
+    plain: "Of Brazilian mini-index day traders who kept going over 300 days, 97% lost money, with no sign of learning. Keep to tested, mechanical rules."
+    sources: [chague_2019]
+    evidence: [first_candle, two_breaks, silver_bullet]
+  - id: daily_loss_limit
+    name: Daily loss limit, no getting it back
+    kind: discipline
+    plain: "Traders who lost in the morning took bigger risks in the afternoon and paid for it. Stop for the day after the max loss (or 2 losses)."
+    sources: [coval_2005]
+  - id: no_house_money
+    name: No sizing up after wins either
+    kind: discipline
+    plain: "Size comes from the plan, not today's P&L."
+    sources: [liu_2010]
+  - id: preset_exits
+    name: Place the bracket when you enter; never widen a stop
+    kind: discipline
+    plain: "Investors and even pro floor traders hold losers too long and sell winners too early. Pre-set exits remove that."
+    sources: [disposition]
+  - id: trade_less
+    name: Trade less
+    kind: discipline
+    plain: "The most active traders earned 11.4% a year vs 17.9% for the market, mostly from costs. A jump in trade count is a warning sign."
+    sources: [disposition, novy_marx_2016]
+    evidence: [supertrend_nq_5m, wickless]
+  - id: sleep
+    name: No decisions when short of sleep - use orders placed before bed
+    kind: mindset
+    plain: "Sleep loss pushes people to riskier choices. For a Sydney trader, prefer bracket orders before bed and close-based signals after waking (daily-close rules fire about 08:00 Sydney in summer)."
+    sources: [sleep_2011]
+    evidence: [ibs]
+  - id: stop_rule
+    name: Write the stop rule before going live
+    kind: discipline
+    plain: "Stop if live losses exceed the worst backtest drop (or 1.5x it). Decide it in advance and follow it without debate."
+    sources: [kaminski_lo_2014, davey_src]
+  - id: paper_first
+    name: Paper trade (incubate) before money
+    kind: discipline
+    plain: "3 months paper / 1 MNQ before real money (lab rule); Davey incubates 6-12 months. If live is out of line with the test, discard it."
+    sources: [davey_src]
+    evidence: [supertrend_nq_15m]
+  - id: test_once
+    name: Test out-of-sample once; never re-tune
+    kind: discipline
+    plain: "Pick on 2013-2021 only, judge on the later years once. If they disagree, drop it rather than patch it."
+    sources: [davey_src, unger_src, bailey_2014]
+    evidence: [breakout_15m, daily_fvg]
+  - id: probabilities
+    name: Think in probabilities; expect losing streaks
+    kind: mindset
+    plain: "A 36%-winner system had 14 losses in a row in the test; know the longest losing streak before going live."
+    sources: [douglas_src]
+    evidence: [supertrend_nq_15m, ce50]
+  - id: exits_and_size
+    name: The exit and the size matter more than the entry
+    kind: mindset
+    plain: "Basso's coin-flip test: a random entry with good exits and sizing made money on trending markets. Think of each trade in R."
+    sources: [basso_src]
+  - id: simple_logical
+    name: Start simple and logical; only add rules that make market sense
+    kind: mindset
+    plain: "Name who loses money to you and why they keep doing it. Avoid blind optimisation."
+    sources: [unger_src]
+    evidence: [pension_rebalance]
+  - id: hundred_trades
+    name: 100 trades is far too few
+    kind: mindset
+    plain: "'Backtest 100 trades' claims collapse at 1,000+ trades. TradingView's ~1 month of 1-minute history (about 20 trades) cannot judge CE50."
+    sources: [tsb_tests]
+    evidence: [ce50]
