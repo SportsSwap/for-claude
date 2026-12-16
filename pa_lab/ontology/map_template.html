@@ -10,7 +10,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
-h1{font-weight:300;font-size:clamp(32px,5vw,52px)}
+h1{font-weight:300;font-size:clamp(30px,4vw,44px)}
 h2{font-weight:500;font-size:clamp(22px,3vw,30px);margin-bottom:12px}
 h3{font-weight:500;font-size:18px;margin-bottom:6px}
 a{color:var(--rose)}
@@ -105,7 +105,7 @@ code{overflow-wrap:anywhere;background:#2a1d30;padding:1px 5px;border-radius:4px
     <aside id="detail" aria-live="polite"></aside>
   </div>
   <div class="legend" id="legend"></div>
-  <p class="hint">Drag to move, pinch or scroll to zoom. Strategy dots are coloured by verdict; other kinds by shape. Hidden kinds can be switched on above.</p>
+  <p class="hint">Starts simple: the best strategies, where they came from, and the patterns. The strategies that were tried and failed are hidden; switch on "Failed" to see them. More kinds (tests, creators, rules, markets...) are under "Search and filters". Drag to move, pinch or scroll to zoom.</p>
 </div></section>
 
 <section class="band" id="v-strategies" hidden><div class="wrap">
@@ -162,7 +162,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 // header
 const vc=vcount(S);
-document.getElementById('headline').textContent=`${S.length} strategies tested or listed: ${vc.passed} passed, ${vc.near_miss} near-misses`;
+document.getElementById('headline').textContent=`${vc.passed} passed, ${vc.near_miss} near-misses, ${vc.failed} tried and dropped`;
 const trials=Object.values(G.meta.trials||{}).reduce((a,b)=>a+b,0);
 document.getElementById('figs').innerHTML=[
  ['pass',vc.passed,'passed'],['near',vc.near_miss,'near-misses'],['fail',vc.failed,'failed'],['',vc.not_tested,'not tested'],
@@ -170,10 +170,11 @@ document.getElementById('figs').innerHTML=[
 ].map(([c,b,s])=>`<div class="fig ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
 // ---------- filters ----------
-const state={verd:new Set(Object.keys(VN)),types:new Set(['strategy','study','source','creator','lesson','rule','check']),tf:'',mk:'',sk:'',q:''};
-try{const t=JSON.parse(store.get('palab-map-types')||'null');if(Array.isArray(t))state.types=new Set(t)}catch(e){}
+const DEF_VERD=['passed','near_miss','not_tested'],DEF_TYPES=['strategy','source','lesson'];
+const state={verd:new Set(DEF_VERD),types:new Set(DEF_TYPES),tf:'',mk:'',sk:'',q:''};
+try{const t=JSON.parse(store.get('palab-map-types-v2')||'null');if(Array.isArray(t))state.types=new Set(t)}catch(e){}
 const vch=document.getElementById('vchips');
-vch.innerHTML='<label>Verdict</label>'+Object.keys(VN).map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="true"><span class="dot" style="background:${VC[v]};${v==='not_tested'?'border:1px dashed #b9aec0':''}"></span>${VN[v]} (${vc[v]})</button>`).join('');
+vch.innerHTML='<label>Verdict</label>'+Object.keys(VN).map(v=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${state.verd.has(v)}"><span class="dot" style="background:${VC[v]};${v==='not_tested'?'border:1px dashed #b9aec0':''}"></span>${VN[v]} (${vc[v]})</button>`).join('');
 const tch=document.getElementById('tchips');
 tch.innerHTML='<label>Show</label>'+Object.entries(TYPES).map(([t,[name]])=>`<button type="button" class="chip" data-t="${t}" aria-pressed="${state.types.has(t)}">${legendIcon(t)}${esc(name)}</button>`).join('');
 function legendIcon(t){const [,sh,col]=TYPES[t];const p=d3.symbol(SYM[sh],60)();return `<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="${p}" fill="${col}"/></svg>`}
@@ -220,6 +221,7 @@ function draw(){
  const idx=new Map(nodesD.map(d=>[d.id,d]));
  linksD=G.edges.filter(e=>idx.has(e.source)&&idx.has(e.target)).map(e=>({source:idx.get(e.source),target:idx.get(e.target),t:e.type}));
  const W=svg.node().clientWidth||800,H=svg.node().clientHeight||600;
+ for(const d of nodesD)if(d.x==null){d.x=W/2+(Math.random()-.5)*W*.6;d.y=H/2+(Math.random()-.5)*H*.6}
  gl.selectAll('line').data(linksD).join('line').attr('stroke-dasharray',d=>d.t==='evidence_against'?'3 3':null)
    .attr('stroke',d=>d.t==='failed'?'#6d5a73':d.t==='passed'?'#3f8f63':'#5b4763');
  const sel=gn.selectAll('path').data(nodesD,d=>d.id).join('path')
@@ -317,11 +319,11 @@ function select(id){selected=id;highlight();showDetail(id);if(innerWidth<860)doc
 function syncChips(){vch.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',state.verd.has(b.dataset.v)));
  tch.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',state.types.has(b.dataset.t)))}
 vch.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;state.verd.has(v)?state.verd.delete(v):state.verd.add(v);syncChips();draw()});
-tch.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;state.types.has(t)?state.types.delete(t):state.types.add(t);store.set('palab-map-types',JSON.stringify([...state.types]));syncChips();draw()});
+tch.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;state.types.has(t)?state.types.delete(t):state.types.add(t);store.set('palab-map-types-v2',JSON.stringify([...state.types]));syncChips();draw()});
 for(const [id,key] of [['ftf','tf'],['fmk','mk'],['fsk','sk']])document.getElementById(id).addEventListener('change',e=>{state[key]=e.target.value;draw()});
 document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();if(state.q)selected=null;highlight()});
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=nodesD.find(d=>match(d.n));if(m)go(m.id)}});
-document.getElementById('reset').addEventListener('click',()=>{state.verd=new Set(Object.keys(VN));state.tf=state.mk=state.sk=state.q='';['ftf','fmk','fsk','q'].forEach(i=>document.getElementById(i).value='');selected=null;syncChips();draw();showDetail(null);svg.transition().call(zoom.transform,d3.zoomIdentity)});
+document.getElementById('reset').addEventListener('click',()=>{state.verd=new Set(DEF_VERD);state.types=new Set(DEF_TYPES);store.set('palab-map-types-v2',JSON.stringify(DEF_TYPES));state.tf=state.mk=state.sk=state.q='';['ftf','fmk','fsk','q'].forEach(i=>document.getElementById(i).value='');selected=null;syncChips();draw();showDetail(null);svg.transition().call(zoom.transform,d3.zoomIdentity)});
 document.getElementById('legend').innerHTML=Object.entries(VN).map(([v,l])=>`<span><span class="dot" style="background:${v==='not_tested'?'transparent':VC[v]};${v==='not_tested'?'border:1px dashed #b9aec0':''}"></span> ${l} strategy</span>`).join('')+
  Object.keys(TYPES).filter(t=>t!=='strategy').map(t=>`<span>${legendIcon(t)} ${esc(TYPES[t][0])}</span>`).join('')+'<span>dashed line = goes against a pattern</span>';
 

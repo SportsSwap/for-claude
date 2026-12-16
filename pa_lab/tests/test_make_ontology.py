@@ -231,3 +231,24 @@ def test_memory_has_likes_and_reusable_building_blocks():
     assert "Reusable building blocks" in text
     blocks = text.split("Reusable building blocks")[1]
     assert "ATR stop" in blocks and "Strategy" in blocks
+
+
+# ---------- short memory index ----------
+
+def test_memory_index_is_short_and_sorts_tried_ideas_away():
+    cur = tiny_curated()
+    cur["meta"] = {"user_likes": ["Orders before bed."], "memory_notes": ["Guide, not rulebook."]}
+    text = mo.memory_index(mo.build_graph(cur, SCHEMA, lab=None))
+    assert "Orders before bed." in text and "Guide, not rulebook." in text
+    best, tried = text.split("## Tried")[0], text.split("## Tried")[1]
+    assert "Better" in best            # near-miss is up top
+    assert "Strategy" in tried and "Positive in p3" in tried   # failed one: name + reason, in the tried list
+    assert "MEMORY_DETAILS.md" in text
+
+
+def test_real_memory_index_is_small(real):
+    text = mo.memory_index(real)
+    assert len(text) < 14_000
+    for n in real["nodes"]:
+        if n["type"] == "strategy":
+            assert n["name"] in text
