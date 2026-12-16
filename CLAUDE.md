@@ -55,3 +55,9 @@ Shared code for these checks: pa_lab/scripts/lab_checks.py.
   more original, combined strategies that work, not generic ones.
 - Never write off an idea for its bar size (e.g. 1-5 minute): judge each on its own test at real costs.
 - After each new result, add it to curated.yaml, run the script, and republish map.html to the link above.
+
+## Testing before PA Lab page (the user, 2026-12-16)
+- https://claude.ai/artifact/EsUamHYoxRN6iwz9LWSYJB , built by pa_lab/scripts/make_testing_page.py into
+  pa_lab/testing_lab/testing_page.html. New lab scripts (survivors, "passed all but the luck test", near-misses)
+  go here first, ranked best to worst results, so the user can copy and test them on TradingView. They move to
+  the PA Lab page only when the user says so. Republish to the same link after each change.
