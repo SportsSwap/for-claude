@@ -16,9 +16,15 @@ Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Read
 - Likes: Rules whose orders can be placed before bed (brackets, limits) or that act near the New York close (about 07:00-08:00 Sydney); the user is asleep 00:30-07:00 Sydney, during the New York open.
 - Likes: Ideas from videos, Instagram posts, papers and strategy websites, tested honestly; original ideas made by combining parts of past strategies.
 - Likes: Plain words, dollars per 1 MNQ contract.
+- Likes: Pine scripts that work on any timeframe and any stock or future (asked for CE50, 13 Dec).
+- Likes: Futures (MNQ) over stocks / ETFs that tie up a lot of money.
+- Likes: Swing setups on 15m / 30m / 45m / 1h / 2h / 4h as well as day trades.
+- Likes: Risk-to-reward, stop and exit settings optimised in every backtest.
+- Likes: Tested scripts replacing untested ones on PA Lab, each card dated.
 - Doesn't like: Writing off an idea because of its bar size (no 'small bars fail' rule).
 - Doesn't like: Treating the map or past patterns as a rulebook - it is a guide used alongside judgement; every idea gets its own fair test.
 - Doesn't like: Changes to PA Lab code or the scripts page without asking first.
+- Doesn't like: Generic one-indicator strategies - wants more complex, combined strategies that actually work.
 
 ## Reusable building blocks (parts of past strategies that can be combined into new ideas)
 

@@ -23,10 +23,16 @@ meta:
     - "Rules whose orders can be placed before bed (brackets, limits) or that act near the New York close (about 07:00-08:00 Sydney); the user is asleep 00:30-07:00 Sydney, during the New York open."
     - "Ideas from videos, Instagram posts, papers and strategy websites, tested honestly; original ideas made by combining parts of past strategies."
     - "Plain words, dollars per 1 MNQ contract."
+    - "Pine scripts that work on any timeframe and any stock or future (asked for CE50, 13 Dec)."
+    - "Futures (MNQ) over stocks / ETFs that tie up a lot of money."
+    - "Swing setups on 15m / 30m / 45m / 1h / 2h / 4h as well as day trades."
+    - "Risk-to-reward, stop and exit settings optimised in every backtest."
+    - "Tested scripts replacing untested ones on PA Lab, each card dated."
   user_dislikes:
     - "Writing off an idea because of its bar size (no 'small bars fail' rule)."
     - "Treating the map or past patterns as a rulebook - it is a guide used alongside judgement; every idea gets its own fair test."
     - "Changes to PA Lab code or the scripts page without asking first."
+    - "Generic one-indicator strategies - wants more complex, combined strategies that actually work."
   folders_covered_elsewhere:
     - results/first_candle_rule
     - results/wickless
