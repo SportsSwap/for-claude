@@ -16,6 +16,9 @@ pa_lab/scripts/make_scripts_page.py). Plain words in replies; they are not a pro
    buys vs sells separately. (Added 2026-12-14: CE50 passed at 0.005% but was ~zero 2013-2022 at real MNQ costs.)
 4. **Periods.** p1 = Dec 2012 - Sep 2021 (pick here only), p2 = Oct 2021 - Jul 2024, p3 = Aug 2024 - 6 Nov 2026.
    Days after 6 Nov 2026 are a fresh holdout, read only once at the very end. Also show per-year results.
+   NEW (the user, 2026-12-16): for every NEW strategy the lab stops at 31 Dec 2025 (p3 = Aug 2024 - Dec 2025).
+   All of 2026 stays unseen so the user can test it themselves on TradingView over fresh data. Even after a
+   strategy passes the luck tests, the user may want to check it there before using it.
 5. **Versions and neighbours.** Run every declared version; pick on p1 by the robust score (own Sharpe averaged
    with grid neighbours); report how many versions are positive, not just the best.
 6. **Filters.** When a filter is used, also report the trades it removes (e.g. inside vs outside closes, touches

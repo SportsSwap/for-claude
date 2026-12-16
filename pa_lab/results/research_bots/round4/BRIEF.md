@@ -14,3 +14,7 @@ Baselines for every idea, same market and costs: buy-and-hold, and MACD(12,144,9
 (also long/short where the idea is long/short).
 Overlap with past tests (from MEMORY.md): 1 ~ Connors RSI(2)/dip-in-uptrend (round 2, round 3 D1);
 2 ~ turn of the month (papers); 6 ~ Faber 10-month (papers, different assets); 8-13 are new.
+
+## Addendum 2026-12-16 (the user): stop at 31 Dec 2025
+All of 2026 is kept unseen for the user's own TradingView test. Train <= 2022-12-31, test 2023-01-01..2025-12-31;
+lab p3 = Aug 2024 - Dec 2025. Testers report any idea for which 2026 had already been read before this addendum.
