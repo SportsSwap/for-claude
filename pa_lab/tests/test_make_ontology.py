@@ -198,3 +198,26 @@ def test_real_map_marks_pa_lab_scripts(real):
     assert len(on) >= 10
     es = edge_set(real)
     assert ("strategy:supertrend_nq_15m", "has_script", "script:palab_supertrend_day.pine") in es
+
+
+# ---------- memory file (what Claude sessions read) ----------
+
+def test_memory_text_lists_notes_strategies_lessons_and_rules():
+    cur = tiny_curated()
+    cur["meta"] = {"memory_notes": ["Judge every idea on its own test."]}
+    g = mo.build_graph(cur, SCHEMA, lab=None)
+    text = mo.memory_text(g)
+    assert "Judge every idea on its own test." in text
+    assert "Strategy" in text and "FAILED" in text and "1.00 / 0.50 / -0.20" in text
+    assert "Better" in text and "NEAR-MISS" in text
+    assert "Wide stops" in text and "Daily loss limit" in text
+    assert "A video" in text
+
+
+def test_real_memory_file_is_short_enough_to_read_every_session(real):
+    text = mo.memory_text(real)
+    assert len(text) < 40_000
+    assert "small bars" not in text.lower() or "do not treat" in text.lower()
+    for n in real["nodes"]:
+        if n["type"] == "strategy":
+            assert n["name"] in text

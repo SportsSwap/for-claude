@@ -2,7 +2,8 @@
 
 Reads ontology/ontology.yaml (schema) and ontology/curated.yaml (hand-curated facts), checks them against the
 results files (scoreboard rows, file links, the PA Lab scripts page, Pine files, TRIALS.csv), and writes
-ontology/graph.json and ontology/map.html (the interactive page, graph embedded).
+ontology/graph.json, ontology/map.html (the interactive page, graph embedded) and ontology/MEMORY.md
+(a short text summary for Claude sessions to read before new work).
 
     python3 pa_lab/scripts/make_ontology.py        # refresh everything
 
@@ -233,6 +234,84 @@ def _add_repo_facts(g, curated, lab, warnings):
                     "trials": count_trials(trials) if trials.exists() else {}}
 
 
+# ---------- memory file (plain text for Claude sessions) ----------
+
+VLABEL = {"passed": "PASSED", "near_miss": "NEAR-MISS", "failed": "FAILED", "not_tested": "NOT TESTED"}
+
+
+def memory_text(graph):
+    """A short markdown summary of the whole map, for a Claude session to read before new work."""
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    out_, in_ = {}, {}
+    for e in graph["edges"]:
+        out_.setdefault(e["source"], []).append(e)
+        in_.setdefault(e["target"], []).append(e)
+
+    def linked(nid, etype, ttype=None, incoming=False):
+        es = in_.get(nid, []) if incoming else out_.get(nid, [])
+        other = "source" if incoming else "target"
+        return [nodes[e[other]] for e in es if e["type"] == etype and (ttype is None or nodes[e[other]]["type"] == ttype)]
+
+    names = lambda xs: ", ".join(x["name"] for x in xs)
+    meta = graph.get("meta", {})
+    L = [f"# PA Lab memory ({meta.get('built', '')})", "",
+         "Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Read this before testing a new "
+         "idea. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year.", ""]
+    if meta.get("memory_notes"):
+        L += ["## Notes from the user", ""] + [f"- {x}" for x in meta["memory_notes"]] + [""]
+    strategies = [n for n in graph["nodes"] if n["type"] == "strategy"]
+    for v in ["passed", "near_miss", "failed", "not_tested"]:
+        group = [s for s in strategies if s["verdict"] == v]
+        if not group:
+            continue
+        L += [f"## {VLABEL[v]} ({len(group)})", ""]
+        for s in group:
+            bits = [VLABEL[v], names(linked(s["id"], "uses_timeframe")), names(linked(s["id"], "tested_on"))]
+            sh = s.get("sharpe") or {}
+            if sh:
+                bits.append("Sharpe " + " / ".join(f"{sh[p]:.2f}" if sh.get(p) is not None else "-"
+                                                     for p in ["p1", "p2", "p3"]))
+            if s.get("dollars_per_year") is not None:
+                bits.append(f"${s['dollars_per_year']:,}/yr")
+            failed = linked(s["id"], "failed")
+            if failed:
+                bits.append("failed: " + names(failed))
+            src = linked(s["id"], "came_from")
+            if src:
+                bits.append("from: " + names(src))
+            L.append(f"- **{s['name']}** - " + " · ".join(b for b in bits if b))
+            text = " ".join(x for x in [s.get("caveat"), s.get("summary"), s.get("sharpe_note")] if x)
+            if text:
+                L.append(f"  {text[:420]}{'...' if len(text) > 420 else ''}")
+            files = (s.get("files") or [])[:1]
+            if files:
+                L.append(f"  File: pa_lab/{files[0]}")
+        L.append("")
+    lessons = [n for n in graph["nodes"] if n["type"] == "lesson"]
+    if lessons:
+        L += ["## Patterns seen across tests (evidence, not laws)", ""]
+        for n in lessons:
+            ev = linked(n["id"], "evidence_for", incoming=True)
+            ag = linked(n["id"], "evidence_against", incoming=True)
+            L.append(f"- **{n['name']}**: {n.get('plain', '')} (for: {names(ev) or '-'}"
+                     + (f"; against: {names(ag)}" if ag else "") + ")")
+        L.append("")
+    rules = [n for n in graph["nodes"] if n["type"] == "rule"]
+    if rules:
+        L += ["## Trading and mindset rules from the research", ""]
+        L += [f"- **{n['name']}**: {n.get('plain', '')} (source: {names(linked(n['id'], 'came_from')) or '-'})"
+              for n in rules] + [""]
+    sources = [n for n in graph["nodes"] if n["type"] == "source"]
+    if sources:
+        L += ["## Sources already used", ""]
+        for n in sources:
+            strs = linked(n["id"], "came_from", "strategy", incoming=True)
+            L.append(f"- {n['name']}" + (f" -> {', '.join(f'{x['name']} ({VLABEL[x['verdict']]})' for x in strs)}"
+                                         if strs else ""))
+        L.append("")
+    return "\n".join(L)
+
+
 # ---------- page ----------
 
 def render_html(graph, template):
@@ -246,6 +325,7 @@ def main():
     graph = build_graph(curated, schema, lab=LAB)
     (ONT / "graph.json").write_text(json.dumps(graph, indent=1, ensure_ascii=False) + "\n")
     (ONT / "map.html").write_text(render_html(graph, (ONT / "map_template.html").read_text()))
+    (ONT / "MEMORY.md").write_text(memory_text(graph))
     n = Counter(x["type"] for x in graph["nodes"])
     v = Counter(x["verdict"] for x in graph["nodes"] if x["type"] == "strategy")
     print(f"map: {len(graph['nodes'])} nodes, {len(graph['edges'])} links; " +
@@ -253,7 +333,7 @@ def main():
     print("verdicts: " + ", ".join(f"{k} {c}" for k, c in sorted(v.items())))
     for w in graph["meta"]["warnings"]:
         print("WARNING:", w)
-    print(f"wrote {ONT / 'graph.json'} and {ONT / 'map.html'}")
+    print(f"wrote {ONT / 'graph.json'}, {ONT / 'map.html'} and {ONT / 'MEMORY.md'}")
     return 0
 
 

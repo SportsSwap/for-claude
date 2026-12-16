@@ -1001,7 +1001,7 @@
    "note": "Only ~10 of 70 made money, nearly all on Nasdaq 2023-26.",
    "key": "tsb_tests",
    "type": "source",
-   "degree": 6
+   "degree": 4
   },
   {
    "id": "source:quantpedia_pullback",
@@ -1262,7 +1262,7 @@
    "year": 2016,
    "key": "novy_marx_2016",
    "type": "source",
-   "degree": 3
+   "degree": 2
   },
   {
    "id": "source:bailey_2014",
@@ -1759,7 +1759,7 @@
    ],
    "key": "wickless",
    "type": "strategy",
-   "degree": 23
+   "degree": 22
   },
   {
    "id": "strategy:two_breaks",
@@ -1815,7 +1815,7 @@
    ],
    "key": "ce50",
    "type": "strategy",
-   "degree": 22
+   "degree": 21
   },
   {
    "id": "strategy:ss_rounds_1_4",
@@ -1899,7 +1899,7 @@
    ],
    "key": "supertrend_nq_5m",
    "type": "strategy",
-   "degree": 14
+   "degree": 12
   },
   {
    "id": "strategy:supertrend_filtered",
@@ -2068,7 +2068,7 @@
     "Fate": "DEAD (screen)",
     "Why": "Real before costs in 2013-21 (Sharpe 1.28) but ~1.5 bp a night < the ~4 bp MNQ round trip; gone after 2020 even before costs (as the authors now say)"
    },
-   "degree": 8
+   "degree": 7
   },
   {
    "id": "strategy:supertrend_20m",
@@ -2098,7 +2098,7 @@
     "Fate": "FAILED pass bar",
     "Why": "2024-26 Sharpe 0.44 < 0.5 at real cost. Also shows the 15m survivor does not hold up on smaller bars (10m p1 0.18) but does on larger (20m, 30m)"
    },
-   "degree": 14
+   "degree": 13
   },
   {
    "id": "strategy:supertrend_confirm",
@@ -2358,7 +2358,7 @@
     "Versions positive at MNQ cost": "1 of 12",
     "Fate": "dead"
    },
-   "degree": 10
+   "degree": 9
   },
   {
    "id": "strategy:ib_range",
@@ -2387,7 +2387,7 @@
     "Versions positive at MNQ cost": "0 of 12",
     "Fate": "dead"
    },
-   "degree": 8
+   "degree": 7
   },
   {
    "id": "strategy:weekend_gap",
@@ -3024,7 +3024,7 @@
     "$ per year, 1 MNQ": "+$144 avg (2013-21 +$550/yr, Aug 2024-Nov 2026 -$1,550/yr)",
     "fate": "FAILED: lost money after 2021; luck tests fail"
    },
-   "degree": 18
+   "degree": 17
   },
   {
    "id": "strategy:brooks_h2",
@@ -3087,57 +3087,7 @@
     "$ per year, 1 MNQ": "+$20 avg",
     "fate": "DEAD at the first screen (p1 < 0.3)"
    },
-   "degree": 21
-  },
-  {
-   "id": "lesson:costs_kill_fast",
-   "name": "Costs kill small bars",
-   "plain": "1-5 minute setups almost all die on real MNQ costs (1.12 points a round trip), especially 2013-2019 when NQ was ~3,000-8,000 and the same points were a bigger share of each trade. Longer bars and longer holds keep more of the edge.",
-   "key": "costs_kill_fast",
-   "type": "lesson",
-   "evidence_notes": [
-    {
-     "strategy": "strategy:supertrend_nq_5m",
-     "says": "supports",
-     "note": "15m rule on 5m bars: p1 -0.39."
-    },
-    {
-     "strategy": "strategy:silver_bullet",
-     "says": "supports",
-     "note": "5m, dead at first screen."
-    },
-    {
-     "strategy": "strategy:wickless",
-     "says": "supports",
-     "note": "Every 1-minute version lost after costs."
-    },
-    {
-     "strategy": "strategy:ce50",
-     "says": "supports",
-     "note": "Passed at 0.005%, ~zero 2013-22 at real cost."
-    },
-    {
-     "strategy": "strategy:on_range",
-     "says": "supports",
-     "note": "0.46 before real cost, 0.12 after."
-    }
-   ],
-   "degree": 9
-  },
-  {
-   "id": "lesson:bigger_bars",
-   "name": "Longer bars beat shorter bars",
-   "plain": "When the same rule was run on several bar sizes, the bigger ones held up better (Supertrend 20m/30m positive in every period, 10m not).",
-   "key": "bigger_bars",
-   "type": "lesson",
-   "evidence_notes": [
-    {
-     "strategy": "strategy:ttm_squeeze",
-     "says": "against",
-     "note": "2h-4h swing still lost after 2021."
-    }
-   ],
-   "degree": 4
+   "degree": 20
   },
   {
    "id": "lesson:wide_stops",
@@ -7276,71 +7226,6 @@
    "target": "check:real_cost"
   },
   {
-   "source": "lesson:costs_kill_fast",
-   "type": "came_from",
-   "target": "source:tsb_tests"
-  },
-  {
-   "source": "lesson:costs_kill_fast",
-   "type": "came_from",
-   "target": "source:novy_marx_2016"
-  },
-  {
-   "source": "strategy:supertrend_nq_5m",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "strategy:silver_bullet",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "strategy:wickless",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "strategy:ce50",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "strategy:on_range",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "strategy:ib_range",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "strategy:overnight_drift",
-   "type": "evidence_for",
-   "target": "lesson:costs_kill_fast"
-  },
-  {
-   "source": "lesson:bigger_bars",
-   "type": "came_from",
-   "target": "source:tsb_tests"
-  },
-  {
-   "source": "strategy:supertrend_20m",
-   "type": "evidence_for",
-   "target": "lesson:bigger_bars"
-  },
-  {
-   "source": "strategy:supertrend_nq_5m",
-   "type": "evidence_for",
-   "target": "lesson:bigger_bars"
-  },
-  {
-   "source": "strategy:ttm_squeeze",
-   "type": "evidence_against",
-   "target": "lesson:bigger_bars"
-  },
-  {
    "source": "lesson:wide_stops",
    "type": "came_from",
    "target": "source:kaminski_lo_2014"
@@ -8192,7 +8077,7 @@
   }
  ],
  "meta": {
-  "built": "2026-12-16 08:25",
+  "built": "2026-12-16 09:21",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -8232,6 +8117,12 @@
   "title": "PA Lab project map",
   "repo_blob": "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/",
   "updated": "2026-12-16",
+  "memory_notes": [
+   "The user trades MNQ from Sydney (GMT+11), is not a programmer, and wants plain words.",
+   "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses.",
+   "The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests.",
+   "Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?"
+  ],
   "folders_covered_elsewhere": [
    "results/first_candle_rule",
    "results/wickless",

@@ -12,6 +12,11 @@ meta:
   title: PA Lab project map
   repo_blob: "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/"
   updated: "2026-12-16"
+  memory_notes:
+    - "The user trades MNQ from Sydney (GMT+11), is not a programmer, and wants plain words."
+    - "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses."
+    - "The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests."
+    - "Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?"
   folders_covered_elsewhere:
     - results/first_candle_rule
     - results/wickless
@@ -989,27 +994,6 @@ strategies:
     files: [results/research_bots/round3/s2_setups/silver_bullet/RESULTS.md]
 
 lessons:
-  - id: costs_kill_fast
-    name: Costs kill small bars
-    plain: "1-5 minute setups almost all die on real MNQ costs (1.12 points a round trip), especially 2013-2019 when NQ was ~3,000-8,000 and the same points were a bigger share of each trade. Longer bars and longer holds keep more of the edge."
-    ingredients: []
-    sources: [tsb_tests, novy_marx_2016]
-    evidence:
-      - {strategy: supertrend_nq_5m, note: "15m rule on 5m bars: p1 -0.39."}
-      - {strategy: silver_bullet, note: "5m, dead at first screen."}
-      - {strategy: wickless, note: "Every 1-minute version lost after costs."}
-      - {strategy: ce50, note: "Passed at 0.005%, ~zero 2013-22 at real cost."}
-      - {strategy: on_range, note: "0.46 before real cost, 0.12 after."}
-      - {strategy: ib_range}
-      - {strategy: overnight_drift}
-  - id: bigger_bars
-    name: Longer bars beat shorter bars
-    plain: "When the same rule was run on several bar sizes, the bigger ones held up better (Supertrend 20m/30m positive in every period, 10m not)."
-    sources: [tsb_tests]
-    evidence:
-      - {strategy: supertrend_20m}
-      - {strategy: supertrend_nq_5m}
-      - {strategy: ttm_squeeze, says: against, note: "2h-4h swing still lost after 2021."}
   - id: wide_stops
     name: Wide stops beat tight stops
     plain: "2 x ATR stops beat 1 x ATR; stops smaller than ~1 ATR did worse (wickless); tight setup-bar stops with 3-4R targets were rarely near the top."
