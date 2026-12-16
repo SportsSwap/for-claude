@@ -127,5 +127,48 @@ def rw_cmd():
 if __name__ == "__main__":
     if sys.argv[1] == "shuffle":
         shuffle_cmd(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif sys.argv[1] == "luck":
+        luck_cmd(sys.argv[2])
     elif sys.argv[1] == "rw":
         rw_cmd()
+
+
+def luck_cmd(market="crypto"):
+    """For every pick / video that beats both baselines: t-test (Bonferroni), trade-order MC, shuffle p-values."""
+    s = json.loads((R.OUT / f"summary_{market}.json").read_text())
+    rows = {r["tag"]: r for r in picks(market)}
+    insts = [R.Inst(n, b) for n, b in R.instruments(market)]
+    k, c = R.cost_sets(market)["main"]
+    sims, tags = [], None
+    for f in sorted((R.OUT / "luck").glob(f"shuffle_{market}_*.json")):
+        d = json.loads(f.read_text())
+        tags = d["tags"]; sims += d["sims"]
+    sims = np.array(sims)
+    out = {"market": market, "n_shuffles": int(len(sims)), "results": {}}
+    real = []
+    for tg in tags:
+        idea, tag = tg.split("-")
+        real.append(s["ideas"][idea][tag]["stats"][stat_col(market)])
+    single, fam = lc.familywise_p(real, sims) if len(sims) else (None, None)
+    n_all = 480
+    for i, tg in enumerate(tags):
+        idea, tag = tg.split("-")
+        info = s["ideas"][idea][tag]
+        if not info["beats_both"]:
+            continue
+        r = rows[tg]
+        res = R.run_version(insts, market, int(r["idea"]), int(r["tf"]), float(r["stop"]), float(r["target"]),
+                            bool(r["exit"]), market == "crypto", r["direction"])
+        tt = R.trades_table(res, market, k, c)
+        test = tt[tt.xday >= R.TRAIN_END]
+        out["results"][tg] = {
+            "version": info["version"], "real_stat": real[i],
+            "ttest_all": lc.ttest_R(tt.R, s["ideas"][idea]["versions"]),
+            "ttest_test_period": lc.ttest_R(test.R, s["ideas"][idea]["versions"]),
+            "ttest_all_bonf_480": lc.ttest_R(tt.R, n_all)["p_bonf"],
+            "mc": lc.trade_order_mc(tt.R.to_numpy(), 10000, seed=1),
+            "shuffle_single_p": float(single[i]), "shuffle_familywise_p": float(fam[i]),
+            "shuffle_median_stat_this_version": float(np.median(sims[:, i])),
+            "shuffle_median_family_max": float(np.median(sims.max(axis=1)))}
+    (R.OUT / "luck" / f"luck_{market}.json").write_text(json.dumps(out, indent=1, default=float))
+    print(json.dumps(out, indent=1, default=float))

@@ -1,0 +1,30 @@
+//@version=6
+// R4-E lab candidate, round 4 idea 5 (IWM end of June). Data used by the lab: IWM daily 2000 - 31 Dec 2025.
+// Lab result (0.02% a side cost): 26 trades, 69% winners, about +1.5% of capital a year in total,
+// Sharpe 0.50, positive in train, test (2023-2025), p2 and p3, beats buy-and-hold and MACD(12,144,9) in the test period.
+// Luck tests: market-shuffle family-wise p = 0.04 (pass), t-test with allowance p = 0.08 (FAIL), deflated Sharpe FAIL;
+// only 26 trades (3 in 2023-2025), too few for a firm verdict. 2026 was kept unseen for the user's own check.
+strategy("PASSED all but luck test (t-test, deflated Sharpe; only 26 trades) - UNTESTED in TradingView - IWM end of June",
+     overlay = true, process_orders_on_close = true, initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.02)
+
+entryOffset = input.int(0, "Entry: trading days after the first day past 23 June (0 = video rule)", minval = 0, maxval = 3)
+
+var int enteredYear = na
+var int countAfter = 0
+
+isJuneLate = month == 6 and dayofmonth > 23
+if month == 6 and dayofmonth <= 23
+    countAfter := 0
+if isJuneLate
+    countAfter += 1
+
+// buy at the close of the first trading day after 23 June (plus offset)
+if timeframe.isdaily and isJuneLate and countAfter == entryOffset + 1 and (na(enteredYear) or enteredYear != year) and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+    enteredYear := year
+
+// sell at the close of the first trading day of July
+if strategy.position_size > 0 and month == 7
+    strategy.close("Long")

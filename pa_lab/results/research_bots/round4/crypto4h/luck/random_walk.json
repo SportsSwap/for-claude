@@ -1,0 +1,17 @@
+{
+ "paths": 60,
+ "days_each": 1000,
+ "note": "each path = independent driftless log random walk; t across paths",
+ "mean R all versions": {
+  "mean": -0.030742709304951616,
+  "t_across_60_paths": -1.0585576080523746
+ },
+ "mean log-R all versions": {
+  "mean": -0.07851520450956638,
+  "t_across_60_paths": -2.461980339534768
+ },
+ "mean R video versions": {
+  "mean": 0.008192858505041367,
+  "t_across_60_paths": 0.3482408049951976
+ }
+}

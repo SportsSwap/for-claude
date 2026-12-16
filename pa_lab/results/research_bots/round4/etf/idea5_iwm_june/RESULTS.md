@@ -52,3 +52,19 @@ Luck tests:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | main | entry_off=0 exit=July day1 | 0.501 | 26 | 2.818 | 0.009 | 0.084 | 1.000 | 0.015 | 0.041 | 0.288 | 4.541 | 5.092 | 9.410 | 14.377 | 1000 |
 | pick | entry_off=1 exit=July day1 | 0.492 | 26 | 2.272 | 0.032 | 0.288 | 1.000 | 0.012 | 0.044 | 0.272 | 7.982 | 6.881 | 11.364 | 16.687 | 1000 |
+
+## Full money picture of the MAIN rule (IWM, 2000-2025, 26 trades, held about 5 trading days each)
+- Per $10,000: about +$148 a trade-year on average (one trade a year), total +1.5% of capital a year when invested only ~2% of the time.
+- Approximate 1 micro Russell (M2K, ~IWM x $50 notional, ~$3.50 a round trip): about $69 a year; total $1,782 over 26 years;
+  worst single trade -$188 (2022); worst drop -$216; longest losing streak 2 years; without the best trade $1,441.
+- Winning years 18 of 26. Test years: 2023 +3.8%, 2024 -0.1%, 2025 +1.6%.
+- Stress cost (0.05% a side): Sharpe 0.48, still positive.
+
+## Verdict
+Passes periods (positive in train, test, p1, p2, p3), costs (positive at stress), and beats both baselines in the test
+period (Sharpe 0.92 vs buy-and-hold 0.71 and MACD 0.41). It FAILS the luck tests that allow for the versions tried:
+t-test with allowance p = 0.08 (bar 0.05), deflated Sharpe probability 0.29; it passes the shuffled-market test
+(family-wise p = 0.04). Only 26 trades, 3 of them in the test years, and full-period Sharpe 0.50 / p1 0.49 sits right on
+the 0.5 bar. Following the user's 2026-12-16 rule (failing only the luck test is not a reason to scrap), it is kept as
+"PASSED all but luck test" with candidate.pine - but the dollars are tiny (about $69 a year on 1 M2K contract), so it is
+a small seasonal add-on at most, not a strategy to live on.
