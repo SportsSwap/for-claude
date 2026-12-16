@@ -38,3 +38,13 @@ Shared code for these checks: pa_lab/scripts/lab_checks.py.
   Sealed window reads need `LAB_UNLOCK=final_test` (logged). Minutes: scripts/noise_band_qqq.py load_minutes().
 - Pine v6: `x != na` is never true; use `na(x) or x != y`.
 - Commits end with the session's Co-Authored-By / Claude-Session lines. No PRs unless asked.
+
+## The project map is a guide, not a rulebook (the user, 2026-12-16)
+- Map: https://claude.ai/artifact/413yTjqNoCfMuAwWj2Xt7W ; summary pa_lab/ontology/MEMORY.md (built by
+  pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml; steps in pa_lab/ontology/README.md).
+- Use it like a connected "neural map" alongside your own judgement: what was tested, what failed and why, what
+  the user likes and doesn't, and which parts of past strategies (filters, exits, timing, markets) could make a new
+  idea better. Do NOT follow it to a T: every idea is different and gets its own fair test. It should help build
+  more original, combined strategies that work, not generic ones.
+- Never write off an idea for its bar size (e.g. 1-5 minute): judge each on its own test at real costs.
+- After each new result, add it to curated.yaml, run the script, and republish map.html to the link above.
