@@ -1,4 +1,4 @@
-# PA Lab memory (2026-12-16 09:21)
+# PA Lab memory (2026-12-16 09:30)
 
 Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Read this before testing a new idea. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year.
 
@@ -8,6 +8,46 @@ Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Read
 - Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses.
 - The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests.
 - Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?
+
+## What the user likes / doesn't like
+
+- Likes: The Supertrend Day Trade and the Daily Fair Value Gap - the research bots were asked to find more like these two.
+- Likes: Results checked on TradingView (real CME futures) next to the lab's long-history tests.
+- Likes: Rules whose orders can be placed before bed (brackets, limits) or that act near the New York close (about 07:00-08:00 Sydney); the user is asleep 00:30-07:00 Sydney, during the New York open.
+- Likes: Ideas from videos, Instagram posts, papers and strategy websites, tested honestly; original ideas made by combining parts of past strategies.
+- Likes: Plain words, dollars per 1 MNQ contract.
+- Doesn't like: Writing off an idea because of its bar size (no 'small bars fail' rule).
+- Doesn't like: Treating the map or past patterns as a rulebook - it is a guide used alongside judgement; every idea gets its own fair test.
+- Doesn't like: Changes to PA Lab code or the scripts page without asking first.
+
+## Reusable building blocks (parts of past strategies that can be combined into new ideas)
+
+Each block with the strategies that used it, best first (PASSED / NEAR-MISS / FAILED). A guide, not a rule: a block that failed in one strategy can still help in another.
+
+- **ATR stop** (exit): Stop a set number of ATRs from the entry. Used by: Supertrend Day Trade (NQ 15m) (PASSED), QQQ noise band (intraday momentum) (NEAR-MISS), Supertrend Day Trade on 20m bars (NEAR-MISS), Chew 50 EMA two-touch + engulfing (NEAR-MISS), Hoffman Inventory Retracement Bar (NEAR-MISS); also in 10 failed (Daily Fair Value Gap (1h), 12 indicators with ATR stops (search round 5), Supertrend Day Trade on 5m bars, Turtle Soup Plus One, ...)
+- **Wide emergency stop only** (exit): A far-away disaster stop (e.g. 6 x ATR); the real exit is something else. Used by: IBS (close near the day's low) (NEAR-MISS), Volatility filter on the dip signal (NEAR-MISS); also in 1 failed (Combined dip signal (NQ+ES))
+- **Tight / setup-bar stop** (exit): Stop just beyond the signal bar or a small fraction of ATR. Used by: no passed or near-miss yet; also in 6 failed (15-minute level breakout, First Candle Rule, Wickless candles (88% win-rate claim), 2 Breaks 1 Tap, ...)
+- **Stop beyond the sweep extreme** (exit): Stop placed past the high/low that was swept. Used by: no passed or near-miss yet; also in 1 failed (ICT Silver Bullet)
+- **Fixed R target (1-4R)** (exit): Take profit at a multiple of the risk. Used by: Chew 50 EMA two-touch + engulfing (NEAR-MISS), Hoffman Inventory Retracement Bar (NEAR-MISS), Al Brooks High 2 / Low 2 (NEAR-MISS); also in 17 failed (15-minute level breakout, Daily Fair Value Gap (1h), First Candle Rule, Wickless candles (88% win-rate claim), ...)
+- **Exit on strength** (exit): Out when the close is above the 5-day average / prior high / RSI recovers. Used by: IBS (close near the day's low) (NEAR-MISS), Volatility filter on the dip signal (NEAR-MISS); also in 5 failed (Double 7s, RSI-25 with a second unit / TPS, Turnaround Tuesday (+IBS), NR7 long swing, ...)
+- **Time stop** (exit): Out after N bars or days if nothing happened. Used by: Chew 50 EMA two-touch + engulfing (NEAR-MISS); also in 4 failed (15-minute level breakout, Daily Fair Value Gap (1h), Raschke Anti, ICT Silver Bullet)
+- **Out by the close (day trade)** (exit): Flat at 16:00 New York. Used by: Supertrend Day Trade (NQ 15m) (PASSED), QQQ noise band (intraday momentum) (NEAR-MISS), CE50 opening range (Nasdaq) (NEAR-MISS), Supertrend Day Trade on 20m bars (NEAR-MISS); also in 4 failed (First Candle Rule, Supertrend Day Trade on 5m bars, Late-day momentum, Overnight range break/fade)
+- **Break-even stop** (exit): Move the stop to the entry after 1R. Used by: Chew 50 EMA two-touch + engulfing (NEAR-MISS), Al Brooks High 2 / Low 2 (NEAR-MISS); also in 5 failed (2 Breaks 1 Tap, Raschke Holy Grail, Trader DNA 10/30 EMA + Heikin-Ashi, Trader DNA CCI sister, ...)
+- **Trailing stop** (exit): Stop follows price (EMA, ATR or swing). Used by: QQQ noise band (intraday momentum) (NEAR-MISS), CE50 opening range (Nasdaq) (NEAR-MISS), Chew 50 EMA two-touch + engulfing (NEAR-MISS), Hoffman Inventory Retracement Bar (NEAR-MISS); also in 4 failed (Raschke Holy Grail, Trader DNA CCI sister, Raschke Anti, ICT Silver Bullet)
+- **Exit on opposite signal** (exit): Close (and maybe reverse) on the opposite signal. Used by: Supertrend Day Trade (NQ 15m) (PASSED)
+- **Trend filter (EMA / SMA)** (filter): Only buy above (sell below) a long moving average. Used by: Supertrend Day Trade (NQ 15m) (PASSED), Faber GTAA 10-month MA (NEAR-MISS), Supertrend Day Trade on 20m bars (NEAR-MISS), Chew 50 EMA two-touch + engulfing (NEAR-MISS), Hoffman Inventory Retracement Bar (NEAR-MISS), Al Brooks High 2 / Low 2 (NEAR-MISS); also in 7 failed (Wickless candles (88% win-rate claim), Chart and calendar rules (search rounds 1-4), 12 indicators with ATR stops (search round 5), Supertrend Day Trade on 5m bars, ...)
+- **Higher-timeframe agreement** (filter): The bigger chart must point the same way. Used by: Hoffman Inventory Retracement Bar (NEAR-MISS); also in 4 failed (2 Breaks 1 Tap, Trader DNA 10/30 EMA + Heikin-Ashi, TTM Squeeze swing, Supertrend Day Trade with filters)
+- **Volatility filter** (filter): Trade only when volatility (VIX / range) is high or low. Used by: Volatility filter on the dip signal (NEAR-MISS), Pension 60/40 month-end rebalancing (NEAR-MISS); also in 4 failed (Late-day momentum, MAC(5) 4-day index reversal, TTM Squeeze swing, Supertrend Day Trade with filters)
+- **Time-of-day window** (filter): Only take trades in set hours (e.g. 09:30-13:45 New York). Used by: Supertrend Day Trade (NQ 15m) (PASSED), QQQ noise band (intraday momentum) (NEAR-MISS), CE50 opening range (Nasdaq) (NEAR-MISS), Chew 50 EMA two-touch + engulfing (NEAR-MISS), Hoffman Inventory Retracement Bar (NEAR-MISS); also in 4 failed (15-minute level breakout, First Candle Rule, 2 Breaks 1 Tap, ICT Silver Bullet)
+- **Skip news days** (filter): No trades on CPI / jobs / FOMC days. Used by: no passed or near-miss yet; also in 1 failed (Daily Fair Value Gap (1h))
+- **Close location (IBS)** (filter): Where the bar closed inside its range. Used by: IBS (close near the day's low) (NEAR-MISS); also in 1 failed (Turnaround Tuesday (+IBS))
+- **Liquidity sweep first** (filter): Price must first run a prior high/low. Used by: no passed or near-miss yet; also in 3 failed (Turtle Soup Plus One, Oops gap reversal, ICT Silver Bullet)
+- **Stop entry (price must resume)** (entry): Enter on a buy/sell stop beyond the trigger bar. Used by: Hoffman Inventory Retracement Bar (NEAR-MISS), Al Brooks High 2 / Low 2 (NEAR-MISS); also in 8 failed (Turtle Soup Plus One, NR7 / inside-day bracket, Oops gap reversal, Break yesterday's high/low, ...)
+- **Limit entry at a level** (entry): Resting limit order at a level (FVG edge, wickless open, yesterday's high). Used by: no passed or near-miss yet; also in 4 failed (Daily Fair Value Gap (1h), Wickless candles (88% win-rate claim), Fade yesterday's high/low, Daily FVG on 1993-2012)
+- **Enter at the bar's close** (entry): Enter at the close of the signal bar. Used by: Supertrend Day Trade (NQ 15m) (PASSED), CE50 opening range (Nasdaq) (NEAR-MISS), Supertrend Day Trade on 20m bars (NEAR-MISS), IBS (close near the day's low) (NEAR-MISS); also in 4 failed (15-minute level breakout, First Candle Rule, 2 Breaks 1 Tap, Supertrend Day Trade on 5m bars)
+- **Long only** (entry): Buys only, no sells. Used by: Volatility-managed QQQ (NEAR-MISS), Faber GTAA 10-month MA (NEAR-MISS), IBS (close near the day's low) (NEAR-MISS), Volatility filter on the dip signal (NEAR-MISS); also in 11 failed (Chart and calendar rules (search rounds 1-4), Antonacci Dual Momentum (GEM), 12-month time-series momentum, Double 7s, ...)
+- **Size by volatility** (sizing): Exposure shrinks when recent volatility is high. Used by: Volatility-managed QQQ (NEAR-MISS); also in 1 failed (Supertrend Day Trade with filters)
+- **Scale in (second unit)** (sizing): Add a unit if the dip deepens. Used by: no passed or near-miss yet; also in 1 failed (RSI-25 with a second unit / TPS)
 
 ## PASSED (1)
 
@@ -53,123 +93,123 @@ Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Read
 
 ## FAILED (42)
 
-- **15-minute level breakout** - FAILED · 15 minutes · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES), TQQQ / SPXL (3x ETFs) · Sharpe 0.17 / 1.27 / 0.72 · failed: Backward check 2013-2021, Works on the S&P 500 too · from: Price-action rulebook (the lab's first project)
-  Close through a level of 3 swing points; stop beyond the swing; 1R target; out after 96 bars. Great 2022-2026 on the sealed final test (NQ +$112k on 941 trades), but lost money in most years before 2018 (2013-21 NQ Sharpe 0.17, ES -0.51). In TQQQ the edge vanished (-0.07). NQ full-size contract, lab costs; p2 here = Jan 2022-Jul 2024.
+- **15-minute level breakout** - FAILED · 15 minutes · Sharpe 0.17 / 1.27 / 0.72 · failed: Backward check 2013-2021, Works on the S&P 500 too · from: Price-action rulebook (the lab's first project)
+  Close through a level of 3 swing points; stop beyond the swing; 1R target; out after 96 bars. Great 2022-2026 on the sealed final test (NQ +$112k on 9...
   File: pa_lab/tradingview/README.md
-- **Daily Fair Value Gap (1h)** - FAILED · 1 hour, Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES), QQQ (ETF), SPY (ETF) · Sharpe 0.09 / 1.13 / 1.01 · failed: Backward check 2013-2021, Old-years gate (Yahoo 1993-2012) · from: Price-action rulebook (the lab's first project)
-  Limit order at the near edge of a 3-day fair value gap, stop past the far edge, 3R target, 96 hourly bars. Strong 2022-2026, about break-even 2013-2021, and made nothing on QQQ 1999-2012 / lost on SPY 1993-2012 (Bot B reference test). Liked by the user. NQ full-size contract, lab costs.
+- **Daily Fair Value Gap (1h)** - FAILED · 1 hour, Daily (hold days) · Sharpe 0.09 / 1.13 / 1.01 · failed: Backward check 2013-2021, Old-years gate (Yahoo 1993-2012) · from: Price-action rulebook (the lab's first project)
+  Limit order at the near edge of a 3-day fair value gap, stop past the far edge, 3R target, 96 hourly bars. Strong 2022-2026, about break-even 2013-202...
   File: pa_lab/tradingview/README.md
-- **Funnel and walk-forward on TQQQ** - FAILED · 15 minutes, 1 hour · TQQQ / SPXL (3x ETFs) · failed: Profitable in p2 and p3 · from: Price-action rulebook (the lab's first project)
+- **Funnel and walk-forward on TQQQ** - FAILED · 15 minutes, 1 hour · failed: Profitable in p2 and p3 · from: Price-action rulebook (the lab's first project)
   12,916 funnel versions and 5,216 walk-forward versions on rebuilt TQQQ: nothing carried over (D44-D45).
   File: pa_lab/decisions.md
-- **First Candle Rule** - FAILED · 1 minute, 5 minutes · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · $-1,550/yr · failed: Sharpe 0.5 in p3, Beats random directions, Works on the S&P 500 too, Profitable in p2 and p3 · from: First Candle Rule video
-  09:30-09:35 range, FVG on the break, retest, engulfing candle, 3R. One NQ contract: -$25,327 (2013-Sep 21, 19% winners) / +$8,033 / -$4,385; random directions did as well (p 0.70); ES lost in all periods.
+- **First Candle Rule** - FAILED · 1 minute, 5 minutes · $-1,550/yr · failed: Sharpe 0.5 in p3, Beats random directions, Works on the S&P 500 too, Profitable in p2 and p3 · from: First Candle Rule video
+  09:30-09:35 range, FVG on the break, retest, engulfing candle, 3R. One NQ contract: -$25,327 (2013-Sep 21, 19% winners) / +$8,033 / -$4,385; random di...
   File: pa_lab/results/first_candle_rule/declaration.md
-- **Wickless candles (88% win-rate claim)** - FAILED · 1 minute, 5 minutes, 15 minutes, 1 hour, 4 hours, Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Survives real MNQ costs · from: "88%+ winrate entry model" (wickless candles)
-  Limit order at a wickless candle's open in the trend. The video's version won 45-60% of trades, not 88% (about 89% of levels get tapped within 50 bars, probably where '88%' comes from). No version picked on the first period held up; every 1-minute and most 5-minute versions lost after costs; 4h/1D and wider stops were the least bad.
+- **Wickless candles (88% win-rate claim)** - FAILED · 1 minute, 5 minutes, 15 minutes, 1 hour, 4 hours, Daily (hold days) · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Survives real MNQ costs · from: "88%+ winrate entry model" (wickless candles)
+  Limit order at a wickless candle's open in the trend. The video's version won 45-60% of trades, not 88% (about 89% of levels get tapped within 50 bars...
   File: pa_lab/results/wickless/declaration.md
-- **2 Breaks 1 Tap** - FAILED · 1 minute, 5 minutes, 15 minutes, 30 minutes, 1 hour, 4 hours · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.24 / 0.68 / 0.70 · failed: Luck test (shuffled market), Deflated Sharpe, Sharpe 0.5 in p2, Survives real MNQ costs · from: "2 Breaks 1 Tap" video (+224R in 5 weeks)
-  Break of structure, dip back into the zone, enter on the second break; 4h FVG direction. The video's settings never made money with real exits (its '+224R' counts each trade at its best price). Round 2 tried 207,360 versions on MNQ/MES: none held up; closest MNQ 1h +$2,634 on 63 trades, deflated-Sharpe probability 0.3%. Round-1 best pick (the only one of 16 that held up, ~64 trades in 2021-26); luck test p 0.68.
+- **2 Breaks 1 Tap** - FAILED · 1 minute, 5 minutes, 15 minutes, 30 minutes, 1 hour, 4 hours · Sharpe 0.24 / 0.68 / 0.70 · failed: Luck test (shuffled market), Deflated Sharpe, Sharpe 0.5 in p2, Survives real MNQ costs · from: "2 Breaks 1 Tap" video (+224R in 5 weeks)
+  Break of structure, dip back into the zone, enter on the second break; 4h FVG direction. The video's settings never made money with real exits (its '+...
   File: pa_lab/results/two_breaks/DECLARATION.md
-- **Chart and calendar rules (search rounds 1-4)** - FAILED · Daily (hold days), 1 hour, 5 minutes · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · failed: Luck test (shuffled market), Beats holding the index · from: "How to find trading strategies" video
-  11+5 families (EMA cross, Donchian, momentum, RSI, Bollinger, ORB, intraday momentum, gaps, pairs, dips, down streaks, FOMC/NFP/CPI, pre-holiday), ~5,300 versions, 142 picks. 32 'held up', all long only, and none beat a shuffled market that keeps the drift. Closest: S&P buy after 3 down days (p 0.0068 vs a 0.0045 bar).
+- **Chart and calendar rules (search rounds 1-4)** - FAILED · Daily (hold days), 1 hour, 5 minutes · failed: Luck test (shuffled market), Beats holding the index · from: "How to find trading strategies" video
+  11+5 families (EMA cross, Donchian, momentum, RSI, Bollinger, ORB, intraday momentum, gaps, pairs, dips, down streaks, FOMC/NFP/CPI, pre-holiday), ~5,...
   File: pa_lab/results/strategy_search/README.md
-- **12 indicators with ATR stops (search round 5)** - FAILED · 5 minutes, 15 minutes, 1 hour, 4 hours, Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · failed: Luck test (shuffled market) · from: "How to find trading strategies" video
+- **12 indicators with ATR stops (search round 5)** - FAILED · 5 minutes, 15 minutes, 1 hour, 4 hours, Daily (hold days) · failed: Luck test (shuffled market) · from: "How to find trading strategies" video
   ~31,000 versions, 168 picks, 19 held up, 10 beat buy-and-hold; then the slot shuffle (rounds 6-7) left one survivor: the Supertrend Day Trade.
   File: pa_lab/results/strategy_search/README.md
-- **Supertrend Day Trade on 5m bars** - FAILED · 5 minutes · Nasdaq-100 (MNQ / NQ) · Sharpe -0.39 / 0.74 / 0.39 · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: "How to find trading strategies" video
+- **Supertrend Day Trade on 5m bars** - FAILED · 5 minutes · Sharpe -0.39 / 0.74 / 0.39 · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: "How to find trading strategies" video
   Same rule on 5-minute bars: about 186 trades a year and costs eat it.
   File: pa_lab/results/research_bots/bot_a/supertrend_bar_sizes/RESULTS.md
-- **Antonacci Dual Momentum (GEM)** - FAILED · Monthly (hold months) · SPY (ETF), 5 asset-class ETFs (SPY EFA IEF VNQ DBC) · failed: Beats holding the index · from: Antonacci 2012 - Dual Momentum (GEM)
+- **Antonacci Dual Momentum (GEM)** - FAILED · Monthly (hold months) · failed: Beats holding the index · from: Antonacci 2012 - Dual Momentum (GEM)
   2013-2026: 8.0%, Sharpe 0.47 vs SPY 14.1%, 0.77.
   File: pa_lab/results/paper_strategies/README.md
-- **12-month time-series momentum** - FAILED · Monthly (hold months) · SPY (ETF), QQQ (ETF) · failed: Beats holding the index · from: Moskowitz
+- **12-month time-series momentum** - FAILED · Monthly (hold months) · failed: Beats holding the index · from: Moskowitz
   SPY 10.2% / 0.60 vs 14.1% / 0.77; QQQ 16.7% / 0.81 vs 18.8% / 0.84.
   File: pa_lab/results/paper_strategies/README.md
-- **Overnight-only holding** - FAILED · Overnight hold · SPY (ETF), QQQ (ETF) · failed: Survives real MNQ costs, Beats holding the index · from: Cliff
+- **Overnight-only holding** - FAILED · Overnight hold · failed: Survives real MNQ costs, Beats holding the index · from: Cliff
   Loses after 0.05% costs; even near zero cost below holding.
   File: pa_lab/results/paper_strategies/README.md
-- **Pre-FOMC drift** - FAILED · Daily (hold days) · SPY (ETF), QQQ (ETF) · failed: Profitable in p2 and p3 · from: Lucca & Moench 2011/15 - Pre-FOMC drift
+- **Pre-FOMC drift** - FAILED · Daily (hold days) · failed: Profitable in p2 and p3 · from: Lucca & Moench 2011/15 - Pre-FOMC drift
   2013-2026: SPY -0.3% / Sharpe -0.65; QQQ 0.8% / -0.22. Did not survive publication.
   File: pa_lab/results/paper_strategies/README.md
-- **Turn of the month** - FAILED · Daily (hold days) · SPY (ETF), QQQ (ETF) · failed: Beats holding the index · from: McConnell & Xu 2008 - Turn of the month
+- **Turn of the month** - FAILED · Daily (hold days) · failed: Beats holding the index · from: McConnell & Xu 2008 - Turn of the month
   2009-2026: SPY 2.2% / 0.15; QQQ 4.0% / 0.33.
   File: pa_lab/results/paper_strategies/README.md
-- **Halloween (Nov-Apr)** - FAILED · Monthly (hold months) · SPY (ETF), QQQ (ETF) · failed: Beats holding the index · from: Bouman & Jacobsen 2002 - Halloween indicator
+- **Halloween (Nov-Apr)** - FAILED · Monthly (hold months) · failed: Beats holding the index · from: Bouman & Jacobsen 2002 - Halloween indicator
   2003-2026: SPY 6.0% / 0.38; QQQ 6.4% / 0.37.
   File: pa_lab/results/paper_strategies/README.md
-- **Late-day momentum** - FAILED · 30 minutes · Nasdaq-100 (MNQ / NQ) · Sharpe 0.11 / - / - · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: Baltussen et al. 2021 - Hedging demand and intraday momentum
+- **Late-day momentum** - FAILED · 30 minutes · Sharpe 0.11 / - / - · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: Baltussen et al. 2021 - Hedging demand and intraday momentum
   First half hour predicts the last half hour. Too weak after costs in 2013-21; every version lost in 2024-26 (the last hour now tends to reverse).
   File: pa_lab/results/research_bots/bot_a/late_day_momentum/RESULTS.md
-- **Overnight drift at the European open** - FAILED · Overnight hold · Nasdaq-100 (MNQ / NQ) · Sharpe -0.42 / - / - · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: Boyarchenko et al. 2023 - Overnight drift
+- **Overnight drift at the European open** - FAILED · Overnight hold · Sharpe -0.42 / - / - · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: Boyarchenko et al. 2023 - Overnight drift
   Real before costs in 2013-21 (Sharpe 1.28) but ~1.5 bp a night is less than the ~4 bp MNQ round trip; gone after 2020 even before costs.
   File: pa_lab/results/research_bots/bot_a/overnight_drift/RESULTS.md
-- **Supertrend Day Trade on DAX / Nikkei / Russell** - FAILED · 15 minutes · DAX (confirmation market), Nikkei 225 (confirmation market), Russell 2000 (confirmation market) · failed: Confirmation markets (2 of 3) · from: "How to find trading strategies" video
+- **Supertrend Day Trade on DAX / Nikkei / Russell** - FAILED · 15 minutes · failed: Confirmation markets (2 of 3) · from: "How to find trading strategies" video
   Unchanged rule: DAX -16.3% (Sharpe -0.26), Nikkei -13.6% (-0.30), Russell -25.5% (-0.60). 0 of 3. Two independent codes agree.
   File: pa_lab/results/confirmation_markets/TRIALS.md
-- **Turtle Soup Plus One** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012) · from: Turtle Soup Plus One (Street Smarts, 1995)
+- **Turtle Soup Plus One** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012) · from: Turtle Soup Plus One (Street Smarts, 1995)
   Failed break of a 20-day low/high. QQQ 1999-2012 Sharpe -0.44, SPY -0.27; 0/1 of 12 versions positive.
   File: pa_lab/results/research_bots/bot_b/turtle_soup/daily_screen.md
-- **NR7 / inside-day bracket** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012) · from: NR7 / narrow-range day (Crabel 1990)
+- **NR7 / inside-day bracket** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012) · from: NR7 / narrow-range day (Crabel 1990)
   OCO bracket after the narrowest day of 7. QQQ Sharpe -0.17, SPY -0.14.
   File: pa_lab/results/research_bots/bot_b/nr7_bracket/daily_screen.md
-- **Oops gap reversal** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012), Works on the S&P 500 too · from: "Oops" gap reversal
+- **Oops gap reversal** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012), Works on the S&P 500 too · from: "Oops" gap reversal
   Gap beyond yesterday's extreme that comes back. QQQ Sharpe 0.34 but SPY -0.55.
   File: pa_lab/results/research_bots/bot_b/oops/daily_screen.md
-- **Fade yesterday's high/low** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012)
+- **Fade yesterday's high/low** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012)
   Limit orders at yesterday's high/low. Sharpe -4.48 (QQQ), -3.70 (SPY): loses even before costs.
   File: pa_lab/results/research_bots/bot_b/pdhl_fade/daily_screen.md
-- **Break yesterday's high/low** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012)
+- **Break yesterday's high/low** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012)
   Stop orders through yesterday's high/low. Sharpe -0.75 / -0.67. Neither fading nor breaking yesterday's extremes pays.
   File: pa_lab/results/research_bots/bot_b/pdhl_break/daily_screen.md
-- **Narrow week bracket** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012)
+- **Narrow week bracket** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012)
   Bracket the next week after a narrow week. QQQ -0.13, SPY -0.37.
   File: pa_lab/results/research_bots/bot_b/week_nr/daily_screen.md
-- **Daily FVG on 1993-2012** - FAILED · Daily (hold days) · QQQ (ETF), SPY (ETF) · failed: Old-years gate (Yahoo 1993-2012) · from: Price-action rulebook (the lab's first project)
-  Reference run of the lab's Daily FVG on never-used years: QQQ 1999-2012 Sharpe -0.00, SPY 1993-2012 -0.32. Its strong 2024-26 looks like the odd period.
+- **Daily FVG on 1993-2012** - FAILED · Daily (hold days) · failed: Old-years gate (Yahoo 1993-2012) · from: Price-action rulebook (the lab's first project)
+  Reference run of the lab's Daily FVG on never-used years: QQQ 1999-2012 Sharpe -0.00, SPY 1993-2012 -0.32. Its strong 2024-26 looks like the odd perio...
   File: pa_lab/results/research_bots/bot_b/fvg_reference/daily_screen.md
-- **Overnight range break/fade** - FAILED · 1 minute, Daily (hold days) · Nasdaq-100 (MNQ / NQ) · Sharpe 0.12 / - / - · $548/yr · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs
+- **Overnight range break/fade** - FAILED · 1 minute, Daily (hold days) · Sharpe 0.12 / - / - · $548/yr · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs
   Orders at 08:00 on the 18:00-07:59 range. Earns a little before costs (0.46 at 0.005%); real MNQ costs take it.
   File: pa_lab/results/research_bots/bot_b/on_range/p1_screen.md
-- **First-hour range break/fade** - FAILED · 1 minute · Nasdaq-100 (MNQ / NQ) · Sharpe -0.12 / - / - · $27/yr · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs
+- **First-hour range break/fade** - FAILED · 1 minute · Sharpe -0.12 / - / - · $27/yr · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs
   Break of the first-hour range at 10:30: 0.51 at 0.005% cost but -0.12 at real cost.
   File: pa_lab/results/research_bots/bot_b/ib_range/p1_screen.md
-- **Weekend gap at the Sunday reopen** - FAILED · 1 minute · Nasdaq-100 (MNQ / NQ) · Sharpe 0.23 / - / - · $259/yr · failed: First screen (p1 Sharpe 0.3)
+- **Weekend gap at the Sunday reopen** - FAILED · 1 minute · Sharpe 0.23 / - / - · $259/yr · failed: First screen (p1 Sharpe 0.3)
   Follow a gap of at least 0.1 ATR, out Monday 16:00. p1 0.23 < 0.3.
   File: pa_lab/results/research_bots/bot_b/weekend_gap/p1_screen.md
-- **Double 7s** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.43 / 0.06 / 1.07 · $3,046/yr · failed: Sharpe 0.5 in p2, Luck test (shuffled market), Deflated Sharpe, t-test with allowance · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)
+- **Double 7s** - FAILED · Daily (hold days) · Sharpe 1.43 / 0.06 / 1.07 · $3,046/yr · failed: Sharpe 0.5 in p2, Luck test (shuffled market), Deflated Sharpe, t-test with allowance · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)
   Buy a 7-day low, sell a 7-day high. Worst drop $12,868 on 1 MNQ.
   File: pa_lab/results/research_bots/round3/d1_dip/double7/RESULTS.md
-- **3-Day High/Low and Multiple Days Down** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.27 / 0.11 / 0.19 · $1,175/yr · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, 30 trades per period, Luck test (shuffled market), Beats holding the index · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)
+- **3-Day High/Low and Multiple Days Down** - FAILED · Daily (hold days) · Sharpe 1.27 / 0.11 / 0.19 · $1,175/yr · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, 30 trades per period, Luck test (shuffled market), Beats holding the index · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)
   File: pa_lab/results/research_bots/round3/d1_dip/three_day_hl/RESULTS.md
-- **RSI-25 with a second unit / TPS** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.94 / 0.31 / 0.98 · $1,413/yr · failed: Sharpe 0.5 in p2, 30 trades per period, Luck test (shuffled market), Beats holding the index · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)
+- **RSI-25 with a second unit / TPS** - FAILED · Daily (hold days) · Sharpe 0.94 / 0.31 / 0.98 · $1,413/yr · failed: Sharpe 0.5 in p2, 30 trades per period, Luck test (shuffled market), Beats holding the index · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS)
   File: pa_lab/results/research_bots/round3/d1_dip/rsi25_tps/RESULTS.md
-- **Turnaround Tuesday (+IBS)** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.28 / 1.57 / -0.71 · $809/yr · failed: Sharpe 0.5 in p3, Profitable in p2 and p3, 30 trades per period, Luck test (shuffled market) · from: Turnaround Tuesday with IBS
+- **Turnaround Tuesday (+IBS)** - FAILED · Daily (hold days) · Sharpe 1.28 / 1.57 / -0.71 · $809/yr · failed: Sharpe 0.5 in p3, Profitable in p2 and p3, 30 trades per period, Luck test (shuffled market) · from: Turnaround Tuesday with IBS
   Only 2 trades in p3.
   File: pa_lab/results/research_bots/round3/d1_dip/turnaround_tue/RESULTS.md
-- **NR7 long swing** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.38 / -0.32 / 0.25 · $866/yr · failed: Sharpe 0.5 in p2, Profitable in p2 and p3, Luck test (shuffled market), Beats holding the index · from: NR7 / narrow-range day (Crabel 1990)
+- **NR7 long swing** - FAILED · Daily (hold days) · Sharpe 1.38 / -0.32 / 0.25 · $866/yr · failed: Sharpe 0.5 in p2, Profitable in p2 and p3, Luck test (shuffled market), Beats holding the index · from: NR7 / narrow-range day (Crabel 1990)
   File: pa_lab/results/research_bots/round3/d1_dip/nr7/RESULTS.md
-- **Combined dip signal (NQ+ES)** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.30 / 0.84 / 0.31 · $1,862/yr · failed: Sharpe 0.5 in p3, Luck test (shuffled market), Deflated Sharpe · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS), Quantpedia multi-asset pullback study
+- **Combined dip signal (NQ+ES)** - FAILED · Daily (hold days) · Sharpe 1.30 / 0.84 / 0.31 · $1,862/yr · failed: Sharpe 0.5 in p3, Luck test (shuffled market), Deflated Sharpe · from: Connors & Alvarez dip rules (Double 7s, 3-Day High/Low, RSI-25, TPS), Quantpedia multi-asset pullback study
   File: pa_lab/results/research_bots/round3/d1_dip/dip_ensemble/RESULTS.md
-- **FOMC even weeks 2/4/6** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.02 / 0.18 / -0.08 · $400/yr · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market) · from: Cieslak et al. 2019 - Stock returns over the FOMC cycle
+- **FOMC even weeks 2/4/6** - FAILED · Daily (hold days) · Sharpe 1.02 / 0.18 / -0.08 · $400/yr · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market) · from: Cieslak et al. 2019 - Stock returns over the FOMC cycle
   Real in 1993-2012 and 2013-21, faded after 2021 (placebo dates did as well).
   File: pa_lab/results/research_bots/round3/d2_flows/fomc_cycle/RESULTS.md
-- **MAC(5) 4-day index reversal** - FAILED · Daily (hold days) · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 1.08 / -0.37 / -0.31 · $-137/yr · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market) · from: Baltussen
+- **MAC(5) 4-day index reversal** - FAILED · Daily (hold days) · Sharpe 1.08 / -0.37 / -0.31 · $-137/yr · failed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market) · from: Baltussen
   Weighted 4-day contrarian rule. MNQ +$1,890 / -$1,211 / -$1,091 a year.
   File: pa_lab/results/research_bots/round3/d2_flows/mac_reversal/RESULTS.md
-- **Raschke Holy Grail** - FAILED · 4 hours · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.71 / 0.11 / 0.70 · $446/yr · failed: Sharpe 0.5 in p2, Works on the S&P 500 too, Luck test (shuffled market) · from: Holy Grail (Street Smarts, 1995)
+- **Raschke Holy Grail** - FAILED · 4 hours · Sharpe 0.71 / 0.11 / 0.70 · $446/yr · failed: Sharpe 0.5 in p2, Works on the S&P 500 too, Luck test (shuffled market) · from: Holy Grail (Street Smarts, 1995)
   ADX > 30, first pullback to the 20 EMA, buy stop. 4h pick; S&P lost in p2 and p3.
   File: pa_lab/results/research_bots/round3/s1_pullbacks/holy_grail/RESULTS.md
-- **Trader DNA 10/30 EMA + Heikin-Ashi** - FAILED · 4 hours · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.45 / -0.17 / -0.69 · $95/yr · failed: Profitable in p2 and p3, Luck test (shuffled market) · from: Trader DNA 10/30 EMA + Heikin-Ashi
+- **Trader DNA 10/30 EMA + Heikin-Ashi** - FAILED · 4 hours · Sharpe 0.45 / -0.17 / -0.69 · $95/yr · failed: Profitable in p2 and p3, Luck test (shuffled market) · from: Trader DNA 10/30 EMA + Heikin-Ashi
   File: pa_lab/results/research_bots/round3/s1_pullbacks/dna_ema_ha/RESULTS.md
-- **Trader DNA CCI sister** - FAILED · 4 hours · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.84 / -0.22 / 0.45 · $214/yr · failed: Sharpe 0.5 in p2, Profitable in p2 and p3, Luck test (shuffled market) · from: Trader DNA 10/30 EMA + Heikin-Ashi
+- **Trader DNA CCI sister** - FAILED · 4 hours · Sharpe 0.84 / -0.22 / 0.45 · $214/yr · failed: Sharpe 0.5 in p2, Profitable in p2 and p3, Luck test (shuffled market) · from: Trader DNA 10/30 EMA + Heikin-Ashi
   File: pa_lab/results/research_bots/round3/s1_pullbacks/dna_cci/RESULTS.md
-- **Raschke Anti** - FAILED · 4 hours · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.94 / 0.95 / 0.02 · $320/yr · failed: Sharpe 0.5 in p3, Luck test (shuffled market) · from: Raschke "Anti" setup
+- **Raschke Anti** - FAILED · 4 hours · Sharpe 0.94 / 0.95 / 0.02 · $320/yr · failed: Sharpe 0.5 in p3, Luck test (shuffled market) · from: Raschke "Anti" setup
   File: pa_lab/results/research_bots/round3/s1_pullbacks/raschke_anti/RESULTS.md
-- **TTM Squeeze swing** - FAILED · 1 hour, 2 hours, 4 hours · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.71 / -0.19 / -0.55 · $144/yr · failed: Profitable in p2 and p3, Luck test (shuffled market), t-test with allowance · from: TTM Squeeze
+- **TTM Squeeze swing** - FAILED · 1 hour, 2 hours, 4 hours · Sharpe 0.71 / -0.19 / -0.55 · $144/yr · failed: Profitable in p2 and p3, Luck test (shuffled market), t-test with allowance · from: TTM Squeeze
   2h pick: +$550/yr 2013-21, -$1,550/yr Aug 2024-Nov 2026.
   File: pa_lab/results/research_bots/round3/s2_setups/ttm_squeeze/RESULTS.md
-- **ICT Silver Bullet** - FAILED · 1 minute, 5 minutes · Nasdaq-100 (MNQ / NQ), S&P 500 (MES / ES) · Sharpe 0.27 / 0.60 / -0.55 · $20/yr · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: ICT Silver Bullet (JadeCap version)
+- **ICT Silver Bullet** - FAILED · 1 minute, 5 minutes · Sharpe 0.27 / 0.60 / -0.55 · $20/yr · failed: First screen (p1 Sharpe 0.3), Survives real MNQ costs · from: ICT Silver Bullet (JadeCap version)
   Overnight sweep, then the first gap after 10:00 NY. Dead at the first screen. The sweep helped a little in 2013-21, not reliably after.
   File: pa_lab/results/research_bots/round3/s2_setups/silver_bullet/RESULTS.md
 

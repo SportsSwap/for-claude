@@ -216,8 +216,18 @@ def test_memory_text_lists_notes_strategies_lessons_and_rules():
 
 def test_real_memory_file_is_short_enough_to_read_every_session(real):
     text = mo.memory_text(real)
-    assert len(text) < 40_000
+    assert len(text) < 50_000  # about 12k words-pieces: fine to read every session
     assert "small bars" not in text.lower() or "do not treat" in text.lower()
     for n in real["nodes"]:
         if n["type"] == "strategy":
             assert n["name"] in text
+
+
+def test_memory_has_likes_and_reusable_building_blocks():
+    cur = tiny_curated()
+    cur["meta"] = {"user_likes": ["Orders placed before bed."], "user_dislikes": ["Blanket rules by bar size."]}
+    text = mo.memory_text(mo.build_graph(cur, SCHEMA, lab=None))
+    assert "Orders placed before bed." in text and "Blanket rules by bar size." in text
+    assert "Reusable building blocks" in text
+    blocks = text.split("Reusable building blocks")[1]
+    assert "ATR stop" in blocks and "Strategy" in blocks
