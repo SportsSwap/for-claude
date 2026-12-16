@@ -124,15 +124,6 @@ def rw_cmd():
     print(out)
 
 
-if __name__ == "__main__":
-    if sys.argv[1] == "shuffle":
-        shuffle_cmd(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
-    elif sys.argv[1] == "luck":
-        luck_cmd(sys.argv[2])
-    elif sys.argv[1] == "rw":
-        rw_cmd()
-
-
 def luck_cmd(market="crypto"):
     """For every pick / video that beats both baselines: t-test (Bonferroni), trade-order MC, shuffle p-values."""
     s = json.loads((R.OUT / f"summary_{market}.json").read_text())
@@ -172,3 +163,12 @@ def luck_cmd(market="crypto"):
             "shuffle_median_family_max": float(np.median(sims.max(axis=1)))}
     (R.OUT / "luck" / f"luck_{market}.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "shuffle":
+        shuffle_cmd(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    elif sys.argv[1] == "luck":
+        luck_cmd(sys.argv[2])
+    elif sys.argv[1] == "rw":
+        rw_cmd()

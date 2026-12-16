@@ -1,0 +1,68 @@
+{
+ "market": "crypto",
+ "n_shuffles": 1000,
+ "results": {
+  "8-video": {
+   "version": "long|4h|stop=1.5ATR|target=none|exit=video",
+   "real_stat": 1.3085015193901386,
+   "ttest_all": {
+    "n": 2133,
+    "t": 5.715416550111428,
+    "p": 1.2479927678741645e-08,
+    "p_bonf": 3.7439783036224934e-07
+   },
+   "ttest_test_period": {
+    "n": 931,
+    "t": 3.41500083577601,
+    "p": 0.0006653990526113179,
+    "p_bonf": 0.019961971578339534
+   },
+   "ttest_all_bonf_480": 5.9903652857959895e-06,
+   "mc": {
+    "n": 10000,
+    "trades": 2133,
+    "final_R": 967.5816881342303,
+    "dd_real": 48.06002107988468,
+    "dd_median": 31.64737797364586,
+    "dd_p5": 23.287997991796082,
+    "dd_p95": 46.98545871938134,
+    "dd_worst": 79.59830191926784
+   },
+   "shuffle_single_p": 0.017982017982017984,
+   "shuffle_familywise_p": 0.46353646353646355,
+   "shuffle_median_stat_this_version": 0.10021219233440776,
+   "shuffle_median_family_max": 1.2558014508260236
+  },
+  "8-pick": {
+   "version": "long|4h|stop=2ATR|target=none|exit=video",
+   "real_stat": 1.4620046188528972,
+   "ttest_all": {
+    "n": 2051,
+    "t": 6.030082283012567,
+    "p": 1.938652340441673e-09,
+    "p_bonf": 5.815957021325019e-08
+   },
+   "ttest_test_period": {
+    "n": 886,
+    "t": 3.737424313245635,
+    "p": 0.00019784559669205377,
+    "p_bonf": 0.005935367900761613
+   },
+   "ttest_all_bonf_480": 9.30553123412003e-07,
+   "mc": {
+    "n": 10000,
+    "trades": 2051,
+    "final_R": 770.8854987067463,
+    "dd_real": 30.959806993214784,
+    "dd_median": 22.88251606459619,
+    "dd_p5": 16.869574182932762,
+    "dd_p95": 34.35323366283789,
+    "dd_worst": 60.85691025081337
+   },
+   "shuffle_single_p": 0.014985014985014986,
+   "shuffle_familywise_p": 0.3786213786213786,
+   "shuffle_median_stat_this_version": 0.21226901349020874,
+   "shuffle_median_family_max": 1.2558014508260236
+  }
+ }
+}

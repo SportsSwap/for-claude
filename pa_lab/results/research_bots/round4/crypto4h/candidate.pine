@@ -1,0 +1,59 @@
+//@version=6
+// R4-C idea 8 - Vortex + MACD, 4h, long only. Lab pick (train 2017-2022 only): stop 2 x ATR14, no target, video exit.
+// Lab result (8 Binance coins, 0.30% a round trip): Sharpe train 1.56 / test 2023-2025 1.46; beat buy-and-hold (1.08)
+// and MACD(12,144,9) (0.92) in the test years. Luck test: beats a shuffled market for this one version (p 0.015) but
+// NOT after allowing for all 12 judged versions (family-wise p 0.38). 2026 was kept unseen for your own check.
+// The video's own stop is 1.5 x ATR (test Sharpe 1.31) - change "Stop (x ATR)" to 1.5 to see it.
+// Note: lab EMAs start at the first bar; Pine's ta.ema starts from an SMA - tiny differences early in a chart.
+// Small difference: in the lab a new entry may happen at the same close as a signal exit; here it waits one bar.
+strategy("R4 Vortex+MACD 4h - PASSED all but luck test - UNTESTED in TradingView", overlay = true,
+     process_orders_on_close = true, pyramiding = 0, initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 12.5,
+     commission_type = strategy.commission.percent, commission_value = 0.15)   // 0.1% fee + 0.05% slippage per side
+
+stopMult = input.float(2.0, "Stop (x ATR)", step = 0.5)
+useVol   = input.bool(true, "Volume above its 20-bar average")
+vLen     = input.int(14, "Vortex length")
+
+ema200 = ta.ema(close, 200)
+atr14  = ta.atr(14)
+
+// Vortex
+vmPlus  = math.sum(math.abs(high - low[1]), vLen)
+vmMinus = math.sum(math.abs(low - high[1]), vLen)
+trSum   = math.sum(ta.tr(true), vLen)
+viPlus  = vmPlus / trSum
+viMinus = vmMinus / trSum
+
+[macdLine, sigLine, _] = ta.macd(close, 12, 26, 9)
+
+viCross   = ta.crossover(viPlus, viMinus)
+macdCross = ta.crossover(macdLine, sigLine)
+trigger   = viCross or macdCross or viCross[1] or macdCross[1] or viCross[2] or macdCross[2]
+volOk     = not useVol or volume > ta.sma(volume, 20)
+
+longSignal = close > ema200 and viPlus > viMinus and trigger and volOk and not na(atr14)
+
+var float stopPrice = na
+var int   entryBar  = na
+
+bear2 = viMinus > viPlus and viMinus[1] > viPlus[1]
+exitSignal = bear2 or close < ema200
+
+// exit first (checked from the bar after entry), then a new entry may follow at the same close
+if strategy.position_size > 0 and not na(entryBar) and bar_index > entryBar and exitSignal
+    strategy.close("L", comment = "video exit")
+    entryBar := na
+
+if strategy.position_size == 0 and longSignal
+    stopPrice := close - stopMult * atr14
+    entryBar  := bar_index
+    strategy.entry("L", strategy.long)
+    strategy.exit("Lstop", "L", stop = stopPrice, comment = "stop")
+
+if strategy.position_size > 0 and not na(stopPrice)
+    strategy.exit("Lstop", "L", stop = stopPrice, comment = "stop")
+
+plot(ema200, "EMA 200", color = color.orange)
+plot(strategy.position_size > 0 ? stopPrice : na, "Stop", color = color.red, style = plot.style_linebr)
+plotshape(longSignal and strategy.position_size == 0, "Signal", shape.triangleup, location.belowbar, color.green, size = size.tiny)

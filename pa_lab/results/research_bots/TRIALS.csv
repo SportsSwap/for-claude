@@ -279936,3 +279936,497 @@ R4-E,xlp_weekly_rsi2,XLP entry<15 exit>20 stop=3,"XLP daily 1998-12-22..2025-12-
 R4-E,connors_rsi2,NDX-members-biased x=5 max4,Yahoo current NDX members 1999..2025-12-31 (survivorship-biased),2026-12-16
 R4-E,connors_rsi2,NDX-members-biased x=10 max4,Yahoo current NDX members 1999..2025-12-31 (survivorship-biased),2026-12-16
 R4-E,connors_rsi2,NDX-members-biased x=15 max4,Yahoo current NDX members 1999..2025-12-31 (survivorship-biased),2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:long|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|8h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_9_bb_squeeze,crypto:long|4h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_10_rsi_ema9,crypto:long|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=4ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=4ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=4ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=4ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|4h|stop=4ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=4ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=4ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=4ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=4ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:ls|8h|stop=4ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=4ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=4ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=4ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=4ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|4h|stop=4ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=4ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=4ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=4ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=4ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_11_vwap_macd,crypto:long|8h|stop=4ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|4h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:ls|8h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|4h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=1.5ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=1.5ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=1.5ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=1.5ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=1.5ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_12_ema34_55_200,crypto:long|8h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=none|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=none|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=none|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=none|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=none|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|8h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=none|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=none|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=none|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=none|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=none|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=2ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=2ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=2ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=2ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=2ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=3ATR|target=none|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=3ATR|target=2R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=3ATR|target=2R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=3ATR|target=3R|exit=video,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_13_three_green,crypto:long|4h|stop=3ATR|target=3R|exit=off,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_baselines,"crypto:MACD(12,144,9) 4h long","Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_baselines,"crypto:MACD(12,144,9) 4h ls","Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_baselines,"crypto:MACD(12,144,9) 8h long","Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_baselines,"crypto:MACD(12,144,9) 8h ls","Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_baselines,crypto:buy and hold,"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:long|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|8h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_9_bb_squeeze,nq:long|4h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_10_rsi_ema9,nq:long|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=4ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=4ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=4ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=4ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|4h|stop=4ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=4ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=4ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=4ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=4ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:ls|8h|stop=4ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=4ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=4ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=4ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=4ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|4h|stop=4ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=4ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=4ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=4ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=4ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:long|8h|stop=4ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|4h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:ls|8h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|4h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=1.5ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=1.5ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=1.5ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=1.5ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=1.5ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_12_ema34_55_200,nq:long|8h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=none|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=none|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=none|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=none|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=none|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|8h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=none|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=none|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=none|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=none|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=none|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=2ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=2ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=2ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=2ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=2ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=3ATR|target=none|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=3ATR|target=2R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=3ATR|target=2R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=3ATR|target=3R|exit=video,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_13_three_green,nq:long|4h|stop=3ATR|target=3R|exit=off,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_baselines,"nq:MACD(12,144,9) 4h long","Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_baselines,"nq:MACD(12,144,9) 4h ls","Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_baselines,"nq:MACD(12,144,9) 8h long","Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_baselines,"nq:MACD(12,144,9) 8h ls","Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_baselines,nq:buy and hold,"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,nq:pick with Dukascopy volume filter ON (info),"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_11_vwap_macd,nq:pick with Dukascopy volume filter ON (info),"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
+R4-C,r4_8_vortex_macd,crypto:pick with volume filter OFF (filter check),"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
+R4-C,r4_luck,crypto: 1000 slot shuffles of test period x 12 judged versions; random walk 60 paths x 240 versions,2023-2025 shuffled,2026-12-16
