@@ -8077,7 +8077,7 @@
   }
  ],
  "meta": {
-  "built": "2026-12-16 09:21",
+  "built": "2026-12-16 09:30",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -8122,6 +8122,18 @@
    "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses.",
    "The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests.",
    "Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?"
+  ],
+  "user_likes": [
+   "The Supertrend Day Trade and the Daily Fair Value Gap - the research bots were asked to find more like these two.",
+   "Results checked on TradingView (real CME futures) next to the lab's long-history tests.",
+   "Rules whose orders can be placed before bed (brackets, limits) or that act near the New York close (about 07:00-08:00 Sydney); the user is asleep 00:30-07:00 Sydney, during the New York open.",
+   "Ideas from videos, Instagram posts, papers and strategy websites, tested honestly; original ideas made by combining parts of past strategies.",
+   "Plain words, dollars per 1 MNQ contract."
+  ],
+  "user_dislikes": [
+   "Writing off an idea because of its bar size (no 'small bars fail' rule).",
+   "Treating the map or past patterns as a rulebook - it is a guide used alongside judgement; every idea gets its own fair test.",
+   "Changes to PA Lab code or the scripts page without asking first."
   ],
   "folders_covered_elsewhere": [
    "results/first_candle_rule",

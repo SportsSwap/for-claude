@@ -259,14 +259,36 @@ def memory_text(graph):
          "idea. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year.", ""]
     if meta.get("memory_notes"):
         L += ["## Notes from the user", ""] + [f"- {x}" for x in meta["memory_notes"]] + [""]
+    if meta.get("user_likes") or meta.get("user_dislikes"):
+        L += ["## What the user likes / doesn't like", ""]
+        L += [f"- Likes: {x}" for x in meta.get("user_likes") or []]
+        L += [f"- Doesn't like: {x}" for x in meta.get("user_dislikes") or []] + [""]
     strategies = [n for n in graph["nodes"] if n["type"] == "strategy"]
+    blocks = [n for n in graph["nodes"] if n["type"] == "ingredient"]
+    if blocks:
+        L += ["## Reusable building blocks (parts of past strategies that can be combined into new ideas)", "",
+              "Each block with the strategies that used it, best first (PASSED / NEAR-MISS / FAILED). A guide, "
+              "not a rule: a block that failed in one strategy can still help in another.", ""]
+        order = {"passed": 0, "near_miss": 1, "failed": 2, "not_tested": 3}
+        for b in blocks:
+            users = sorted(linked(b["id"], "uses", "strategy", incoming=True), key=lambda x: order[x["verdict"]])
+            if not users:
+                continue
+            good = [x for x in users if x["verdict"] in ("passed", "near_miss")]
+            rest = [x for x in users if x["verdict"] not in ("passed", "near_miss")]
+            L.append(f"- **{b['name']}** ({b.get('kind', '')}): {b.get('plain', '')} Used by: "
+                     + (", ".join(f"{x['name']} ({VLABEL[x['verdict']]})" for x in good) or "no passed or near-miss yet")
+                     + (f"; also in {len(rest)} failed ({', '.join(x['name'] for x in rest[:4])}"
+                        + (", ..." if len(rest) > 4 else "") + ")" if rest else ""))
+        L.append("")
     for v in ["passed", "near_miss", "failed", "not_tested"]:
         group = [s for s in strategies if s["verdict"] == v]
         if not group:
             continue
         L += [f"## {VLABEL[v]} ({len(group)})", ""]
         for s in group:
-            bits = [VLABEL[v], names(linked(s["id"], "uses_timeframe")), names(linked(s["id"], "tested_on"))]
+            bits = [VLABEL[v], names(linked(s["id"], "uses_timeframe")),
+                    "" if v == "failed" else names(linked(s["id"], "tested_on"))]
             sh = s.get("sharpe") or {}
             if sh:
                 bits.append("Sharpe " + " / ".join(f"{sh[p]:.2f}" if sh.get(p) is not None else "-"
@@ -282,7 +304,8 @@ def memory_text(graph):
             L.append(f"- **{s['name']}** - " + " · ".join(b for b in bits if b))
             text = " ".join(x for x in [s.get("caveat"), s.get("summary"), s.get("sharpe_note")] if x)
             if text:
-                L.append(f"  {text[:420]}{'...' if len(text) > 420 else ''}")
+                cap = 150 if v == "failed" else 420  # keep the file short enough to read every session
+                L.append(f"  {text[:cap]}{'...' if len(text) > cap else ''}")
             files = (s.get("files") or [])[:1]
             if files:
                 L.append(f"  File: pa_lab/{files[0]}")
