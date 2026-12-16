@@ -84,3 +84,13 @@ weekly close; exit at the weekly close when RSI(2) > 20. Versions: entry {10, 15
 ## Ranking
 RANKING.md ranks the seven in plain words by: passes/fails the bar, test-period Sharpe vs both baselines, MNQ $ per
 year where applicable.
+
+## Addendum 2026-12-16 (user instruction: the lab now stops at 31 Dec 2025)
+- All of 2026 is kept unseen for the user's own TradingView test. Every data read in this study is now capped at
+  2025-12-31. Periods: train <= 2022-12-31, test 2023-01-01 .. 2025-12-31; lab p3 = Aug 2024 - 31 Dec 2025.
+- What of 2026 was touched before the instruction arrived (stated honestly): the Yahoo files I downloaded (IWM, GLD,
+  XLP, the Nasdaq-100 members) and the Nasdaq-100 minute data were loaded up to 6 Nov 2026, and one full grid run over
+  all seven ideas was computed through 6 Nov 2026. Its output file was deleted WITHOUT being opened; no strategy
+  result containing 2026 was seen. The only 2026 numbers seen were raw prices from data checks (last rows of files).
+  My downloaded files were trimmed to 2025-12-31 and the MNQ daily cache was rebuilt to 2025-12-31.
+- Clarification (not a rule change): in idea 3 the "5-day highest high" includes today's bar.

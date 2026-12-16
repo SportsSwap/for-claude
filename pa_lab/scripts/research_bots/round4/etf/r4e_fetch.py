@@ -9,7 +9,7 @@ import requests
 
 LAB = Path(__file__).resolve().parents[4]
 OUT = LAB / "data" / "yahoo"
-LAST = "2026-11-06"
+LAST = "2025-12-31"   # user, 2026-12-16
 HOSTS = ["query2", "query1"]
 URL = "https://{h}.finance.yahoo.com/v8/finance/chart/{t}?period1=0&period2={p2}&interval=1d&events=div%2Csplit"
 

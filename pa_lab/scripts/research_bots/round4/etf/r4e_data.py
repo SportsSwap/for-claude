@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 LAB = HERE.parents[3]
 YAHOO = LAB / "data" / "yahoo"
 MEMBERS = YAHOO / "r4e_ndx_members"
-LAST = pd.Timestamp("2026-11-06")
+LAST = pd.Timestamp("2025-12-31")   # user, 2026-12-16: lab stops at 31 Dec 2025
 CACHE = Path(os.environ.get("R4E_CACHE", "/tmp/claude-0/s/721108676186/scratchpad/r4e"))
 sys.path.insert(0, str(HERE))
 import r4e_core as rc  # noqa: E402
@@ -44,6 +44,8 @@ def mnq_daily():
         sys.path.insert(0, str(LAB / "scripts" / "research_bots" / "round3" / "d1_dip"))
         import d1minute as dm
         m = dm.load_minutes("USATECHIDXUSD")            # reads inside unlock("final_test"), cut at 6 Nov 2026
+        m = m[pd.to_datetime(m.ts_event, utc=True) < pd.Timestamp("2026-01-01", tz="America/New_York")]
+        m = m.reset_index(drop=True)                     # lab stops at 31 Dec 2025 (user, 2026-12-16)
         d, P = dm.daily_and_path(m)
         seg = P["seg"]
         os_ = P["po"][seg[:-1]]

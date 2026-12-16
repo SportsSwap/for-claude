@@ -88,3 +88,22 @@ def test_version_counts_and_one_main():
     for idea, nv in {1: 15, 2: 11, 3: 15, 4: 15, 5: 9, 6: 9, 7: 11}.items():
         v = ri.versions(idea)
         assert len(v) == nv and sum(p["main"] for _, _, p in v) == 1
+
+
+def test_random_walk_no_edge_all_single_instrument_rules():
+    """CLAUDE.md 7d: on driftless random bars every rule's average Sharpe is about zero."""
+    for idea, p in {2: dict(E=5, X=3), 3: dict(x=2.5), 4: dict(x=10), 5: dict(off=0, X=1), 7: dict(E=15, X=20)}.items():
+        sh = []
+        for seed in range(40):
+            b, d = rc.random_walk(2500, seed)
+            df = pd.DataFrame({"date": d, "o": b.o, "h": b.h, "l": b.l, "c": b.c, "v": b.v})
+            bb, t = ri.run(idea, df, p)
+            sh.append(rc.sharpe(rc.daily_returns(bb, t, 0.0)))
+        assert abs(np.mean(sh)) < 0.2, (idea, np.mean(sh))
+
+
+def test_resample_keeps_first_bars_and_shapes():
+    b, d = rc.random_walk(300, 1)
+    nb = rc.resample_bars(b, np.random.default_rng(0), start=50)
+    assert np.allclose(nb.c[:50], b.c[:50]) and (nb.h >= nb.c).all() and (nb.l <= nb.o).all()
+    assert not np.allclose(nb.c[50:], b.c[50:])

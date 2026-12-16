@@ -87,3 +87,13 @@ simulator shows no edge (pytest).
 ## Holds up only if
 Sharpe >= 0.5 at main cost in BOTH train and test (crypto) / p2 and p3 positive with Sharpe >= 0.5 overall (NQ, CLAUDE.md
 item 8), positive at stress cost, beats both baselines in the test period, shuffle p <= 0.05 (family-wise).
+
+## Addendum 1 (2026-12-16, same day, before any strategy was run or any market statistic was looked at)
+The user's new instruction: the lab stops at 31 Dec 2025; all of 2026 is kept unseen for the user's own TradingView
+test. So every data read is capped at 2025-12-31. Periods now: train <= 2022-12-31, test 2023-01-01..2025-12-31;
+lab p3 = Aug 2024 - 31 Dec 2025. Everything else unchanged.
+Honest note on what touched 2026: (i) the Nasdaq-100 1h base-bar build had already decoded Dukascopy minutes up to
+2026-11-06 into a cache file (no indicator, signal, trade or statistic was computed on it; nobody looked at the
+prices); that cache was cut to <= 2025-12-31 straight away. (ii) The Binance downloader had already fetched some 2026
+monthly zips (not opened or parsed); they are deleted unread and the loader also drops anything >= 2026-01-01.
+No idea's results use any 2026 data.

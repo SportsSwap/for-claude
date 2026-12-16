@@ -554,3 +554,5 @@
 {"utc": "2026-12-16T09:39:26+00:00", "event": "unlock_close", "step": "final_test", "pid": 3053, "argv": ["-c"]}
 {"utc": "2026-12-16T09:40:24+00:00", "event": "unlock_open", "step": "final_test", "pid": 3699, "argv": ["scripts/research_bots/round4/crypto4h/r4c_run.py", "nqbase"]}
 {"utc": "2026-12-16T09:40:48+00:00", "event": "unlock_close", "step": "final_test", "pid": 3699, "argv": ["scripts/research_bots/round4/crypto4h/r4c_run.py", "nqbase"]}
+{"utc": "2026-12-16T09:42:28+00:00", "event": "unlock_open", "step": "final_test", "pid": 5010, "argv": ["scripts/research_bots/round4/etf/r4e_run.py", "grid"]}
+{"utc": "2026-12-16T09:42:28+00:00", "event": "unlock_close", "step": "final_test", "pid": 5010, "argv": ["scripts/research_bots/round4/etf/r4e_run.py", "grid"]}

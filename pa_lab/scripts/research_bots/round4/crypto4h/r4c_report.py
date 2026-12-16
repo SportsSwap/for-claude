@@ -83,3 +83,40 @@ def pick(g, market):
     """Robust pick: crypto on TRAIN, NQ on p1, main cost, >= 30 trades in the pick window."""
     col, tcol = ("train_sh_main", "train_trades") if market == "crypto" else ("p1_sh_main", "p1_trades")
     return R.robust_pick(g, col, tcol)
+
+
+def summarize(market, insts, g):
+    """All six ideas on one market -> JSON-able summary (video, pick, baselines, beats-both flags)."""
+    base, _ = R.baselines(market, insts)
+    tcol = "test_sh_main" if market == "crypto" else "p23_sh_main"
+    bh = base["buy and hold"]
+    out = {"market": market, "baselines": {k: {kk: vv for kk, vv in v.items() if "_sh_" in kk or "_sum_" in kk}
+                                           for k, v in base.items()}, "ideas": {}}
+    gg = []
+    for idea in S.IDEAS:
+        d = g[g.idea == idea].reset_index(drop=True)
+        d, ip = pick(d, market)
+        gg.append(d)
+        vrow = d[d.video].iloc[0]
+        prow = d.loc[ip]
+        valid = d[d.valid]
+        info = {"name": S.NAMES[idea], "versions": int(len(valid)), "few_trades": bool(d["few_trades"].iloc[0]),
+                "pos_train": int((valid.train_sh_main > 0).sum()), "pos_test": int((valid.test_sh_main > 0).sum()),
+                "pos_p1": int((valid.p1_sh_main > 0).sum()), "pos_p23": int((valid.p23_sh_main > 0).sum())}
+        for tag, row in (("video", vrow), ("pick", prow)):
+            v = row.to_dict()
+            det = detail(insts, market, v)
+            touch = detail(insts, market, v, touch=True)["stats"] if float(v["target"]) > 0 else None
+            mac = base[f"MACD(12,144,9) {int(v['tf'])}h {'ls' if v['direction'] == 'ls' else 'long'}"]
+            det.pop("_res")
+            info[tag] = {"version": v["name"], "robust": float(v.get("robust", np.nan)), **det,
+                         "touch_test_sh": None if touch is None else touch["test_sh_main"],
+                         "touch_all_sh": None if touch is None else touch["all_sh_main"],
+                         "macd_name": f"MACD(12,144,9) {int(v['tf'])}h {v['direction']}",
+                         "macd_test_sh": mac[tcol], "bh_test_sh": bh[tcol],
+                         "beats_both": bool(det["stats"][tcol] > max(mac[tcol], bh[tcol]))}
+            if market == "nq" and idea in (8, 11) and tag == "pick":
+                info["pick_volume_filter_on"] = detail(insts, market, v, vol=True)["stats"]
+                info["pick_volume_filter_on"] = {k: x for k, x in info["pick_volume_filter_on"].items() if "_sh_main" in k}
+        out["ideas"][idea] = info
+    return out, pd.concat(gg, ignore_index=True)

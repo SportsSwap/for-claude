@@ -49,7 +49,7 @@ def log(*a):
 def periods(market):
     first = o_(dt.date(2012, 12, 1)) if market == "nq" else o_(dt.date(2017, 1, 1))
     p = [("train", first, TRAIN_END), ("test", TRAIN_END, LAST)]
-    p += [(n, s, e) for n, s, e in lc.lab_periods()]
+    p += [(n, s, min(e, LAST)) for n, s, e in lc.lab_periods()]       # p3 ends 2025-12-31 (addendum 1)
     p += [("p23", o_(dt.date(2021, 10, 1)), LAST), ("all", first, LAST)]
     return p
 
@@ -248,23 +248,43 @@ def robust_pick(g, col, min_trades_col, min_trades=30):
     rob = lc.robust(val)
     g["robust"] = [rob.get(tuple(r[a] for a in axes), np.nan) if r["valid"] else np.nan for _, r in g.iterrows()]
     ok = g["valid"] & (g[min_trades_col] >= min_trades)
+    g["few_trades"] = ~ok.any()
+    if not ok.any():                      # no version has 30 trades in the pick window: best robust, flagged
+        ok = g["valid"]
     return g, g.loc[ok, "robust"].idxmax()
 
 
 # ------------------------------------------------------------------ baselines
+def bh_daily(insts, market):
+    allday = np.unique(np.concatenate([it.book.days for it in insts]))
+    tot = np.zeros(len(allday))
+    for it in insts:
+        dc = it.book.c[it.book.day_last_b]
+        r = np.r_[0.0, dc[1:] / dc[:-1] - 1.0] * 100.0
+        tot[np.searchsorted(allday, it.book.days)] += r / (len(D.COINS) if market == "crypto" else 1)
+    return allday, tot
+
+
+def bh_stats(insts, market):
+    days, pnl = bh_daily(insts, market)
+    row = {}
+    for cname in cost_sets(market):
+        for pn, s, e in periods(market):
+            m = (days >= s) & (days < e)
+            row[f"{pn}_sh_{cname}"] = sharpe(pnl[m], market)
+            row[f"{pn}_sum_{cname}"] = float(pnl[m].sum())
+    return row
+
+
 def baselines(market, insts):
     out = {}
     for tf in (4, 8):
         for d in ("long", "ls"):
             res = run_version(insts, market, "macd", tf, 0.0, 0.0, True, True, d)
             out[f"MACD(12,144,9) {tf}h {d}"] = stats(res, market)
-    # buy and hold: a long trade from the first bar to the last
-    res = []
-    for it in insts:
-        b = it.book
-        tr = np.array([[0, len(b.c) - 1, 1, b.c[0], b.c[-1], b.c[0] * 0.02, 3, 0]], float)
-        res.append((it, tr))
-    out["buy and hold"] = stats(res, market)
+    # buy and hold: daily % return of each instrument (crypto: each coin a 1/8 sleeve from its listing)
+    out["buy and hold"] = bh_stats(insts, market)
+    res = None
     return out, res
 
 
@@ -281,3 +301,12 @@ if __name__ == "__main__":
         g = run_grid(mk)
         g.to_csv(OUT / f"grid_{mk}.csv", index=False)
         log("saved", len(g))
+    elif cmd == "report":
+        import r4c_report as RP
+        mk = sys.argv[2]
+        insts = [Inst(n, b) for n, b in instruments(mk)]
+        g = pd.read_csv(OUT / f"grid_{mk}.csv")
+        summ, g2 = RP.summarize(mk, insts, g)
+        g2.to_csv(OUT / f"grid_{mk}.csv", index=False)
+        (OUT / f"summary_{mk}.json").write_text(json.dumps(summ, indent=1, default=float))
+        log("report saved")
