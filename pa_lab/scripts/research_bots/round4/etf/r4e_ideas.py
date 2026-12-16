@@ -62,7 +62,7 @@ def month_positions(dates, last_complete=None):
 
 def week_end(dates):
     d = pd.to_datetime(pd.Series(dates))
-    wk = (d - pd.to_timedelta(d.dt.weekday, unit="D")).to_numpy()
+    wk = (d - pd.to_timedelta(d.dt.day_of_week, unit="D")).to_numpy()
     we = np.r_[wk[1:] != wk[:-1], d.iloc[-1].weekday() == 4]
     return we, wk
 

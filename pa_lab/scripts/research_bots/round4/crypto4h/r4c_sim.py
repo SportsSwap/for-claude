@@ -93,6 +93,21 @@ def daily(tr, c, dayidx, day_last_b, nday, cost_kind, cost):
     return d
 
 
+@njit(cache=True)
+def daily_pts(tr, c, dayidx, day_last_b, nday, cost_pts):
+    """Daily pnl in price points (for $ per contract), cost in points a round trip on the exit day."""
+    d = np.zeros(nday)
+    for t in range(tr.shape[0]):
+        eb = int(tr[t, 0]); xb = int(tr[t, 1]); side = tr[t, 2]; xp = tr[t, 4]
+        mark = tr[t, 3]
+        for s in range(dayidx[eb], dayidx[xb]):
+            m = c[day_last_b[s]]
+            d[s] += side * (m - mark)
+            mark = m
+        d[dayidx[xb]] += side * (xp - mark) - cost_pts
+    return d
+
+
 class Book:
     """Base bars of one instrument with its day index (for daily marks)."""
 
@@ -108,6 +123,9 @@ class Book:
         return walk(self.o, self.h, self.l, self.c, np.asarray(last_b, np.int64), sig["el"], sig["es"], sig["xl"],
                     sig["xs"], np.asarray(sig["atr"], float), float(stop_mult), float(target), bool(exit_on),
                     float(thr_abs), float(thr_rel), float(runit))
+
+    def daily_pts(self, tr, cost_pts):
+        return daily_pts(tr, self.c, self.dayidx, self.day_last_b, len(self.days), float(cost_pts))
 
     def daily(self, tr, cost_kind, cost):
         return daily(tr, self.c, self.dayidx, self.day_last_b, len(self.days), cost_kind, float(cost))

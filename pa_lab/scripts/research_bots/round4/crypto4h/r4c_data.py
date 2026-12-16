@@ -14,8 +14,8 @@ import numpy as np
 import pandas as pd
 
 COINS = ("BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "LTCUSDT")
-LAST_DAY = dt.date(2026, 11, 6)
-END_UTC = pd.Timestamp("2026-11-07", tz="UTC")
+LAST_DAY = dt.date(2025, 12, 31)          # user, 2026-12-16: all of 2026 kept unseen
+END_UTC = pd.Timestamp("2026-01-01", tz="UTC")
 NY = "America/New_York"
 EPOCH_ORD = 719163          # date(1970, 1, 1).toordinal()
 
