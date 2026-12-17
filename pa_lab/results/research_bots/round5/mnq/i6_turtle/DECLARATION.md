@@ -32,3 +32,11 @@ Pick on p1 robust score at main cost (daily mark-to-market % of price, fixed con
 ## Luck test
 Day-shift placebo on the daily position series (as idea 3), family-wise max over the 18 versions; t-test on net %
 per trade (Bonferroni 18), trade-order MC, deflated Sharpe. Buys vs sells and buy-and-hold shown.
+
+## Addendum 2026-12-16 (before any result was seen)
+- Cost before Dec 2012 (old-years gate, no MNQ then): 0.074% of price a round trip (= 2.00 points at the Dec 2012
+  Nasdaq-100 level). From Dec 2012: 2.00 points (main), 1.12 (lab), 4.00 (2x).
+- Day-shift placebo statistic: whole-window Sharpe of exposure(t - s) x close-to-close return(t + 1) minus the
+  shifted turnover cost; the real series is scored the same way (shift 0) so both are like for like.
+- Adds use the N at the first unit's entry. After the day's adds, if the day's low (high for sells) reaches the
+  new 2N stop, the position is counted as stopped there that day (worst case). No new entry on a day with an exit.

@@ -146,7 +146,6 @@ def _portfolio(c, W, sel, month_end, B, cost, thresh, sig, fund):
     V = 1.0
     S = np.zeros(K)          # sleeve values (holding + sleeve cash)
     h = np.zeros(K)          # dollar holdings
-    cur = np.zeros(K)        # current traded weight
     last = np.full(K, np.nan)
     ret = np.zeros(T); hold = np.zeros((T, K)); wt = np.zeros((T, K)); turn = np.zeros(T)
     for t in range(T):
@@ -163,30 +162,27 @@ def _portfolio(c, W, sel, month_end, B, cost, thresh, sig, fund):
                     pnl += g - f
         V += pnl
         # 2) sleeves at the first day / month end
-        if t == 0 or month_end[t]:
+        reset = t == 0 or month_end[t]
+        if reset:
             for i in range(K):
                 S[i] = V / B if sel[t, i] else 0.0
-        # 3) targets
+        # 3) targets: trade on a signal change, an exit, or a weight gap above the threshold; else let it drift
         tc = 0.0
         for i in range(K):
             ok = np.isfinite(c[t, i]) and sel[t, i]
+            tgt = h[i]
             if not ok:
                 tgt = 0.0
-                if not sel[t, i] and not (t == 0 or month_end[t]):
-                    tgt = 0.0
-                cur[i] = 0.0
             else:
                 tw = W[t, i]
-                if sig[t, i] or abs(tw - cur[i]) > thresh or tw == 0.0:
-                    cur[i] = tw
-                tgt = S[i] * cur[i]
+                aw = h[i] / S[i] if S[i] > 0 else 0.0
+                if sig[t, i] or reset or tw == 0.0 or abs(tw - aw) > thresh:
+                    tgt = S[i] * tw
             d = tgt - h[i]
             if d != 0.0:
                 tc += abs(d)
                 S[i] -= abs(d) * cost
                 h[i] = tgt
-            if not ok and h[i] == 0.0 and not sel[t, i]:
-                S[i] = 0.0 if not (t == 0 or month_end[t]) and S[i] == 0.0 else S[i]
             if np.isfinite(c[t, i]):
                 last[i] = c[t, i]
             hold[t, i] = h[i]
@@ -297,18 +293,18 @@ def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=
         v_was_on, prev_win = v_on, last_win
         if skip_rule:
             if v_on:
-                vx = max(v_stop, ll[t])
-                if l[t] <= vx:
+                if l[t] <= v_stop or l[t] < ll[t]:
+                    vx = max(v_stop, ll[t])
                     px = o[t] if o[t] <= vx else vx
                     last_win = px > v_entry; v_on = False
-            elif h[t] >= hh[t]:
+            elif h[t] > hh[t]:
                 v_entry = max(o[t], hh[t]); v_stop = v_entry - 2 * Nt; v_on = True
         intr = 0.0
         if units == 0:
             lvl = None
-            if h[t] >= hh[t] and (not skip_rule or (not v_was_on and not prev_win)):
+            if h[t] > hh[t] and (not skip_rule or (not v_was_on and not prev_win)):
                 lvl = hh[t]
-            elif skip_rule and np.isfinite(hfs[t]) and h[t] >= hfs[t]:
+            elif skip_rule and np.isfinite(hfs[t]) and h[t] > hfs[t]:
                 lvl = hfs[t]
             if lvl is not None:
                 px = max(o[t], lvl)
@@ -334,7 +330,7 @@ def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=
                 intr += q * (c[t] - px) - cost * q * px
                 stop = px - stop_n * Nt if stop_n else -np.inf
             xl = max(stop, ll[t])
-            if l[t] <= xl:
+            if l[t] <= stop or l[t] < ll[t]:
                 px = o[t] if (o[t] <= xl and e_day != t) else xl
                 intr -= coins * (c[t] - px) + cost * coins * px
                 avg = cost_basis / coins

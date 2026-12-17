@@ -29,3 +29,9 @@ vol-targeted at the same target).
 Day-shift placebo: the whole-window (Dec 2012-Dec 2025) weight series is shifted circularly by every offset from 63 to
 n-63 days against the real returns; p = share of shifts with Sharpe >= real, family-wise max over all 12 versions.
 Plus t-test (on daily returns while in a position), trade-order MC on the 1-contract trades, deflated Sharpe.
+
+## Addendum 2026-12-16 (before any result was seen)
+- Cost before Dec 2012 (old-years gate, no MNQ then): 0.074% of price a round trip (= 2.00 points at the Dec 2012
+  Nasdaq-100 level). From Dec 2012: 2.00 points (main), 1.12 (lab), 4.00 (2x).
+- Day-shift placebo statistic: whole-window Sharpe of exposure(t - s) x close-to-close return(t + 1) minus the
+  shifted turnover cost; the real series is scored the same way (shift 0) so both are like for like.
