@@ -231,3 +231,27 @@ def test_turtle_short_side_mirrors_long():
     od = np.r_[cd[0], cd[:-1]]
     r = L.turtle_sim(od, od * 1.001, cd * 0.999, cd, 20, 10, 2.0, 1, False, 0.0, cap=None, side=-1)
     assert np.prod(1 + r["ret"]) > 1.0
+
+
+def test_turtle_subbars_resolve_intraday_order():
+    # 30 flat days (N=2, 20-day high 101, 10-day low 99), then a day whose hours go DOWN to 96 first, then UP to 103.
+    k = 30
+    o = np.r_[np.full(k, 100.0), 100.0]; h = np.r_[np.full(k, 101.0), 103.0]
+    l = np.r_[np.full(k, 99.0), 96.0]; c = np.r_[np.full(k, 100.0), 102.5]
+    daily = L.turtle_sim(o, h, l, c, 20, 10, 2.0, 1, False, 0.0, cap=None)
+    assert len(daily["trades"]) == 1          # daily bars: pessimistic order, entered then stopped the same day
+    # hourly bars: flat days as one hour each, last day = hour 1 down to 96, hour 2 up to 103
+    so = np.r_[o[:k], 100.0, 100.0]; sh = np.r_[h[:k], 100.0, 103.0]
+    sl = np.r_[l[:k], 96.0, 100.0]; sc = np.r_[c[:k], 100.0, 102.5]
+    sday = np.r_[np.arange(k), k, k]
+    hr = L.turtle_sim(o, h, l, c, 20, 10, 2.0, 1, False, 0.0, cap=None, sub=(so, sh, sl, sc, sday))
+    assert len(hr["trades"]) == 0 and hr["expo"][k] > 0
+
+
+def test_turtle_subbars_equal_daily_when_one_subbar_per_day():
+    rng = np.random.default_rng(8)
+    c = 100 * np.exp(np.cumsum(rng.normal(0.001, 0.02, 400)))
+    o = np.r_[c[0], c[:-1]]; h = np.maximum(o, c) * 1.01; l = np.minimum(o, c) * 0.99
+    a = L.turtle_sim(o, h, l, c, 20, 10, 2.0, 4, True, 0.001, cap=1.0)
+    b = L.turtle_sim(o, h, l, c, 20, 10, 2.0, 4, True, 0.001, cap=1.0, sub=(o, h, l, c, np.arange(400)))
+    assert np.allclose(a["ret"], b["ret"]) and len(a["trades"]) == len(b["trades"])

@@ -1,0 +1,72 @@
+//@version=6
+// R5-C idea 4 - Donchian ensemble (Zarattini, Pagani, Barbon 2025), ONE market version (the paper's Section 5).
+// 9 Donchian models on closes (5,10,20,30,60,90,150,250,360 bars): enter at a new n-bar closing high, exit on a close
+// at or below a trailing stop = channel midpoint (never lowered). Each model's size = min(25% / 90-bar annual vol, 2x);
+// the position = the average of the 9. Rebalances for volatility only when the gap is above 20% (signals trade at once).
+// Lab result (Binance BTCUSDT daily, at the close, 0.1% per side, Sep 2018 - Dec 2025): Sharpe train 1.26 / test
+//   2023-25 1.06 / p2 0.81 / p3 0.40, worst drop 20%, ~18% a year. Placebo p = 0.017 alone, 0.30 family-wise ->
+//   PASSED ALL BUT THE LUCK TEST. It does not beat buy-and-hold BTC on Sharpe (test 1.42), only on drawdown.
+// The paper's 20-coin rotating portfolio cannot be built in one Pine script (lab: test 0.90, failed the luck test).
+// Works on any chart / timeframe: set "bars per year" (365 for crypto daily, 252 for stock daily). 2026 never tested.
+// Any symbol: sizes use the contract point value, and whole contracts/shares are used on futures and stocks
+//   (fractions only on coins). Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
+//   $0.62 per contract per side + 1 tick, under Settings > Properties.
+strategy("Donchian ensemble - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = false,
+         process_orders_on_close = true, initial_capital = 10000, margin_long = 50,
+         commission_type = strategy.commission.percent, commission_value = 0.1)
+
+target   = input.float(25.0, "Target volatility % per model", minval = 1)
+cap      = input.float(2.0, "Max weight per model (x equity)", minval = 0.1, step = 0.1)
+thresh   = input.float(20.0, "Rebalance threshold (% of equity)", minval = 0)
+barsYear = input.int(365, "Bars per year (365 crypto daily, 252 stocks daily)", minval = 1)
+volLen   = input.int(90, "Volatility window (bars)", minval = 10)
+
+donch(int n) =>
+    var int pos = 0
+    var float stp = na
+    up = ta.highest(close, n)
+    dn = ta.lowest(close, n)
+    mid = (up + dn) / 2
+    changed = false
+    if bar_index >= n - 1
+        if pos == 1
+            if close <= stp
+                pos := 0
+                changed := true
+            else
+                stp := math.max(stp, mid)
+        else if close >= up
+            pos := 1
+            stp := mid
+            changed := true
+    [pos, changed]
+
+[p1, c1] = donch(5)
+[p2, c2] = donch(10)
+[p3, c3] = donch(20)
+[p4, c4] = donch(30)
+[p5, c5] = donch(60)
+[p6, c6] = donch(90)
+[p7, c7] = donch(150)
+[p8, c8] = donch(250)
+[p9, c9] = donch(360)
+
+vol  = ta.stdev(close / close[1] - 1, volLen) * math.sqrt(barsYear)
+size = na(vol) or vol <= 0 ? 0.0 : math.min(target / 100 / vol, cap)
+w    = size * (p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9) / 9
+sig  = c1 or c2 or c3 or c4 or c5 or c6 or c7 or c8 or c9
+
+curW = strategy.position_size * close * syminfo.pointvalue / strategy.equity
+roundQty(float q) => syminfo.type == "crypto" ? math.floor(q * 1e6) / 1e6 : math.floor(q)
+
+if barstate.isconfirmed
+    if sig or w == 0 or math.abs(w - curW) > thresh / 100
+        tgtQty = roundQty(w * strategy.equity / (close * syminfo.pointvalue))
+        d = tgtQty - strategy.position_size
+        if d > 0
+            strategy.order("buy", strategy.long, qty = d)
+        else if d < 0
+            strategy.order("sell", strategy.short, qty = -d)
+
+plot(w, "Target weight (x equity)", color = color.blue)
+plot(curW, "Held weight", color = color.gray)

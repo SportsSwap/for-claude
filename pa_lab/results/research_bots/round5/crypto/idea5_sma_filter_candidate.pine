@@ -1,0 +1,51 @@
+//@version=6
+// R5-C idea 5 - hold while the close is above its SMA(50), else cash. Optional: a filter market (e.g. BTC) must also
+// be above its own SMA, and an optional stop below the entry close (re-entry only after a fresh cross).
+// Lab result (Binance BTCUSDT daily, enter / exit at the close, 0.1% per side, Sep 2018 - Dec 2025):
+//   BTC SMA50: Sharpe train 1.16 / test 2023-25 1.57 / p2 0.82 / p3 0.86, 2x cost 1.51 (buy-and-hold BTC test 1.42).
+//   Day-shift placebo p = 0.004 alone, 0.096 family-wise over 42 versions -> PASSED ALL BUT THE LUCK TEST.
+//   Worst drop 58% (2018-25), 27% in 2023-25. Alt-coin basket version was weaker (test 0.47; 0.73 with own filter).
+// Works on any chart and timeframe. Long only. 2026 was never tested by the lab.
+// Any symbol: sizes use the contract point value, and whole contracts/shares are used on futures and stocks
+//   (fractions only on coins). Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
+//   $0.62 per contract per side + 1 tick, under Settings > Properties.
+strategy("SMA trend filter - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = true,
+         process_orders_on_close = true, initial_capital = 10000, commission_type = strategy.commission.percent, commission_value = 0.1)
+
+len       = input.int(50, "SMA length", minval = 2)
+stopPct   = input.float(0.0, "Stop % below entry (0 = none)", minval = 0.0, step = 1.0)
+useFilter = input.bool(false, "Also require a filter market above its SMA")
+filterSym = input.symbol("BINANCE:BTCUSDT", "Filter market")
+needOwn   = input.bool(true, "Require this chart's own close above its SMA")
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+sma   = ta.sma(close, len)
+fOk   = request.security(filterSym, timeframe.period, close > ta.sma(close, len), lookahead = barmerge.lookahead_off)
+ownOk = close > sma
+on    = (needOwn ? ownOk : true) and (useFilter ? fOk : true)
+
+var bool armed = true
+stoppedNow = strategy.position_size == 0 and strategy.position_size[1] > 0 and on[1]
+if stoppedNow
+    armed := false
+if not on
+    armed := true
+
+if barstate.isconfirmed
+    if on and armed and strategy.position_size == 0
+        strategy.entry("L", strategy.long, qty = orderQty())
+    if not on and strategy.position_size > 0
+        strategy.close("L")
+if strategy.position_size > 0 and stopPct > 0
+    strategy.exit("S", "L", stop = strategy.position_avg_price * (1 - stopPct / 100))
+
+plot(sma, "SMA", color = color.orange)

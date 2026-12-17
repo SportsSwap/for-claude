@@ -1,0 +1,2536 @@
+{
+ "placebo": {
+  "idea4": {
+   "port B5 fast th0 mid": {
+    "approx_real_sharpe_full": 1.2006204392697886,
+    "placebo_median": 0.6518046584571213,
+    "placebo_p95": 1.1287609621466481,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.25674325674325676,
+    "n_versions_in_family": 72
+   },
+   "port B5 fast th0 low": {
+    "approx_real_sharpe_full": 1.0347182119139053,
+    "placebo_median": 0.7860026028177634,
+    "placebo_p95": 1.1662831832541107,
+    "p_single": 0.13786213786213786,
+    "p_familywise": 0.43356643356643354,
+    "n_versions_in_family": 72
+   },
+   "port B5 fast th20 mid": {
+    "approx_real_sharpe_full": 1.1761980730528898,
+    "placebo_median": 0.6441757946856181,
+    "placebo_p95": 1.1240266087885384,
+    "p_single": 0.03396603396603397,
+    "p_familywise": 0.2827172827172827,
+    "n_versions_in_family": 72
+   },
+   "port B5 fast th20 low": {
+    "approx_real_sharpe_full": 1.0014890353464518,
+    "placebo_median": 0.767665502159075,
+    "placebo_p95": 1.167887325634147,
+    "p_single": 0.15884115884115885,
+    "p_familywise": 0.46853146853146854,
+    "n_versions_in_family": 72
+   },
+   "port B5 all th0 mid": {
+    "approx_real_sharpe_full": 1.038698323383441,
+    "placebo_median": 0.6574839485518975,
+    "placebo_p95": 1.223708416372277,
+    "p_single": 0.13186813186813187,
+    "p_familywise": 0.43156843156843155,
+    "n_versions_in_family": 72
+   },
+   "port B5 all th0 low": {
+    "approx_real_sharpe_full": 0.8870700790289477,
+    "placebo_median": 0.8065167816318989,
+    "placebo_p95": 1.2725257965624037,
+    "p_single": 0.3876123876123876,
+    "p_familywise": 0.6303696303696303,
+    "n_versions_in_family": 72
+   },
+   "port B5 all th20 mid": {
+    "approx_real_sharpe_full": 1.0275811666200099,
+    "placebo_median": 0.6568872667847195,
+    "placebo_p95": 1.205597289787335,
+    "p_single": 0.13286713286713286,
+    "p_familywise": 0.44555444555444557,
+    "n_versions_in_family": 72
+   },
+   "port B5 all th20 low": {
+    "approx_real_sharpe_full": 0.8687045158884175,
+    "placebo_median": 0.7939269408035455,
+    "placebo_p95": 1.2630035067543977,
+    "p_single": 0.4075924075924076,
+    "p_familywise": 0.6493506493506493,
+    "n_versions_in_family": 72
+   },
+   "port B5 slow th0 mid": {
+    "approx_real_sharpe_full": 0.7051428593168017,
+    "placebo_median": 0.6055199246287807,
+    "placebo_p95": 1.2150896409086707,
+    "p_single": 0.4005994005994006,
+    "p_familywise": 0.8681318681318682,
+    "n_versions_in_family": 72
+   },
+   "port B5 slow th0 low": {
+    "approx_real_sharpe_full": 0.6536680789957829,
+    "placebo_median": 0.7944890090533994,
+    "placebo_p95": 1.3653865766000874,
+    "p_single": 0.6613386613386614,
+    "p_familywise": 0.9020979020979021,
+    "n_versions_in_family": 72
+   },
+   "port B5 slow th20 mid": {
+    "approx_real_sharpe_full": 0.676499115757656,
+    "placebo_median": 0.5770558170764253,
+    "placebo_p95": 1.2070155408443184,
+    "p_single": 0.40559440559440557,
+    "p_familywise": 0.8891108891108891,
+    "n_versions_in_family": 72
+   },
+   "port B5 slow th20 low": {
+    "approx_real_sharpe_full": 0.6358817690202817,
+    "placebo_median": 0.7747784676350078,
+    "placebo_p95": 1.3523421833939262,
+    "p_single": 0.6533466533466533,
+    "p_familywise": 0.9110889110889111,
+    "n_versions_in_family": 72
+   },
+   "port B10 fast th0 mid": {
+    "approx_real_sharpe_full": 1.3184162724434552,
+    "placebo_median": 0.6391837606381785,
+    "placebo_p95": 1.148955145589506,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.16483516483516483,
+    "n_versions_in_family": 72
+   },
+   "port B10 fast th0 low": {
+    "approx_real_sharpe_full": 1.0208587003527128,
+    "placebo_median": 0.7566806874443932,
+    "placebo_p95": 1.2060534058536927,
+    "p_single": 0.20679320679320679,
+    "p_familywise": 0.4485514485514486,
+    "n_versions_in_family": 72
+   },
+   "port B10 fast th20 mid": {
+    "approx_real_sharpe_full": 1.3184051709808193,
+    "placebo_median": 0.6216300422985251,
+    "placebo_p95": 1.1499205712072946,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.16483516483516483,
+    "n_versions_in_family": 72
+   },
+   "port B10 fast th20 low": {
+    "approx_real_sharpe_full": 1.0338160837761396,
+    "placebo_median": 0.7390927522949788,
+    "placebo_p95": 1.1986136161017198,
+    "p_single": 0.17782217782217782,
+    "p_familywise": 0.43456543456543456,
+    "n_versions_in_family": 72
+   },
+   "port B10 all th0 mid": {
+    "approx_real_sharpe_full": 1.1563773658478502,
+    "placebo_median": 0.6403814022087164,
+    "placebo_p95": 1.224368157369426,
+    "p_single": 0.08391608391608392,
+    "p_familywise": 0.2987012987012987,
+    "n_versions_in_family": 72
+   },
+   "port B10 all th0 low": {
+    "approx_real_sharpe_full": 0.8406567939447848,
+    "placebo_median": 0.8010234929357085,
+    "placebo_p95": 1.3040417917418048,
+    "p_single": 0.4755244755244755,
+    "p_familywise": 0.6913086913086913,
+    "n_versions_in_family": 72
+   },
+   "port B10 all th20 mid": {
+    "approx_real_sharpe_full": 1.1607792212172612,
+    "placebo_median": 0.6287262671229772,
+    "placebo_p95": 1.199493645493399,
+    "p_single": 0.07392607392607392,
+    "p_familywise": 0.2977022977022977,
+    "n_versions_in_family": 72
+   },
+   "port B10 all th20 low": {
+    "approx_real_sharpe_full": 0.8566913203295883,
+    "placebo_median": 0.7864280224423716,
+    "placebo_p95": 1.3037759319583906,
+    "p_single": 0.45854145854145856,
+    "p_familywise": 0.6653346653346653,
+    "n_versions_in_family": 72
+   },
+   "port B10 slow th0 mid": {
+    "approx_real_sharpe_full": 0.7854252585202449,
+    "placebo_median": 0.5648710119114264,
+    "placebo_p95": 1.322276640221378,
+    "p_single": 0.33266733266733267,
+    "p_familywise": 0.7752247752247752,
+    "n_versions_in_family": 72
+   },
+   "port B10 slow th0 low": {
+    "approx_real_sharpe_full": 0.5747954040809566,
+    "placebo_median": 0.808562023935123,
+    "placebo_p95": 1.3887787625152825,
+    "p_single": 0.6993006993006993,
+    "p_familywise": 0.9530469530469531,
+    "n_versions_in_family": 72
+   },
+   "port B10 slow th20 mid": {
+    "approx_real_sharpe_full": 0.8058576679376661,
+    "placebo_median": 0.5420179707713169,
+    "placebo_p95": 1.2953576503078896,
+    "p_single": 0.2997002997002997,
+    "p_familywise": 0.7392607392607392,
+    "n_versions_in_family": 72
+   },
+   "port B10 slow th20 low": {
+    "approx_real_sharpe_full": 0.6145036255444617,
+    "placebo_median": 0.8006794619891637,
+    "placebo_p95": 1.3852559510326403,
+    "p_single": 0.6213786213786214,
+    "p_familywise": 0.9330669330669331,
+    "n_versions_in_family": 72
+   },
+   "port B20 fast th0 mid": {
+    "approx_real_sharpe_full": 1.0593727655440097,
+    "placebo_median": 0.5677748930697534,
+    "placebo_p95": 1.0719452810889978,
+    "p_single": 0.056943056943056944,
+    "p_familywise": 0.4005994005994006,
+    "n_versions_in_family": 72
+   },
+   "port B20 fast th0 low": {
+    "approx_real_sharpe_full": 0.8283567471788935,
+    "placebo_median": 0.6944768891752396,
+    "placebo_p95": 1.1543566991377163,
+    "p_single": 0.32967032967032966,
+    "p_familywise": 0.7112887112887113,
+    "n_versions_in_family": 72
+   },
+   "port B20 fast th20 mid": {
+    "approx_real_sharpe_full": 1.0368072794431693,
+    "placebo_median": 0.5551975447597107,
+    "placebo_p95": 1.0559355459978792,
+    "p_single": 0.06293706293706294,
+    "p_familywise": 0.4325674325674326,
+    "n_versions_in_family": 72
+   },
+   "port B20 fast th20 low": {
+    "approx_real_sharpe_full": 0.8172154842079842,
+    "placebo_median": 0.6740410969771959,
+    "placebo_p95": 1.145830764042503,
+    "p_single": 0.3226773226773227,
+    "p_familywise": 0.7272727272727273,
+    "n_versions_in_family": 72
+   },
+   "port B20 all th0 mid": {
+    "approx_real_sharpe_full": 0.9088536817479694,
+    "placebo_median": 0.5790507031999886,
+    "placebo_p95": 1.1623684168053627,
+    "p_single": 0.2127872127872128,
+    "p_familywise": 0.6023976023976024,
+    "n_versions_in_family": 72
+   },
+   "port B20 all th0 low": {
+    "approx_real_sharpe_full": 0.6581455821455527,
+    "placebo_median": 0.7283867479204034,
+    "placebo_p95": 1.2550977690975516,
+    "p_single": 0.5604395604395604,
+    "p_familywise": 0.8991008991008991,
+    "n_versions_in_family": 72
+   },
+   "port B20 all th20 mid": {
+    "approx_real_sharpe_full": 0.9029704345504131,
+    "placebo_median": 0.5668063797017029,
+    "placebo_p95": 1.1627089247970843,
+    "p_single": 0.21078921078921078,
+    "p_familywise": 0.6103896103896104,
+    "n_versions_in_family": 72
+   },
+   "port B20 all th20 low": {
+    "approx_real_sharpe_full": 0.6536948465656911,
+    "placebo_median": 0.698406795825091,
+    "placebo_p95": 1.2601254700526145,
+    "p_single": 0.5474525474525475,
+    "p_familywise": 0.9020979020979021,
+    "n_versions_in_family": 72
+   },
+   "port B20 slow th0 mid": {
+    "approx_real_sharpe_full": 0.5720007216490628,
+    "placebo_median": 0.494618352479809,
+    "placebo_p95": 1.292244629752343,
+    "p_single": 0.4155844155844156,
+    "p_familywise": 0.9530469530469531,
+    "n_versions_in_family": 72
+   },
+   "port B20 slow th0 low": {
+    "approx_real_sharpe_full": 0.41981662703215566,
+    "placebo_median": 0.709618297744535,
+    "placebo_p95": 1.4027427237064614,
+    "p_single": 0.7732267732267732,
+    "p_familywise": 0.986013986013986,
+    "n_versions_in_family": 72
+   },
+   "port B20 slow th20 mid": {
+    "approx_real_sharpe_full": 0.5689080811191253,
+    "placebo_median": 0.4766567525362192,
+    "placebo_p95": 1.2850649394197535,
+    "p_single": 0.4035964035964036,
+    "p_familywise": 0.957042957042957,
+    "n_versions_in_family": 72
+   },
+   "port B20 slow th20 low": {
+    "approx_real_sharpe_full": 0.4369888755833706,
+    "placebo_median": 0.6823811303593579,
+    "placebo_p95": 1.392148775492534,
+    "p_single": 0.7202797202797203,
+    "p_familywise": 0.98001998001998,
+    "n_versions_in_family": 72
+   },
+   "port B30 fast th0 mid": {
+    "approx_real_sharpe_full": 1.0409255138326539,
+    "placebo_median": 0.5254478521102073,
+    "placebo_p95": 1.0011692344445589,
+    "p_single": 0.03396603396603397,
+    "p_familywise": 0.4255744255744256,
+    "n_versions_in_family": 72
+   },
+   "port B30 fast th0 low": {
+    "approx_real_sharpe_full": 0.8156807770029836,
+    "placebo_median": 0.6384791037964572,
+    "placebo_p95": 1.0682870331662664,
+    "p_single": 0.27472527472527475,
+    "p_familywise": 0.7272727272727273,
+    "n_versions_in_family": 72
+   },
+   "port B30 fast th20 mid": {
+    "approx_real_sharpe_full": 1.0364966172914793,
+    "placebo_median": 0.513735250651046,
+    "placebo_p95": 0.9993629884407671,
+    "p_single": 0.03396603396603397,
+    "p_familywise": 0.4325674325674326,
+    "n_versions_in_family": 72
+   },
+   "port B30 fast th20 low": {
+    "approx_real_sharpe_full": 0.8292729196869998,
+    "placebo_median": 0.6175688627333941,
+    "placebo_p95": 1.0748846772616256,
+    "p_single": 0.24275724275724275,
+    "p_familywise": 0.7092907092907093,
+    "n_versions_in_family": 72
+   },
+   "port B30 all th0 mid": {
+    "approx_real_sharpe_full": 0.9414740660000627,
+    "placebo_median": 0.5401855022362372,
+    "placebo_p95": 1.1225273574465997,
+    "p_single": 0.13586413586413587,
+    "p_familywise": 0.5544455544455544,
+    "n_versions_in_family": 72
+   },
+   "port B30 all th0 low": {
+    "approx_real_sharpe_full": 0.6807071256694244,
+    "placebo_median": 0.6683216727241568,
+    "placebo_p95": 1.2392466646346563,
+    "p_single": 0.4835164835164835,
+    "p_familywise": 0.8821178821178821,
+    "n_versions_in_family": 72
+   },
+   "port B30 all th20 mid": {
+    "approx_real_sharpe_full": 0.954788458045209,
+    "placebo_median": 0.5322930788362948,
+    "placebo_p95": 1.1174817496395015,
+    "p_single": 0.11888111888111888,
+    "p_familywise": 0.5314685314685315,
+    "n_versions_in_family": 72
+   },
+   "port B30 all th20 low": {
+    "approx_real_sharpe_full": 0.7062294988592511,
+    "placebo_median": 0.6469598063460109,
+    "placebo_p95": 1.233390961896648,
+    "p_single": 0.43356643356643354,
+    "p_familywise": 0.8681318681318682,
+    "n_versions_in_family": 72
+   },
+   "port B30 slow th0 mid": {
+    "approx_real_sharpe_full": 0.65717232553663,
+    "placebo_median": 0.47915221145630144,
+    "placebo_p95": 1.2900037182685113,
+    "p_single": 0.34165834165834164,
+    "p_familywise": 0.8991008991008991,
+    "n_versions_in_family": 72
+   },
+   "port B30 slow th0 low": {
+    "approx_real_sharpe_full": 0.4717069160014433,
+    "placebo_median": 0.6279259762474187,
+    "placebo_p95": 1.3959561990736629,
+    "p_single": 0.6473526473526473,
+    "p_familywise": 0.975024975024975,
+    "n_versions_in_family": 72
+   },
+   "port B30 slow th20 mid": {
+    "approx_real_sharpe_full": 0.6800442949482733,
+    "placebo_median": 0.452471451755593,
+    "placebo_p95": 1.2754036232791577,
+    "p_single": 0.3086913086913087,
+    "p_familywise": 0.8831168831168831,
+    "n_versions_in_family": 72
+   },
+   "port B30 slow th20 low": {
+    "approx_real_sharpe_full": 0.5120756587287733,
+    "placebo_median": 0.612757357684091,
+    "placebo_p95": 1.4081427046871153,
+    "p_single": 0.5874125874125874,
+    "p_familywise": 0.971028971028971,
+    "n_versions_in_family": 72
+   },
+   "BTC combo fast th0 mid": {
+    "approx_real_sharpe_full": 1.2143954788583744,
+    "placebo_median": 0.5105065742982846,
+    "placebo_p95": 0.9522007089052339,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.24275724275724275,
+    "n_versions_in_family": 72
+   },
+   "BTC combo fast th0 low": {
+    "approx_real_sharpe_full": 1.137497941446545,
+    "placebo_median": 0.6393074740179613,
+    "placebo_p95": 0.9659221053360271,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.3086913086913087,
+    "n_versions_in_family": 72
+   },
+   "BTC combo fast th20 mid": {
+    "approx_real_sharpe_full": 1.2119471106575803,
+    "placebo_median": 0.5042296163161966,
+    "placebo_p95": 0.9322039478914711,
+    "p_single": 0.002997002997002997,
+    "p_familywise": 0.24375624375624375,
+    "n_versions_in_family": 72
+   },
+   "BTC combo fast th20 low": {
+    "approx_real_sharpe_full": 1.1337482238479988,
+    "placebo_median": 0.6299465704384546,
+    "placebo_p95": 0.975758194515257,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.3116883116883117,
+    "n_versions_in_family": 72
+   },
+   "BTC combo all th0 mid": {
+    "approx_real_sharpe_full": 1.1586741124663025,
+    "placebo_median": 0.5816484547303516,
+    "placebo_p95": 1.0200773459930434,
+    "p_single": 0.022977022977022976,
+    "p_familywise": 0.2987012987012987,
+    "n_versions_in_family": 72
+   },
+   "BTC combo all th0 low": {
+    "approx_real_sharpe_full": 1.0915695122611861,
+    "placebo_median": 0.6830189380338336,
+    "placebo_p95": 1.0562526654294655,
+    "p_single": 0.029970029970029972,
+    "p_familywise": 0.35364635364635366,
+    "n_versions_in_family": 72
+   },
+   "BTC combo all th20 mid": {
+    "approx_real_sharpe_full": 1.1622976699032763,
+    "placebo_median": 0.5778383463584894,
+    "placebo_p95": 1.016813460886542,
+    "p_single": 0.016983016983016984,
+    "p_familywise": 0.2957042957042957,
+    "n_versions_in_family": 72
+   },
+   "BTC combo all th20 low": {
+    "approx_real_sharpe_full": 1.0946711682355554,
+    "placebo_median": 0.6737340466974204,
+    "placebo_p95": 1.0426913132410824,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.35264735264735264,
+    "n_versions_in_family": 72
+   },
+   "BTC combo slow th0 mid": {
+    "approx_real_sharpe_full": 0.9365363895402116,
+    "placebo_median": 0.5577140105499567,
+    "placebo_p95": 1.0862992284712345,
+    "p_single": 0.0969030969030969,
+    "p_familywise": 0.5604395604395604,
+    "n_versions_in_family": 72
+   },
+   "BTC combo slow th0 low": {
+    "approx_real_sharpe_full": 0.9139112297998253,
+    "placebo_median": 0.6317937088643621,
+    "placebo_p95": 1.1351640227566269,
+    "p_single": 0.1998001998001998,
+    "p_familywise": 0.5904095904095904,
+    "n_versions_in_family": 72
+   },
+   "BTC combo slow th20 mid": {
+    "approx_real_sharpe_full": 0.910565403492121,
+    "placebo_median": 0.5515693905663508,
+    "placebo_p95": 1.0928621102399252,
+    "p_single": 0.10789210789210789,
+    "p_familywise": 0.5944055944055944,
+    "n_versions_in_family": 72
+   },
+   "BTC combo slow th20 low": {
+    "approx_real_sharpe_full": 0.9120750942038294,
+    "placebo_median": 0.634362572858054,
+    "placebo_p95": 1.119057199048959,
+    "p_single": 0.2097902097902098,
+    "p_familywise": 0.5924075924075924,
+    "n_versions_in_family": 72
+   },
+   "ETH combo fast th0 mid": {
+    "approx_real_sharpe_full": 1.1242407414010755,
+    "placebo_median": 0.4850120109815112,
+    "placebo_p95": 0.9457481022583066,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.32167832167832167,
+    "n_versions_in_family": 72
+   },
+   "ETH combo fast th0 low": {
+    "approx_real_sharpe_full": 1.0476294136917332,
+    "placebo_median": 0.5730944093358865,
+    "placebo_p95": 0.974814813236896,
+    "p_single": 0.02197802197802198,
+    "p_familywise": 0.4205794205794206,
+    "n_versions_in_family": 72
+   },
+   "ETH combo fast th20 mid": {
+    "approx_real_sharpe_full": 1.0789184432941017,
+    "placebo_median": 0.48104459506368114,
+    "placebo_p95": 0.9430621302305444,
+    "p_single": 0.013986013986013986,
+    "p_familywise": 0.3756243756243756,
+    "n_versions_in_family": 72
+   },
+   "ETH combo fast th20 low": {
+    "approx_real_sharpe_full": 1.0018835638107872,
+    "placebo_median": 0.5710734690128416,
+    "placebo_p95": 0.9739645374489619,
+    "p_single": 0.03396603396603397,
+    "p_familywise": 0.46853146853146854,
+    "n_versions_in_family": 72
+   },
+   "ETH combo all th0 mid": {
+    "approx_real_sharpe_full": 1.0651060164815582,
+    "placebo_median": 0.5101129600278713,
+    "placebo_p95": 0.9833814021700825,
+    "p_single": 0.026973026973026972,
+    "p_familywise": 0.3916083916083916,
+    "n_versions_in_family": 72
+   },
+   "ETH combo all th0 low": {
+    "approx_real_sharpe_full": 0.9337456552541507,
+    "placebo_median": 0.6154660625665007,
+    "placebo_p95": 1.0051366527051668,
+    "p_single": 0.1108891108891109,
+    "p_familywise": 0.5614385614385614,
+    "n_versions_in_family": 72
+   },
+   "ETH combo all th20 mid": {
+    "approx_real_sharpe_full": 1.0281986357623447,
+    "placebo_median": 0.510271260590458,
+    "placebo_p95": 0.9754119905461183,
+    "p_single": 0.03896103896103896,
+    "p_familywise": 0.44455544455544455,
+    "n_versions_in_family": 72
+   },
+   "ETH combo all th20 low": {
+    "approx_real_sharpe_full": 0.8875013143615076,
+    "placebo_median": 0.6101391187295289,
+    "placebo_p95": 0.9993204077288856,
+    "p_single": 0.14485514485514486,
+    "p_familywise": 0.6303696303696303,
+    "n_versions_in_family": 72
+   },
+   "ETH combo slow th0 mid": {
+    "approx_real_sharpe_full": 0.8205227542910195,
+    "placebo_median": 0.462106063664121,
+    "placebo_p95": 0.9623308967589053,
+    "p_single": 0.13486513486513488,
+    "p_familywise": 0.7212787212787213,
+    "n_versions_in_family": 72
+   },
+   "ETH combo slow th0 low": {
+    "approx_real_sharpe_full": 0.6869972628536286,
+    "placebo_median": 0.5689008386603231,
+    "placebo_p95": 1.0790001971614505,
+    "p_single": 0.3646353646353646,
+    "p_familywise": 0.8791208791208791,
+    "n_versions_in_family": 72
+   },
+   "ETH combo slow th20 mid": {
+    "approx_real_sharpe_full": 0.7110903271540392,
+    "placebo_median": 0.4659618948117092,
+    "placebo_p95": 0.9685565117590015,
+    "p_single": 0.1928071928071928,
+    "p_familywise": 0.8661338661338661,
+    "n_versions_in_family": 72
+   },
+   "ETH combo slow th20 low": {
+    "approx_real_sharpe_full": 0.6078350683317083,
+    "placebo_median": 0.5675076621286081,
+    "placebo_p95": 1.0565787971842877,
+    "p_single": 0.43656343656343655,
+    "p_familywise": 0.935064935064935,
+    "n_versions_in_family": 72
+   }
+  },
+  "idea5": {
+   "BTC SMA20 stop10": {
+    "approx_real_sharpe_full": 0.7702668286321779,
+    "placebo_median": 0.5187889177875638,
+    "placebo_p95": 0.9481160899247933,
+    "p_single": 0.15984015984015984,
+    "p_familywise": 0.6283716283716284,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA20 stop15": {
+    "approx_real_sharpe_full": 0.7513655573921859,
+    "placebo_median": 0.5174278940946819,
+    "placebo_p95": 0.9447364766613057,
+    "p_single": 0.16883116883116883,
+    "p_familywise": 0.6543456543456544,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA20 stop20": {
+    "approx_real_sharpe_full": 0.7513655573921859,
+    "placebo_median": 0.5174278940946819,
+    "placebo_p95": 0.9447364766613057,
+    "p_single": 0.16883116883116883,
+    "p_familywise": 0.6543456543456544,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA20 stopnone": {
+    "approx_real_sharpe_full": 0.7513655573921859,
+    "placebo_median": 0.5174278940946819,
+    "placebo_p95": 0.9447364766613057,
+    "p_single": 0.16883116883116883,
+    "p_familywise": 0.6543456543456544,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA30 stop10": {
+    "approx_real_sharpe_full": 0.9697421925926535,
+    "placebo_median": 0.5294938324168382,
+    "placebo_p95": 0.9292127615311733,
+    "p_single": 0.03796203796203796,
+    "p_familywise": 0.34165834165834164,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA30 stop15": {
+    "approx_real_sharpe_full": 0.9697421925926535,
+    "placebo_median": 0.5294938324168382,
+    "placebo_p95": 0.9292127615311733,
+    "p_single": 0.03796203796203796,
+    "p_familywise": 0.34165834165834164,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA30 stop20": {
+    "approx_real_sharpe_full": 0.9697421925926535,
+    "placebo_median": 0.5294938324168382,
+    "placebo_p95": 0.9292127615311733,
+    "p_single": 0.03796203796203796,
+    "p_familywise": 0.34165834165834164,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA30 stopnone": {
+    "approx_real_sharpe_full": 0.9697421925926535,
+    "placebo_median": 0.5294938324168382,
+    "placebo_p95": 0.9292127615311733,
+    "p_single": 0.03796203796203796,
+    "p_familywise": 0.34165834165834164,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA50 stop10": {
+    "approx_real_sharpe_full": 1.2725278933809334,
+    "placebo_median": 0.5380752630265162,
+    "placebo_p95": 0.9810117363657483,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.0959040959040959,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA50 stop15": {
+    "approx_real_sharpe_full": 1.2725278933809334,
+    "placebo_median": 0.5380752630265162,
+    "placebo_p95": 0.9810117363657483,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.0959040959040959,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA50 stop20": {
+    "approx_real_sharpe_full": 1.2725278933809334,
+    "placebo_median": 0.5380752630265162,
+    "placebo_p95": 0.9810117363657483,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.0959040959040959,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA50 stopnone": {
+    "approx_real_sharpe_full": 1.2725278933809334,
+    "placebo_median": 0.5380752630265162,
+    "placebo_p95": 0.9810117363657483,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.0959040959040959,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA75 stop10": {
+    "approx_real_sharpe_full": 1.0683670945266113,
+    "placebo_median": 0.5609633195506548,
+    "placebo_p95": 0.9788726228495247,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.23276723276723277,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA75 stop15": {
+    "approx_real_sharpe_full": 1.0683670945266113,
+    "placebo_median": 0.5609633195506548,
+    "placebo_p95": 0.9788726228495247,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.23276723276723277,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA75 stop20": {
+    "approx_real_sharpe_full": 1.0683670945266113,
+    "placebo_median": 0.5609633195506548,
+    "placebo_p95": 0.9788726228495247,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.23276723276723277,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA75 stopnone": {
+    "approx_real_sharpe_full": 1.0683670945266113,
+    "placebo_median": 0.5609633195506548,
+    "placebo_p95": 0.9788726228495247,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.23276723276723277,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA100 stop10": {
+    "approx_real_sharpe_full": 1.2079821502862291,
+    "placebo_median": 0.577347058658531,
+    "placebo_p95": 1.0682411136308987,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.1258741258741259,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA100 stop15": {
+    "approx_real_sharpe_full": 1.2079821502862291,
+    "placebo_median": 0.577347058658531,
+    "placebo_p95": 1.0682411136308987,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.1258741258741259,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA100 stop20": {
+    "approx_real_sharpe_full": 1.2079821502862291,
+    "placebo_median": 0.577347058658531,
+    "placebo_p95": 1.0682411136308987,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.1258741258741259,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA100 stopnone": {
+    "approx_real_sharpe_full": 1.2079821502862291,
+    "placebo_median": 0.577347058658531,
+    "placebo_p95": 1.0682411136308987,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.1258741258741259,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA150 stop10": {
+    "approx_real_sharpe_full": 1.2494959347042782,
+    "placebo_median": 0.5909823496225636,
+    "placebo_p95": 1.204249934349847,
+    "p_single": 0.03396603396603397,
+    "p_familywise": 0.10589410589410589,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA150 stop15": {
+    "approx_real_sharpe_full": 1.2024916646029653,
+    "placebo_median": 0.5811445112858672,
+    "placebo_p95": 1.15592577682038,
+    "p_single": 0.04295704295704296,
+    "p_familywise": 0.12687312687312688,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA150 stop20": {
+    "approx_real_sharpe_full": 1.2024916646029653,
+    "placebo_median": 0.5811445112858672,
+    "placebo_p95": 1.15592577682038,
+    "p_single": 0.04295704295704296,
+    "p_familywise": 0.12687312687312688,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA150 stopnone": {
+    "approx_real_sharpe_full": 1.2024916646029653,
+    "placebo_median": 0.5811445112858672,
+    "placebo_p95": 1.15592577682038,
+    "p_single": 0.04295704295704296,
+    "p_familywise": 0.12687312687312688,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA200 stop10": {
+    "approx_real_sharpe_full": 0.9317290376986628,
+    "placebo_median": 0.5900405733148046,
+    "placebo_p95": 1.1960885188507153,
+    "p_single": 0.11288711288711288,
+    "p_familywise": 0.38161838161838163,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA200 stop15": {
+    "approx_real_sharpe_full": 0.9147433064625962,
+    "placebo_median": 0.5947140926018871,
+    "placebo_p95": 1.2053988100894526,
+    "p_single": 0.11988011988011989,
+    "p_familywise": 0.4065934065934066,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA200 stop20": {
+    "approx_real_sharpe_full": 0.9147433064625962,
+    "placebo_median": 0.5947140926018871,
+    "placebo_p95": 1.2053988100894526,
+    "p_single": 0.11988011988011989,
+    "p_familywise": 0.4065934065934066,
+    "n_versions_in_family": 42
+   },
+   "BTC SMA200 stopnone": {
+    "approx_real_sharpe_full": 0.9147433064625962,
+    "placebo_median": 0.5947140926018871,
+    "placebo_p95": 1.2053988100894526,
+    "p_single": 0.11988011988011989,
+    "p_familywise": 0.4065934065934066,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA20 btc": {
+    "approx_real_sharpe_full": 0.3600651119041949,
+    "placebo_median": 0.47445815512708245,
+    "placebo_p95": 0.9626303194948337,
+    "p_single": 0.6303696303696303,
+    "p_familywise": 0.99000999000999,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA20 both": {
+    "approx_real_sharpe_full": 0.8266360286859311,
+    "placebo_median": 0.4155346642662925,
+    "placebo_p95": 0.9551609396196381,
+    "p_single": 0.11388611388611389,
+    "p_familywise": 0.5314685314685315,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA30 btc": {
+    "approx_real_sharpe_full": 0.5133387910229932,
+    "placebo_median": 0.4958404768460767,
+    "placebo_p95": 0.9990589677928032,
+    "p_single": 0.47352647352647353,
+    "p_familywise": 0.945054945054945,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA30 both": {
+    "approx_real_sharpe_full": 0.9531876303983042,
+    "placebo_median": 0.44119401560133953,
+    "placebo_p95": 1.0070746423270456,
+    "p_single": 0.07592407592407592,
+    "p_familywise": 0.3596403596403596,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA50 btc": {
+    "approx_real_sharpe_full": 0.7788889413080667,
+    "placebo_median": 0.502179301184607,
+    "placebo_p95": 1.0274674435891749,
+    "p_single": 0.2007992007992008,
+    "p_familywise": 0.6113886113886113,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA50 both": {
+    "approx_real_sharpe_full": 0.9728649327272902,
+    "placebo_median": 0.4259948543723283,
+    "placebo_p95": 1.041971983424262,
+    "p_single": 0.07192807192807193,
+    "p_familywise": 0.33766233766233766,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA75 btc": {
+    "approx_real_sharpe_full": 0.5603862749134428,
+    "placebo_median": 0.4926350619923841,
+    "placebo_p95": 1.0915137052387673,
+    "p_single": 0.4095904095904096,
+    "p_familywise": 0.9090909090909091,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA75 both": {
+    "approx_real_sharpe_full": 0.6195216852597457,
+    "placebo_median": 0.40186801137904116,
+    "placebo_p95": 1.1128216897217111,
+    "p_single": 0.2727272727272727,
+    "p_familywise": 0.8581418581418582,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA100 btc": {
+    "approx_real_sharpe_full": 0.6671990924914598,
+    "placebo_median": 0.49034833864914384,
+    "placebo_p95": 1.1277432615465286,
+    "p_single": 0.34565434565434566,
+    "p_familywise": 0.8051948051948052,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA100 both": {
+    "approx_real_sharpe_full": 0.636493643283982,
+    "placebo_median": 0.43364607625276663,
+    "placebo_p95": 1.1605341479402713,
+    "p_single": 0.25274725274725274,
+    "p_familywise": 0.8461538461538461,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA150 btc": {
+    "approx_real_sharpe_full": 0.6329775671229944,
+    "placebo_median": 0.5245888573517967,
+    "placebo_p95": 1.1121822186165486,
+    "p_single": 0.3946053946053946,
+    "p_familywise": 0.8491508491508492,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA150 both": {
+    "approx_real_sharpe_full": 0.606799848719626,
+    "placebo_median": 0.4459961383046461,
+    "placebo_p95": 1.1640559039189708,
+    "p_single": 0.34865134865134867,
+    "p_familywise": 0.8711288711288712,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA200 btc": {
+    "approx_real_sharpe_full": 0.36778222399425237,
+    "placebo_median": 0.5556206612368256,
+    "placebo_p95": 1.1786989057147927,
+    "p_single": 0.7092907092907093,
+    "p_familywise": 0.99000999000999,
+    "n_versions_in_family": 42
+   },
+   "ALT20 SMA200 both": {
+    "approx_real_sharpe_full": 0.3070389903794431,
+    "placebo_median": 0.45615869828905115,
+    "placebo_p95": 1.2074576448841032,
+    "p_single": 0.6983016983016983,
+    "p_familywise": 0.9920079920079921,
+    "n_versions_in_family": 42
+   }
+  },
+  "idea6": {
+   "BTC+ETH S1 stop1.0N units4 skipon": {
+    "approx_real_sharpe_full": 1.2252105158921438,
+    "placebo_median": 0.3504894684190219,
+    "placebo_p95": 0.9832568040587465,
+    "p_single": 0.007992007992007992,
+    "p_familywise": 0.06593406593406594,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.0N units4 skipon": {
+    "approx_real_sharpe_full": 1.281675229550815,
+    "placebo_median": 0.3419684405794839,
+    "placebo_p95": 0.822921587872577,
+    "p_single": 0.004995004995004995,
+    "p_familywise": 0.052947052947052944,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.0N units4 skipon": {
+    "approx_real_sharpe_full": 0.8278293408912826,
+    "placebo_median": 0.3093859916072189,
+    "placebo_p95": 0.9442267452199317,
+    "p_single": 0.0899100899100899,
+    "p_familywise": 0.4155844155844156,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2604230954915732,
+    "placebo_median": 0.40139784984441695,
+    "placebo_p95": 0.9864565947756196,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.058941058941058944,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.3234481468037216,
+    "placebo_median": 0.35149690426196006,
+    "placebo_p95": 0.8487368474361805,
+    "p_single": 0.002997002997002997,
+    "p_familywise": 0.04295704295704296,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.0N units4 skipoff": {
+    "approx_real_sharpe_full": 0.8646446735638802,
+    "placebo_median": 0.3425865762567195,
+    "placebo_p95": 0.9490530528606822,
+    "p_single": 0.08291708291708291,
+    "p_familywise": 0.3786213786213786,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.0N units1 skipon": {
+    "approx_real_sharpe_full": 1.2929303599592405,
+    "placebo_median": 0.41052761454195663,
+    "placebo_p95": 0.9347962503840199,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.05094905094905095,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.0N units1 skipon": {
+    "approx_real_sharpe_full": 1.2867898715518349,
+    "placebo_median": 0.36665931393908985,
+    "placebo_p95": 0.9022678032607412,
+    "p_single": 0.001998001998001998,
+    "p_familywise": 0.05194805194805195,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.0N units1 skipon": {
+    "approx_real_sharpe_full": 0.946155038465283,
+    "placebo_median": 0.3691311574209285,
+    "placebo_p95": 0.8936624202064434,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.26873126873126874,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.371346135602463,
+    "placebo_median": 0.44327444105186076,
+    "placebo_p95": 1.005179940468594,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.024975024975024976,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.327725748223132,
+    "placebo_median": 0.4037647072782957,
+    "placebo_p95": 0.9625255843695042,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.04095904095904096,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.073525191094999,
+    "placebo_median": 0.3911102034405694,
+    "placebo_p95": 0.9235299952889274,
+    "p_single": 0.026973026973026972,
+    "p_familywise": 0.16283716283716285,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.5N units4 skipon": {
+    "approx_real_sharpe_full": 1.3079647851153806,
+    "placebo_median": 0.38860999240571154,
+    "placebo_p95": 0.9521817961548699,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.04395604395604396,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.5N units4 skipon": {
+    "approx_real_sharpe_full": 1.3158506391705962,
+    "placebo_median": 0.3692431276926377,
+    "placebo_p95": 0.9180334622985689,
+    "p_single": 0.002997002997002997,
+    "p_familywise": 0.04295704295704296,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.5N units4 skipon": {
+    "approx_real_sharpe_full": 0.9759275763224263,
+    "placebo_median": 0.3460739700482057,
+    "placebo_p95": 0.9361337825695308,
+    "p_single": 0.04195804195804196,
+    "p_familywise": 0.23876123876123875,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.5N units4 skipoff": {
+    "approx_real_sharpe_full": 1.3427643503966817,
+    "placebo_median": 0.43529246364924984,
+    "placebo_p95": 0.9846631730229527,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.03496503496503497,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.5N units4 skipoff": {
+    "approx_real_sharpe_full": 1.3784865024691808,
+    "placebo_median": 0.39078205620727685,
+    "placebo_p95": 0.9249411912176322,
+    "p_single": 0.000999000999000999,
+    "p_familywise": 0.023976023976023976,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.5N units4 skipoff": {
+    "approx_real_sharpe_full": 1.0058009613797008,
+    "placebo_median": 0.39397081501934184,
+    "placebo_p95": 0.9503804356196001,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.2137862137862138,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.5N units1 skipon": {
+    "approx_real_sharpe_full": 1.2338478264930557,
+    "placebo_median": 0.43005265273067256,
+    "placebo_p95": 0.9557192667658776,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.06293706293706294,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.5N units1 skipon": {
+    "approx_real_sharpe_full": 1.2358940367175306,
+    "placebo_median": 0.38143281806874385,
+    "placebo_p95": 0.9352977988686847,
+    "p_single": 0.005994005994005994,
+    "p_familywise": 0.06293706293706294,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.5N units1 skipon": {
+    "approx_real_sharpe_full": 0.9004613159491114,
+    "placebo_median": 0.3730704901473996,
+    "placebo_p95": 0.9171670658650841,
+    "p_single": 0.056943056943056944,
+    "p_familywise": 0.3206793206793207,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop1.5N units1 skipoff": {
+    "approx_real_sharpe_full": 1.332246140303894,
+    "placebo_median": 0.4669807708864421,
+    "placebo_p95": 1.0175493258396,
+    "p_single": 0.006993006993006993,
+    "p_familywise": 0.03696303696303696,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop1.5N units1 skipoff": {
+    "approx_real_sharpe_full": 1.2988427256726702,
+    "placebo_median": 0.4164899701950775,
+    "placebo_p95": 0.9579931452401379,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.04795204795204795,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop1.5N units1 skipoff": {
+    "approx_real_sharpe_full": 1.053757526494012,
+    "placebo_median": 0.4166844669872237,
+    "placebo_p95": 0.9382521155936048,
+    "p_single": 0.027972027972027972,
+    "p_familywise": 0.17482517482517482,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop2.0N units4 skipon": {
+    "approx_real_sharpe_full": 1.2656213558172322,
+    "placebo_median": 0.4096447924506571,
+    "placebo_p95": 0.9488338061444149,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.055944055944055944,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop2.0N units4 skipon": {
+    "approx_real_sharpe_full": 1.2610256934182449,
+    "placebo_median": 0.3982838656475288,
+    "placebo_p95": 0.9199854102419946,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.058941058941058944,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop2.0N units4 skipon": {
+    "approx_real_sharpe_full": 0.945274275127499,
+    "placebo_median": 0.379719010810207,
+    "placebo_p95": 0.8923601047025023,
+    "p_single": 0.03896103896103896,
+    "p_familywise": 0.26973026973026976,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop2.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.378321490719314,
+    "placebo_median": 0.44359436230004223,
+    "placebo_p95": 1.0218685629919995,
+    "p_single": 0.004995004995004995,
+    "p_familywise": 0.023976023976023976,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop2.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.3050119758197563,
+    "placebo_median": 0.410480428202301,
+    "placebo_p95": 0.973752717679878,
+    "p_single": 0.006993006993006993,
+    "p_familywise": 0.04695304695304695,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop2.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.1409302349544805,
+    "placebo_median": 0.40715928127465484,
+    "placebo_p95": 0.9333357334706797,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.11888111888111888,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop2.0N units1 skipon": {
+    "approx_real_sharpe_full": 1.2824967472164226,
+    "placebo_median": 0.45003060104188564,
+    "placebo_p95": 0.9463234042859712,
+    "p_single": 0.004995004995004995,
+    "p_familywise": 0.052947052947052944,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop2.0N units1 skipon": {
+    "approx_real_sharpe_full": 1.2995477080787325,
+    "placebo_median": 0.4090989680072013,
+    "placebo_p95": 0.9382883847605985,
+    "p_single": 0.004995004995004995,
+    "p_familywise": 0.04795204795204795,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop2.0N units1 skipon": {
+    "approx_real_sharpe_full": 0.9208061682037181,
+    "placebo_median": 0.38404989576793913,
+    "placebo_p95": 0.890210280811243,
+    "p_single": 0.04195804195804196,
+    "p_familywise": 0.3036963036963037,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop2.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.3181358772620366,
+    "placebo_median": 0.47029955388431727,
+    "placebo_p95": 1.016100183321676,
+    "p_single": 0.004995004995004995,
+    "p_familywise": 0.04295704295704296,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop2.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.2939992113690237,
+    "placebo_median": 0.43567021723651167,
+    "placebo_p95": 0.9592376993063396,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.05094905094905095,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop2.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.0412928716320555,
+    "placebo_median": 0.4225344913703241,
+    "placebo_p95": 0.9222186261198446,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.17882117882117882,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop3.0N units4 skipon": {
+    "approx_real_sharpe_full": 1.2529936700339317,
+    "placebo_median": 0.45148059058431833,
+    "placebo_p95": 0.9745204997901241,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop3.0N units4 skipon": {
+    "approx_real_sharpe_full": 1.2608814204045002,
+    "placebo_median": 0.40972750144951864,
+    "placebo_p95": 0.9747377213548747,
+    "p_single": 0.013986013986013986,
+    "p_familywise": 0.058941058941058944,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop3.0N units4 skipon": {
+    "approx_real_sharpe_full": 0.9466965480268623,
+    "placebo_median": 0.3916451422902954,
+    "placebo_p95": 0.8993773784639464,
+    "p_single": 0.03996003996003996,
+    "p_familywise": 0.26873126873126874,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop3.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2820250346278848,
+    "placebo_median": 0.47083378250807195,
+    "placebo_p95": 1.03686213033643,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.052947052947052944,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop3.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2313198118285038,
+    "placebo_median": 0.43266047421942233,
+    "placebo_p95": 0.9874546251276467,
+    "p_single": 0.011988011988011988,
+    "p_familywise": 0.06393606393606394,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop3.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.0572792091363006,
+    "placebo_median": 0.42657141142539523,
+    "placebo_p95": 0.9474305015447755,
+    "p_single": 0.01998001998001998,
+    "p_familywise": 0.17482517482517482,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop3.0N units1 skipon": {
+    "approx_real_sharpe_full": 1.2387216051858432,
+    "placebo_median": 0.4671947542168877,
+    "placebo_p95": 0.9692401765587753,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.06293706293706294,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop3.0N units1 skipon": {
+    "approx_real_sharpe_full": 1.2809991865132946,
+    "placebo_median": 0.41741363431311,
+    "placebo_p95": 0.9586941845392728,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.052947052947052944,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop3.0N units1 skipon": {
+    "approx_real_sharpe_full": 0.8779109825501717,
+    "placebo_median": 0.4143735413584543,
+    "placebo_p95": 0.9150815351756751,
+    "p_single": 0.06893106893106893,
+    "p_familywise": 0.35764235764235763,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stop3.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.2468644641714732,
+    "placebo_median": 0.48029484833307856,
+    "placebo_p95": 1.0035022604094548,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stop3.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.2452745509559477,
+    "placebo_median": 0.44357997077760203,
+    "placebo_p95": 0.980414908695744,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.061938061938061936,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stop3.0N units1 skipoff": {
+    "approx_real_sharpe_full": 0.9763895538631194,
+    "placebo_median": 0.45447904893328417,
+    "placebo_p95": 0.9587040100831329,
+    "p_single": 0.04395604395604396,
+    "p_familywise": 0.23876123876123875,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stopnoneN units4 skipon": {
+    "approx_real_sharpe_full": 1.2537060628843066,
+    "placebo_median": 0.4512511901843151,
+    "placebo_p95": 0.9719723290112968,
+    "p_single": 0.011988011988011988,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stopnoneN units4 skipon": {
+    "approx_real_sharpe_full": 1.2456532053000229,
+    "placebo_median": 0.415130222482055,
+    "placebo_p95": 0.977570977416081,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stopnoneN units4 skipon": {
+    "approx_real_sharpe_full": 0.9659586522875659,
+    "placebo_median": 0.40157314964755186,
+    "placebo_p95": 0.9147619614383763,
+    "p_single": 0.03796203796203796,
+    "p_familywise": 0.24775224775224775,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stopnoneN units4 skipoff": {
+    "approx_real_sharpe_full": 1.2811476468924088,
+    "placebo_median": 0.47473108280107174,
+    "placebo_p95": 1.0131159615562737,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.052947052947052944,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stopnoneN units4 skipoff": {
+    "approx_real_sharpe_full": 1.2149042346211043,
+    "placebo_median": 0.43423055678103606,
+    "placebo_p95": 1.005225257542226,
+    "p_single": 0.015984015984015984,
+    "p_familywise": 0.06993006993006994,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stopnoneN units4 skipoff": {
+    "approx_real_sharpe_full": 1.0702762134571724,
+    "placebo_median": 0.43216138311639923,
+    "placebo_p95": 0.9497336483049613,
+    "p_single": 0.017982017982017984,
+    "p_familywise": 0.16583416583416583,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stopnoneN units1 skipon": {
+    "approx_real_sharpe_full": 1.2336773459764974,
+    "placebo_median": 0.4621730897431522,
+    "placebo_p95": 0.9581887863284134,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.06293706293706294,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stopnoneN units1 skipon": {
+    "approx_real_sharpe_full": 1.2809991865132946,
+    "placebo_median": 0.41741363431311,
+    "placebo_p95": 0.9586941845392728,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.052947052947052944,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stopnoneN units1 skipon": {
+    "approx_real_sharpe_full": 0.869466026000991,
+    "placebo_median": 0.4156941289033648,
+    "placebo_p95": 0.9108305962774094,
+    "p_single": 0.06893106893106893,
+    "p_familywise": 0.3696303696303696,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S1 stopnoneN units1 skipoff": {
+    "approx_real_sharpe_full": 1.2479303205601862,
+    "placebo_median": 0.47950014697066207,
+    "placebo_p95": 1.0044892617988872,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   },
+   "BTC S1 stopnoneN units1 skipoff": {
+    "approx_real_sharpe_full": 1.2452745509559477,
+    "placebo_median": 0.44357997077760203,
+    "placebo_p95": 0.980414908695744,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.061938061938061936,
+    "n_versions_in_family": 90
+   },
+   "ETH S1 stopnoneN units1 skipoff": {
+    "approx_real_sharpe_full": 0.9783233875820507,
+    "placebo_median": 0.45301781459013163,
+    "placebo_p95": 0.9539760144613193,
+    "p_single": 0.04395604395604396,
+    "p_familywise": 0.23876123876123875,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop1.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.018926422812931,
+    "placebo_median": 0.36797098136927997,
+    "placebo_p95": 0.9934420171805692,
+    "p_single": 0.04595404595404595,
+    "p_familywise": 0.1958041958041958,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop1.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.1230255026541882,
+    "placebo_median": 0.3466532174574847,
+    "placebo_p95": 0.9391840753700204,
+    "p_single": 0.01998001998001998,
+    "p_familywise": 0.13186813186813187,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop1.0N units4 skipoff": {
+    "approx_real_sharpe_full": 0.6097750718938614,
+    "placebo_median": 0.2932987940800208,
+    "placebo_p95": 0.9692968040919007,
+    "p_single": 0.21078921078921078,
+    "p_familywise": 0.6973026973026973,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop1.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1722411878314916,
+    "placebo_median": 0.40853816977238283,
+    "placebo_p95": 0.9654154561065789,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.0939060939060939,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop1.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1508798194481757,
+    "placebo_median": 0.3720588491920414,
+    "placebo_p95": 0.9722564878196089,
+    "p_single": 0.024975024975024976,
+    "p_familywise": 0.1038961038961039,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop1.0N units1 skipoff": {
+    "approx_real_sharpe_full": 0.8520695564070861,
+    "placebo_median": 0.32898413136918914,
+    "placebo_p95": 0.8843399438374159,
+    "p_single": 0.06393606393606394,
+    "p_familywise": 0.38961038961038963,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop1.5N units4 skipoff": {
+    "approx_real_sharpe_full": 1.200040921912993,
+    "placebo_median": 0.40724185034265026,
+    "placebo_p95": 0.9585161172915156,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.07792207792207792,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop1.5N units4 skipoff": {
+    "approx_real_sharpe_full": 1.1626993377037087,
+    "placebo_median": 0.3862595818533723,
+    "placebo_p95": 0.9568544064285583,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.0969030969030969,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop1.5N units4 skipoff": {
+    "approx_real_sharpe_full": 0.9470043840306537,
+    "placebo_median": 0.32804064330499993,
+    "placebo_p95": 0.900869402412603,
+    "p_single": 0.03496503496503497,
+    "p_familywise": 0.26873126873126874,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop1.5N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1370260128252359,
+    "placebo_median": 0.4243504445284233,
+    "placebo_p95": 0.9780336296199725,
+    "p_single": 0.016983016983016984,
+    "p_familywise": 0.11888111888111888,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop1.5N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1369321521534375,
+    "placebo_median": 0.36903931267886697,
+    "placebo_p95": 0.9932932618581368,
+    "p_single": 0.02197802197802198,
+    "p_familywise": 0.11888111888111888,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop1.5N units1 skipoff": {
+    "approx_real_sharpe_full": 0.8079067277797898,
+    "placebo_median": 0.353835005196342,
+    "placebo_p95": 0.8777663736495583,
+    "p_single": 0.08291708291708291,
+    "p_familywise": 0.43956043956043955,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop2.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2038540127087993,
+    "placebo_median": 0.42287232819086795,
+    "placebo_p95": 0.9514266404565449,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.07292707292707293,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop2.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2180158352011088,
+    "placebo_median": 0.3951023394737358,
+    "placebo_p95": 0.9589240742718833,
+    "p_single": 0.005994005994005994,
+    "p_familywise": 0.06893106893106893,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop2.0N units4 skipoff": {
+    "approx_real_sharpe_full": 0.9012944482277848,
+    "placebo_median": 0.34254788822085697,
+    "placebo_p95": 0.8918396252224341,
+    "p_single": 0.04895104895104895,
+    "p_familywise": 0.3206793206793207,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop2.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1466106280519388,
+    "placebo_median": 0.4299162862393775,
+    "placebo_p95": 0.9578409649607273,
+    "p_single": 0.016983016983016984,
+    "p_familywise": 0.1108891108891109,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop2.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1332102332329745,
+    "placebo_median": 0.37217658841906154,
+    "placebo_p95": 0.9829732411920193,
+    "p_single": 0.01998001998001998,
+    "p_familywise": 0.11888111888111888,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop2.0N units1 skipoff": {
+    "approx_real_sharpe_full": 0.8348871798751547,
+    "placebo_median": 0.3668928025867245,
+    "placebo_p95": 0.8772544102509566,
+    "p_single": 0.07392607392607392,
+    "p_familywise": 0.4085914085914086,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop3.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2216430484910896,
+    "placebo_median": 0.45033779408234875,
+    "placebo_p95": 0.9347707004900353,
+    "p_single": 0.006993006993006993,
+    "p_familywise": 0.06593406593406594,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop3.0N units4 skipoff": {
+    "approx_real_sharpe_full": 1.2014749538562997,
+    "placebo_median": 0.42195671474670216,
+    "placebo_p95": 0.9638577784360666,
+    "p_single": 0.004995004995004995,
+    "p_familywise": 0.07692307692307693,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop3.0N units4 skipoff": {
+    "approx_real_sharpe_full": 0.9633410665808365,
+    "placebo_median": 0.38440598304877593,
+    "placebo_p95": 0.8759545971884632,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.24975024975024976,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stop3.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1694927616522024,
+    "placebo_median": 0.4463774984586679,
+    "placebo_p95": 0.9788994224035673,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.0939060939060939,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stop3.0N units1 skipoff": {
+    "approx_real_sharpe_full": 1.1158824474253912,
+    "placebo_median": 0.3954044802293133,
+    "placebo_p95": 0.9856562121891618,
+    "p_single": 0.026973026973026972,
+    "p_familywise": 0.13486513486513488,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stop3.0N units1 skipoff": {
+    "approx_real_sharpe_full": 0.9104853827147515,
+    "placebo_median": 0.38532894440813825,
+    "placebo_p95": 0.8995528673517934,
+    "p_single": 0.04795204795204795,
+    "p_familywise": 0.3126873126873127,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stopnoneN units4 skipoff": {
+    "approx_real_sharpe_full": 1.3011954964458778,
+    "placebo_median": 0.48438912299560244,
+    "placebo_p95": 0.9321453253016172,
+    "p_single": 0.005994005994005994,
+    "p_familywise": 0.04795204795204795,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stopnoneN units4 skipoff": {
+    "approx_real_sharpe_full": 1.2490535953566524,
+    "placebo_median": 0.4483881626501952,
+    "placebo_p95": 0.9661938659479701,
+    "p_single": 0.000999000999000999,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stopnoneN units4 skipoff": {
+    "approx_real_sharpe_full": 1.055954221831646,
+    "placebo_median": 0.4217414245238422,
+    "placebo_p95": 0.8587864140219102,
+    "p_single": 0.024975024975024976,
+    "p_familywise": 0.17482517482517482,
+    "n_versions_in_family": 90
+   },
+   "BTC+ETH S2 stopnoneN units1 skipoff": {
+    "approx_real_sharpe_full": 1.1834098776668929,
+    "placebo_median": 0.4762574196270755,
+    "placebo_p95": 0.9505411667055564,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.08691308691308691,
+    "n_versions_in_family": 90
+   },
+   "BTC S2 stopnoneN units1 skipoff": {
+    "approx_real_sharpe_full": 1.1365013541593771,
+    "placebo_median": 0.419074788700099,
+    "placebo_p95": 0.9919820040166947,
+    "p_single": 0.01998001998001998,
+    "p_familywise": 0.11888111888111888,
+    "n_versions_in_family": 90
+   },
+   "ETH S2 stopnoneN units1 skipoff": {
+    "approx_real_sharpe_full": 0.9310205706481172,
+    "placebo_median": 0.395693623883665,
+    "placebo_p95": 0.8984054594811745,
+    "p_single": 0.04195804195804196,
+    "p_familywise": 0.2857142857142857,
+    "n_versions_in_family": 90
+   }
+  }
+ },
+ "judged": {
+  "port B20 all th20 mid": {
+   "family": "4port",
+   "kind": "main",
+   "ttest": {
+    "n": 2679,
+    "t": 2.479601353636036,
+    "p": 0.013214017979920285,
+    "p_bonf": 0.9514092945542605
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 50.05903567312152,
+    "dd_real": 13.088847336923873,
+    "dd_median": 11.76440732471579,
+    "dd_p5": 8.134768172187417,
+    "dd_p95": 18.43301211382207,
+    "dd_worst": 30.026858936724405
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.4013237169879008,
+     2.1210409098209273
+    ],
+    "p_test_sharpe_le_0": 0.085,
+    "diff_vs_btc_hold_95": [
+     -1.4309500733569303,
+     0.34029411808249965
+    ],
+    "p_not_better_than_btc_hold": 0.8888
+   },
+   "deflated_sharpe_prob": 0.34475228776602374,
+   "deflated_sr0_ann": 1.0627532113070481,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 0.9029704345504131,
+    "placebo_median": 0.5668063797017029,
+    "placebo_p95": 1.1627089247970843,
+    "p_single": 0.21078921078921078,
+    "p_familywise": 0.6103896103896104,
+    "n_versions_in_family": 72
+   }
+  },
+  "port B5 fast th0 mid": {
+   "family": "4port",
+   "kind": "pick",
+   "ttest": {
+    "n": 2679,
+    "t": 3.2603739623975274,
+    "p": 0.0011265931286436356,
+    "p_bonf": 0.08111470526234177
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 89.62473074162861,
+    "dd_real": 15.74670163703071,
+    "dd_median": 13.76632294648871,
+    "dd_p5": 9.679640433852523,
+    "dd_p95": 21.410303468941102,
+    "dd_worst": 43.25805797178511
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.2400249797382456,
+     2.3475811606313566
+    ],
+    "p_test_sharpe_le_0": 0.049,
+    "diff_vs_btc_hold_95": [
+     -1.2026470161794602,
+     0.45432798646147693
+    ],
+    "p_not_better_than_btc_hold": 0.7874
+   },
+   "deflated_sharpe_prob": 0.6484352494774613,
+   "deflated_sr0_ann": 1.0627532113070481,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2006204392697886,
+    "placebo_median": 0.6518046584571213,
+    "placebo_p95": 1.1287609621466481,
+    "p_single": 0.03196803196803197,
+    "p_familywise": 0.25674325674325676,
+    "n_versions_in_family": 72
+   }
+  },
+  "BTC combo all th20 mid": {
+   "family": "4BTC",
+   "kind": "main",
+   "ttest": {
+    "n": 2679,
+    "t": 3.174901262644367,
+    "p": 0.0015158926534242015,
+    "p_bonf": 0.10914427104654251
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 132.9318047078572,
+    "dd_real": 21.428067657396113,
+    "dd_median": 20.75823772687667,
+    "dd_p5": 14.667182923633975,
+    "dd_p95": 32.57111599245738,
+    "dd_worst": 52.75554735219967
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.1838416943803886,
+     2.1996536561763587
+    ],
+    "p_test_sharpe_le_0": 0.0454,
+    "diff_vs_btc_hold_95": [
+     -0.8988992928842026,
+     0.11295748117333114
+    ],
+    "p_not_better_than_btc_hold": 0.9372
+   },
+   "deflated_sharpe_prob": 0.9484683717152106,
+   "deflated_sr0_ann": 0.5700649738133241,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.1622976699032763,
+    "placebo_median": 0.5778383463584894,
+    "placebo_p95": 1.016813460886542,
+    "p_single": 0.016983016983016984,
+    "p_familywise": 0.2957042957042957,
+    "n_versions_in_family": 72
+   }
+  },
+  "BTC combo fast th0 mid": {
+   "family": "4BTC",
+   "kind": "pick",
+   "ttest": {
+    "n": 2679,
+    "t": 3.308567525327592,
+    "p": 0.000950151992318995,
+    "p_bonf": 0.06841094344696763
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 136.24544610406923,
+    "dd_real": 26.322850806668626,
+    "dd_median": 19.395335497129082,
+    "dd_p5": 13.633687145121051,
+    "dd_p95": 30.373998687796373,
+    "dd_worst": 48.0483961494073
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.09124561187859713,
+     2.296953338180391
+    ],
+    "p_test_sharpe_le_0": 0.035,
+    "diff_vs_btc_hold_95": [
+     -0.8825463488523914,
+     0.3118715432746771
+    ],
+    "p_not_better_than_btc_hold": 0.832
+   },
+   "deflated_sharpe_prob": 0.9611190469409361,
+   "deflated_sr0_ann": 0.5700649738133241,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2143954788583744,
+    "placebo_median": 0.5105065742982846,
+    "placebo_p95": 0.9522007089052339,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.24275724275724275,
+    "n_versions_in_family": 72
+   }
+  },
+  "ETH combo all th20 mid": {
+   "family": "4ETH",
+   "kind": "main",
+   "ttest": {
+    "n": 2679,
+    "t": 2.805060072311162,
+    "p": 0.005067029099855003,
+    "p_bonf": 0.3648260951895602
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 109.10810117753351,
+    "dd_real": 15.537391738753954,
+    "dd_median": 20.625445646114848,
+    "dd_p5": 14.366200712161529,
+    "dd_p95": 32.29203399263398,
+    "dd_worst": 53.16390182912576
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.4571223278565221,
+     1.7658432264673178
+    ],
+    "p_test_sharpe_le_0": 0.128,
+    "diff_vs_btc_hold_95": [
+     -1.6819748558238192,
+     0.1099338929516712
+    ],
+    "p_not_better_than_btc_hold": 0.9558
+   },
+   "deflated_sharpe_prob": 0.7380987410392452,
+   "deflated_sr0_ann": 0.8000338994039443,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.0281986357623447,
+    "placebo_median": 0.510271260590458,
+    "placebo_p95": 0.9754119905461183,
+    "p_single": 0.03896103896103896,
+    "p_familywise": 0.44455544455544455,
+    "n_versions_in_family": 72
+   }
+  },
+  "ETH combo fast th0 mid": {
+   "family": "4ETH",
+   "kind": "pick",
+   "ttest": {
+    "n": 2679,
+    "t": 3.047236741020937,
+    "p": 0.0023320997829575905,
+    "p_bonf": 0.16791118437294653
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 123.24265021086266,
+    "dd_real": 15.409388101887856,
+    "dd_median": 20.29976386323201,
+    "dd_p5": 14.211455544810297,
+    "dd_p95": 31.656101100383985,
+    "dd_worst": 54.51378898862083
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.5088549246270099,
+     1.8099065548387494
+    ],
+    "p_test_sharpe_le_0": 0.1254,
+    "diff_vs_btc_hold_95": [
+     -1.6631496567896153,
+     0.17623561973162127
+    ],
+    "p_not_better_than_btc_hold": 0.9452
+   },
+   "deflated_sharpe_prob": 0.8104691298348821,
+   "deflated_sr0_ann": 0.8000338994039443,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.1242407414010755,
+    "placebo_median": 0.4850120109815112,
+    "placebo_p95": 0.9457481022583066,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.32167832167832167,
+    "n_versions_in_family": 72
+   }
+  },
+  "BTC SMA50 stopnone": {
+   "family": "5btc",
+   "kind": "main",
+   "ttest": {
+    "n": 74,
+    "t": 1.5669818906140258,
+    "p": 0.12144379535029058,
+    "p_bonf": 1.0
+   },
+   "ttest_unit": "trade %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 74,
+    "final_R": 710.0811308926493,
+    "dd_real": 66.77479925774799,
+    "dd_median": 51.34328427927814,
+    "dd_p5": 34.12190105138714,
+    "dd_p95": 82.80817816509112,
+    "dd_worst": 140.55054077147412
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     0.40192805174614865,
+     2.674971918677199
+    ],
+    "p_test_sharpe_le_0": 0.005,
+    "diff_vs_btc_hold_95": [
+     -0.4384711094872498,
+     0.7289919696869891
+    ],
+    "p_not_better_than_btc_hold": 0.3488
+   },
+   "deflated_sharpe_prob": 0.886155633688727,
+   "deflated_sr0_ann": 0.8365191128409939,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2725278933809334,
+    "placebo_median": 0.5380752630265162,
+    "placebo_p95": 0.9810117363657483,
+    "p_single": 0.003996003996003996,
+    "p_familywise": 0.0959040959040959,
+    "n_versions_in_family": 42
+   }
+  },
+  "BTC SMA100 stop20": {
+   "family": "5btc",
+   "kind": "pick",
+   "ttest": {
+    "n": 49,
+    "t": 1.6068355573055448,
+    "p": 0.11464970815396486,
+    "p_bonf": 1.0
+   },
+   "ttest_unit": "trade %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 49,
+    "final_R": 651.7267606754906,
+    "dd_real": 24.7352365178902,
+    "dd_median": 39.94606501729923,
+    "dd_p5": 26.357980294720193,
+    "dd_p95": 64.54748697774889,
+    "dd_worst": 106.1856751402107
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.0031188254562392404,
+     2.345705813265084
+    ],
+    "p_test_sharpe_le_0": 0.0252,
+    "diff_vs_btc_hold_95": [
+     -0.8499482237382613,
+     0.36583364280024777
+    ],
+    "p_not_better_than_btc_hold": 0.7932
+   },
+   "deflated_sharpe_prob": 0.8485491806263172,
+   "deflated_sr0_ann": 0.8365191128409939,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2079821502862291,
+    "placebo_median": 0.577347058658531,
+    "placebo_p95": 1.0682411136308987,
+    "p_single": 0.028971028971028972,
+    "p_familywise": 0.1258741258741259,
+    "n_versions_in_family": 42
+   }
+  },
+  "ALT20 SMA50 btc": {
+   "family": "5alt",
+   "kind": "main",
+   "ttest": {
+    "n": 2679,
+    "t": 2.134223224022212,
+    "p": 0.0329150934915171,
+    "p_bonf": 1.0
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 307.90853648624847,
+    "dd_real": 88.11018982422115,
+    "dd_median": 89.4790593894368,
+    "dd_p5": 61.58253359662901,
+    "dd_p95": 141.1110179423546,
+    "dd_worst": 251.85548710859163
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.7743647482358599,
+     1.7550175991196937
+    ],
+    "p_test_sharpe_le_0": 0.2276,
+    "diff_vs_btc_hold_95": [
+     -1.8268496427303502,
+     -0.0655410326030829
+    ],
+    "p_not_better_than_btc_hold": 0.9826
+   },
+   "deflated_sharpe_prob": 0.3327667471286181,
+   "deflated_sr0_ann": 0.9473633434901623,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 0.7788889413080667,
+    "placebo_median": 0.502179301184607,
+    "placebo_p95": 1.0274674435891749,
+    "p_single": 0.2007992007992008,
+    "p_familywise": 0.6113886113886113,
+    "n_versions_in_family": 42
+   }
+  },
+  "ALT20 SMA50 both": {
+   "family": "5alt",
+   "kind": "pick",
+   "ttest": {
+    "n": 2679,
+    "t": 2.6580751063413794,
+    "p": 0.00790556787608386,
+    "p_bonf": 0.33203385079552217
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 306.19389270424284,
+    "dd_real": 66.86770212987128,
+    "dd_median": 64.46721566955914,
+    "dd_p5": 44.55669614938289,
+    "dd_p95": 101.08139865959915,
+    "dd_worst": 176.89937914159583
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.504466656052264,
+     1.9289342212095397
+    ],
+    "p_test_sharpe_le_0": 0.1244,
+    "diff_vs_btc_hold_95": [
+     -1.687271627447076,
+     0.24768228979757045
+    ],
+    "p_not_better_than_btc_hold": 0.9282
+   },
+   "deflated_sharpe_prob": 0.5364396384839711,
+   "deflated_sr0_ann": 0.9473633434901623,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 0.9728649327272902,
+    "placebo_median": 0.4259948543723283,
+    "placebo_p95": 1.041971983424262,
+    "p_single": 0.07192807192807193,
+    "p_familywise": 0.33766233766233766,
+    "n_versions_in_family": 42
+   }
+  },
+  "BTC+ETH S1 stop2.0N units4 skipon": {
+   "family": "6both",
+   "kind": "main",
+   "ttest": {
+    "n": 99,
+    "t": 2.2077857249668527,
+    "p": 0.0295915726877576,
+    "p_bonf": 1.0
+   },
+   "ttest_unit": "trade %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 99,
+    "final_R": 498.6470611052369,
+    "dd_real": 75.85720248775232,
+    "dd_median": 72.89987318213653,
+    "dd_p5": 48.95801470929605,
+    "dd_p95": 117.8847464093771,
+    "dd_worst": 198.23132209443594
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     0.22870800101238734,
+     2.6246915592479074
+    ],
+    "p_test_sharpe_le_0": 0.0102,
+    "diff_vs_btc_hold_95": [
+     -0.9168123949268266,
+     0.950613792372377
+    ],
+    "p_not_better_than_btc_hold": 0.4744
+   },
+   "deflated_sharpe_prob": 0.9841796969727403,
+   "deflated_sr0_ann": 0.4610315586387768,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2656213558172322,
+    "placebo_median": 0.4096447924506571,
+    "placebo_p95": 0.9488338061444149,
+    "p_single": 0.01098901098901099,
+    "p_familywise": 0.055944055944055944,
+    "n_versions_in_family": 90
+   }
+  },
+  "BTC+ETH S2 stop2.0N units4 skipoff": {
+   "family": "6both",
+   "kind": "main",
+   "ttest": {
+    "n": 67,
+    "t": 1.707812841651141,
+    "p": 0.09237118695533064,
+    "p_bonf": 1.0
+   },
+   "ttest_unit": "trade %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 67,
+    "final_R": 768.3701083242371,
+    "dd_real": 77.7423201437856,
+    "dd_median": 65.91749659871988,
+    "dd_p5": 43.920307013676904,
+    "dd_p95": 107.24732502688339,
+    "dd_worst": 167.67520081277758
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     0.01598101659051777,
+     2.2061509883154753
+    ],
+    "p_test_sharpe_le_0": 0.0234,
+    "diff_vs_btc_hold_95": [
+     -1.2908702691893081,
+     0.6511901892471426
+    ],
+    "p_not_better_than_btc_hold": 0.7412
+   },
+   "deflated_sharpe_prob": 0.9716525093913616,
+   "deflated_sr0_ann": 0.4610315586387768,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2038540127087993,
+    "placebo_median": 0.42287232819086795,
+    "placebo_p95": 0.9514266404565449,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.07292707292707293,
+    "n_versions_in_family": 90
+   }
+  },
+  "BTC+ETH S1 stop3.0N units1 skipoff": {
+   "family": "6both",
+   "kind": "pick",
+   "ttest": {
+    "n": 104,
+    "t": 3.458656474797213,
+    "p": 0.0007907349093900988,
+    "p_bonf": 0.07116614184510889
+   },
+   "ttest_unit": "trade %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 104,
+    "final_R": 872.4848225612222,
+    "dd_real": 44.71058974155187,
+    "dd_median": 58.09729330612815,
+    "dd_p5": 39.68217037567604,
+    "dd_p95": 93.0323764276918,
+    "dd_worst": 172.40074812728568
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.09193294723127544,
+     2.3597888846287955
+    ],
+    "p_test_sharpe_le_0": 0.0356,
+    "diff_vs_btc_hold_95": [
+     -1.0981419690810152,
+     0.5957496679341675
+    ],
+    "p_not_better_than_btc_hold": 0.7218
+   },
+   "deflated_sharpe_prob": 0.9903556311939299,
+   "deflated_sr0_ann": 0.4610315586387768,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2468644641714732,
+    "placebo_median": 0.48029484833307856,
+    "placebo_p95": 1.0035022604094548,
+    "p_single": 0.012987012987012988,
+    "p_familywise": 0.060939060939060936,
+    "n_versions_in_family": 90
+   }
+  },
+  "BTC S1 stop2.0N units4 skipon": {
+   "family": "6BTC",
+   "kind": "same as 6both",
+   "ttest": {
+    "n": 2679,
+    "t": 3.3193211100670807,
+    "p": 0.0009144492910998474,
+    "p_bonf": 0.08230043619898626
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 279.9135178311998,
+    "dd_real": 36.95840283270178,
+    "dd_median": 39.94886884493333,
+    "dd_p5": 28.042707125237783,
+    "dd_p95": 63.24855977749898,
+    "dd_worst": 115.45554689010709
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     0.19613977301100252,
+     2.5739717537944404
+    ],
+    "p_test_sharpe_le_0": 0.0122,
+    "diff_vs_btc_hold_95": [
+     -0.8933423997463122,
+     0.8563006702992871
+    ],
+    "p_not_better_than_btc_hold": 0.4982
+   },
+   "deflated_sharpe_prob": 0.9807696726779552,
+   "deflated_sr0_ann": 0.4610315586387768,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2610256934182449,
+    "placebo_median": 0.3982838656475288,
+    "placebo_p95": 0.9199854102419946,
+    "p_single": 0.008991008991008992,
+    "p_familywise": 0.058941058941058944,
+    "n_versions_in_family": 90
+   }
+  },
+  "BTC S2 stop2.0N units4 skipoff": {
+   "family": "6BTC",
+   "kind": "same as 6both",
+   "ttest": {
+    "n": 2679,
+    "t": 3.450427328986633,
+    "p": 0.0005683609818864964,
+    "p_bonf": 0.05115248836978468
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 334.9424869659644,
+    "dd_real": 42.817837423455586,
+    "dd_median": 45.27229670555076,
+    "dd_p5": 31.812711985349665,
+    "dd_p95": 70.50395453487077,
+    "dd_worst": 141.8354367626173
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.048814412931516726,
+     2.1571633608695127
+    ],
+    "p_test_sharpe_le_0": 0.0298,
+    "diff_vs_btc_hold_95": [
+     -1.2857406945888001,
+     0.5256942450755389
+    ],
+    "p_not_better_than_btc_hold": 0.7894
+   },
+   "deflated_sharpe_prob": 0.9861317408110907,
+   "deflated_sr0_ann": 0.4610315586387768,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2180158352011088,
+    "placebo_median": 0.3951023394737358,
+    "placebo_p95": 0.9589240742718833,
+    "p_single": 0.005994005994005994,
+    "p_familywise": 0.06893106893106893,
+    "n_versions_in_family": 90
+   }
+  },
+  "BTC S1 stop3.0N units1 skipoff": {
+   "family": "6BTC",
+   "kind": "same as 6both",
+   "ttest": {
+    "n": 2679,
+    "t": 3.3715473657049877,
+    "p": 0.0007580806873639205,
+    "p_bonf": 0.06822726186275285
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 117.90672561409642,
+    "dd_real": 13.879244705078676,
+    "dd_median": 16.451497174889635,
+    "dd_p5": 11.481350194089238,
+    "dd_p95": 25.573603954867217,
+    "dd_worst": 43.27282243377148
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     0.023763274875105156,
+     2.4723583060009644
+    ],
+    "p_test_sharpe_le_0": 0.0238,
+    "diff_vs_btc_hold_95": [
+     -0.9433875309664596,
+     0.6655852207165011
+    ],
+    "p_not_better_than_btc_hold": 0.6368
+   },
+   "deflated_sharpe_prob": 0.983086495193089,
+   "deflated_sr0_ann": 0.4610315586387768,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 1.2452745509559477,
+    "placebo_median": 0.44357997077760203,
+    "placebo_p95": 0.980414908695744,
+    "p_single": 0.00999000999000999,
+    "p_familywise": 0.061938061938061936,
+    "n_versions_in_family": 90
+   }
+  },
+  "ETH S1 stop2.0N units4 skipon": {
+   "family": "6ETH",
+   "kind": "same as 6both",
+   "ttest": {
+    "n": 2679,
+    "t": 2.6027117027880657,
+    "p": 0.009299980510027643,
+    "p_bonf": 0.8369982459024878
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 252.51115827461422,
+    "dd_real": 33.47180138617894,
+    "dd_median": 52.904234330601824,
+    "dd_p5": 36.58031060319228,
+    "dd_p95": 83.63035011312041,
+    "dd_worst": 136.87693541481966
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     0.02495330106393148,
+     2.1742482731688297
+    ],
+    "p_test_sharpe_le_0": 0.0214,
+    "diff_vs_btc_hold_95": [
+     -1.3516012414621261,
+     0.7633475622746337
+    ],
+    "p_not_better_than_btc_hold": 0.7098
+   },
+   "deflated_sharpe_prob": 0.7337690842941353,
+   "deflated_sr0_ann": 0.7302332621999414,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 0.945274275127499,
+    "placebo_median": 0.379719010810207,
+    "placebo_p95": 0.8923601047025023,
+    "p_single": 0.03896103896103896,
+    "p_familywise": 0.26973026973026976,
+    "n_versions_in_family": 90
+   }
+  },
+  "ETH S2 stop2.0N units4 skipoff": {
+   "family": "6ETH",
+   "kind": "same as 6both",
+   "ttest": {
+    "n": 2679,
+    "t": 2.1093408338651143,
+    "p": 0.03500775432267582,
+    "p_bonf": 1.0
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 221.45407628182198,
+    "dd_real": 46.49768983892875,
+    "dd_median": 62.914753026643496,
+    "dd_p5": 43.11156521113748,
+    "dd_p95": 98.56458834112182,
+    "dd_worst": 167.20164033875835
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.15785718814982083,
+     1.858809994570711
+    ],
+    "p_test_sharpe_le_0": 0.0434,
+    "diff_vs_btc_hold_95": [
+     -1.64047447668884,
+     0.5650665408143304
+    ],
+    "p_not_better_than_btc_hold": 0.8414
+   },
+   "deflated_sharpe_prob": 0.5521019169876559,
+   "deflated_sr0_ann": 0.7302332621999414,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 0.9012944482277848,
+    "placebo_median": 0.34254788822085697,
+    "placebo_p95": 0.8918396252224341,
+    "p_single": 0.04895104895104895,
+    "p_familywise": 0.3206793206793207,
+    "n_versions_in_family": 90
+   }
+  },
+  "ETH S1 stop3.0N units1 skipoff": {
+   "family": "6ETH",
+   "kind": "same as 6both",
+   "ttest": {
+    "n": 2679,
+    "t": 3.0214489553891237,
+    "p": 0.00253948106447372,
+    "p_bonf": 0.22855329580263478
+   },
+   "ttest_unit": "day %",
+   "mc_drawdown": {
+    "n": 10000,
+    "trades": 2679,
+    "final_R": 103.79918422873615,
+    "dd_real": 10.393508019682002,
+    "dd_median": 17.672998427746755,
+    "dd_p5": 12.427049725884478,
+    "dd_p95": 27.728943337650854,
+    "dd_worst": 46.27052082899502
+   },
+   "bootstrap": {
+    "test_sharpe_95": [
+     -0.37026668441892585,
+     1.8893160151929866
+    ],
+    "p_test_sharpe_le_0": 0.0876,
+    "diff_vs_btc_hold_95": [
+     -1.6234162276986626,
+     0.37851808664253933
+    ],
+    "p_not_better_than_btc_hold": 0.8948
+   },
+   "deflated_sharpe_prob": 0.8515053596935311,
+   "deflated_sr0_ann": 0.7302332621999414,
+   "n_trials_counted": 280723,
+   "placebo": {
+    "approx_real_sharpe_full": 0.9763895538631194,
+    "placebo_median": 0.45447904893328417,
+    "placebo_p95": 0.9587040100831329,
+    "p_single": 0.04395604395604396,
+    "p_familywise": 0.23876123876123875,
+    "n_versions_in_family": 90
+   }
+  }
+ },
+ "random_walk": {
+  "ensemble fast": {
+   "t": -2.6741689532008657,
+   "sharpe": -1.0019558854188346
+  },
+  "ensemble all": {
+   "t": -1.8459984380058052,
+   "sharpe": -0.6916574950210193
+  },
+  "ensemble slow": {
+   "t": -0.13851269345386638,
+   "sharpe": -0.05189784596264879
+  },
+  "sma50": {
+   "t": -1.4350816701854407,
+   "sharpe": -0.08192454504414605
+  },
+  "turtle S1": {
+   "t": -1.3369304666993398,
+   "sharpe": -0.07632138470965778
+  },
+  "turtle S2": {
+   "t": -2.1449595920529894,
+   "sharpe": -0.12244936463742245
+  }
+ },
+ "filters": {
+  "S1 skip rule (stop2.0N)": {
+   "removed_trades": 44,
+   "removed_avg_pct": 3.1287425616266398,
+   "kept_trades": 78,
+   "kept_avg_pct": 8.020975790385776
+  },
+  "S1 skip rule (stopnoneN)": {
+   "removed_trades": 40,
+   "removed_avg_pct": 2.941508507454992,
+   "kept_trades": 74,
+   "kept_avg_pct": 8.889007756318442
+  },
+  "alt own-SMA50 filter": {
+   "removed_return_per_exposure_day_pct": 0.018932438098420174,
+   "kept_return_per_exposure_day_pct": 0.345189901727615
+  },
+  "alt own-SMA100 filter": {
+   "removed_return_per_exposure_day_pct": 0.16448301432793894,
+   "kept_return_per_exposure_day_pct": 0.2266159518129419
+  },
+  "BTC SMA50 stop20": {
+   "stopped_trades": 0,
+   "avg_stopped_pct": null
+  },
+  "BTC SMA100 stop20": {
+   "stopped_trades": 0,
+   "avg_stopped_pct": null
+  }
+ }
+}

@@ -22,6 +22,7 @@ sys.path.insert(0, str(LAB / "scripts"))
 import lab_checks as lc  # noqa: E402
 
 OUT = LAB / "results" / "research_bots" / "round5" / "crypto"
+R_CLEAN = LAB / "vendor_cache" / "binance" / "clean"
 START = pd.Timestamp("2018-09-01")     # addendum 1: common stats window (first portfolio month)
 COST, COST2, PERP = 0.001, 0.002, 0.0005
 SETS = {"fast": (5, 10, 20, 30, 60), "all": L.LOOKBACKS, "slow": (90, 150, 250, 360)}
@@ -226,9 +227,25 @@ def idea5(ctx, rows, rets, weights):
         weights[v] = runs["main"]["hold"] / np.cumprod(1 + runs["main"]["ret"])[:, None]
 
 
+_HOURLY = {}
+
+
+def hourly_sub(ctx, sym, a):
+    """Round 4's Binance 1h bars (vendor_cache/binance/clean, cut at 2025-12-31) as Turtle sub-bars (addendum 2)."""
+    key = (sym, a)
+    if key not in _HOURLY:
+        hb = pd.read_parquet(R_CLEAN / f"{sym}_1h.parquet")
+        d0 = ctx.days[a].toordinal()
+        hb = hb[(hb.day >= d0) & (hb.day <= L.LAST_DAY.toordinal())].sort_values("t")
+        _HOURLY[key] = (hb.o.to_numpy(float), hb.h.to_numpy(float), hb.l.to_numpy(float), hb.c.to_numpy(float),
+                        (hb.day.to_numpy(np.int64) - d0))
+    return _HOURLY[key]
+
+
 def turtle_runs(ctx, sym, sysn, stop, pyr, skip, side=1):
     b, ok, f = ctx.coin(sym)
     a = np.flatnonzero(ok)[0]
+    sub = hourly_sub(ctx, sym, a)
     ent, ex = (20, 10) if sysn == "S1" else (55, 20)
     out = {}
     for nm, cost, ff, cap in (("main", COST, None, 1.0), ("x2", COST2, None, 1.0), ("perp", PERP, f, None),
@@ -236,7 +253,7 @@ def turtle_runs(ctx, sym, sysn, stop, pyr, skip, side=1):
         if side == -1 and nm in ("main", "x2"):
             continue
         res = L.turtle_sim(b["o"][a:], b["h"][a:], b["l"][a:], b["c"][a:], ent, ex, stop, pyr, skip, cost, cap,
-                           None if ff is None else ff[a:], side=side)
+                           None if ff is None else ff[a:], side=side, sub=sub)
         r = np.zeros(len(ctx.days)); r[a:] = res["ret"]
         e = np.zeros(len(ctx.days)); e[a:] = res["expo"]
         tr = [{**t, "eday": t["eday"] + a, "xday": t["xday"] + a} for t in res["trades"]]

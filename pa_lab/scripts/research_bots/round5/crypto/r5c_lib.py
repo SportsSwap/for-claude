@@ -266,15 +266,24 @@ def wilder_n(h, l, c, n=20):
     return out
 
 
-def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=1.0, funding=None, failsafe=55, side=1):
-    """Long-side Turtle system on daily bars (DECLARATION.md idea 6). Equity starts at 1. Returns dict(ret, expo,
-    trades). stop_n None/0 = no N stop. cap = max notional / equity (None = no cap).
-    Skip rule (S1): a virtual one-unit trade (2N stop, exit-day-low exit) is run on every breakout taken while the virtual
+def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=1.0, funding=None, failsafe=55, side=1,
+               sub=None):
+    """Long-side Turtle system (DECLARATION.md idea 6). Equity starts at 1. Returns dict(ret, expo, trades) per DAY.
+    Levels (N, entry high, exit low, failsafe high) come from completed DAILY bars o/h/l/c. Orders are worked through
+    `sub` = (so, sh, sl, sc, sday) intraday bars (addendum 2: hourly bars settle the order of highs and lows); within one
+    sub-bar the pessimistic order applies (entries / adds first, then stops). sub=None -> the daily bars themselves.
+    stop_n None/0 = no N stop. cap = max notional / equity (None = no cap). side=-1 = the short side (mirrored prices).
+    Skip rule (S1): a virtual one-unit trade (2N stop, exit-low exit) is run on every breakout taken while the virtual
     book is flat; a real breakout entry is taken only if the virtual book was flat and its last trade lost. A skipped
     breakout can still be entered at the `failsafe`-day high."""
     o, h, l, c = (np.asarray(a, float) for a in (o, h, l, c))
+    if sub is None:
+        so, sh, sl, sc, sday = o, h, l, c, np.arange(len(c))
+    else:
+        so, sh, sl, sc = (np.asarray(a, float) for a in sub[:4]); sday = np.asarray(sub[4], np.int64)
     if side == -1:   # a short = the long rules on mirrored (negated) prices; sizes and costs use |price|
         o, h, l, c = -o, -l, -h, -c
+        so, sh, sl, sc = -so, -sl, -sh, -sc
     T = len(c)
     N = wilder_n(h, l, c, 20)
     hh = pd.Series(h).rolling(entry).max().shift(1).to_numpy()
@@ -285,61 +294,71 @@ def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=
     coins = 0.0; units = 0; last_fill = 0.0; stop = -np.inf; cost_basis = 0.0; e_day = 0
     v_on = False; v_entry = 0.0; v_stop = 0.0; last_win = False
     ret = np.zeros(T); expo = np.zeros(T); trades = []
+    starts = np.searchsorted(sday, np.arange(T), "left"); ends = np.searchsorted(sday, np.arange(T), "right")
+    cprev = c[0]
     for t in range(1, T):
         E0 = E
-        pnl = coins * (c[t] - c[t - 1]) - coins * c[t - 1] * fund[t]
         Nt = N[t - 1]
-        if not (np.isfinite(Nt) and np.isfinite(hh[t]) and np.isfinite(ll[t]) and Nt > 0):
-            E += pnl; ret[t] = E / E0 - 1; expo[t] = coins * c[t] / E if E > 0 else 0
-            continue
-        v_was_on, prev_win = v_on, last_win
-        if skip_rule:
-            if v_on:
-                if l[t] <= v_stop or l[t] < ll[t]:
-                    vx = max(v_stop, ll[t])
-                    px = o[t] if o[t] <= vx else vx
-                    last_win = px > v_entry; v_on = False
-            elif h[t] > hh[t]:
-                v_entry = max(o[t], hh[t]); v_stop = v_entry - 2 * Nt; v_on = True
-        intr = 0.0
-        if units == 0:
-            lvl = None
-            if h[t] > hh[t] and (not skip_rule or (not v_was_on and not prev_win)):
-                lvl = hh[t]
-            elif skip_rule and np.isfinite(hfs[t]) and h[t] > hfs[t]:
-                lvl = hfs[t]
-            if lvl is not None:
-                px = max(o[t], lvl)
-                q = 0.01 * E0 / Nt
-                if cap is not None:
-                    q = min(q, cap * E0 / abs(px))
-                if q > 0:
-                    coins = q; units = 1; last_fill = px; cost_basis = px * q; e_day = t
-                    intr += q * (c[t] - px) - cost * q * abs(px)
+        live = np.isfinite(Nt) and np.isfinite(hh[t]) and np.isfinite(ll[t]) and Nt > 0
+        E -= coins * abs(cprev) * fund[t]
+        px_last = cprev
+        for u in range(starts[t], ends[t]):
+            o_, h_, l_, c_ = so[u], sh[u], sl[u], sc[u]
+            if not live:
+                continue
+            if skip_rule:
+                v_was_on, prev_win = v_on, last_win
+                if v_on:
+                    if l_ <= v_stop or l_ < ll[t]:
+                        vx = max(v_stop, ll[t])
+                        last_win = (o_ if o_ <= vx else vx) > v_entry; v_on = False
+                elif h_ > hh[t]:
+                    v_entry = max(o_, hh[t]); v_stop = v_entry - 2 * Nt; v_on = True
+            if units == 0:
+                lvl = None
+                if h_ > hh[t] and (not skip_rule or (not v_was_on and not prev_win)):
+                    lvl = hh[t]
+                elif skip_rule and np.isfinite(hfs[t]) and h_ > hfs[t]:
+                    lvl = hfs[t]
+                if lvl is not None:
+                    px = max(o_, lvl)
+                    q = 0.01 * E0 / Nt
+                    if cap is not None:
+                        q = min(q, cap * E / abs(px))
+                    if q > 0:
+                        E += coins * (px - px_last)  # (flat: zero)
+                        coins = q; units = 1; last_fill = px; cost_basis = px * q; e_day = t; e_sub = u
+                        E -= cost * q * abs(px); px_last = px
+                        stop = px - stop_n * Nt if stop_n else -np.inf
+            if units > 0:
+                while units < units_max:
+                    lvl = last_fill + 0.5 * Nt
+                    if h_ < lvl:
+                        break
+                    px = lvl if e_sub == u else max(o_, lvl)
+                    q = 0.01 * E0 / Nt
+                    if cap is not None:
+                        E += coins * (px - px_last); px_last = px
+                        q = min(q, (cap * E - coins * abs(px)) / abs(px))
+                    if q <= 1e-12:
+                        break
+                    E += coins * (px - px_last); px_last = px
+                    coins += q; units += 1; last_fill = px; cost_basis += px * q
+                    E -= cost * q * abs(px)
                     stop = px - stop_n * Nt if stop_n else -np.inf
-        if units > 0:
-            while units < units_max:
-                lvl = last_fill + 0.5 * Nt
-                if h[t] < lvl:
-                    break
-                px = lvl if e_day == t else max(o[t], lvl)
-                q = 0.01 * E0 / Nt
-                if cap is not None:
-                    q = min(q, (cap * E0 - coins * abs(px)) / abs(px))
-                if q <= 1e-12:
-                    break
-                coins += q; units += 1; last_fill = px; cost_basis += px * q
-                intr += q * (c[t] - px) - cost * q * abs(px)
-                stop = px - stop_n * Nt if stop_n else -np.inf
-            xl = max(stop, ll[t])
-            if l[t] <= stop or l[t] < ll[t]:
-                px = o[t] if (o[t] <= xl and e_day != t) else xl
-                intr -= coins * (c[t] - px) + cost * coins * abs(px)
-                avg = cost_basis / coins
-                trades.append({"eday": e_day, "xday": t, "entry": abs(avg), "exit": abs(px), "units": units,
-                               "side": side, "ret": (px - avg) / abs(avg) - 2 * cost, "pnl_eq": coins * (px - avg) / E0})
-                coins = 0.0; units = 0; stop = -np.inf
-        E += pnl + intr
+                if l_ <= stop or l_ < ll[t]:
+                    xl = max(stop, ll[t])
+                    px = o_ if (o_ <= xl and e_sub != u) else xl
+                    E += coins * (px - px_last) - cost * coins * abs(px)
+                    avg = cost_basis / coins
+                    trades.append({"eday": e_day, "xday": t, "entry": abs(avg), "exit": abs(px), "units": units,
+                                   "side": side, "ret": (px - avg) / abs(avg) - 2 * cost,
+                                   "pnl_eq": coins * (px - avg) / E0})
+                    coins = 0.0; units = 0; stop = -np.inf; px_last = c_
+                    continue
+            E += coins * (c_ - px_last); px_last = c_
+        E += coins * (c[t] - px_last)
+        cprev = c[t]
         ret[t] = E / E0 - 1
         expo[t] = side * coins * abs(c[t]) / E if E > 0 else 0
     return {"ret": ret, "expo": expo, "trades": trades}

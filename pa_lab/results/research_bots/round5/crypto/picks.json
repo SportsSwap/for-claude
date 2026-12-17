@@ -25,8 +25,8 @@
   "main": "ALT20 SMA50 btc"
  },
  "6both": {
-  "pick": "BTC+ETH S2 stopnoneN units1 skipoff",
-  "robust_train": 1.3727747859572366,
+  "pick": "BTC+ETH S1 stop3.0N units1 skipoff",
+  "robust_train": 1.3757904050794316,
   "main": [
    "BTC+ETH S1 stop2.0N units4 skipon",
    "BTC+ETH S2 stop2.0N units4 skipoff"

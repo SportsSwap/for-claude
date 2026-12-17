@@ -1,0 +1,77 @@
+//@version=6
+// R5-C idea 6 - Turtle System 1 (20/10) / System 2 (55/20), 2N stop, 1%-per-N units, pyramid every 0.5N (max 4).
+// Lab result (Binance BTC+ETH daily, orders worked through 1h bars, 0.1% per side, Sep 2018 - Dec 2025):
+//   S1 main: Sharpe train 1.13 / test 2023-25 1.49 / p2 1.02 / p3 1.03, 2x cost 1.44. Day-shift placebo p = 0.011
+//   alone but 0.056 family-wise over 90 versions -> PASSED ALL BUT THE LUCK TEST (narrowly).
+// Settings tested: S1 = 20 / 10, skip rule ON; S2 = 55 / 20, skip OFF; stop 2N; 4 units; max exposure 100% (spot).
+// Works on any chart and timeframe: "days" below means chart bars. Long only (spot). 2026 was never tested by the lab.
+// Any symbol: sizes use the contract point value, and whole contracts/shares are used on futures and stocks
+//   (fractions only on coins). Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
+//   $0.62 per contract per side + 1 tick, under Settings > Properties.
+strategy("Turtle S1/S2 - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = true,
+         pyramiding = 4, initial_capital = 10000, commission_type = strategy.commission.percent, commission_value = 0.1,
+         default_qty_type = strategy.fixed)
+
+entryLen  = input.int(20, "Entry breakout (bars): S1 20, S2 55", minval = 2)
+exitLen   = input.int(10, "Exit low (bars): S1 10, S2 20", minval = 2)
+stopN     = input.float(2.0, "Stop in N (0 = no N stop)", minval = 0.0, step = 0.5)
+maxUnits  = input.int(4, "Max units", minval = 1, maxval = 4)
+riskPct   = input.float(1.0, "Risk per unit (% of equity per 1 N)", minval = 0.1, step = 0.1)
+useSkip   = input.bool(true, "S1 skip rule (skip after a winning breakout; 55-bar failsafe)")
+failLen   = input.int(55, "Failsafe breakout (bars)", minval = 2)
+maxExpo   = input.float(1.0, "Max exposure (x equity; 1 = spot, no leverage; raise it for futures)", minval = 0.1, step = 0.1)
+
+N    = ta.rma(ta.tr(true), 20)               // Wilder 20-bar ATR
+hh   = ta.highest(high, entryLen)            // level for the NEXT bar (this bar now completed)
+ll   = ta.lowest(low, exitLen)
+hfs  = ta.highest(high, failLen)
+
+// ---- skip-rule bookkeeping: a virtual one-unit trade on every breakout (2N stop, exit-low exit)
+var bool  vOn = false
+var float vEntry = na
+var float vStop = na
+var bool  lastWin = false
+hhPrev = hh[1]
+llPrev = ll[1]
+if not na(N[1]) and not na(hhPrev) and not na(llPrev)
+    if vOn
+        if low <= vStop or low < llPrev
+            vx = math.max(vStop, llPrev)
+            px = open <= vx ? open : vx
+            lastWin := px > vEntry
+            vOn := false
+    else if high > hhPrev
+        vEntry := math.max(open, hhPrev)
+        vStop := vEntry - 2 * N[1]
+        vOn := true
+
+
+roundQty(float q) => syminfo.type == "crypto" ? math.floor(q * 1e6) / 1e6 : math.floor(q)
+// ---- orders for the next bar
+units    = strategy.opentrades
+posQty   = strategy.position_size
+lastFill = units > 0 ? strategy.opentrades.entry_price(units - 1) : na
+unitQty  = N > 0 ? roundQty(riskPct / 100 * strategy.equity / (N * syminfo.pointvalue)) : 0.0
+roomQty(px) => roundQty(math.max(0.0, (maxExpo * strategy.equity - posQty * px * syminfo.pointvalue) / (px * syminfo.pointvalue)))
+
+if barstate.isconfirmed and N > 0
+    if posQty <= 0
+        allowed = not useSkip or (not vOn and not lastWin)
+        lvl = allowed ? hh : (useSkip ? hfs : na)
+        if not na(lvl)
+            q = math.min(unitQty, roomQty(lvl))
+            if q > 0
+                strategy.entry("T1", strategy.long, qty = q, stop = lvl)
+    else
+        strategy.cancel("T1")
+        if units < maxUnits
+            addLvl = lastFill + 0.5 * N
+            q = math.min(unitQty, roomQty(addLvl))
+            if q > 0
+                strategy.entry("T" + str.tostring(units + 1), strategy.long, qty = q, stop = addLvl)
+        nStop = stopN > 0 ? lastFill - stopN * N : na
+        exitLvl = na(nStop) ? ll : math.max(nStop, ll)
+        strategy.exit("X", stop = exitLvl)
+
+plot(hh, "Entry high", color = color.new(color.green, 0))
+plot(ll, "Exit low", color = color.new(color.red, 0))

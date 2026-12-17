@@ -103,3 +103,24 @@ Grid (picked on train by the robust score on the 50/50 BTC+ETH account, each coi
   {on (MAIN), off} (S1 only) = 30 versions.
 - Long/short on perps (shorts mirror the rules) for MAIN S1 and S2 and the pick: 0.05% + funding.
 - Accounts: BTC alone, ETH alone, and 50/50 BTC+ETH (daily returns averaged). Baselines: buy-and-hold BTC, ETH, 50/50.
+
+## Addendum 1 (2026-12-16, written before any strategy result was seen; from building the code and the universe)
+- Common stats window: 2018-09-01 .. 2025-12-31 for every version and baseline (the first point-in-time portfolio month
+  is Sep 2018: Binance USDT pairs start Aug 2017 and need 365 days of listing). Train = 2018-09..2022, test = 2023-2025.
+  The day-shift placebo shifts inside this same window.
+- Turtle channel breaks follow the source wording: entry when price EXCEEDS the 20/55-day high, channel exit when it
+  trades BELOW the 10/20-day low (strict); the N stop fills on a touch (lab rule).
+- Universe check (data, not results): Sep 2018 has 2 eligible coins, Dec 2018 5, 20 from 2020. Unused slots = cash.
+- 565 Binance USDT coins after exclusions (delisted ones included), 3,059 days 2017-08-17..2025-12-31.
+
+## Addendum 2 (2026-12-17, AFTER the first grid run - stated openly)
+- The first grid showed the Turtle 1N-stop / 4-unit versions at Sharpe -4 to -6. Cause: the declared pessimistic
+  same-bar order on daily bars (adds at the high, then stop at the low) stops every unit out on most up days when the
+  stop is only 1N (a day's range is about 1N). That is an artefact of not knowing the order inside the day, not a
+  property of the rules. Fix: Turtle orders are now worked through round 4's Binance 1-hour bars for BTC and ETH
+  (vendor_cache/binance/clean, already cut at 2025-12-31); N and the channel levels still come from completed days;
+  the pessimistic order now applies only inside one hour. All 30 Turtle versions were rerun this way; the daily-bar
+  numbers are not used. No version was added or dropped; TRIALS.csv already holds every version name.
+- Random-walk generator: the first version drew highs/lows independent of the close, which makes any stop-entry
+  system lose (a touch is followed by a lower close more often than a real path allows). It now builds each day from a
+  288-step (5-minute) random path. Checks at 24, 288 and 1,440 steps show the discretisation bias shrinking to zero.

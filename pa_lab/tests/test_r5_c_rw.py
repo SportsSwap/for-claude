@@ -8,12 +8,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts" / "res
 import r5c_lib as L  # noqa: E402
 
 
-def rw_ohlc(T, seed, sigma=0.03):
+def rw_ohlc(T, seed, sigma=0.03, steps=288):
+    """Driftless random-walk daily bars built from a 288-step (5-minute) intraday path, so highs / lows are real path extremes."""
     rng = np.random.default_rng(seed)
-    c = 100 * np.exp(np.cumsum(rng.normal(-0.5 * sigma ** 2, sigma, T)))
-    o = np.r_[100.0, c[:-1]] * np.exp(rng.normal(0, sigma * 0.05, T))
-    ext = np.abs(rng.normal(0, sigma * 0.5, (2, T)))
-    return o, np.maximum(o, c) * np.exp(ext[0]), np.minimum(o, c) * np.exp(-ext[1]), c
+    s = sigma / np.sqrt(steps)
+    lp = np.log(100) + np.cumsum(rng.normal(-0.5 * s ** 2, s, T * steps)).reshape(T, steps)
+    prev = np.r_[np.log(100), lp[:-1, -1]]
+    o = np.exp(prev)
+    c = np.exp(lp[:, -1])
+    h = np.maximum(o, np.exp(lp.max(1)))
+    l = np.minimum(o, np.exp(lp.min(1)))
+    return o, h, l, c
 
 
 def tstat(x):
