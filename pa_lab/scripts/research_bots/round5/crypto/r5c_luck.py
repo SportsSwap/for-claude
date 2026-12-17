@@ -188,7 +188,7 @@ def cmd_all():
         r = ret(v)
         k_idea = len(df[df.family.isin(next(f for f in FAMILIES.values() if fam in f))])
         if v in tr:
-            x = np.array([t["ret"] for t in tr[v] if days[t["xday"]] >= R.START])
+            x = np.array([t["ret"] for t in tr[v] if days[int(t["xday"])] >= R.START])
             tt = lc.ttest_R(x, k_idea); mc = lc.trade_order_mc(x * 100, 10000, seed=1); unit = "trade %"
         else:
             x = r[m]; tt = lc.ttest_R(x, k_idea); mc = lc.trade_order_mc(x * 100, 10000, seed=1); unit = "day %"

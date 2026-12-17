@@ -647,5 +647,24 @@
    "win": 0.441
   }
  },
- "es_versions_positive_all_main": 0
+ "es_versions_positive_all_main": 0,
+ "slot_shuffle": {
+  "n_shuffles": 1000,
+  "main_cost": {
+   "pick_real": -0.687,
+   "p_single": 0.3866,
+   "p_familywise": 0.4705,
+   "shuffle_median": -0.791,
+   "best_version_real": -0.687,
+   "best_version_p_familywise": 0.4705
+  },
+  "gross": {
+   "pick_real": -0.137,
+   "p_single": 0.6783,
+   "p_familywise": 0.973,
+   "shuffle_median": -0.02,
+   "best_version_real": 0.36,
+   "best_version_p_familywise": 0.4935
+  }
+ }
 }

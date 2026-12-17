@@ -4,23 +4,42 @@
 // direction call is real (Sharpe about 1.0), and from Oct 2021 it earned Sharpe 1.31 (p2) / 1.13 (p3), but at the
 // 2013-2020 price levels the $4 round trip ate it. Lab version shown: band 1.5 x noise, 20-day noise, stop judged at
 // the checks. 1 MNQ: about $1,070 a year over 2013-2025 (mostly 2022, 2024, 2025). Lost on the S&P 500.
-// Use on a 1, 5, 10, 15 or 30-minute chart in New York regular hours (any stock, ETF or future).
+// Works on any stock, ETF, future or coin; lab-tested only on the Nasdaq-100 (MNQ) and S&P 500 (where it lost).
+// Use on a 1, 5, 10, 15 or 30-minute chart. Session times are inputs (New York by default): for a non-US market set
+//   that market's open, close and time zone.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: the lab used $1.50 per contract per side + 1 tick here; $0.62 is the usual IBKR MNQ commission).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("Noise area :00/:30 momentum - UNTESTED - needs to be backtested (lab NEAR-MISS: failed 2013-21 at MNQ cost)",
      overlay = true, process_orders_on_close = true, initial_capital = 100000,
-     commission_type = strategy.commission.cash_per_contract, commission_value = 1.5, slippage = 1,
-     default_qty_type = strategy.fixed, default_qty_value = 1)
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 vm    = input.float(1.5, "Band width (x noise)", minval = 0.1)
 nDays = input.int(20, "Days for the noise average", minval = 2)
 useVW = input.bool(true, "Stop = tighter of band and VWAP (off = band only)")
+TZ    = input.string("America/New_York", "Session time zone")
+openM = input.int(570, "Session open (minutes after midnight; 570 = 09:30)")
+closeM = input.int(960, "Session close (minutes after midnight; 960 = 16:00)")
 
-TZ = "America/New_York"
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+
 cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of this bar, minutes after midnight
 oMin = hour(time, TZ) * 60 + minute(time, TZ)
-isFirst = oMin == 570                                            // bar opening 09:30
-isLast  = cMin == 960                                            // bar closing 16:00
-isCheck = cMin >= 600 and cMin <= 930 and cMin % 30 == 0         // closes at 10:00 .. 15:30
-int slot = int((cMin - 600) / 30)                              // 0 .. 11
+isFirst = oMin == openM                                            // bar opening 09:30
+isLast  = cMin == closeM                                            // bar closing 16:00
+isCheck = cMin >= openM + 30 and cMin <= closeM - 30 and (cMin - openM) % 30 == 0   // every 30 min after the open
+int slot = math.min(11, math.max(0, int((cMin - openM - 30) / 30)))   // 0 .. 11
 
 var float dayOpen = na
 var float prevClose = na
@@ -31,6 +50,8 @@ if isFirst
     dayOpen := open
     prevClose := lastClose
     dayCount += 1
+if timeframe.isdwm
+    runtime.error("Put this on an intraday chart (1 to 30 minutes).")
 vw = ta.vwap(hlc3)
 
 // average move from the open at this check time over the previous nDays days (today excluded)
@@ -63,9 +84,9 @@ if isCheck and not na(dayOpen)
             pos := 0
         if pos == 0
             if close > upB
-                strategy.entry("Long", strategy.long)
+                strategy.entry("Long", strategy.long, qty = orderQty())
             else if close < loB
-                strategy.entry("Short", strategy.short)
+                strategy.entry("Short", strategy.short, qty = orderQty())
 if isLast
     strategy.close_all("16:00")
     lastClose := close
