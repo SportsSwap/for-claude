@@ -8,11 +8,14 @@
 // or at the close of day 15 at the latest. Emergency stop 6 x ATR(14) below the entry (rarely hit).
 // Use a DAILY chart of QQQ or NDX to see the lab's signals (NQ1!/MNQ1! daily bars include the night session).
 // Orders at the 16:00 NY close = about 08:00 Sydney (summer) / 06:00 (winter).
+// Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (plus DAX, Nikkei, Russell checks).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 //@version=6
 strategy("NEAR-MISS (failed luck test) PA Lab IBS dip buy - UNTESTED in TradingView",
      shorttitle="IBS dip near-miss", overlay=true, initial_capital=10000,
-     default_qty_type=strategy.fixed, default_qty_value=1,
-     commission_type=strategy.commission.cash_per_contract, commission_value=0.62, slippage=1,
+     commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
      process_orders_on_close=true)
 
 ibsMax    = input.float(0.20, "Buy when IBS is below", step=0.05)
@@ -20,6 +23,18 @@ useTrend  = input.bool(false, "Only buy above the 200-day average")
 exitMaLen = input.int(5, "Sell at first close above this moving average")
 maxDays   = input.int(15, "Sell at the close of this day at the latest")
 stopK     = input.float(6.0, "Emergency stop (x ATR 14)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
 
 if not timeframe.isdaily
     runtime.error("Put this on a DAILY chart.")
@@ -43,7 +58,7 @@ if inTrade
 
 if not inTrade and longSig
     stopPx := close - stopK * atr14
-    strategy.entry("IBS", strategy.long)
+    strategy.entry("IBS", strategy.long, qty=orderQty())
     strategy.exit("Stop", "IBS", stop=stopPx)
 
 plotshape(longSig and not inTrade, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.small)

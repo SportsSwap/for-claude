@@ -280430,3 +280430,87 @@ R4-C,r4_8_vortex_macd,nq:pick with Dukascopy volume filter ON (info),"Dukascopy 
 R4-C,r4_11_vwap_macd,nq:pick with Dukascopy volume filter ON (info),"Dukascopy NQ 1h 2012-12..2025-12-31 p1/p2/p3, MNQ 1.12pt +0.005%/0.02%",2026-12-16
 R4-C,r4_8_vortex_macd,crypto:pick with volume filter OFF (filter check),"Binance 1h 8 coins listing..2025-12-31 (train<=2022, test 2023-2025), costs 0.30%/0.40% RT",2026-12-16
 R4-C,r4_luck,crypto: 1000 slot shuffles of test period x 12 judged versions; random walk 60 paths x 240 versions,2023-2025 shuffled,2026-12-16
+R5-M,round5,"i1:1.0,14,check [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.0,14,resting [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.0,14,check+2R [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.0,20,check [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.0,20,resting [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.0,20,check+2R [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.25,14,check [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.25,14,resting [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.25,14,check+2R [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.25,20,check [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.25,20,resting [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.25,20,check+2R [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.5,14,check [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.5,14,resting [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.5,14,check+2R [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.5,20,check [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.5,20,resting [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i1:1.5,20,check+2R [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.0,0.0 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.0,0.0015 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.0,0.003 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.25,0.0 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.25,0.0015 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.25,0.003 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.5,0.0 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.5,0.0015 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:0.5,0.003 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:1.0,0.0 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:1.0,0.0015 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i2:1.0,0.003 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,full,1 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,full,2 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,full,3 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,full,5 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,full,10 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,full,None [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,half,1 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,half,2 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,half,3 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,half,5 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,half,10 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:A,half,None [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,full,1 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,full,2 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,full,3 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,full,5 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,full,10 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,full,None [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,half,1 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,half,2 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,half,3 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,half,5 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,half,10 [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i7:B,half,None [NQ+ES]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:monthly,20,long-short [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:monthly,20,long-only [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:monthly,60,long-short [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:monthly,60,long-only [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:weekly,20,long-short [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:weekly,20,long-only [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:weekly,60,long-short [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:weekly,60,long-only [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:daily,20,long-short [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:daily,20,long-only [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:daily,60,long-short [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i3:daily,60,long-only [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,1.5,4,True [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,1.5,4,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,1.5,1,True [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,1.5,1,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,2.0,4,True [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,2.0,4,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,2.0,1,True [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,2.0,1,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,3.0,4,True [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,3.0,4,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,3.0,1,True [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S1,3.0,1,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S2,1.5,4,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S2,1.5,1,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S2,2.0,4,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S2,2.0,1,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S2,3.0,4,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17
+R5-M,round5,"i6:S2,3.0,1,False [NDX 1986-2025]",Dec2012-Dec2025 (+1986-2012 gate for daily); pick p1,2026-12-17

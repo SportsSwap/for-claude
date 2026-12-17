@@ -1,0 +1,53 @@
+//@version=6
+// FAILED (lost money in 2023-2025 and Aug 2024 - Dec 2025) - for a look - UNTESTED in TradingView
+// PA Lab round 4, tester R4-E, idea 7 (XLP weekly RSI(2)). Data to 31 Dec 2025; 2026 kept unseen for your own test.
+// Lab result (XLP, 0.02% a side): video rule (in < 15, out > 20) Sharpe p1 1.14 / p2 0.77 / p3 -0.27, test -0.42;
+//   train pick (in < 10, out > 50) p1 1.15 / p2 0.89 / p3 0.13, test -0.07 vs holding 0.41. 76% winners. Good before
+//   2021, then stopped working. No MNQ version was tested.
+// Works on any stock, ETF, future or coin; lab-tested only on XLP.
+// Chart: WEEKLY chart of XLP.
+// Rules: 2-week RSI (Wilder RSI(2) on weekly closes) below 10 -> buy at that weekly close; sell at the weekly close
+//   when RSI(2) is above 50 (lab train pick; the video's 15 / 20 are inputs). Optional stop k x weekly ATR(14).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (ETFs about 0.02% a side as in the lab; MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+strategy("FAILED (lost money 2023-25) - XLP weekly RSI(2) - for a look - UNTESTED in TradingView",
+     shorttitle = "Weekly RSI2", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+inLvl  = input.float(10, "Buy when weekly RSI(2) is below (video 15)", step = 5)
+outLvl = input.float(50, "Sell when weekly RSI(2) is above (video 20)", step = 5)
+stopK  = input.float(0, "Stop (x weekly ATR 14, 0 = none; lab grid 2 or 3)", step = 0.5)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isweekly
+    runtime.error("Put this on a WEEKLY chart.")
+
+rsi2  = ta.rsi(close, 2)
+atr14 = ta.sma(ta.tr(true), 14)
+
+var bool expectLong = false
+stoppedThisWeek = expectLong and strategy.position_size == 0
+if stoppedThisWeek
+    expectLong := false
+
+if strategy.position_size > 0 and rsi2 > outLvl
+    strategy.close("RSI2w", comment = "RSI above exit level")
+    expectLong := false
+
+if strategy.position_size == 0 and not stoppedThisWeek and rsi2 < inLvl and not na(atr14)
+    strategy.entry("RSI2w", strategy.long, qty = orderQty())
+    expectLong := true
+    if stopK > 0
+        strategy.exit("Stop", "RSI2w", stop = close - stopK * atr14)

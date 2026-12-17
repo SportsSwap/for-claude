@@ -4,10 +4,15 @@
 // Rule = the lab's p1 pick: Al Brooks High 2 / Low 2 on 2-hour bars (MNQ1!/NQ1! full-session chart), EMA-touch and
 // strong-signal-bar filters on, 1R target, stop beyond the second leg's low, stop to break-even once 1R is touched.
 // The lab did NOT find this good enough to trade. It is here only so you can look at the signals on a chart.
+// Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (MNQ costs) and S&P 500 (2-hour bars;
+// other intraday sizes run).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 //@version=6
 strategy("NEAR-MISS - failed out-of-sample & luck tests: Brooks H2/L2 2h (UNTESTED in TradingView - lab candidate)",
-     shorttitle="H2L2 near-miss", overlay=true, initial_capital=10000, default_qty_type=strategy.fixed,
-     default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0.62, slippage=1)
+     shorttitle="H2L2 near-miss", overlay=true, initial_capital=10000,
+     commission_type=strategy.commission.percent, commission_value=0.003, slippage=1)
 
 emaLen   = input.int(20, "EMA length")
 swingLen = input.int(20, "Swing-high/low lookback (bars)")
@@ -15,6 +20,21 @@ targetR  = input.float(1.0, "Target (R)")
 useBE    = input.bool(true, "Stop to break-even after 1R")
 capBars  = input.int(100, "Safety exit after N bars")
 tick     = syminfo.mintick
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isdwm
+    runtime.error("Put this on an intraday chart (the lab used 2-hour bars).")
 
 ema20 = ta.ema(close, emaLen)
 hh = ta.highest(high, swingLen)
@@ -99,14 +119,14 @@ if flat
         planStop := lLeg - tick
         riskPts := planLvl - planStop
         curStop := planStop
-        strategy.entry("L", strategy.long, stop=planLvl)
+        strategy.entry("L", strategy.long, qty=orderQty(), stop=planLvl)
         strategy.exit("LX", "L", stop=planStop, limit=planLvl + targetR * riskPts)
     else if shortSignal
         planLvl := low - tick
         planStop := sLeg + tick
         riskPts := planStop - planLvl
         curStop := planStop
-        strategy.entry("S", strategy.short, stop=planLvl)
+        strategy.entry("S", strategy.short, qty=orderQty(), stop=planLvl)
         strategy.exit("SX", "S", stop=planStop, limit=planLvl - targetR * riskPts)
 
 if strategy.position_size != 0 and (na(strategy.position_size[1]) or strategy.position_size[1] == 0)

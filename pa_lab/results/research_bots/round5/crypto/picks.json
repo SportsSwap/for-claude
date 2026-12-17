@@ -1,0 +1,35 @@
+{
+ "4port": {
+  "pick": "port B5 fast th0 mid",
+  "robust_train": 1.1857297951260235,
+  "main": "port B20 all th20 mid"
+ },
+ "4BTC": {
+  "pick": "BTC combo fast th0 mid",
+  "robust_train": 1.2103722465695008,
+  "main": "BTC combo all th20 mid"
+ },
+ "4ETH": {
+  "pick": "ETH combo fast th0 mid",
+  "robust_train": 1.3393335764622707,
+  "main": "ETH combo all th20 mid"
+ },
+ "5btc": {
+  "pick": "BTC SMA100 stop20",
+  "robust_train": 1.1817003642349113,
+  "main": "BTC SMA50 stopnone"
+ },
+ "5alt": {
+  "pick": "ALT20 SMA50 both",
+  "robust_train": 1.0407503003553287,
+  "main": "ALT20 SMA50 btc"
+ },
+ "6both": {
+  "pick": "BTC+ETH S2 stopnoneN units1 skipoff",
+  "robust_train": 1.3727747859572366,
+  "main": [
+   "BTC+ETH S1 stop2.0N units4 skipon",
+   "BTC+ETH S2 stop2.0N units4 skipoff"
+  ]
+ }
+}

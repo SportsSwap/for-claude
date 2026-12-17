@@ -1,0 +1,75 @@
+//@version=6
+// R5-M idea 1 - Noise-area intraday momentum (Zarattini, Aziz & Barbon 2024), checks at :00 and :30 only.
+// NEAR-MISS - failed the first screen: 2013-Sep 2021 Sharpe -0.07 at $1.50/side + 1 tick (MNQ). Before costs the
+// direction call is real (Sharpe about 1.0), and from Oct 2021 it earned Sharpe 1.31 (p2) / 1.13 (p3), but at the
+// 2013-2020 price levels the $4 round trip ate it. Lab version shown: band 1.5 x noise, 20-day noise, stop judged at
+// the checks. 1 MNQ: about $1,070 a year over 2013-2025 (mostly 2022, 2024, 2025). Lost on the S&P 500.
+// Use on a 1, 5, 10, 15 or 30-minute chart in New York regular hours (any stock, ETF or future).
+strategy("Noise area :00/:30 momentum - UNTESTED - needs to be backtested (lab NEAR-MISS: failed 2013-21 at MNQ cost)",
+     overlay = true, process_orders_on_close = true, initial_capital = 100000,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.5, slippage = 1,
+     default_qty_type = strategy.fixed, default_qty_value = 1)
+
+vm    = input.float(1.5, "Band width (x noise)", minval = 0.1)
+nDays = input.int(20, "Days for the noise average", minval = 2)
+useVW = input.bool(true, "Stop = tighter of band and VWAP (off = band only)")
+
+TZ = "America/New_York"
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of this bar, minutes after midnight
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+isFirst = oMin == 570                                            // bar opening 09:30
+isLast  = cMin == 960                                            // bar closing 16:00
+isCheck = cMin >= 600 and cMin <= 930 and cMin % 30 == 0         // closes at 10:00 .. 15:30
+int slot = int((cMin - 600) / 30)                              // 0 .. 11
+
+var float dayOpen = na
+var float prevClose = na
+var float lastClose = na
+var hist = array.new_float(12 * 200, na)                         // ring buffer: slot x day
+var int dayCount = 0
+if isFirst
+    dayOpen := open
+    prevClose := lastClose
+    dayCount += 1
+vw = ta.vwap(hlc3)
+
+// average move from the open at this check time over the previous nDays days (today excluded)
+noiseAt(s) =>
+    float sm = 0.0
+    int n = 0
+    for k = 1 to nDays
+        int d = dayCount - k
+        if d >= 0
+            float v = array.get(hist, s * 200 + d % 200)
+            if not na(v)
+                sm += v
+                n += 1
+    n == nDays ? sm / n : na
+
+var float upB = na
+var float loB = na
+if isCheck and not na(dayOpen)
+    float sig = noiseAt(slot)
+    array.set(hist, slot * 200 + dayCount % 200, math.abs(close / dayOpen - 1))
+    if not na(sig) and not na(prevClose)
+        upB := math.max(dayOpen, prevClose) * (1 + vm * sig)
+        loB := math.min(dayOpen, prevClose) * (1 - vm * sig)
+        float pos = strategy.position_size
+        if pos > 0 and close < (useVW ? math.max(upB, vw) : upB)
+            strategy.close("Long", comment = "stop")
+            pos := 0
+        if pos < 0 and close > (useVW ? math.min(loB, vw) : loB)
+            strategy.close("Short", comment = "stop")
+            pos := 0
+        if pos == 0
+            if close > upB
+                strategy.entry("Long", strategy.long)
+            else if close < loB
+                strategy.entry("Short", strategy.short)
+if isLast
+    strategy.close_all("16:00")
+    lastClose := close
+
+plot(upB, "Upper band", color.green, style = plot.style_stepline)
+plot(loB, "Lower band", color.red, style = plot.style_stepline)
+plot(vw, "VWAP", color.gray)

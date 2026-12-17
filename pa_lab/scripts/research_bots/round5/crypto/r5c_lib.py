@@ -266,13 +266,15 @@ def wilder_n(h, l, c, n=20):
     return out
 
 
-def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=1.0, funding=None, failsafe=55):
+def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=1.0, funding=None, failsafe=55, side=1):
     """Long-side Turtle system on daily bars (DECLARATION.md idea 6). Equity starts at 1. Returns dict(ret, expo,
     trades). stop_n None/0 = no N stop. cap = max notional / equity (None = no cap).
     Skip rule (S1): a virtual one-unit trade (2N stop, exit-day-low exit) is run on every breakout taken while the virtual
     book is flat; a real breakout entry is taken only if the virtual book was flat and its last trade lost. A skipped
     breakout can still be entered at the `failsafe`-day high."""
     o, h, l, c = (np.asarray(a, float) for a in (o, h, l, c))
+    if side == -1:   # a short = the long rules on mirrored (negated) prices; sizes and costs use |price|
+        o, h, l, c = -o, -l, -h, -c
     T = len(c)
     N = wilder_n(h, l, c, 20)
     hh = pd.Series(h).rolling(entry).max().shift(1).to_numpy()
@@ -310,10 +312,10 @@ def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=
                 px = max(o[t], lvl)
                 q = 0.01 * E0 / Nt
                 if cap is not None:
-                    q = min(q, cap * E0 / px)
+                    q = min(q, cap * E0 / abs(px))
                 if q > 0:
                     coins = q; units = 1; last_fill = px; cost_basis = px * q; e_day = t
-                    intr += q * (c[t] - px) - cost * q * px
+                    intr += q * (c[t] - px) - cost * q * abs(px)
                     stop = px - stop_n * Nt if stop_n else -np.inf
         if units > 0:
             while units < units_max:
@@ -323,23 +325,23 @@ def turtle_sim(o, h, l, c, entry, exit, stop_n, units_max, skip_rule, cost, cap=
                 px = lvl if e_day == t else max(o[t], lvl)
                 q = 0.01 * E0 / Nt
                 if cap is not None:
-                    q = min(q, (cap * E0 - coins * px) / px)
+                    q = min(q, (cap * E0 - coins * abs(px)) / abs(px))
                 if q <= 1e-12:
                     break
                 coins += q; units += 1; last_fill = px; cost_basis += px * q
-                intr += q * (c[t] - px) - cost * q * px
+                intr += q * (c[t] - px) - cost * q * abs(px)
                 stop = px - stop_n * Nt if stop_n else -np.inf
             xl = max(stop, ll[t])
             if l[t] <= stop or l[t] < ll[t]:
                 px = o[t] if (o[t] <= xl and e_day != t) else xl
-                intr -= coins * (c[t] - px) + cost * coins * px
+                intr -= coins * (c[t] - px) + cost * coins * abs(px)
                 avg = cost_basis / coins
-                trades.append({"eday": e_day, "xday": t, "entry": avg, "exit": px, "units": units,
-                               "ret": px / avg - 1 - 2 * cost, "pnl_eq": coins * (px - avg) / E0})
+                trades.append({"eday": e_day, "xday": t, "entry": abs(avg), "exit": abs(px), "units": units,
+                               "side": side, "ret": (px - avg) / abs(avg) - 2 * cost, "pnl_eq": coins * (px - avg) / E0})
                 coins = 0.0; units = 0; stop = -np.inf
         E += pnl + intr
         ret[t] = E / E0 - 1
-        expo[t] = coins * c[t] / E if E > 0 else 0
+        expo[t] = side * coins * abs(c[t]) / E if E > 0 else 0
     return {"ret": ret, "expo": expo, "trades": trades}
 
 

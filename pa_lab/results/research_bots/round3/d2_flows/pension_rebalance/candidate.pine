@@ -7,14 +7,35 @@
 // The lab used 16:00 New York closes from minute data; a futures daily bar in TradingView closes at 17:00 New York, so
 // results will differ a little. The trading-day count knows Good Friday, Memorial Day, Thanksgiving and Christmas only
 // (the US holidays that can fall in the last week of a month); other closures can shift the entry by a day.
+// Works on any stock, ETF, future or coin; lab-tested only on the S&P 500 (MES) against IEF. On non-US markets the
+// holiday list is still the US one, and the bond input should be that market's bond ETF.
+// Chart: DAILY chart of MES1!/ES1! (or SPY).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("NEAR-MISS - failed p3 + luck test: 60/40 month-end rebalancing (MES) - UNTESTED in TradingView - lab candidate",
-     overlay = true, process_orders_on_close = true, default_qty_type = strategy.fixed, default_qty_value = 1,
-     commission_type = strategy.commission.cash_per_contract, commission_value = 0.62, slippage = 1)
+     overlay = true, process_orders_on_close = true, initial_capital = 10000,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 bondSym = input.symbol("IEF", "Bond ETF")
 W       = input.int(5, "Enter this many trading days before month-end", minval = 1, maxval = 10)
 useRev  = input.bool(true, "Reversal day (opposite position on the 1st trading day of the month)")
 useMag  = input.bool(true, "Only big months (gap above its 12-month median)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isdaily
+    runtime.error("Put this on a DAILY chart.")
 
 bond = request.security(bondSym, "D", close, lookahead = barmerge.lookahead_off)
 
@@ -34,31 +55,33 @@ easter(int y) =>
     m = int((a + 11 * h + 22 * l) / 451)
     mon = int((h + l - 7 * m + 114) / 31)
     dd = (h + l - 7 * m + 114) % 31 + 1
-    timestamp("America/New_York", y, mon, dd, 12, 0)
+    timestamp("UTC", y, mon, dd, 12, 0)
 
 isHoliday(int y, int mo, int dd) =>
-    t = timestamp("America/New_York", y, mo, dd, 12, 0)
-    dow = dayofweek(t, "America/New_York")
+    t = timestamp("UTC", y, mo, dd, 12, 0)
+    dow = dayofweek(t, "UTC")
     gf = easter(y) - 2 * 86400000
-    goodFri = year(gf, "America/New_York") == y and month(gf, "America/New_York") == mo and dayofmonth(gf, "America/New_York") == dd
+    goodFri = year(gf, "UTC") == y and month(gf, "UTC") == mo and dayofmonth(gf, "UTC") == dd
     memorial = mo == 5 and dow == dayofweek.monday and dd + 7 > 31
     thanks = mo == 11 and dow == dayofweek.thursday and dd >= 22 and dd <= 28
     xmas = mo == 12 and ((dd == 25 and dow != dayofweek.saturday and dow != dayofweek.sunday) or (dd == 24 and dow == dayofweek.friday) or (dd == 26 and dow == dayofweek.monday))
     goodFri or memorial or thanks or xmas
 
 daysInMonth(int y, int mo) =>
-    mo == 12 ? 31 : dayofmonth(timestamp("America/New_York", y, mo + 1, 1, 12, 0) - 86400000, "America/New_York")
+    mo == 12 ? 31 : dayofmonth(timestamp("UTC", y, mo + 1, 1, 12, 0) - 86400000, "UTC")
 
 // trading days left in this month AFTER today
+// dates from the trading day (futures daily bars open the evening before)
+tday = time_tradingday
 daysLeft() =>
-    y = year(time, "America/New_York")
-    mo = month(time, "America/New_York")
+    y = year(tday, "UTC")
+    mo = month(tday, "UTC")
     n = 0
-    first = dayofmonth(time, "America/New_York") + 1
+    first = dayofmonth(tday, "UTC") + 1
     last = daysInMonth(y, mo)
     if first <= last          // Pine counts DOWN when start > end, so guard the last day of the month
         for dd = first to last
-            dow = dayofweek(timestamp("America/New_York", y, mo, dd, 12, 0), "America/New_York")
+            dow = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
             if dow != dayofweek.saturday and dow != dayofweek.sunday and not isHoliday(y, mo, dd)
                 n += 1
     n
@@ -85,17 +108,17 @@ if left == W and not na(refEq) and not na(refBond) and not na(bond)
         array.shift(gaps)
     side := keep ? (gap > 0 ? -1 : gap < 0 ? 1 : 0) : 0
     if side == 1
-        strategy.entry("Long", strategy.long)
+        strategy.entry("Long", strategy.long, qty = orderQty())
     else if side == -1
-        strategy.entry("Short", strategy.short)
+        strategy.entry("Short", strategy.short, qty = orderQty())
 
 // 3) last trading day: exit, optionally flip for the first day of the new month, and reset month-to-date
 if left == 0
     if side != 0 and useRev
         if side == 1
-            strategy.entry("RevShort", strategy.short)
+            strategy.entry("RevShort", strategy.short, qty = orderQty())
         else
-            strategy.entry("RevLong", strategy.long)
+            strategy.entry("RevLong", strategy.long, qty = orderQty())
         revOpen := true
     else
         strategy.close_all(comment = "month end")

@@ -1,0 +1,158 @@
+//@version=6
+// FAILED (weak Oct 2021 - Jul 2024: p2 Sharpe 0.10 < 0.5) and failed the luck tests - for a look - UNTESTED in TradingView
+// PA Lab round 3, tester R3-S1, idea 12 (Linda Raschke "Holy Grail"). Lab: results/research_bots/round3/s1_pullbacks/
+// holy_grail/RESULTS.md (Nasdaq-100 CFD minutes Dec 2012 - Nov 2026, the older p3 to Nov 2026).
+// Lab result, 1 MNQ, real costs: Sharpe 0.71 / 0.11 / 0.70 (p1 / p2 / p3); 129 trades, total $6,206 (about $450 a year),
+//   worst month -$734, worst drop $2,115, longest losing streak 10, without the best 1% of trades $3,597.
+//   Sells made most of it ($5,609 vs buys $597). Luck: family-wise shuffle p 1.00, deflated Sharpe 0.00.
+// Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (MNQ costs) and S&P 500.
+// Chart: 4-hour (240 minute) MNQ1! or NQ1! chart, full session (the lab's 4h bars start at 18:00 New York).
+//   Other intraday bar sizes run but the lab's pick was 4h. Optional cash-session filter uses New York times (inputs):
+//   for a non-US market set that market's hours and time zone.
+// Rules (lab p1 pick): setup bar = ADX(14) > 30, +DI > -DI, the bar's low touches the 20 EMA and the bar before was fully
+//   above it. Buy stop 1 tick above the setup bar's high for the next 3 bars, cancelled if price first trades 1 tick
+//   below the setup bar's low or a newer setup appears. Short = mirror (-DI > +DI, high touches the EMA from below).
+//   Stop 2 x ATR(14) (setup bar) from the fill; target 1R (must trade 1 tick THROUGH); break-even once 1R is reached;
+//   after each bar the stop is raised to 1 tick below the 20 EMA if tighter; out at the close of the 10th session.
+//   Source exit (swing high / trail under the 20 EMA, no 1R target) is closest to: target 0 + EMA trail on.
+// Approximations: the lab resolved fills on 15-minute bars inside each 4h bar; break-even acts here from the bar after
+//   the one that reached 1R; if stop and target are both inside one bar TradingView decides the order.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+strategy("FAILED (weak 2021-24, luck test) - Raschke Holy Grail 4h - for a look - UNTESTED in TradingView",
+     shorttitle = "Holy Grail", overlay = true, initial_capital = 10000, pyramiding = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+adxMin    = input.float(30, "ADX above")
+firstOnly = input.bool(false, "Only the FIRST touch while ADX stays above the level")
+useHtf    = input.bool(false, "Higher-timeframe bias (EMA10 > EMA30 on the last completed bar)")
+htfTf     = input.timeframe("D", "Higher timeframe")
+useSess   = input.bool(false, "Cash-session filter")
+sessStr   = input.session("0930-1600", "Cash session")
+sessTz    = input.string("America/New_York", "Session time zone")
+liveBars  = input.int(3, "Buy/sell stop stays live for this many bars", minval = 1)
+stopAtr   = input.float(2.0, "Stop (x ATR 14)", step = 0.5)
+tgtR      = input.float(1.0, "Target (R, 0 = none)", step = 0.5)
+useBE     = input.bool(true, "Break-even after 1R")
+useTrail  = input.bool(true, "Trail 1 tick beyond the 20 EMA")
+maxSess   = input.int(10, "Out at the close of this session", minval = 1)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isdwm
+    runtime.error("Put this on an intraday chart (the lab used 4-hour bars).")
+
+tick  = syminfo.mintick
+ema20 = ta.ema(close, 20)
+atr14 = ta.atr(14)
+[diP, diM, adx] = ta.dmi(14, 14)
+htfDiff = request.security(syminfo.tickerid, htfTf, (ta.ema(close, 10) - ta.ema(close, 30))[1], lookahead = barmerge.lookahead_on)
+
+sMin = int(str.tonumber(str.substring(sessStr, 0, 2))) * 60 + int(str.tonumber(str.substring(sessStr, 2, 4)))
+eMin = int(str.tonumber(str.substring(sessStr, 5, 7))) * 60 + int(str.tonumber(str.substring(sessStr, 7, 9)))
+endMin = hour(time_close, sessTz) * 60 + minute(time_close, sessTz)
+sigTimeOk  = not useSess or (endMin >= sMin + 15 and endMin <= eMin)
+nextBarOk  = not useSess or (endMin >= sMin and endMin < eMin)      // next bar starts inside the cash session
+
+// first-touch bookkeeping inside one unbroken run of ADX above the level
+var bool touchedL = false
+var bool touchedS = false
+if adx <= adxMin
+    touchedL := false
+    touchedS := false
+rawL = adx > adxMin and diP > diM and low <= ema20 and low[1] > ema20[1]
+rawS = adx > adxMin and diM > diP and high >= ema20 and high[1] < ema20[1]
+setL = rawL and (not firstOnly or not touchedL) and sigTimeOk and (not useHtf or htfDiff > 0) and not na(atr14)
+setS = rawS and (not firstOnly or not touchedS) and sigTimeOk and (not useHtf or htfDiff < 0) and not na(atr14)
+if rawL
+    touchedL := true
+if rawS
+    touchedS := true
+
+var float pendLevel = na
+var float pendCancel = na
+var float pendAtr = na
+var int   pendSide = 0
+var int   pendLeft = 0
+var float stopPx = na
+var float tgtPx = na
+var float riskPts = na
+var float fillPx = na
+var bool  beHit = false
+var int   sessCount = 0
+
+flat = strategy.position_size == 0
+
+// pending order: cancel on a break of the setup bar's other extreme, after N bars, or once filled
+if pendSide != 0
+    pendLeft -= 1
+    broke = pendSide > 0 ? low <= pendCancel : high >= pendCancel
+    if broke or pendLeft <= 0 or not flat
+        pendSide := 0
+        strategy.cancel("L")
+        strategy.cancel("S")
+
+// a new setup replaces any pending order
+if flat and (setL or setS)
+    pendSide := setL ? 1 : -1
+    pendLevel := setL ? high + tick : low - tick
+    pendCancel := setL ? low - tick : high + tick
+    pendAtr := atr14
+    pendLeft := liveBars
+    strategy.cancel("L")
+    strategy.cancel("S")
+
+if flat and pendSide != 0
+    if nextBarOk
+        r = stopAtr * pendAtr
+        if pendSide > 0
+            strategy.entry("L", strategy.long, qty = orderQty(), stop = pendLevel)
+            strategy.exit("XL", "L", stop = pendLevel - r, limit = tgtR > 0 ? pendLevel + tgtR * r + tick : na)
+        else
+            strategy.entry("S", strategy.short, qty = orderQty(), stop = pendLevel)
+            strategy.exit("XS", "S", stop = pendLevel + r, limit = tgtR > 0 ? pendLevel - tgtR * r - tick : na)
+    else
+        strategy.cancel("L")
+        strategy.cancel("S")
+
+// just filled: set the real stop and target from the fill price
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    side0 = strategy.position_size > 0 ? 1 : -1
+    fillPx := strategy.position_avg_price
+    riskPts := stopAtr * pendAtr
+    stopPx := fillPx - side0 * riskPts
+    tgtPx := tgtR > 0 ? fillPx + side0 * (tgtR * riskPts + tick) : na
+    beHit := false
+    sessCount := 1
+    pendSide := 0
+
+if strategy.position_size != 0
+    side = strategy.position_size > 0 ? 1 : -1
+    if session.isfirstbar and strategy.position_size[1] != 0
+        sessCount += 1
+    if useBE and (side > 0 ? high >= fillPx + riskPts : low <= fillPx - riskPts)
+        beHit := true
+    if beHit
+        stopPx := side > 0 ? math.max(stopPx, fillPx) : math.min(stopPx, fillPx)
+    if useTrail
+        stopPx := side > 0 ? math.max(stopPx, ema20 - tick) : math.min(stopPx, ema20 + tick)
+    strategy.exit("XL", "L", stop = stopPx, limit = tgtPx)
+    strategy.exit("XS", "S", stop = stopPx, limit = tgtPx)
+    if session.islastbar and sessCount >= maxSess
+        strategy.close_all(comment = "10 sessions", immediately = true)
+
+plot(ema20, "20 EMA", color.orange)
+plot(strategy.position_size != 0 ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
+plotshape(setL, "Long setup", shape.triangleup, location.belowbar, color.green, size = size.tiny)
+plotshape(setS, "Short setup", shape.triangledown, location.abovebar, color.red, size = size.tiny)

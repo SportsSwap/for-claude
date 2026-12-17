@@ -1,0 +1,59 @@
+//@version=6
+// FAILED (much weaker since 2023 on crypto, below buy-and-hold; the video rule is weak on MNQ) - for a look
+// - UNTESTED in TradingView. PA Lab round 4, tester R4-C, idea 13 (3 green candles). Data to 31 Dec 2025; 2026 unseen.
+// Lab result, 8 Binance coins (1/8 of the account each, 0.30% a round trip): video rule = lab pick (8h, no stop):
+//   Sharpe train 1.47 / test 2023-25 0.75 (holding 1.08), worst drop 50% at fixed size.
+//   MNQ (real costs), video rule: Sharpe 0.37 / -0.09 / 0.34, about $579 / -$44 / $1,797 a year on 1 MNQ (p1/p2/p3),
+//   losing without its best 1% of trades. The MNQ p1 pick (4h, no stop, target 3R x 2 ATR, no RVGI exit) is really
+//   "buy and wait": 99% winners but an $11,768 worst drop, still below holding.
+// Works on any stock, ETF, future or coin; lab-tested only on 8 Binance USDT coins and Nasdaq-100 (MNQ).
+// Chart: 8-hour chart of a major coin. Long only. Also runs on MNQ1!.
+// Rules: three green bars in a row (close > open), close above EMA 200 and EMA 200 rising -> buy at that close.
+//   Sell at a close where RVGI(10) < 0 (RVGI = sum(swma(close-open),10) / sum(swma(high-low),10)). No stop (as sent).
+// Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
+//   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
+// Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
+// Small differences: Pine's EMA starts slightly differently from the lab's (first bars only); in the lab a new entry may
+//   happen at the same close as an exit, here it waits a bar.
+strategy("FAILED (below buy-and-hold) - 3 green candles 8h crypto - for a look - UNTESTED in TradingView",
+     shorttitle = "3 green", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
+
+stopK   = input.float(0, "Stop (x ATR 14, 0 = none as sent; lab grid 2 or 3)", step = 0.5)
+tgtR    = input.float(0, "Target (R, 0 = none; with no stop R = 2 x ATR)", step = 1.0)
+useExit = input.bool(true, "Sell when RVGI(10) < 0 (video exit)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(12.5, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+e200  = ta.ema(close, 200)
+atr14 = ta.atr(14)
+rvgi  = math.sum(ta.swma(close - open), 10) / math.sum(ta.swma(high - low), 10)
+green3 = close > open and close[1] > open[1] and close[2] > open[2]
+longSig = green3 and close > e200 and e200 > e200[1] and not na(atr14)
+
+var int entryBar = na
+
+if strategy.position_size > 0 and bar_index > entryBar and useExit and rvgi < 0
+    strategy.close("G3", comment = "RVGI below 0")
+
+if strategy.position_size == 0 and longSig
+    entryBar := bar_index
+    unit = stopK > 0 ? stopK * atr14 : 2 * atr14
+    stp = stopK > 0 ? close - unit : na
+    tgt = tgtR > 0 ? close + tgtR * unit + math.max(syminfo.mintick, close * 0.0001) : na
+    strategy.entry("G3", strategy.long, qty = orderQty())
+    if stopK > 0 or tgtR > 0
+        strategy.exit("X", "G3", stop = stp, limit = tgt)
+
+plot(e200, "EMA 200", color.orange)
+plotshape(longSig and strategy.position_size == 0, "Signal", shape.triangleup, location.belowbar, color.green, size = size.tiny)

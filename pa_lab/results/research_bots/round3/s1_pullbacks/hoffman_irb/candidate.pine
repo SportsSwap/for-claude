@@ -12,20 +12,46 @@
 //  trades 1 tick below the setup bar's low first or a newer setup appears. Short = mirror.
 //  Stop 2 x ATR(14) from the fill; target 1R; after each bar the stop is raised to 1 tick below the EMA20 if tighter;
 //  out at the close of the 10th session if still open.
+// Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (MNQ costs) and S&P 500.
+// The lab used 30-minute bars with a 2-hour trend check (other intraday sizes run; set the higher timeframe to suit).
+// Session times are inputs (New York): for a non-US market set that market's hours and time zone.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("NEAR-MISS - failed luck test: Hoffman IRB 30m (UNTESTED in TradingView - lab candidate)", overlay = true,
-     pyramiding = 0, default_qty_type = strategy.fixed, default_qty_value = 1,
-     commission_type = strategy.commission.cash_per_contract, commission_value = 0.62, slippage = 1)
+     pyramiding = 0, initial_capital = 10000,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+sessStr = input.session("0930-1600", "Cash session (signals end 15 min after the start to the end; fills inside)")
+sessTz  = input.string("America/New_York", "Session time zone")
+htfTf   = input.timeframe("120", "Higher timeframe for the trend check (lab: 2h on a 30m chart)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isdwm
+    runtime.error("Put this on an intraday chart (the lab used 30-minute bars).")
 
 tick = syminfo.mintick
 ema20 = ta.ema(close, 20)
 atr14 = ta.atr(14)
 // last COMPLETED 2-hour bar (no look-ahead): value of the previous 2h bar, read with lookahead on
-htfDiff = request.security(syminfo.tickerid, "120", (ta.ema(close, 10) - ta.ema(close, 30))[1], lookahead = barmerge.lookahead_on)
+htfDiff = request.security(syminfo.tickerid, htfTf, (ta.ema(close, 10) - ta.ema(close, 30))[1], lookahead = barmerge.lookahead_on)
 
-nyMin(t) => hour(t, "America/New_York") * 60 + minute(t, "America/New_York")
-endMin = nyMin(time_close)
-sigTime = endMin >= 585 and endMin <= 960
-nextBarInCash = endMin >= 570 and endMin < 960      // the next 30m bar starts 09:30-15:30 NY
+sMin = int(str.tonumber(str.substring(sessStr, 0, 2))) * 60 + int(str.tonumber(str.substring(sessStr, 2, 4)))
+eMin = int(str.tonumber(str.substring(sessStr, 5, 7))) * 60 + int(str.tonumber(str.substring(sessStr, 7, 9)))
+endMin = hour(time_close, sessTz) * 60 + minute(time_close, sessTz)
+sigTime = endMin >= sMin + 15 and endMin <= eMin
+nextBarInCash = endMin >= sMin and endMin < eMin      // the next bar starts inside the cash session
 
 rng = high - low
 irbLong = rng > 0 and (high - math.max(open, close)) >= 0.45 * rng and ema20 - ema20[5] >= 0.5 * atr14 and htfDiff > 0
@@ -65,10 +91,10 @@ if flat and pendSide != 0
     if nextBarInCash
         // the bracket is attached with the order so the fill bar is protected too (re-set from the real fill later)
         if pendSide > 0
-            strategy.entry("L", strategy.long, stop = pendLevel)
+            strategy.entry("L", strategy.long, qty = orderQty(), stop = pendLevel)
             strategy.exit("XL", "L", stop = pendLevel - 2.0 * pendAtr, limit = pendLevel + 2.0 * pendAtr)
         else
-            strategy.entry("S", strategy.short, stop = pendLevel)
+            strategy.entry("S", strategy.short, qty = orderQty(), stop = pendLevel)
             strategy.exit("XS", "S", stop = pendLevel + 2.0 * pendAtr, limit = pendLevel - 2.0 * pendAtr)
     else
         strategy.cancel("L")

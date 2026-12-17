@@ -100,8 +100,9 @@ def _prior_min(x, n):
 
 
 def turtle(O, H, L, C, entry_n, exit_n, stop_mult, max_units, skip, fs_n=55):
-    """Returns (unit trades DataFrame cols ei, xi, side, entry, exit, n_entry; daily exposure in contracts at each
-    close; daily point pnl per contract-sum (mark to market))."""
+    """Turtle system on daily OHLC. Each day is walked along the path open -> low -> high -> close (up day) or
+    open -> high -> low -> close (down day). Returns (unit trades: ei, xi, side, entry, exit, n_entry; exposure in
+    contracts at each close; daily point pnl, marked to market, summed over contracts)."""
     n = len(C)
     Nn = wilder_n(H, L, C)
     Np = np.r_[np.nan, Nn[:-1]]
@@ -111,99 +112,90 @@ def turtle(O, H, L, C, entry_n, exit_n, stop_mult, max_units, skip, fs_n=55):
     trades = []
     expo = np.zeros(n)
     mtm = np.zeros(n)
-    pos = 0; units = []; stop = 0.0; n0 = 0.0
+    st = {"pos": 0, "units": [], "stop": 0.0, "n0": 0.0}
     hpos = 0; hentry = 0.0; hstop = 0.0; last_win = False
+
+    def exit_level(t):
+        return max(st["stop"], lo_x[t]) if st["pos"] == 1 else min(st["stop"], hi_x[t])
+
+    def close_all(t, px):
+        pos = st["pos"]
+        for (ei, ep, nn) in st["units"]:
+            trades.append((ei, t, pos, ep, px, nn))
+            mtm[t] += pos * (px - (C[t - 1] if ei < t else ep))
+        st["units"] = []; st["pos"] = 0
+
+    def add_until(t, b, fill_at_open):
+        """Add units while the next add level is reached by price b (moving in the trade's favour)."""
+        pos = st["pos"]
+        while len(st["units"]) < max_units:
+            lvl = st["units"][-1][1] + pos * 0.5 * st["n0"]
+            if pos * (b - lvl) >= 0:
+                st["units"].append((t, b if fill_at_open else lvl, st["n0"]))
+                if fill_at_open:
+                    fill_at_open = False
+            else:
+                break
+        st["stop"] = st["units"][-1][1] - pos * stop_mult * st["n0"]
+
     for t in range(1, n):
         if not (np.isfinite(Np[t]) and np.isfinite(hi_e[t]) and np.isfinite(hi_f[t])):
             continue
-        # ---------- hypothetical S1 tracker (skip rule): 1 unit, same stops
-        if skip:
-            if hpos != 0:
-                lvl = max(hstop, lo_x[t]) if hpos == 1 else min(hstop, hi_x[t])
-                hx = np.nan
-                if hpos == 1:
-                    hx = O[t] if O[t] <= lvl else (lvl if L[t] <= lvl else np.nan)
-                else:
-                    hx = O[t] if O[t] >= lvl else (lvl if H[t] >= lvl else np.nan)
-                if np.isfinite(hx):
-                    last_win = hpos * (hx - hentry) > 0
-                    hpos = 0
+        # ---------- hypothetical 1-unit S1 tracker for the skip rule
+        if skip and hpos != 0:
+            lvl = max(hstop, lo_x[t]) if hpos == 1 else min(hstop, hi_x[t])
+            if hpos == 1:
+                hx = O[t] if O[t] <= lvl else (lvl if L[t] <= lvl else np.nan)
+            else:
+                hx = O[t] if O[t] >= lvl else (lvl if H[t] >= lvl else np.nan)
+            if np.isfinite(hx):
+                last_win = hpos * (hx - hentry) > 0
+                hpos = 0
         prev_last_win = last_win
-        up = H[t] >= hi_e[t]; dn = L[t] <= lo_e[t]
+        up = H[t] > hi_e[t]; dn = L[t] < lo_e[t]   # the source: price EXCEEDS the channel
         if skip and hpos == 0 and (up ^ dn):
             hpos = 1 if up else -1
             hentry = max(O[t], hi_e[t]) if up else min(O[t], lo_e[t])
             hstop = hentry - hpos * stop_mult * Np[t]
-        # ---------- real position
+        # ---------- which entry is allowed today (if flat)
+        want, lvl_in = 0, np.nan
+        if up ^ dn:
+            if (not skip) or (not prev_last_win):
+                want, lvl_in = (1, hi_e[t]) if up else (-1, lo_e[t])
+            else:
+                fu, fd = H[t] > hi_f[t], L[t] < lo_f[t]
+                if fu ^ fd:
+                    want, lvl_in = (1, hi_f[t]) if fu else (-1, lo_f[t])
+        path = [O[t], L[t], H[t], C[t]] if C[t] >= O[t] else [O[t], H[t], L[t], C[t]]
         exited = False
-        if pos != 0:
-            lvl = max(stop, lo_x[t]) if pos == 1 else min(stop, hi_x[t])
-            xp = np.nan
-            if pos == 1:
-                xp = O[t] if O[t] <= lvl else (lvl if L[t] <= lvl else np.nan)
+        held_from_yday = st["pos"] != 0
+        # open
+        if st["pos"] != 0:
+            if st["pos"] * (O[t] - exit_level(t)) <= 0:
+                close_all(t, O[t]); exited = True
             else:
-                xp = O[t] if O[t] >= lvl else (lvl if H[t] >= lvl else np.nan)
-            if np.isfinite(xp):
-                for (ei, ep, nn) in units:
-                    trades.append((ei, t, pos, ep, xp, nn))
-                    mtm[t] += pos * (xp - (C[t - 1] if ei < t else ep))
-                units = []; pos = 0; exited = True
-            else:
-                _adds(units, pos, O[t], H[t], L[t], t, n0, max_units)
-                stop = units[-1][1] - pos * stop_mult * n0
-                if (pos == 1 and L[t] <= stop) or (pos == -1 and H[t] >= stop):
-                    for (ei, ep, nn) in units:
-                        trades.append((ei, t, pos, ep, stop, nn))
-                        mtm[t] += pos * (stop - (C[t - 1] if ei < t else ep))
-                    units = []; pos = 0; exited = True
+                add_until(t, O[t], True)
+        elif want != 0 and want * (O[t] - lvl_in) > 0:
+            st["pos"], st["n0"], st["units"] = want, Np[t], [(t, O[t], Np[t])]
+            add_until(t, O[t], True)
+        # legs
+        for a, b in zip(path[:-1], path[1:]):
+            if b == a:
+                continue
+            mv = 1 if b > a else -1
+            if st["pos"] != 0:
+                if mv == st["pos"]:
+                    add_until(t, b, False)
                 else:
-                    for (ei, ep, nn) in units:
-                        mtm[t] += pos * (C[t] - (C[t - 1] if ei < t else ep))
-        if pos == 0 and not exited:
-            side = 0
-            if up ^ dn:
-                allowed = (not skip) or (not prev_last_win)
-                if allowed:
-                    side = 1 if up else -1
-                    lvl = hi_e[t] if up else lo_e[t]
-                elif skip:
-                    fu, fd = H[t] >= hi_f[t], L[t] <= lo_f[t]
-                    if fu ^ fd:
-                        side = 1 if fu else -1
-                        lvl = hi_f[t] if fu else lo_f[t]
-            if side != 0:
-                ep = max(O[t], lvl) if side == 1 else min(O[t], lvl)
-                n0 = Np[t]; pos = side; units = [(t, ep, n0)]
-                _adds(units, pos, O[t], H[t], L[t], t, n0, max_units, first_day=True)
-                stop = units[-1][1] - pos * stop_mult * n0
-                xl = max(stop, lo_x[t]) if pos == 1 else min(stop, hi_x[t])
-                if (pos == 1 and L[t] <= xl) or (pos == -1 and H[t] >= xl):
-                    for (ei, ep2, nn) in units:
-                        trades.append((ei, t, pos, ep2, xl, nn))
-                        mtm[t] += pos * (xl - ep2)
-                    units = []; pos = 0
-                else:
-                    for (ei, ep2, nn) in units:
-                        mtm[t] += pos * (C[t] - ep2)
-        expo[t] = pos * len(units)
+                    xl = exit_level(t)
+                    if st["pos"] * (b - xl) <= 0:
+                        close_all(t, xl); exited = True
+            elif not exited and want == mv and mv * (b - lvl_in) > 0 and mv * (a - lvl_in) <= 0:
+                st["pos"], st["n0"], st["units"] = want, Np[t], [(t, lvl_in, Np[t])]
+                add_until(t, b, False)
+        if st["pos"] != 0:
+            for (ei, ep, nn) in st["units"]:
+                mtm[t] += st["pos"] * (C[t] - (C[t - 1] if ei < t else ep))
+        expo[t] = st["pos"] * len(st["units"])
     tr = pd.DataFrame(trades, columns=["ei", "xi", "side", "entry", "exit", "n_entry"])
     return tr, expo, mtm
-
-
-def _adds(units, pos, o, h, l, t, n0, max_units, first_day=False):
-    while len(units) < max_units:
-        lvl = units[-1][1] + pos * 0.5 * n0
-        if pos == 1:
-            if not first_day and o >= lvl and units[-1][0] < t:
-                units.append((t, o, n0))
-            elif h >= lvl:
-                units.append((t, lvl, n0))
-            else:
-                break
-        else:
-            if not first_day and o <= lvl and units[-1][0] < t:
-                units.append((t, o, n0))
-            elif l <= lvl:
-                units.append((t, lvl, n0))
-            else:
-                break

@@ -38,5 +38,14 @@ per trade (Bonferroni 18), trade-order MC, deflated Sharpe. Buys vs sells and bu
   Nasdaq-100 level). From Dec 2012: 2.00 points (main), 1.12 (lab), 4.00 (2x).
 - Day-shift placebo statistic: whole-window Sharpe of exposure(t - s) x close-to-close return(t + 1) minus the
   shifted turnover cost; the real series is scored the same way (shift 0) so both are like for like.
+- A breakout means price EXCEEDS the channel (strictly above the 20/55-day high); exits fill on a touch.
 - Adds use the N at the first unit's entry. After the day's adds, if the day's low (high for sells) reaches the
   new 2N stop, the position is counted as stopped there that day (worst case). No new entry on a day with an exit.
+
+## Addendum 2026-12-17 (simulator fix found by the random-walk test, before any real-data result was seen)
+The "worst case" same-day rule above can count a day's low that came BEFORE the breakout as a stop after the
+entry (a random-walk test first showed t = -10.8; most of that turned out to be a faulty synthetic generator in the
+test, which was fixed too, but the bias is real). Replaced by the usual daily path: an up day (close >= open) is taken
+as open -> low -> high -> close, a down day as open -> high -> low -> close. Entries, adds, stops and channel exits
+are filled in that order at their levels (or at the open if it gaps through). Both breakout levels inside one day
+still means no entry. The random-walk test must show no edge with this path.

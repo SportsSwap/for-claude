@@ -1,0 +1,66 @@
+//@version=6
+// FAILED (below buy-and-hold on crypto, very deep drops; lost money on MNQ in Oct 2021 - Jul 2024) - for a look
+// - UNTESTED in TradingView. PA Lab round 4, tester R4-C, idea 10 (RSI vs its EMA9). Data to 31 Dec 2025; 2026 unseen.
+// Lab result, 8 Binance coins (1/8 of the account each, 0.30% a round trip):
+//   video rule (4h, stop 1.5 ATR): Sharpe train 1.19 / test 2023-25 0.94 (holding 1.08), worst drop 70% at fixed size;
+//   train pick (8h, stop 2 ATR): 0.96 / 0.89. Only 12 of 30 versions positive in test.
+//   On MNQ (real costs) the video rule made about $1,015 a year on 1 MNQ in p1, -$91 in p2, $3,842 in p3
+//   (Sharpe 0.69 / -0.00 / 0.80), worst drop $5,572. Luck tests not run (did not beat the baselines).
+// Works on any stock, ETF, future or coin; lab-tested only on 8 Binance USDT coins and Nasdaq-100 (MNQ).
+// Chart: 8-hour chart of a major coin for the lab pick (stop 2); the video used a 4-hour chart with stop 1.5. Long only.
+//   Also runs on MNQ1!.
+// Rules: close above EMA 200 and either (a) RSI(14) crosses above its EMA9 while the EMA9 is above 50, or (b) RSI was
+//   above 56 on one of the previous 10 bars and this bar RSI drops into 44-55 from above 55. Buy at that close.
+//   Sell at a close where EMA20 < EMA50. Stop 2 x ATR(14) below the entry.
+// Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
+//   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
+// Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
+// Small differences: Pine's EMA/ATR start slightly differently from the lab's (first bars only); in the lab a new entry
+//   may happen at the same close as an exit, here it waits a bar.
+strategy("FAILED (below buy-and-hold) - RSI vs EMA9 4h/8h crypto - for a look - UNTESTED in TradingView",
+     shorttitle = "RSI vs EMA9", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
+
+stopK   = input.float(2.0, "Stop (x ATR 14; video 1.5)", step = 0.5)
+tgtR    = input.float(0, "Target (R, 0 = none)", step = 1.0)
+useExit = input.bool(true, "Sell when EMA20 < EMA50 (video exit)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(12.5, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+ema200 = ta.ema(close, 200)
+ema20  = ta.ema(close, 20)
+ema50  = ta.ema(close, 50)
+atr14  = ta.atr(14)
+rsi    = ta.rsi(close, 14)
+rsiE   = ta.ema(rsi, 9)
+
+sigA = ta.crossover(rsi, rsiE) and rsiE > 50
+sigB = ta.highest(rsi, 10)[1] > 56 and rsi >= 44 and rsi <= 55 and rsi[1] > 55
+longSig = close > ema200 and (sigA or sigB) and not na(atr14)
+
+var int   entryBar = na
+var float stopPx = na
+
+if strategy.position_size > 0 and bar_index > entryBar and useExit and ema20 < ema50
+    strategy.close("RSI", comment = "EMA20 < EMA50")
+
+if strategy.position_size == 0 and longSig
+    entryBar := bar_index
+    stopPx := close - stopK * atr14
+    tgtPx = tgtR > 0 ? close + tgtR * stopK * atr14 + math.max(syminfo.mintick, close * 0.0001) : na
+    strategy.entry("RSI", strategy.long, qty = orderQty())
+    strategy.exit("X", "RSI", stop = stopPx, limit = tgtPx)
+
+plot(ema200, "EMA 200", color.orange)
+plot(strategy.position_size > 0 ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
+plotshape(longSig and strategy.position_size == 0, "Signal", shape.triangleup, location.belowbar, color.green, size = size.tiny)

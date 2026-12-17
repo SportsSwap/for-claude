@@ -215,3 +215,19 @@ def test_block_bootstrap_shape_and_mean():
     s = L.block_bootstrap_sharpe(r, n=200, block=20, seed=0)
     assert s.shape == (200,)
     assert abs(np.median(s) - L.sharpe(r)) < 1.0
+
+
+def test_turtle_short_side_mirrors_long():
+    rng = np.random.default_rng(5)
+    c = 100 * np.exp(np.cumsum(rng.normal(0.0, 0.02, 600)))
+    o = np.r_[c[0], c[:-1]]; h = np.maximum(o, c) * 1.01; l = np.minimum(o, c) * 0.99
+    # a short on prices p behaves like a long on 1e4/p only approximately, so check sign logic directly:
+    s = L.turtle_sim(o, h, l, c, 20, 10, 2.0, 1, False, 0.0, cap=None, side=-1)
+    for tr in s["trades"]:
+        assert np.sign(tr["ret"]) == np.sign(tr["entry"] - tr["exit"]) or tr["ret"] == 0
+        assert tr["entry"] > 0 and tr["exit"] > 0
+    # short P&L on a falling market is positive
+    cd = 100 * np.exp(np.cumsum(np.full(300, -0.01)))
+    od = np.r_[cd[0], cd[:-1]]
+    r = L.turtle_sim(od, od * 1.001, cd * 0.999, cd, 20, 10, 2.0, 1, False, 0.0, cap=None, side=-1)
+    assert np.prod(1 + r["ret"]) > 1.0

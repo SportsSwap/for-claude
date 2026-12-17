@@ -1,0 +1,82 @@
+//@version=6
+// FAILED (weakest of the six: below buy-and-hold on crypto, the tuned version fell to zero in 2023-25, the video rule
+// lost on MNQ) - for a look - UNTESTED in TradingView.
+// PA Lab round 4, tester R4-C, idea 11 (rolling VWAP + MACD, long/short). Data to 31 Dec 2025; 2026 kept unseen.
+// Lab result, 8 Binance coins (1/8 of the account each, 0.30% a round trip; shorts booked as if spot could be shorted):
+//   video rule (4h, stop 3 ATR, VWAP exit): Sharpe train 0.76 / test 2023-25 0.69 (holding 1.08);
+//   train pick (4h, stop 3 ATR, target 3R, no VWAP exit): 0.82 / 0.06.
+//   MNQ (real costs), video rule: Sharpe 0.03 / -0.15 / -0.16, about $203 / -$802 / -$410 a year on 1 MNQ (p1/p2/p3).
+//   INFO ONLY lead: with volume switched on, the MNQ long-only pick (8h, stop 3, target 2R) beat holding in the lab on
+//   Dukascopy tick volume (not real volume) - worth a look on MNQ1! with real CME volume, not a pass.
+// Works on any stock, ETF, future or coin; lab-tested only on 8 Binance USDT coins and Nasdaq-100 (MNQ).
+// Chart: 4-hour chart of a major coin. Buys and sells (set "Take sells" off for long only). Also runs on MNQ1!.
+// Rules: rolling VWAP = sum(hlc3 x volume) / sum(volume) over the last 42 bars (7 days of 4h crypto bars).
+//   Long: close crosses above the VWAP (prior close at or below), a MACD(12,26,9) cross above its signal in the last 5
+//   bars, MACD histogram rising, RSI(14) > 50, volume above its 20-bar average, close above EMA 200. Short = mirror.
+//   Lab pick: stop 3 x ATR(14), target 3R (must trade through by 0.01% / 1 tick), VWAP exit OFF.
+//   Video: VWAP exit ON (2 closes in a row back through the VWAP), no target.
+// Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
+//   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
+// Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
+// Small differences: Pine's EMA/ATR start slightly differently from the lab's (first bars only); in the lab a new entry
+//   may happen at the same close as an exit, here it waits a bar.
+strategy("FAILED (weakest, below buy-and-hold) - Rolling VWAP + MACD 4h crypto - for a look - UNTESTED in TradingView",
+     shorttitle = "VWAP+MACD", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
+
+vwapBars = input.int(42, "Rolling VWAP length (bars; 42 = 7 days of 4h crypto bars)", minval = 2)
+stopK    = input.float(3.0, "Stop (x ATR 14)", step = 0.5)
+tgtR     = input.float(3.0, "Target (R, 0 = none; video none)", step = 1.0)
+useExit  = input.bool(false, "VWAP exit: 2 closes in a row back through the VWAP (video: on)")
+useVol   = input.bool(true, "Volume above its 20-bar average")
+allowShort = input.bool(true, "Take sells")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(12.5, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+ema200 = ta.ema(close, 200)
+atr14  = ta.atr(14)
+rsi14  = ta.rsi(close, 14)
+vwapR  = math.sum(hlc3 * volume, vwapBars) / math.sum(volume, vwapBars)
+[macdL, sigL, hist] = ta.macd(close, 12, 26, 9)
+bullX  = ta.crossover(macdL, sigL)
+bearX  = ta.crossunder(macdL, sigL)
+volOk  = not useVol or volume > ta.sma(volume, 20)
+
+longSig  = close > vwapR and close[1] <= vwapR[1] and math.sum(bullX ? 1 : 0, 5) >= 1 and hist > hist[1] and rsi14 > 50 and volOk and close > ema200 and not na(atr14)
+shortSig = allowShort and close < vwapR and close[1] >= vwapR[1] and math.sum(bearX ? 1 : 0, 5) >= 1 and hist < hist[1] and rsi14 < 50 and volOk and close < ema200 and not na(atr14)
+
+var int   entryBar = na
+var float stopPx = na
+
+if useExit and strategy.position_size > 0 and bar_index > entryBar and close < vwapR and close[1] < vwapR[1]
+    strategy.close("L", comment = "back below VWAP")
+if useExit and strategy.position_size < 0 and bar_index > entryBar and close > vwapR and close[1] > vwapR[1]
+    strategy.close("S", comment = "back above VWAP")
+
+if strategy.position_size == 0 and (longSig or shortSig)
+    side = longSig ? 1 : -1
+    entryBar := bar_index
+    stopPx := close - side * stopK * atr14
+    tgtPx = tgtR > 0 ? close + side * (tgtR * stopK * atr14 + math.max(syminfo.mintick, close * 0.0001)) : na
+    if side > 0
+        strategy.entry("L", strategy.long, qty = orderQty())
+        strategy.exit("XL", "L", stop = stopPx, limit = tgtPx)
+    else
+        strategy.entry("S", strategy.short, qty = orderQty())
+        strategy.exit("XS", "S", stop = stopPx, limit = tgtPx)
+
+plot(vwapR, "Rolling VWAP", color.purple)
+plot(ema200, "EMA 200", color.orange)
+plot(strategy.position_size != 0 ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
+plotshape(longSig and strategy.position_size == 0, "Buy signal", shape.triangleup, location.belowbar, color.green, size = size.tiny)
+plotshape(shortSig and strategy.position_size == 0, "Sell signal", shape.triangledown, location.abovebar, color.red, size = size.tiny)

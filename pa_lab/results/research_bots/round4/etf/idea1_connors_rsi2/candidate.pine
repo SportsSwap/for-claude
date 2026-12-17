@@ -1,0 +1,71 @@
+//@version=6
+// FAILED (far below buy-and-hold in 2023-2025) - for a look - UNTESTED in TradingView
+// PA Lab round 4, tester R4-E, idea 1 (Connors RSI(2)). Data to 31 Dec 2025; 2026 kept unseen for your own test.
+// Lab result: QQQ (0.02% a side) video rule Sharpe 0.41 (train pick RSI < 15: p1 0.63 / p2 0.74 / p3 0.89, test 1.10
+//   vs holding 1.53). MNQ, real costs, video rule: Sharpe 0.58, about $811 a year on 1 MNQ, worst month -$1,632, worst
+//   drop $2,663, longest losing streak 3. All 15 versions positive. Luck tests not run (did not beat the baselines).
+//   Filter check: the 200-day filter REMOVED the better trades (below SMA200 +1.1% a trade vs +0.4% kept) - try it off.
+// Works on any stock, ETF, future or coin; lab-tested only on QQQ and MNQ (Nasdaq-100 daily bars).
+// Chart: DAILY chart of QQQ (lab train pick: RSI below 15, no stop). For MNQ1!/NQ1! the lab's MNQ pick was RSI below 5
+//   with a 2 x ATR stop (inputs). The video traded up to 4 Nasdaq-100 stocks at once; a TradingView strategy trades one
+//   chart, so this is the single-instrument version the lab judged.
+// Rules: close above SMA(200), close below SMA(5) and RSI(2) (Wilder) below the level at the close -> buy at the NEXT
+//   open. Sell at the close of the first day the close is above SMA(5). Optional stop k x ATR(14) below the entry.
+// Approximation: the stop is placed from the signal close, then re-set from the real fill at the first close.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+strategy("FAILED (below buy-and-hold) - Connors RSI(2) (daily) - for a look - UNTESTED in TradingView",
+     shorttitle = "Connors RSI2", overlay = true, initial_capital = 10000, pyramiding = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+rsiMax   = input.float(15, "Buy when RSI(2) is below (video 10; lab QQQ pick 15; MNQ pick 5)", step = 5)
+useTrend = input.bool(true, "Only buy above the 200-day average (video: on)")
+stopK    = input.float(0, "Stop (x ATR 14, 0 = none; lab MNQ pick 2)", step = 0.5)
+tgtR     = input.float(0, "Target (R, 0 = none; needs a stop)", step = 0.5)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isdaily
+    runtime.error("Put this on a DAILY chart.")
+
+sma5   = ta.sma(close, 5)
+sma200 = ta.sma(close, 200)
+rsi2   = ta.rsi(close, 2)
+atr14  = ta.sma(ta.tr(true), 14)
+
+sig = close < sma5 and rsi2 < rsiMax and (not useTrend or close > sma200) and not na(atr14)
+
+var float atrAtSig = na
+inPos  = strategy.position_size > 0
+exitNow = inPos and close > sma5
+
+// exits at this close (immediately = filled at this bar's close)
+if exitNow
+    strategy.close("RSI2", comment = "close above SMA5", immediately = true)
+
+// first close after the fill: re-set the stop/target from the real fill price
+if inPos and strategy.position_size[1] == 0 and stopK > 0 and not exitNow
+    fill = strategy.position_avg_price
+    strategy.exit("X", "RSI2", stop = fill - stopK * atrAtSig, limit = tgtR > 0 ? fill + tgtR * stopK * atrAtSig + syminfo.mintick : na)
+
+// signal at the close -> order for the next open
+if (not inPos or exitNow) and sig
+    atrAtSig := atr14
+    strategy.entry("RSI2", strategy.long, qty = orderQty())
+    if stopK > 0
+        strategy.exit("X", "RSI2", stop = close - stopK * atr14, limit = tgtR > 0 ? close + tgtR * stopK * atr14 + syminfo.mintick : na)
+
+plotshape(sig and not inPos, "Signal (buy next open)", shape.triangleup, location.belowbar, color.green, size = size.small)
+plot(sma5, "SMA 5", color.new(color.orange, 30))
+plot(sma200, "SMA 200", color.new(color.blue, 30))

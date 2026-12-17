@@ -1,0 +1,83 @@
+//@version=6
+// FAILED (just below buy-and-hold on crypto with 80%+ drops; the video rule lost on MNQ Aug 2024 - Dec 2025)
+// - for a look - UNTESTED in TradingView.
+// PA Lab round 4, tester R4-C, idea 12 (EMA 34/55/200, long/short). Data to 31 Dec 2025; 2026 kept unseen.
+// Lab result, 8 Binance coins (1/8 of the account each, 0.30% a round trip; shorts booked as if spot could be shorted):
+//   video rule (4h, stop 2 ATR): Sharpe train 1.19 / test 2023-25 1.02 (holding 1.08), worst drop 82% at fixed size;
+//   train pick (4h, stop 3 ATR): 1.24 / 1.00.
+//   MNQ (real costs), video rule: Sharpe 0.25 / 0.22 / -0.59, about $510 / $1,310 / -$3,248 a year on 1 MNQ (p1/p2/p3).
+//   The MNQ p1 pick (long only, 8h, stop 3 ATR, target 3R): Sharpe 0.84 / 0.63 / -0.34, about $1,325 a year in p1.
+// Works on any stock, ETF, future or coin; lab-tested only on 8 Binance USDT coins and Nasdaq-100 (MNQ).
+// Chart: 4-hour chart of a major coin. Buys and sells (set "Take sells" off for long only). Also runs on MNQ1!.
+// Rules: Long when EMA34 crosses above EMA55 with the close above EMA55 and above EMA200; short = mirror. Buy/sell at
+//   that close. Exit on the cross back (if that bar is also an opposite signal, the position flips at once).
+//   Stop 3 x ATR(14) from the entry (lab pick; the video's 2 is an input).
+// Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
+//   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
+// Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
+// Small difference: Pine's EMA/ATR start slightly differently from the lab's (only the first bars of a chart).
+strategy("FAILED (below buy-and-hold) - EMA 34/55/200 4h crypto - for a look - UNTESTED in TradingView",
+     shorttitle = "EMA 34/55/200", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
+
+stopK   = input.float(3.0, "Stop (x ATR 14; video 2)", step = 0.5)
+tgtR    = input.float(0, "Target (R, 0 = none)", step = 1.0)
+useExit = input.bool(true, "Exit on the cross back (video exit)")
+allowShort = input.bool(true, "Take sells")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(12.5, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+e34   = ta.ema(close, 34)
+e55   = ta.ema(close, 55)
+e200  = ta.ema(close, 200)
+atr14 = ta.atr(14)
+upX   = ta.crossover(e34, e55)
+dnX   = ta.crossunder(e34, e55)
+longSig  = upX and close > e55 and close > e200 and not na(atr14)
+shortSig = allowShort and dnX and close < e55 and close < e200 and not na(atr14)
+
+var int   entryBar = na
+var float stopPx = na
+
+enter(int side) =>
+    tgt = tgtR > 0 ? close + side * (tgtR * stopK * atr14 + math.max(syminfo.mintick, close * 0.0001)) : na
+    stp = close - side * stopK * atr14
+    if side > 0
+        strategy.entry("L", strategy.long, qty = orderQty())        // reverses a short at once if one is open
+        strategy.exit("XL", "L", stop = stp, limit = tgt)
+    else
+        strategy.entry("S", strategy.short, qty = orderQty())
+        strategy.exit("XS", "S", stop = stp, limit = tgt)
+    stp
+
+pos = strategy.position_size
+if pos > 0 and bar_index > entryBar and useExit and dnX
+    if shortSig
+        stopPx := enter(-1)
+        entryBar := bar_index
+    else
+        strategy.close("L", comment = "cross back")
+else if pos < 0 and bar_index > entryBar and useExit and upX
+    if longSig
+        stopPx := enter(1)
+        entryBar := bar_index
+    else
+        strategy.close("S", comment = "cross back")
+else if pos == 0 and (longSig or shortSig)
+    stopPx := enter(longSig ? 1 : -1)
+    entryBar := bar_index
+
+plot(e34, "EMA 34", color.teal)
+plot(e55, "EMA 55", color.blue)
+plot(e200, "EMA 200", color.orange)
+plot(strategy.position_size != 0 ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)

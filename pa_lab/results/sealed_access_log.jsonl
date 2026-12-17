@@ -560,3 +560,7 @@
 {"utc": "2026-12-16T10:33:54+00:00", "event": "unlock_close", "step": "final_test", "pid": 871, "argv": ["scripts/research_bots/round5/mnq/r5m_data.py", "USATECHIDXUSD", "USA500IDXUSD"]}
 {"utc": "2026-12-16T10:33:54+00:00", "event": "unlock_open", "step": "final_test", "pid": 871, "argv": ["scripts/research_bots/round5/mnq/r5m_data.py", "USATECHIDXUSD", "USA500IDXUSD"]}
 {"utc": "2026-12-16T10:34:10+00:00", "event": "unlock_close", "step": "final_test", "pid": 871, "argv": ["scripts/research_bots/round5/mnq/r5m_data.py", "USATECHIDXUSD", "USA500IDXUSD"]}
+{"utc": "2026-12-17T02:16:38+00:00", "event": "unlock_open", "step": "final_test", "pid": 7695, "argv": ["scripts/research_bots/round5/mnq/r5m_run.py", "intraday"]}
+{"utc": "2026-12-17T02:16:41+00:00", "event": "unlock_close", "step": "final_test", "pid": 7695, "argv": ["scripts/research_bots/round5/mnq/r5m_run.py", "intraday"]}
+{"utc": "2026-12-17T02:16:42+00:00", "event": "unlock_open", "step": "final_test", "pid": 7695, "argv": ["scripts/research_bots/round5/mnq/r5m_run.py", "intraday"]}
+{"utc": "2026-12-17T02:16:44+00:00", "event": "unlock_close", "step": "final_test", "pid": 7695, "argv": ["scripts/research_bots/round5/mnq/r5m_run.py", "intraday"]}

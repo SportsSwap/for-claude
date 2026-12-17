@@ -1,0 +1,62 @@
+//@version=6
+// FAILED (well below buy-and-hold in 2023-2025) - for a look - UNTESTED in TradingView
+// PA Lab round 4, tester R4-E, idea 3 (rubber band). Data to 31 Dec 2025; 2026 kept unseen for your own test.
+// Lab result: SPY (0.02% a side) video rule Sharpe 0.58, 77% winners, positive in every period; train pick (2.0 x ATR)
+//   p1 0.75 / p2 0.81 / p3 0.98, test 0.90 vs holding 1.43. MNQ, real costs, video rule: Sharpe 0.60 (p1 0.47 / p2 0.65 /
+//   p3 1.14), about $1,433 a year on 1 MNQ, worst month -$2,376, worst drop $5,889, longest losing streak 3.
+//   All 15 versions positive. Luck tests not run (did not beat the baselines).
+// Works on any stock, ETF, future or coin; lab-tested only on SPY and MNQ.
+// Chart: DAILY chart of SPY (lab train pick: 2.0 x ATR, no stop). For MNQ1!/NQ1! the lab's MNQ pick was 3.0 x ATR with a
+//   3 x ATR(14) stop (inputs). The video's own setting is 2.5.
+// Rules: ATR = 5-day average of (high - low). Buy at the close when the close is below (highest high of the last 5 days,
+//   today included) - 2.0 x ATR. Sell at the close when the close is above the prior day's high.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a bar.
+strategy("FAILED (below buy-and-hold) - Rubber band (daily) - for a look - UNTESTED in TradingView",
+     shorttitle = "Rubber band", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+mult  = input.float(2.0, "Stretch (x 5-day range; video 2.5, lab SPY pick 2.0, MNQ pick 3.0)", step = 0.5)
+stopK = input.float(0, "Stop (x ATR 14, 0 = none; lab MNQ pick 3)", step = 0.5)
+tgtR  = input.float(0, "Target (R, 0 = none; needs a stop)", step = 0.5)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isdaily
+    runtime.error("Put this on a DAILY chart.")
+
+rng5  = ta.sma(high - low, 5)
+band  = ta.highest(high, 5) - mult * rng5
+atr14 = ta.sma(ta.tr(true), 14)          // lab: simple mean of 14 true ranges (for the optional stop)
+
+longSig = close < band and not na(atr14)
+
+var bool expectLong = false
+stoppedToday = expectLong and strategy.position_size == 0
+if stoppedToday
+    expectLong := false
+
+if strategy.position_size > 0 and close > high[1]
+    strategy.close("RB", comment = "close above prior high")
+    expectLong := false
+
+if strategy.position_size == 0 and not stoppedToday and longSig
+    strategy.entry("RB", strategy.long, qty = orderQty())
+    expectLong := true
+    if stopK > 0
+        strategy.exit("X", "RB", stop = close - stopK * atr14, limit = tgtR > 0 ? close + tgtR * stopK * atr14 + syminfo.mintick : na)
+
+plot(band, "Buy line", color.new(color.teal, 20))
+plotshape(longSig and strategy.position_size == 0, "Buy signal", shape.triangleup, location.belowbar, color.green, size = size.small)

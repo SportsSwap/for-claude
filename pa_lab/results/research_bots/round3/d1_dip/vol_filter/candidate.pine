@@ -1,0 +1,98 @@
+//@version=6
+// PASSED all but luck test (Bonferroni t-test p 0.09, deflated Sharpe 0.17, all-version shuffle p 0.21)
+// UNTESTED in TradingView - PA Lab round 3, tester R3-D1, idea 8 (dip buying with the VIX filter).
+// Lab result (Nasdaq-100 + S&P 500 minutes Dec 2012 - Nov 2026, real costs, judged on NQ+ES pooled):
+//   Sharpe 1.24 / 1.57 / 1.94 for p1 / p2 / p3 (whole span 1.42 vs holding NQ 0.92); 1 MNQ about $2,048 a year,
+//   worst month -$2,217, worst drop $2,217, longest losing streak 3; 1 MES about $1,016 a year. Still profitable at
+//   the 0.02% stress cost. It passes the shuffle counted over the 8 dip picks only (p 0.019), not over all 3,820
+//   dip versions (p 0.21). Confirmation markets were not run. Not proven - paper trade / 1 contract.
+// Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 and S&P 500 (regular-hours daily bars).
+// Chart: DAILY chart of QQQ or NDX (with CBOE:VXN) or SPY / SPX (set the volatility symbol to CBOE:VIX).
+//   NQ1!/MNQ1! daily bars include the night session, so signals there differ a little from the lab's.
+//   Orders at the 16:00 New York close = about 08:00 Sydney (summer) / 06:00 (winter).
+// Rules (lab p1 pick): count = (IBS < 0.2) + (close is the lowest close of the last 7) + (3-day lower highs AND lower
+//   lows, or 4 of the last 5 closes down, with close < SMA5) + (RSI(4) < 25). Buy at the close when count >= 1 AND
+//   the volatility index's PRIOR-day close is at least 5% above its 10-day average of prior closes (Connors' VIX
+//   stretch). Sell at the first close above the 5-day average, or at the close of day 15 at the latest.
+//   Emergency stop 6 x ATR(14) below the entry (rarely hit). No 200-day trend filter (the source's own version had it:
+//   switch "Only buy above the 200-day average" on; the source also used a 5-day cap instead of 15).
+// Lab used ^VXN for Nasdaq (^VIX before VXN existed) and ^VIX for the S&P. The prior day's value is read with
+//   request.security(...close[1], lookahead_on), so nothing from today's volatility close (16:15 NY) is used.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a bar.
+strategy("PASSED all but luck test - Dip buy + VIX stretch (daily) - UNTESTED in TradingView",
+     shorttitle = "Dip+VIX", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+volSym   = input.symbol("CBOE:VXN", "Volatility index (VXN for Nasdaq, VIX for S&P / others)")
+minCount = input.int(1, "Buy when at least this many dip signals agree (1-4)", minval = 1, maxval = 4)
+stretch  = input.float(5.0, "Volatility index at least this % above its 10-day average", step = 1.0)
+useTrend = input.bool(false, "Only buy above the 200-day average (source: on)")
+maxDays  = input.int(15, "Sell at the close of this day at the latest (source: 5)", minval = 1)
+stopK    = input.float(6.0, "Emergency stop (x ATR 14)", step = 0.5)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isdaily
+    runtime.error("Put this on a DAILY chart.")
+
+// ---- indicators (completed bars only)
+atr14  = ta.sma(ta.tr(true), 14)                 // lab: simple mean of the last 14 true ranges
+sma5   = ta.sma(close, 5)
+sma200 = ta.sma(close, 200)
+rsi4   = ta.rsi(close, 4)
+ibs    = high != low ? (close - low) / (high - low) : na
+
+c1 = not na(ibs) and ibs < 0.2
+c2 = close <= ta.lowest(close, 7)
+tdhl = high < high[1] and high[1] < high[2] and high[2] < high[3] and low < low[1] and low[1] < low[2] and low[2] < low[3]
+downs = math.sum(close < close[1] ? 1 : 0, 5)
+mdd  = downs >= 4
+c3 = (tdhl or mdd) and close < sma5
+c4 = not na(rsi4) and rsi4 < 25
+count = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0) + (c4 ? 1 : 0)
+
+// PRIOR day's volatility close and the 10-day average of prior closes (ending with that one)
+ivPrev = request.security(volSym, "D", close[1], lookahead = barmerge.lookahead_on)
+ivAvg  = request.security(volSym, "D", ta.sma(close, 10)[1], lookahead = barmerge.lookahead_on)
+volOk  = not na(ivPrev) and not na(ivAvg) and ivPrev >= (1 + stretch / 100) * ivAvg
+
+longSig = count >= minCount and volOk and (not useTrend or close > sma200) and not na(atr14)
+
+// ---- trade handling
+var bool  expectLong = false      // what we hold after this bar's close orders
+var float stopPx = na
+var int   entryBar = na
+stoppedToday = expectLong and strategy.position_size == 0     // the emergency stop hit during this bar
+if stoppedToday
+    expectLong := false
+
+if strategy.position_size > 0
+    if close > sma5 or bar_index - entryBar >= maxDays
+        strategy.close("Dip", comment = close > sma5 ? "above 5-day avg" : "time")
+        expectLong := false
+    else
+        strategy.exit("Stop", "Dip", stop = stopPx)
+
+if strategy.position_size == 0 and not stoppedToday and longSig
+    stopPx := close - stopK * atr14
+    entryBar := bar_index
+    strategy.entry("Dip", strategy.long, qty = orderQty())
+    strategy.exit("Stop", "Dip", stop = stopPx)
+    expectLong := true
+
+plotshape(longSig and strategy.position_size == 0, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plot(strategy.position_size > 0 ? stopPx : na, "Emergency stop", color.new(color.red, 40), style = plot.style_linebr)
+plot(sma5, "5-day average (exit)", color.new(color.orange, 30))

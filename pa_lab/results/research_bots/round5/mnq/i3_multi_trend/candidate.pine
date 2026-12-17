@@ -1,0 +1,44 @@
+//@version=6
+// R5-M idea 3 - Multi-horizon trend (1, 3, 12-month), long-only, weekly rebalance, 20-day vol target.
+// Lab result (Nasdaq-100 daily, Dec 2012 - Dec 2025, $1.50/side + 1 tick): Sharpe p1 0.84 / p2 0.92 / p3 0.77,
+// 1 MNQ about $3,100 a year, worst drop $2,127 (holding 1 MNQ: about $3,500 a year, 2022 drop -$10,761).
+// PASSED all but the luck test: day-shift placebo p = 0.25 (family-wise 0.43) and it does NOT beat simply holding
+// at the same volatility (Sharpe 0.84 vs 0.93). Mostly the market's own rise, with the 2022 bear market skipped.
+// Use on a DAILY chart (any stock, ETF or future). 2026 was never seen by the lab - test it there.
+strategy("Multi-horizon trend 1/3/12m - UNTESTED - needs to be backtested (lab: passed all but luck test)",
+     overlay = true, process_orders_on_close = true, initial_capital = 100000,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 1.5, slippage = 1,
+     default_qty_type = strategy.fixed, default_qty_value = 1)
+
+rebal    = input.string("Weekly", "Rebalance", options = ["Weekly", "Monthly", "Daily"])
+longOnly = input.bool(true, "Long only (off = also short when the trend is down)")
+sizing   = input.string("1 contract", "Size", options = ["1 contract", "Vol target"])
+volN     = input.int(20, "Vol window (days)", minval = 5)
+target   = input.float(15.0, "Vol target % a year", minval = 1) / 100
+capLev   = input.float(2.0, "Max exposure (x account)", minval = 0.1)
+l1 = input.int(21, "Short lookback (days)")
+l2 = input.int(63, "Medium lookback (days)")
+l3 = input.int(252, "Long lookback (days)")
+
+sgn(x) => x > 0 ? 1.0 : x < 0 ? -1.0 : 0.0
+S = (sgn(close / close[l1] - 1) + sgn(close / close[l2] - 1) + sgn(close / close[l3] - 1)) / 3
+vol = ta.stdev(close / close[1] - 1, volN) * math.sqrt(252)
+
+// last trading day of the week / month, judged at today's close (Friday; or the next weekday is a new month)
+nextDay = dayofweek == dayofweek.friday ? time + 3 * 86400000 : time + 86400000
+isRebal = rebal == "Daily" ? true : rebal == "Weekly" ? dayofweek == dayofweek.friday : month(nextDay) != month
+
+want = longOnly ? math.max(S, 0.0) : S
+dirn = want > 0 ? 1 : want < 0 ? -1 : 0
+qtyV = sizing == "1 contract" ? 1.0 : math.max(1.0, math.floor(strategy.equity * math.min(capLev, target / vol) * math.abs(want) / (close * syminfo.pointvalue)))
+
+if isRebal and not na(S) and not na(vol) and bar_index > l3
+    if dirn > 0
+        strategy.entry("Long", strategy.long, qty = qtyV)
+    else if dirn < 0
+        strategy.entry("Short", strategy.short, qty = qtyV)
+    else
+        strategy.close_all("Trend off")
+
+plot(S, "Trend score (-1..1)", display = display.data_window)
+bgcolor(dirn > 0 ? color.new(color.green, 92) : dirn < 0 ? color.new(color.red, 92) : na)

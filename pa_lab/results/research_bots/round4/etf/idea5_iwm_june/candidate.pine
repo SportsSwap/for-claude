@@ -4,27 +4,50 @@
 // Sharpe 0.50, positive in train, test (2023-2025), p2 and p3, beats buy-and-hold and MACD(12,144,9) in the test period.
 // Luck tests: market-shuffle family-wise p = 0.04 (pass), t-test with allowance p = 0.08 (FAIL), deflated Sharpe FAIL;
 // only 26 trades (3 in 2023-2025), too few for a firm verdict. 2026 was kept unseen for the user's own check.
+// Works on any stock, ETF, future or coin; lab-tested only on IWM (daily). Chart: IWM daily (or M2K1! for micro Russell).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("PASSED all but luck test (t-test, deflated Sharpe; only 26 trades) - UNTESTED in TradingView - IWM end of June",
      overlay = true, process_orders_on_close = true, initial_capital = 10000,
-     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
-     commission_type = strategy.commission.percent, commission_value = 0.02)
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 entryOffset = input.int(0, "Entry: trading days after the first day past 23 June (0 = video rule)", minval = 0, maxval = 3)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isdaily
+    runtime.error("Put this on a DAILY chart.")
+
+// dates from the trading day (futures daily bars open the evening before)
+mo = month(time_tradingday, "UTC")
+dom = dayofmonth(time_tradingday, "UTC")
+yr = year(time_tradingday, "UTC")
 
 var int enteredYear = na
 var int countAfter = 0
 
-isJuneLate = month == 6 and dayofmonth > 23
-if month == 6 and dayofmonth <= 23
+isJuneLate = mo == 6 and dom > 23
+if mo == 6 and dom <= 23
     countAfter := 0
 if isJuneLate
     countAfter += 1
 
 // buy at the close of the first trading day after 23 June (plus offset)
-if timeframe.isdaily and isJuneLate and countAfter == entryOffset + 1 and (na(enteredYear) or enteredYear != year) and strategy.position_size == 0
-    strategy.entry("Long", strategy.long)
-    enteredYear := year
+if isJuneLate and countAfter == entryOffset + 1 and (na(enteredYear) or enteredYear != yr) and strategy.position_size == 0
+    strategy.entry("Long", strategy.long, qty = orderQty())
+    enteredYear := yr
 
 // sell at the close of the first trading day of July
-if strategy.position_size > 0 and month == 7
+if strategy.position_size > 0 and mo == 7
     strategy.close("Long")

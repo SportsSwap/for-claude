@@ -1,0 +1,81 @@
+//@version=6
+// NEAR-MISS - did not beat buy-and-hold (and only tied MACD) in 2023-2025 - UNTESTED in TradingView
+// PA Lab round 4, tester R4-E, idea 4 (QQQ 2-day MFI). Data to 31 Dec 2025; 2026 kept unseen for your own test.
+// Lab result (video rule = lab train pick, all 15 versions positive):
+//   MNQ traded on the QQQ signal, real costs: Sharpe 0.88 overall (p1 0.97 / p2 0.85 / p3 0.55), about $2,073 a year
+//   on 1 MNQ ($4,375 a year in 2023-25), worst month -$1,851, worst drop $4,474, longest losing streak 4, 75% winners.
+//   QQQ (0.02% a side): Sharpe 0.59, worst drop 38% vs 83% for holding.
+// What it failed: in the 2023-25 test its Sharpe (MNQ 1.08) was below holding (1.52) and just below MACD 12/144/9
+//   (1.12). Luck tests were not run because of that. It makes money but less than simply holding the Nasdaq.
+// Works on any stock, ETF, future or coin; lab-tested only on QQQ and MNQ (MNQ on the QQQ signal).
+// Chart: DAILY chart of QQQ. For MNQ1!/NQ1! set "Signal symbol" to NASDAQ:QQQ (futures volume differs and the lab
+//   used QQQ's volume); the trades then happen on the futures chart. The rule needs real volume: on a symbol with no
+//   volume (an index, some CFDs) use a signal symbol that has it.
+// Rules: MFI(2) (typical price (H+L+C)/3 x volume) below 10 at the close -> buy at that close. Sell at the close when
+//   the close is above the prior day's high, or at the close of the 10th day held. No stop (optional stop/target
+//   inputs = the lab's exit grid; the p1-only pick was MFI below 5).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+strategy("NEAR-MISS (did not beat buy-and-hold) - QQQ 2-day MFI (daily) - UNTESTED in TradingView",
+     shorttitle = "MFI2", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+sigIn   = input.string("", "Signal symbol (blank = this chart; for MNQ/NQ use NASDAQ:QQQ)")
+mfiMax  = input.float(10, "Buy when MFI(2) is below", step = 5)
+maxDays = input.int(10, "Sell at the close of this day at the latest", minval = 1)
+stopK   = input.float(0, "Stop (x ATR 14, 0 = none; lab grid 2 or 3)", step = 0.5)
+tgtR    = input.float(0, "Target (R, 0 = none; needs a stop; lab grid 2)", step = 0.5)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isdaily
+    runtime.error("Put this on a DAILY chart.")
+
+sym = sigIn == "" ? syminfo.tickerid : sigIn
+[sH, sL, sC, sV] = request.security(sym, timeframe.period, [high, low, close, volume])   // same bar, no look-ahead
+
+tp     = (sH + sL + sC) / 3
+flow   = tp * sV
+posF   = math.sum(tp > tp[1] ? flow : 0, 2)
+negF   = math.sum(tp < tp[1] ? flow : 0, 2)
+mfi    = na(posF) or na(negF) ? na : negF == 0 ? 100 : 100 - 100 / (1 + posF / negF)
+atr14  = ta.sma(ta.tr(true), 14)            // lab: simple mean of 14 true ranges (chart symbol, for the stop)
+
+longSig = not na(mfi) and mfi < mfiMax
+
+var bool  expectLong = false
+var int   entryBar = na
+var float stopPx = na
+var float tgtPx = na
+stoppedToday = expectLong and strategy.position_size == 0
+if stoppedToday
+    expectLong := false
+
+if strategy.position_size > 0
+    held = bar_index - entryBar
+    if sC > sH[1] or held >= maxDays
+        strategy.close("MFI", comment = sC > sH[1] ? "close above prior high" : "time")
+        expectLong := false
+
+if strategy.position_size == 0 and not stoppedToday and longSig
+    entryBar := bar_index
+    strategy.entry("MFI", strategy.long, qty = orderQty())
+    expectLong := true
+    if stopK > 0 and not na(atr14)
+        stopPx := close - stopK * atr14
+        tgtPx := tgtR > 0 ? close + tgtR * stopK * atr14 + syminfo.mintick : na   // target must trade THROUGH
+        strategy.exit("X", "MFI", stop = stopPx, limit = tgtPx)
+
+plotshape(longSig and strategy.position_size == 0, "Buy signal", shape.triangleup, location.belowbar, color.green, size = size.small)
+plot(strategy.position_size > 0 and stopK > 0 ? stopPx : na, "Stop", color.new(color.red, 40), style = plot.style_linebr)

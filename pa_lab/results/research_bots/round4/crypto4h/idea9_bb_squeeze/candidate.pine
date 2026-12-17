@@ -1,0 +1,69 @@
+//@version=6
+// FAILED (just below buy-and-hold and the 8h MACD on crypto; lost money on MNQ) - for a look - UNTESTED in TradingView
+// PA Lab round 4, tester R4-C, idea 9 (Bollinger Band squeeze breakout). Data to 31 Dec 2025; 2026 kept unseen.
+// Lab result, 8 Binance coins (1/8 of the account each, 0.30% a round trip):
+//   video rule (8h, stop 2 ATR): Sharpe train 1.21 / test 2023-25 1.05 (29 of 30 versions positive in test);
+//   train pick (4h, stop 3 ATR, target 3R): 1.62 / 0.91. Holding the coins: test 1.08; MACD 12/144/9 8h: 1.24.
+//   On MNQ (real costs) the video rule lost (Sharpe p1 -0.32 / p2 -1.01 / p3 -0.07, about -$126 a year on 1 MNQ) and
+//   hardly traded (24 trades in 13 years). Luck tests not run (did not beat the baselines).
+// Works on any stock, ETF, future or coin; lab-tested only on 8 Binance USDT coins and Nasdaq-100 (MNQ).
+// Chart: 4-hour chart of BTCUSDT, ETHUSDT or another major coin (lab pick). For the video's version use an 8-hour chart
+//   with stop 2 and target 0. Long only. Also runs on MNQ1! (the lab found nothing there).
+// Rules: close above EMA 200; in at least one of the last 15 bars the Bollinger width ((upper-lower)/middle, BB 20, 2)
+//   was at or below the 25th percentile of the 50 widths ending at that bar; close above the upper band; ROC(10) > 4%.
+//   Buy at that close. Sell at a close below the middle band. Stop 3 x ATR(14) below the entry; target 3R (must trade
+//   through by 0.01% / 1 tick).
+// Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
+//   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
+// Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
+// Small differences: Pine's EMA/ATR start slightly differently from the lab's (only the first bars of a chart); in the
+//   lab a new entry may happen at the same close as an exit, here it waits a bar.
+strategy("FAILED (below buy-and-hold) - BB squeeze 4h/8h crypto - for a look - UNTESTED in TradingView",
+     shorttitle = "BB squeeze", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
+
+stopK   = input.float(3.0, "Stop (x ATR 14; video 2)", step = 0.5)
+tgtR    = input.float(3.0, "Target (R, 0 = none; video none)", step = 1.0)
+useExit = input.bool(true, "Sell at a close below the middle band (video exit)")
+rocMin  = input.float(4.0, "ROC(10) above (%)", step = 0.5)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(12.5, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+ema200 = ta.ema(close, 200)
+atr14  = ta.atr(14)
+[mid, up, lo] = ta.bb(close, 20, 2)
+bbw    = (up - lo) / mid
+tight  = bbw <= ta.percentile_linear_interpolation(bbw, 50, 25)
+squeezed = math.sum(tight ? 1 : 0, 15) >= 1
+roc10  = ta.roc(close, 10)
+
+longSig = close > ema200 and squeezed and close > up and roc10 > rocMin and not na(atr14)
+
+var int   entryBar = na
+var float stopPx = na
+var float tgtPx = na
+
+if strategy.position_size > 0 and bar_index > entryBar and useExit and close < mid
+    strategy.close("BB", comment = "below middle band")
+
+if strategy.position_size == 0 and longSig
+    entryBar := bar_index
+    stopPx := close - stopK * atr14
+    tgtPx := tgtR > 0 ? close + tgtR * stopK * atr14 + math.max(syminfo.mintick, close * 0.0001) : na
+    strategy.entry("BB", strategy.long, qty = orderQty())
+    strategy.exit("X", "BB", stop = stopPx, limit = tgtPx)
+
+plot(ema200, "EMA 200", color.orange)
+plot(mid, "BB middle", color.new(color.gray, 30))
+plot(strategy.position_size > 0 ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
+plotshape(longSig and strategy.position_size == 0, "Signal", shape.triangleup, location.belowbar, color.green, size = size.tiny)

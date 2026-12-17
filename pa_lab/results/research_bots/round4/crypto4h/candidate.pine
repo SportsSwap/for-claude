@@ -6,14 +6,29 @@
 // The video's own stop is 1.5 x ATR (test Sharpe 1.31) - change "Stop (x ATR)" to 1.5 to see it.
 // Note: lab EMAs start at the first bar; Pine's ta.ema starts from an SMA - tiny differences early in a chart.
 // Small difference: in the lab a new entry may happen at the same close as a signal exit; here it waits one bar.
+// Works on any stock, ETF, future or coin; lab-tested only on 8 Binance USDT coins (4h) and Nasdaq-100 (MNQ).
+// Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
+//   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
+// Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs.
 strategy("R4 Vortex+MACD 4h - PASSED all but luck test - UNTESTED in TradingView", overlay = true,
      process_orders_on_close = true, pyramiding = 0, initial_capital = 10000,
-     default_qty_type = strategy.percent_of_equity, default_qty_value = 12.5,
      commission_type = strategy.commission.percent, commission_value = 0.15)   // 0.1% fee + 0.05% slippage per side
 
 stopMult = input.float(2.0, "Stop (x ATR)", step = 0.5)
 useVol   = input.bool(true, "Volume above its 20-bar average")
 vLen     = input.int(14, "Vortex length")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(12.5, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
 
 ema200 = ta.ema(close, 200)
 atr14  = ta.atr(14)
@@ -48,7 +63,7 @@ if strategy.position_size > 0 and not na(entryBar) and bar_index > entryBar and 
 if strategy.position_size == 0 and longSignal
     stopPrice := close - stopMult * atr14
     entryBar  := bar_index
-    strategy.entry("L", strategy.long)
+    strategy.entry("L", strategy.long, qty = orderQty())
     strategy.exit("Lstop", "L", stop = stopPrice, comment = "stop")
 
 if strategy.position_size > 0 and not na(stopPrice)

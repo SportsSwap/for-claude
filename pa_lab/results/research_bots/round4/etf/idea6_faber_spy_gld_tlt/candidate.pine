@@ -1,0 +1,49 @@
+//@version=6
+// FAILED (equal-thirds buy-and-hold did better) - for a look - UNTESTED in TradingView
+// PA Lab round 4, tester R4-E, idea 6 (Faber monthly trend, SPY / GLD / TLT). Data to 31 Dec 2025; 2026 kept unseen.
+// Lab result (thirds of SPY+GLD+TLT, 0.02% a side): video rule (3 vs 10 months) Sharpe 0.88 at stress cost, worst drop
+//   14% vs 23% for holding; train pick (2 vs 8 months) p1 0.87 / p2 0.79 / p3 1.78, test 1.52 vs equal-thirds
+//   buy-and-hold 1.70. It lowers the drops but not the returns. All 9 versions positive. No MNQ version was tested.
+// Works on any stock, ETF, future or coin; lab-tested only on SPY + GLD + TLT together.
+// HOW TO USE: a TradingView strategy can only trade the chart it is on, and a 3-asset portfolio cannot be booked
+//   honestly inside one script, so this is ONE script for ONE asset. Put it on a MONTHLY chart of SPY, then GLD, then
+//   TLT (each run = one third of the lab's portfolio) and add the three results up (set "% of equity" to 33.3 if you
+//   want each run sized as a third). The lab also re-balanced the thirds every month; separate runs cannot do that.
+// Rules: at each month-end close, hold the asset for the next month if the average of the last 2 monthly closes is
+//   above the average of the last 8 (lab train pick; Faber's own 3 vs 10 are inputs), else be in cash.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (ETFs about 0.02% a side as in the lab; MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+strategy("FAILED (below buy-and-hold) - Faber monthly trend (run on SPY, GLD, TLT) - for a look - UNTESTED in TradingView",
+     shorttitle = "Faber monthly", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+fastN = input.int(2, "Fast average (months; Faber 3)", minval = 1)
+slowN = input.int(8, "Slow average (months; Faber 10)", minval = 2)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.ismonthly
+    runtime.error("Put this on a MONTHLY chart (each bar's close = the month-end close).")
+
+fastMa = ta.sma(close, fastN)
+slowMa = ta.sma(close, slowN)
+hold = not na(slowMa) and fastMa > slowMa
+
+if hold and strategy.position_size == 0
+    strategy.entry("Faber", strategy.long, qty = orderQty())
+if not hold and strategy.position_size > 0
+    strategy.close("Faber", comment = "below slow average")
+
+plot(fastMa, "Fast average", color.orange)
+plot(slowMa, "Slow average", color.blue)
