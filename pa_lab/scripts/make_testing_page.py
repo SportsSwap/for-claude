@@ -42,7 +42,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="BTC, Sep 2018 - Dec 2025, 0.1% a side: Sharpe 1.16 train / 1.57 test (holding BTC 1.42), 0.82 and 0.86 in the lab's later periods. About $5,600 a year per $10,000.",
          failed="Only the luck test (family-wise 0.096). Worst drop is still 58% (27% in 2023-25).",
          settings="Hold while the daily close is above the 50-day average; sell at the first close below it."),
-    dict(id="irb", name="Hoffman IRB (30-minute)", status="near", added="16 Dec 2026", round="Round 3",
+    dict(id="irb", name="Hoffman IRB (30-minute)", status="near", good="Good to use.", added="16 Dec 2026", round="Round 3",
          file=RB / "round3/s1_pullbacks/hoffman_irb/candidate.pine",
          chart="30-minute MNQ1! or NQ1! chart. Trades New York hours, buys and sells.",
          result="Real MNQ costs: Sharpe 0.90 / 0.72 / 1.42, about $920 a year on 1 MNQ, worst drop about $1,800.",
@@ -215,6 +215,7 @@ header p{color:var(--mute);max-width:70ch;margin:12px 0 0}
 .keep{background:var(--keep)}.near{background:var(--near)}.fail{background:var(--fail)}
 .meta{color:var(--mute);font-size:14px;margin-top:4px}
 .redn{color:#ff5a5f;font-weight:600;margin:8px 0 0}
+.goodn{color:var(--keep);font-weight:600;margin:8px 0 0}
 dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 16px;margin:16px 0}
 dt{color:var(--mute);font-size:14px}dd{margin:0}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
@@ -251,6 +252,7 @@ document.getElementById('cards').innerHTML = S.map((s, i) => `
  <div class="top"><h2>#${i+1} ${esc(s.name)}</h2><span class="badge ${esc(s.status)}">${esc(s.label)}</span></div>
  <div class="meta">${esc(s.round)} · added ${esc(s.added)}</div>
  ${s.note ? `<p class="redn">${esc(s.note)}</p>` : ''}
+ ${s.good ? `<p class="goodn">${esc(s.good)}</p>` : ''}
  <dl>
   <dt>Chart</dt><dd>${esc(s.chart)}</dd>
   <dt>Lab result</dt><dd>${esc(s.result)}</dd>
