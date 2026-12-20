@@ -134,7 +134,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Real MNQ costs: Sharpe 0.94 / 0.95 / 0.02, about $320 a year on 1 MNQ, worst drop about $1,760.",
          failed="Flat in Aug 2024 - Nov 2026 (and negative at the stress cost) and the luck tests (p 1.00).",
          settings="Stochastic hook back toward a rising %D, daily trend agrees; buy stop above the hook bar; stop below it, 1.5R target, ATR trail, out after 4 bars."),
-    dict(id="rsiema9", name="RSI vs its EMA9 (4h/8h, crypto)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="rsiema9", name="RSI vs its EMA9 (4h/8h, crypto)", status="fail", info="Nothing crazy.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/crypto4h/idea10_rsi_ema9/candidate.pine",
          chart="8-hour chart of a major coin (video: 4-hour, stop 1.5). Long only.",
          result="8 coins, video rule: Sharpe 1.19 then 0.94 in 2023-25, very deep drops. MNQ video rule: about $1,015 / -$91 / $3,840 a year on 1 MNQ.",
