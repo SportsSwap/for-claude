@@ -54,7 +54,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Before costs the direction call is real (passed the luck test, p 0.001). At MNQ cost: Sharpe -0.07 / 1.31 / 1.13 - about $1,070 a year overall, almost all since 2018.",
          failed="2013-2021 at real MNQ cost (the fixed $4 round trip was a big share of the small moves when Nasdaq was low), the S&P 500, and it loses without its best 1% of trades.",
          settings="Bands = open x (1 +/- 1.5 x 20-day average move from the open at that time); checked every 30 min; stop at the tighter of band and VWAP; flat at the close."),
-    dict(id="iwm", name="IWM end of June", status="keep", added="16 Dec 2026", round="Round 4",
+    dict(id="iwm", name="IWM end of June", status="keep", info="Good, but will not be used.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/etf/idea5_iwm_june/candidate.pine",
          chart="IWM daily chart (lab-tested). Also runs on MNQ1!, MES1!, QQQ or SPY on any intraday chart (up to 1 hour) or daily: it finds each New York day and trades at the 16:00 close (13:00 on half-days).",
          result="Beat buy-and-hold and MACD in 2023-2025; positive in every period; about +1.5% of capital a year (about $69 a year on 1 micro Russell).",
@@ -216,6 +216,7 @@ header p{color:var(--mute);max-width:70ch;margin:12px 0 0}
 .meta{color:var(--mute);font-size:14px;margin-top:4px}
 .redn{color:#ff5a5f;font-weight:600;margin:8px 0 0}
 .goodn{color:var(--keep);font-weight:600;margin:8px 0 0}
+.infon{color:var(--near);font-weight:600;margin:8px 0 0}
 dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 16px;margin:16px 0}
 dt{color:var(--mute);font-size:14px}dd{margin:0}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
@@ -253,6 +254,7 @@ document.getElementById('cards').innerHTML = S.map((s, i) => `
  <div class="meta">${esc(s.round)} · added ${esc(s.added)}</div>
  ${s.note ? `<p class="redn">${esc(s.note)}</p>` : ''}
  ${s.good ? `<p class="goodn">${esc(s.good)}</p>` : ''}
+ ${s.info ? `<p class="infon">${esc(s.info)}</p>` : ''}
  <dl>
   <dt>Chart</dt><dd>${esc(s.chart)}</dd>
   <dt>Lab result</dt><dd>${esc(s.result)}</dd>
