@@ -12,9 +12,9 @@ OUT = LAB / "testing_lab" / "testing_page.html"
 
 # status: keep = passed all but the luck test; near = near-miss; fail = failed more than the luck test
 SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the rest, each best to worst
-    dict(id="ibs", name="IBS dip buy (daily: MNQ, MES, QQQ, SPY)", status="keep", added="16 Dec 2026", round="Round 3",
+    dict(id="ibs", name="IBS dip buy (MNQ, MES, QQQ, SPY - any timeframe)", status="keep", added="16 Dec 2026", round="Round 3",
          file=RB / "round3/d1_dip/ibs/candidate.pine",
-         chart="Daily chart of MNQ1!, MES1! (the script builds the 09:30-16:00 day itself, like the lab), QQQ or SPY. Orders at the US close, about 8 am Sydney.",
+         chart="MNQ1!, MES1!, QQQ or SPY on any intraday chart (1-30 minutes best) or a daily chart. It builds the 09:30-16:00 day itself and trades at the 16:00 close, like the lab - about 8 am Sydney.",
          result="Real costs, Sharpe 2013-21 / 2021-24 / 2024-26: Nasdaq 1.84 / 1.03 / 1.83, about $3,300 a year on 1 MNQ (worst drop about $4,000); S&P 500 0.63 / 1.05 / 2.38, about $1,440 a year on 1 MES (worst drop about $3,100). Profitable unchanged on DAX (barely), Nikkei and Russell. Beat holding Nasdaq.",
          failed="Only the luck tests: shuffle across all 3,820 dip versions (p 0.77) and deflated Sharpe. Its t-test passed.",
          settings="Buy when IBS < 0.20; sell at the first close above the 5-day average or after 15 days; emergency stop 6 x ATR."),
