@@ -110,7 +110,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="MNQ, real costs: Sharpe 0.47 / 0.65 / 1.14, about $1,430 a year on 1 MNQ, worst drop about $5,900. SPY: 77% winners, positive in every period.",
          failed="Far below holding in 2023-25 (SPY 0.74 vs 1.43).",
          settings="Buy at the close when price is 2.0 x the 5-day range below the 5-day high; sell at the first close above the prior day's high."),
-    dict(id="ema3455", name="EMA 34/55/200 (4-hour, crypto)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="ema3455", name="EMA 34/55/200 (4-hour, crypto)", status="fail", info="Has potential - worked well on the 1-hour chart.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/crypto4h/idea12_ema_34_55_200/candidate.pine",
          chart="4-hour chart of BTCUSDT, ETHUSDT or another major coin. Buys and sells.",
          result="8 coins, 2023-25: Sharpe 1.00 (holding 1.08), worst drop 80%+. MNQ video rule: about $510 / $1,310 / -$3,250 a year on 1 MNQ (2013-21 / 2021-24 / 2024-25).",
