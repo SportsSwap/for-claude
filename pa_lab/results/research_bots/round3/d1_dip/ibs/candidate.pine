@@ -1,20 +1,25 @@
-// NEAR-MISS - failed the family-wise day-shuffle luck test (p 0.77) and the deflated Sharpe (0.76 < 0.95).
-// UNTESTED in TradingView - PA Lab round 3 (2026-12-16). Paper trade / 1 MNQ only, not proven.
-// Lab result (Nasdaq-100 minutes 2012-2026, real MNQ costs): Sharpe 1.84 / 1.03 / 1.83 for 2013-21 / 2021-24 /
-// 2024-26; about $3,300 a year on 1 MNQ; worst drop about $4,000; worst month -$2,735. Also profitable unchanged
-// on DAX (+1%, barely), Nikkei and Russell. About 30 trades a year.
+// PASSED all but the luck test - failed the family-wise day-shuffle (p 0.77) and the deflated Sharpe (0.76 < 0.95).
+// UNTESTED in TradingView - PA Lab round 3 (2026-12-16, updated 2026-12-20). Paper trade / 1 contract only, not proven.
+// Lab result (minute data Dec 2012 - Nov 2026, real costs, Sharpe 2013-21 / 2021-24 / 2024-26):
+//   Nasdaq (MNQ): 1.84 / 1.03 / 1.83, about $3,300 a year on 1 MNQ, worst drop about $4,000, worst month -$2,735.
+//   S&P 500 (MES): 0.63 / 1.05 / 2.38, about $1,437 a year on 1 MES, worst drop about $3,087.
+//   Also profitable unchanged on DAX (barely), Nikkei and Russell. About 30 trades a year. Buys only.
 // Rules: daily bars of REGULAR hours (09:30-16:00 New York). Buy at the close when
-// IBS = (close - low) / (high - low) is below 0.20. Sell at the first later close above the 5-day average,
-// or at the close of day 15 at the latest. Emergency stop 6 x ATR(14) below the entry (rarely hit).
-// Use a DAILY chart of QQQ or NDX to see the lab's signals (NQ1!/MNQ1! daily bars include the night session).
-// Orders at the 16:00 NY close = about 08:00 Sydney (summer) / 06:00 (winter).
-// Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (plus DAX, Nikkei, Russell checks).
+//   IBS = (close - low) / (high - low) is below 0.20. Sell at the first later close above the 5-day average,
+//   or at the close of day 15 at the latest. Emergency stop 6 x ATR(14) below the entry (rarely hit).
+// CHARTS - put it on a DAILY chart of any of these:
+//   MNQ1! / NQ1! / MES1! / ES1!: the script builds the regular-hours (09:30-16:00) day itself from 30-minute bars,
+//     like the lab, because TradingView's futures daily bar also holds the night session. It then trades at the
+//     futures daily close (17:00 New York, an hour after the lab's 16:00). History is limited to about 8 years.
+//   QQQ / SPY / NDX / SPX: regular-hours bars already, used as they are.
+//   Any other stock, ETF or coin: uses the chart's own daily bars.
+// Orders at the US close = about 08:00 Sydney (summer) / 06:00 (winter).
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
-//   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
+//   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 //@version=6
-strategy("NEAR-MISS (failed luck test) PA Lab IBS dip buy - UNTESTED in TradingView",
-     shorttitle="IBS dip near-miss", overlay=true, initial_capital=10000,
+strategy("PASSED all but luck test - PA Lab IBS dip buy (MNQ, MES, QQQ, SPY) - UNTESTED in TradingView",
+     shorttitle="IBS dip", overlay=true, initial_capital=10000,
      commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
      process_orders_on_close=true)
 
@@ -23,6 +28,12 @@ useTrend  = input.bool(false, "Only buy above the 200-day average")
 exitMaLen = input.int(5, "Sell at first close above this moving average")
 maxDays   = input.int(15, "Sell at the close of this day at the latest")
 stopK     = input.float(6.0, "Emergency stop (x ATR 14)")
+
+dayMode = input.string("Auto", "Daily bar used for the signal", options = ["Auto", "Chart bar", "Regular hours only"],
+     group = "Daily bar", tooltip = "Auto = regular hours on futures (like the lab), the chart's own bar on everything else.")
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "Daily bar")
+sStart  = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group = "Daily bar")
+sEnd    = input.int(960, "Regular hours end (minutes after midnight; 960 = 16:00)", group = "Daily bar")
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -39,20 +50,43 @@ orderQty() =>
 if not timeframe.isdaily
     runtime.error("Put this on a DAILY chart.")
 
-atr14  = ta.sma(ta.tr(true), 14)          // lab: simple mean of the last 14 true ranges
-ibs    = high != low ? (close - low) / (high - low) : na
-sma200 = ta.sma(close, 200)
-smaX   = ta.sma(close, exitMaLen)
+useRth = dayMode == "Regular hours only" or (dayMode == "Auto" and syminfo.type == "futures")
 
-longSig = not na(ibs) and ibs < ibsMax and (not useTrend or close > sma200)
+// regular-hours high / low / close of this day, from the 30-minute bars inside it
+[tA, hA, lA, cA] = request.security_lower_tf(syminfo.tickerid, "30", [time, high, low, close])
+float rH = na
+float rL = na
+float rC = na
+if useRth and array.size(tA) > 0
+    for i = 0 to array.size(tA) - 1
+        t = array.get(tA, i)
+        m = hour(t, sessTz) * 60 + minute(t, sessTz)
+        if m >= sStart and m < sEnd
+            rH := na(rH) ? array.get(hA, i) : math.max(rH, array.get(hA, i))
+            rL := na(rL) ? array.get(lA, i) : math.min(rL, array.get(lA, i))
+            rC := array.get(cA, i)
+
+dH = useRth ? rH : high
+dL = useRth ? rL : low
+dC = useRth ? rC : close
+
+// lab: ATR = simple mean of the last 14 true ranges of these daily bars
+tr     = na(dC[1]) ? dH - dL : math.max(dH - dL, math.abs(dH - dC[1]), math.abs(dL - dC[1]))
+atr14  = ta.sma(tr, 14)
+ibs    = not na(dH) and dH != dL ? (dC - dL) / (dH - dL) : na
+sma200 = ta.sma(dC, 200)
+smaX   = ta.sma(dC, exitMaLen)
+
+longSig = not na(ibs) and ibs < ibsMax and (not useTrend or dC > sma200) and not na(atr14)
 
 var float stopPx = na
 
 inTrade = strategy.position_size > 0
 if inTrade
     daysHeld = bar_index - strategy.opentrades.entry_bar_index(0)
-    if close > smaX or daysHeld >= maxDays
-        strategy.close("IBS", comment = close > smaX ? "strength" : "time")
+    strength = not na(smaX) and dC > smaX
+    if strength or daysHeld >= maxDays
+        strategy.close("IBS", comment = strength ? "strength" : "time")
     else
         strategy.exit("Stop", "IBS", stop=stopPx)
 
@@ -63,4 +97,4 @@ if not inTrade and longSig
 
 plotshape(longSig and not inTrade, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.small)
 plot(inTrade ? stopPx : na, "Emergency stop", color.new(color.red, 40), style=plot.style_linebr)
-plot(smaX, "Exit average", color.new(color.orange, 30))
+plot(smaX, "Exit average (regular-hours closes)", color.new(color.orange, 30))
