@@ -158,7 +158,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="MNQ video rule, real costs: Sharpe 0.88 / 0.71 / -0.17, about $1,430 a year on 1 MNQ but lost in 2024-25; worst drop about $7,000.",
          failed="Lost money Aug 2024 - Dec 2025 and below holding in 2023-25. The effect has faded.",
          settings="Buy at the close of the 5th-last trading day of the month, sell at the close of the 3rd trading day of the next; stop 2 x ATR."),
-    dict(id="vwapmacd", name="Rolling VWAP + MACD (4-hour, crypto)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="vwapmacd", name="Rolling VWAP + MACD (4-hour, crypto)", status="fail", good="Pretty good.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/crypto4h/idea11_vwap_macd/candidate.pine",
          chart="4-hour chart of a major coin. Buys and sells. Worth a look on MNQ1! with real volume.",
          result="8 coins: Sharpe 0.76 then 0.69 (video), the tuned version fell to 0.06 in 2023-25. MNQ video rule lost (about -$800 a year in 2021-24).",
