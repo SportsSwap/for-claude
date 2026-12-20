@@ -152,7 +152,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="8 coins: Sharpe 1.47 before 2023, 0.75 in 2023-25 (holding 1.08). MNQ: about $580 / -$44 / $1,800 a year on 1 MNQ.",
          failed="Much weaker since 2023 and below holding; on MNQ it loses without its best 1% of trades.",
          settings="Three green bars in a row above a rising EMA200; out when RVGI(10) < 0; no stop."),
-    dict(id="tom", name="Turn of the month (any timeframe)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="tom", name="Turn of the month (any timeframe)", status="fail", info="Alright.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/etf/idea2_turn_of_month/candidate.pine",
          chart="SPY, QQQ, MNQ1! or MES1! on any intraday chart (up to 1 hour) or a daily chart; trades at the 16:00 close (for MNQ: 4th-last day in, 4th day out, no stop).",
          result="MNQ video rule, real costs: Sharpe 0.88 / 0.71 / -0.17, about $1,430 a year on 1 MNQ but lost in 2024-25; worst drop about $7,000.",
