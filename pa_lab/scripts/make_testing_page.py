@@ -68,7 +68,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          settings="9 Donchian breakouts (5 to 360 days), each exits at its channel middle; size = 25% volatility target per model, capped at 2x."),
     dict(id="pension", name="60/40 month-end rebalancing (MES)", status="fail", added="16 Dec 2026", round="Round 3",
          file=RB / "round3/d2_flows/pension_rebalance/candidate.pine",
-         chart="MES1!, ES1!, MNQ1! or SPY on any intraday chart (1-30 minutes best) or a daily chart (uses IEF for bonds). On intraday charts it builds the 09:30-16:00 day and trades at the 16:00 close, exactly like the lab.",
+         chart="MES1!, ES1! or SPY (also MNQ/QQQ) on any chart: 1-30 minutes, 1 hour or daily. Its 12-month history comes from daily data, so it can trade from the first month-end even on short intraday charts. Trades only around each month-end (green/red background while in a trade).",
          result="MES about $900 a year 2013-21, $1,030 a year 2021-24, $510 a year 2024-26. Buys made the money; sells lost.",
          failed="2024-26 Sharpe 0.31 (needs 0.5), too few trades then (28), and the luck test (p 0.745).",
          settings="5 trading days before month-end: bonds ahead month-to-date -> buy, stocks ahead -> sell; only big months; opposite position on the 1st day of the new month."),

@@ -10,6 +10,8 @@
 //   - an INTRADAY chart (1-30 minutes best, 1 hour fine): the script builds each 09:30-16:00 New York day from the
 //     chart's own candles and trades at the close of the candle ending 16:00 (13:00 on half-days), exactly like the
 //     lab. The bond close is the bond ETF's candle ending at that same time (same candle size, no look-ahead).
+//     Its 12-month history (the 'only big months' median and the first month's start) comes from daily data, so it
+//     can trade from the first month-end even on 1-30 minute and 1-hour charts with little history.
 //   - a DAILY chart (as before): a futures daily bar closes at 17:00 New York, so results differ a little from the lab;
 //     the bond is the bond ETF's daily close.
 // The trading-day count knows Good Friday, Memorial Day, Thanksgiving and Christmas only
@@ -23,7 +25,7 @@ strategy("NEAR-MISS - failed p3 + luck test: 60/40 month-end rebalancing (MES) -
      overlay = true, process_orders_on_close = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
-bondSym = input.symbol("IEF", "Bond ETF")
+bondSym = input.symbol("NASDAQ:IEF", "Bond ETF")
 W       = input.int(5, "Enter this many trading days before month-end", minval = 1, maxval = 10)
 useRev  = input.bool(true, "Reversal day (opposite position on the 1st trading day of the month)")
 useMag  = input.bool(true, "Only big months (gap above its 12-month median)")
@@ -157,6 +159,26 @@ daysLeft(int y, int mo, int day) =>
                 n += 1
     n
 
+// ---------- month history from DAILY data (so intraday charts, which have short history, can trade from the start):
+// evaluated on daily bars of this symbol; read as of the PREVIOUS completed day (no look-ahead)
+monthHist() =>
+    bD = request.security(bondSym, "D", close)
+    var g = array.new_float()
+    var float rE = na
+    var float rB = na
+    t = time_tradingday
+    lft = daysLeft(year(t, "UTC"), month(t, "UTC"), dayofmonth(t, "UTC"))
+    if lft == W and not na(rE) and not na(rB) and not na(bD)
+        array.push(g, math.abs((close / rE - 1) - (bD / rB - 1)))
+        if array.size(g) > 12
+            array.shift(g)
+    if lft == 0
+        rE := close
+        rB := bD
+    float med = array.size(g) >= 12 ? array.median(g) : na
+    [med[1], rE[1], rB[1]]          // the previous completed day's values
+[dMed, dRefE, dRefB] = request.security(syminfo.tickerid, "D", monthHist(), lookahead = barmerge.lookahead_on)
+
 var float refEq = na
 var float refBond = na
 var int side = 0
@@ -173,9 +195,15 @@ if decide
         revOpen := false
 
     // 2) W days before month-end: decide
+    // month-start reference: the last month-end close seen here, or (first month on a short intraday chart) the daily one
+    if na(refEq) and not na(dRefE)
+        refEq := dRefE
+        refBond := dRefB
     if left == W and not na(refEq) and not na(refBond) and not na(bond)
         gap = (dC / refEq - 1) - (bond / refBond - 1)
-        keepIt = not useMag or (array.size(gaps) >= 12 and math.abs(gap) > array.median(gaps))
+        // the 12-month median of past gaps: own history once it has 12 months, else the daily-data history
+        med = array.size(gaps) >= 12 ? array.median(gaps) : dMed
+        keepIt = not useMag or (not na(med) and math.abs(gap) > med)
         array.push(gaps, math.abs(gap))
         if array.size(gaps) > 12
             array.shift(gaps)
@@ -198,3 +226,5 @@ if decide
         side := 0
         refEq := dC
         refBond := bond
+
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : strategy.position_size < 0 ? color.new(color.red, 90) : na)
