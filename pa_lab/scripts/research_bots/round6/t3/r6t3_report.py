@@ -47,9 +47,15 @@ def detail(mk, idea, vals, through=True):
     return book, tr, tf
 
 
+def tr_arr(tr):
+    """Trade frame -> the float array the numba daily-pnl function reads (reason column not used)."""
+    a = tr[["entry_b", "exit_b", "side", "entry", "exit", "risk"]].to_numpy(float)
+    return np.ascontiguousarray(np.c_[a, np.zeros(len(a)), tr["j"].to_numpy(float)])
+
+
 def period_rows(book, tr, cost_pts):
     per = R.periods_of(book.sess_dates)
-    arr = tr[["entry_b", "exit_b", "side", "entry", "exit", "risk", "reason", "j"]].to_numpy(float)
+    arr = tr_arr(tr)
     rows = []
     bounds = [(p, s.toordinal(), e.toordinal()) for p, s, e in R.PERIODS]
     bounds.append(("all", bounds[0][1], bounds[-1][2]))
@@ -219,7 +225,7 @@ def main():
         pr = period_rows(book, tr, 1.12)
         _, trT, _ = detail(mkN, idea, vals, through=False)
         prT = period_rows(book, trT, 1.12)
-        d_real = M.daily(tr[["entry_b", "exit_b", "side", "entry", "exit", "risk", "reason", "j"]].to_numpy(float),
+        d_real = M.daily(tr_arr(tr),
                          book.c, book.sessidx, book.sess_last_b, len(book.sess_last_b), 0, 1.12)
         Rr = ((tr.side * (tr.exit - tr.entry) - 1.12) / tr.risk).to_numpy()
         yr = lc.per_year(book.sess_dates, d_real, tr.entry_day.to_numpy(), Rr)

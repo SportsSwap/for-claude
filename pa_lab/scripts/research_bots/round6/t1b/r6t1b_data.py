@@ -153,9 +153,10 @@ class Lab:
 GATE_START, GATE_END = pd.Timestamp("1993-01-04"), pd.Timestamp("2012-11-30")
 
 
-def gate_market(mk):
-    """Yahoo index daily bars to 30 Nov 2012 (earlier days only warm up), side data, trade mask from 4 Jan 1993."""
-    d = yahoo(MARKET[mk]["yahoo"], last=GATE_END)
+def gate_market(mk, bars="index"):
+    """Yahoo index daily bars to 30 Nov 2012 (earlier days only warm up), side data, trade mask from 4 Jan 1993.
+    bars="etf": QQQ / SPY bars instead (real opens; information only, addendum 2026-12-20)."""
+    d = yahoo(MARKET[mk]["yahoo"] if bars == "index" else MARKET[mk]["etf"], last=GATE_END)
     d = d[d.date >= GATE_START - pd.Timedelta(days=600)].reset_index(drop=True)
     od = yahoo(MARKET[MARKET[mk]["other"]]["yahoo"], last=GATE_END)
     A = side_data(d.date, mk, other_ibs=ibs_on(d.date, od))

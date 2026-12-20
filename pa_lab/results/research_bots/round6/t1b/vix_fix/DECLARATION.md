@@ -1,0 +1,3 @@
+# Idea 9 declaration
+
+Declared 2026-12-20 before any data was read: see ../DECLARATION.md (common rules + section "Idea 9", and the dated addendum).

@@ -179,3 +179,11 @@ def test_rearm_and_indicators():
     assert np.isclose(pb[-1], (40 - (30.5 - 2 * np.std(x[-20:]))) / (4 * np.std(x[-20:]))) and np.isnan(pb[10])
     vw, dev = I.rolling_vwap(np.full(5, 11.0), np.full(5, 9.0), np.full(5, 10.0), np.ones(5), 3)
     assert np.isclose(vw[-1], 10.0) and np.isclose(dev[-1], 0.0)
+
+
+def test_trade_closed_before_a_hole_in_the_data():
+    c = np.array([100, 101, 102, 150, 151.0])
+    sess = np.array([735000, 735001, 735001, 735100, 735100])       # 99-day hole after the second session
+    bk = book_from(c, c + 0.5, c - 0.5, c, sess=sess)
+    tr = M.run(bk, sig([0], [1], dist=[5.0]), ver(5, tR=1.0))
+    assert tr[0, 1] == 2 and tr[0, 4] == 102.0 and tr[0, 6] == 5

@@ -14,22 +14,22 @@ import r6t1b_ideas as ri  # noqa: E402
 
 @pytest.fixture(scope="module")
 def rw():
-    return pd.concat([rr.rw_family(seed=s, n=5000) for s in (1, 2)], ignore_index=True)
+    return pd.concat([rr.rw_family(seed=s, n=5000).assign(seed=s) for s in range(1, 7)], ignore_index=True)
 
 
 def test_random_walk_family_has_no_edge(rw):
-    assert len(rw) == 2 * 624
+    assert len(rw) == 6 * 624
     assert abs(rw.sharpe.median()) < 0.15
     # each idea's average t-stat of points per trade stays near zero
     g = rw.groupby("idea").t_pts.mean()
-    assert (g.abs() < 1.5).all(), g.to_dict()
-    assert (rw.t_pts.abs() > 4).mean() < 0.01
+    assert (g.abs() < 0.75).all(), g.to_dict()
+    assert (rw.t_pts.abs() > 4).mean() < 0.005
 
 
 def test_random_walk_mains_not_significant(rw):
     mains = {ri.vname(ri.main(i)) for i in ri.IDEAS}
-    m = rw[rw.version.isin(mains)]
-    assert (m.t_pts.abs() < 3.5).all(), m[["idea", "version", "t_pts"]].to_string()
+    m = rw[rw.version.isin(mains)].groupby(["idea", "version"]).t_pts.mean()   # one path can be lucky; 6 average out
+    assert (m.abs() < 1.5).all(), m.to_string()
 
 
 def test_period_masks_stop_at_2025():

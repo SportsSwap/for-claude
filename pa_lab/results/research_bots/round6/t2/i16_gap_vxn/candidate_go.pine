@@ -1,0 +1,95 @@
+// NEAR-MISS - failed "positive in p3" (Aug 2024-Dec 2025 Sharpe -0.78), the S&P check and the luck tests (see LUCK).
+// UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1 contract only, not proven.
+// Gap-and-go in calm markets (the "go" half of idea 16; the "fade on stress days" half died at the first screen).
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test),
+//   real MNQ cost ($0.62/side + 1 tick/side), Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Nasdaq (MNQ): 0.42 / 1.10 / -0.78, about $206 a year on 1 MNQ, worst month -$363, worst drop -$1,497;
+//   2022 +$1,634, 2023 +$1,088, 2025 -$1,117. ~23 trades a year. S&P 500 (MES): lost in every period (-0.61 overall).
+//   The "calm" filter did not beat random day filters (p 0.33).
+// Rules (New York regular hours):
+//   - Gap = 09:30 open - yesterday's 16:00 close, at least 0.25 x ATR(14) of the regular-hours days.
+//   - Only in the trend's direction: gap up and yesterday's close above its 50-day average (gap down: below).
+//   - Only on CALM days: yesterday's VXN close (VIX for the S&P) NOT above the 80th percentile of its last 20 closes.
+//   - At the 09:45 close, if price is beyond the 09:30 open in the gap's direction, enter with the gap.
+//     Stop = the 09:30-09:45 low (high for a short); target 3 x the risk; otherwise out at 16:00.
+// CHART: MNQ1!, NQ1!, MES1!, ES1!, QQQ or SPY on a 1, 3, 5 or 15-minute chart (needs a candle ending 09:45).
+//   Daily values come from regular-hours daily bars (previous day, request.security): no long warm-up.
+// Needs AUTOMATION: the entry is at 09:45 New York = 01:45 Sydney (summer).
+// TradingView fills the target on a touch; the lab needed price to trade through it (lab touch variant: the same).
+// Costs: preset to 0.003% a side + 1 tick. Set MNQ/MES $0.62 per contract per side + slippage 1 tick in Properties.
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
+//@version=6
+strategy("NEAR-MISS (failed p3) - Gap-and-go on calm trend days (MNQ/MES) - UNTESTED in TradingView",
+     shorttitle = "Gap and go", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 0)
+
+TZ      = input.string("America/New_York", "Session time zone", group = "Session")
+openM   = input.int(570, "Session open (minutes after midnight; 570 = 09:30)", group = "Session")
+closeM  = input.int(960, "Session close (960 = 16:00)", group = "Session")
+entryM  = input.int(585, "Entry at the close of (585 = 09:45)")
+gapMin  = input.float(0.25, "Smallest gap (x ATR 14 of the days)", minval = 0)
+rr      = input.float(3.0, "Target (x risk); 0 = none", minval = 0)
+smaLen  = input.int(50, "Trend: days for the average", minval = 1)
+useCalm = input.bool(true, "Only on calm days (fear index not stretched)")
+volSym  = input.string("Auto", "Fear index", options = ["Auto", "CBOE:VXN", "CBOE:VIX"],
+     tooltip = "Auto = VXN on Nasdaq symbols (NQ, MNQ, QQQ), VIX on everything else.")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 900
+    runtime.error("Use a 1, 3, 5 or 15-minute chart.")
+
+isNas = str.contains(syminfo.root, "NQ") or syminfo.ticker == "QQQ" or str.contains(syminfo.ticker, "NDX")
+vSym = volSym == "Auto" ? (isNas ? "CBOE:VXN" : "CBOE:VIX") : volSym
+[vPrev, vP80] = request.security(vSym, "D", [close[1], ta.percentile_linear_interpolation(close, 20, 80)[1]],
+     lookahead = barmerge.lookahead_on)
+rthId = ticker.modify(syminfo.tickerid, session.regular)
+[atrP, smaP, cP] = request.security(rthId, "D", [ta.atr(14)[1], ta.sma(close, smaLen)[1], close[1]],
+     lookahead = barmerge.lookahead_on)
+
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+inRth = oMin >= openM and oMin < closeM
+isFirst = oMin == openM
+
+var float lastClose = na
+var float prevClose = na
+var float dOpen = na
+var float orH = na
+var float orL = na
+if isFirst
+    prevClose := lastClose
+    dOpen := open
+    orH := high
+    orL := low
+else if inRth and oMin < entryM
+    orH := math.max(orH, high)
+    orL := math.min(orL, low)
+
+if inRth and cMin == entryM and strategy.position_size == 0 and not na(prevClose) and not na(atrP)
+    gap = dOpen - prevClose
+    calm = not useCalm or na(vP80) or not (vPrev > vP80)
+    bigGap = math.abs(gap) >= gapMin * atrP and gap != 0
+    if bigGap and calm
+        if gap > 0 and cP > smaP and close > dOpen and close > orL
+            strategy.entry("Long", strategy.long, qty = orderQty())
+            strategy.exit("XL", "Long", stop = orL, limit = rr > 0 ? close + rr * (close - orL) : na)
+        else if gap < 0 and cP < smaP and close < dOpen and close < orH
+            strategy.entry("Short", strategy.short, qty = orderQty())
+            strategy.exit("XS", "Short", stop = orH, limit = rr > 0 ? close - rr * (orH - close) : na)
+
+if inRth and cMin == closeM
+    strategy.close_all("16:00")
+    lastClose := close

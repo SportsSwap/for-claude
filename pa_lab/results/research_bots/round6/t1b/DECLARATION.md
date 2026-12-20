@@ -182,3 +182,12 @@ Window W = the last w1 and the first w2 trading days of each month (SPY calendar
 
 ## Addenda
 (none yet)
+
+### Addendum 2026-12-20 (after the first gate run, before any lab-window data)
+1. Code fix, no rule change: the first gate run let idea 10 (vote) trade from 1993, against the declaration (its
+   gate starts 26 May 2000, when IWM exists). Re-run with the declared start; the first run is replaced (its rows
+   stay logged in TRIALS.csv).
+2. Data note: Yahoo ^NDX opens equal the prior close on about 90% of days in 1993-97 and 32% in 1998-2002 (^GSPC
+   73-98% before 2008), so idea 11's "cash-session move" (close / open - 1) is mostly close-to-close at the gate.
+   The gate verdict stays on the declared index data; as INFORMATION only, idea 11's 24 daily versions are also
+   run on QQQ (1999-03 on) and SPY (1993-01 on) Yahoo bars, which have real opens.

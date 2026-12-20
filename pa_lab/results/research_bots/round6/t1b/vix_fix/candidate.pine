@@ -1,0 +1,199 @@
+// NEAR-MISS - failed Sharpe 0.5 in p2; luck test - family-wise day-shuffle luck test p 1.00 (single 0.23); deflated Sharpe 0.03 (< 0.95).
+// UNTESTED - needs to be backtested in TradingView. PA Lab round 6 (R6-T1b, 2026-12-20). Paper trade / 1 contract only.
+// Lab result (Dukascopy minute data Dec 2012 - 31 Dec 2025 only; 2026 never seen - test it here), real costs,
+//   Sharpe p1 2013-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025:
+//   Nasdaq (MNQ): 0.95 / 0.44 / 0.97, about $1,296 a year on 1 MNQ, worst drop $3,287, worst month -$1,772.
+//   S&P 500 (MES): 1.01 / 0.92 / 1.02, about $1,116 a year on 1 MES.
+//   About 9 trades a year, buys only, average hold 3.3 days (longest 9).
+//   Plain IBS < 0.2 (the lab's best dip rule) still did better over the whole span (Sharpe 1.60 vs 0.85).
+// Rules:
+//   Williams VIX Fix on the 09:30-16:00 days: WVF = (highest close of 22 days - today's low) / that close x 100.
+//     Spike = WVF at/above its upper Bollinger band (20 days, 2.0) or at/above 0.85 x its 50-day high (ChrisMoody
+//     defaults). At the 16:00 close buy on a spike day with IBS below 0.30. Sell at the first later close above
+//     the prior day's high, or at the close of day 10. Stop 3 x ATR(14).
+// CHARTS - MNQ1!, NQ1!, MES1!, ES1!, QQQ, SPY (or other stocks/ETFs, with S&P side data):
+//   - INTRADAY chart (1, 3, 5, 10, 15 or 30 minutes best): builds each 09:30-16:00 New York day from the chart's
+//     candles and trades at the close of the candle ending 16:00, like the lab. 1h candles that do not line up
+//     with 09:30 shift the day's start; 13:00 half-days are skipped.
+//   - DAILY chart: rebuilds the 09:30-16:00 day from 30-minute candles (shorter history) and trades at the
+//     daily bar's close (17:00 New York on futures).
+//   Side data (QQQ / SPY / IWM / VXN / VIX) is fetched automatically; set 'Nasdaq or S&P side data' if needed.
+// Orders at the US close = about 08:00 Sydney (summer) / 06:00 (winter); stops rest overnight.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ/MES set commission $0.62 per
+//   contract per side + slippage 1 tick under Settings > Properties (the lab used ~1.12 Nasdaq points a round trip).
+// Position size: 'Auto' = 1 contract on futures, 100% of equity on stocks and ETFs (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account; set your real margin
+//   under Settings > Properties if you want TradingView to check it.
+//@version=6
+strategy("NEAR-MISS - failed Sharpe 0.5 in p2; luck test - PA Lab Williams VIX Fix dip (any timeframe) - UNTESTED - needs to be backtested", shorttitle="VIX Fix dip", overlay=true, initial_capital=10000, margin_long=0, margin_short=0,
+     max_bars_back=500, commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
+     process_orders_on_close=true)
+
+ibsMax = input.float(0.30, "Buy on a VIX Fix spike day when IBS is below", step=0.05)
+stopK   = input.float(3.0, "Emergency stop (x ATR 14 of the days; 0 = no stop)", minval=0)
+maxDays = input.int(10, "Sell at the 16:00 close of this day at the latest", minval=1)
+
+sessTz = input.string("America/New_York", "Regular-hours time zone", group="The day")
+sStart = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group="The day")
+sEnd   = input.int(960, "Regular hours end / decision time (minutes after midnight; 960 = 16:00)", group="The day")
+sideIn = input.string("Auto", "Nasdaq or S&P side data", options=["Auto", "Nasdaq", "S&P 500"], group="Side data",
+     tooltip="Auto: Nasdaq for NQ / MNQ / QQQ / NDX charts, S&P 500 for everything else.")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options=["Auto", "1 contract/share", "% of equity"], group="Position size")
+sizePct  = input.float(100.0, "% of equity", minval=0.1, maxval=100, group="Position size",
+     tooltip="Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday chart (1-30 minutes best) or a daily chart.")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+// candles used to build each 09:30-16:00 day: the chart's own on intraday charts, 30-minute candles on daily charts
+ltf = isIntra ? timeframe.period : "30"
+isNasdaq = sideIn == "Nasdaq" or (sideIn == "Auto" and (str.contains(syminfo.ticker, "NQ") or str.contains(syminfo.ticker, "QQQ") or str.contains(syminfo.ticker, "NDX")))
+homeEtf  = isNasdaq ? "NASDAQ:QQQ" : "AMEX:SPY"
+otherEtf = isNasdaq ? "AMEX:SPY" : "NASDAQ:QQQ"
+ivSym    = isNasdaq ? "CBOE:VXN" : "CBOE:VIX"
+
+// ---------- 09:30-16:00 day of any symbol, built from candles (arrays); values are the day so far
+rthDay(array<int> aT, array<float> aO, array<float> aH, array<float> aL, array<float> aC, array<float> aV) =>
+    var int   k  = na
+    var float o_ = na
+    var float h_ = na
+    var float l_ = na
+    var float c_ = na
+    var float v_ = na
+    if array.size(aT) > 0
+        for i = 0 to array.size(aT) - 1
+            t = array.get(aT, i)
+            m = minOf(t)
+            if m >= sStart and m < sEnd
+                kk = dayKey(t)
+                if na(k) or kk != k
+                    k  := kk
+                    o_ := array.get(aO, i)
+                    h_ := array.get(aH, i)
+                    l_ := array.get(aL, i)
+                    v_ := 0.0
+                h_ := math.max(h_, array.get(aH, i))
+                l_ := math.min(l_, array.get(aL, i))
+                c_ := array.get(aC, i)
+                v_ += nz(array.get(aV, i))
+    [k, o_, h_, l_, c_, v_]
+
+// ---------- small array helpers
+pushCap(array<float> a, float v, int cap) =>
+    array.push(a, v)
+    if array.size(a) > cap
+        array.shift(a)
+lastMean(array<float> a, int n) =>
+    float s = na
+    sz = array.size(a)
+    if sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+lastMax(array<float> a, int n) =>
+    float s = na
+    sz = array.size(a)
+    if sz >= n
+        s := array.get(a, sz - n)
+        for j = sz - n to sz - 1
+            s := math.max(s, array.get(a, j))
+    s
+lastStd(array<float> a, int n, bool pop) =>
+    float s = na
+    m = lastMean(a, n)
+    sz = array.size(a)
+    if not na(m) and n > 1
+        float q = 0.0
+        for j = sz - n to sz - 1
+            q += math.pow(array.get(a, j) - m, 2)
+        s := math.sqrt(q / (pop ? n : n - 1))
+    s
+
+// home market day: on intraday charts from the chart's own candles, on daily charts from 30-minute candles
+[lT, lO, lH, lL, lC, lV] = request.security_lower_tf(syminfo.tickerid, ltf, [time, open, high, low, close, volume])
+hTa = isIntra ? array.from(time) : lT
+hOa = isIntra ? array.from(open) : lO
+hHa = isIntra ? array.from(high) : lH
+hLa = isIntra ? array.from(low) : lL
+hCa = isIntra ? array.from(close) : lC
+hVa = isIntra ? array.from(volume) : lV
+[hK, dO, dH, dL, dC, dV] = rthDay(hTa, hOa, hHa, hLa, hCa, hVa)
+
+// decision point = the candle that ends at 16:00 (intraday) / every daily bar that has a 09:30-16:00 day
+bool decide = false
+if isIntra
+    mo = minOf(time)
+    mc = minOf(time_close)
+    decide := mo >= sStart and mo < sEnd and (mc == sEnd or (mc > sEnd and mo < sEnd)) and hK == dayKey(time)
+else
+    decide := array.size(lT) > 0 and not na(dC) and hK == dayKey(array.get(lT, array.size(lT) - 1))
+
+// ---------- day history (arrays, so every timeframe works)
+var closes = array.new_float()
+var highs  = array.new_float()
+var trs    = array.new_float()
+float prevC = na
+float prevH = na
+float ibs   = na
+float atr14 = na
+float sma5  = na
+float sma200 = na
+if decide
+    prevC := array.size(closes) > 0 ? array.get(closes, array.size(closes) - 1) : na
+    prevH := array.size(highs) > 0 ? array.get(highs, array.size(highs) - 1) : na
+    float tr = na(prevC) ? na : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    pushCap(closes, dC, 300)
+    pushCap(highs, dH, 300)
+    if not na(tr)
+        pushCap(trs, tr, 30)
+    ibs    := dH != dL ? (dC - dL) / (dH - dL) : na
+    atr14  := lastMean(trs, 14)
+    sma5   := lastMean(closes, 5)
+    sma200 := lastMean(closes, 200)
+
+var wvfs  = array.new_float()
+bool spike = false
+if decide
+    hc = lastMax(closes, 22)
+    w = na(hc) ? na : (hc - dL) / hc * 100
+    if not na(w)
+        pushCap(wvfs, w, 60)
+        up = lastMean(wvfs, 20) + 2.0 * lastStd(wvfs, 20, true)
+        rh = lastMax(wvfs, 50)
+        spike := (not na(up) and w >= up) or (not na(rh) and w >= 0.85 * rh)
+buySig = decide and spike and not na(ibs) and ibs < ibsMax
+exitNow = decide and not na(prevH) and dC > prevH
+
+// ---------- trades, only at the day's decision point (the 16:00 close)
+var float stopPx = na
+var int   daysHeld = 0
+inTrade = strategy.position_size > 0
+if inTrade and decide
+    daysHeld += 1
+    if exitNow or daysHeld >= maxDays
+        strategy.close("Dip", comment = exitNow ? "above prior high" : "time")
+if inTrade and stopK > 0
+    strategy.exit("Stop", "Dip", stop=stopPx)
+if not inTrade and decide and buySig and not na(atr14)
+    stopPx := stopK > 0 ? dC - stopK * atr14 : na
+    daysHeld := 0
+    strategy.entry("Dip", strategy.long, qty=orderQty())
+    if stopK > 0
+        strategy.exit("Stop", "Dip", stop=stopPx)
+
+plotshape(buySig and not inTrade, "Buy signal (16:00 close)", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.small)
+plot(inTrade and stopK > 0 ? stopPx : na, "Emergency stop", color.new(color.red, 40), style=plot.style_linebr)

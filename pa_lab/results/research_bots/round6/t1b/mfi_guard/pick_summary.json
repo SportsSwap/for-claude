@@ -1,0 +1,180 @@
+{
+ "idea": "mfi_guard",
+ "pick": "x=10,R=R2,H=10,F=F0",
+ "p": {
+  "idea": "mfi_guard",
+  "x": 10,
+  "R": "R2",
+  "H": 10,
+  "F": "F0"
+ },
+ "status": "NEAR-MISS - failed Sharpe >= 0.5 in p2 and p3 (real cost); profitable in p2 and p3 (real cost); luck test: family-wise day-shuffle p <= 0.05; MFI extra bar: worst trade/month/drop cut >= 30%, avg trade <= 20% lower",
+ "checks": {
+  "Sharpe >= 0.5 in p2 and p3 (real cost)": false,
+  "profitable in p2 and p3 (real cost)": false,
+  "profitable at 0.02% (whole span)": true,
+  "luck test: family-wise day-shuffle p <= 0.05": false,
+  "MFI extra bar: worst trade/month/drop cut >= 30%, avg trade <= 20% lower": false
+ },
+ "extra": {
+  ">= 30 trades in each period": false,
+  "Bonferroni t-test p <= 0.05 (x284,764 trials)": false,
+  "Bonferroni t-test p <= 0.05 (x624, this family)": true,
+  "deflated Sharpe probability >= 0.95": false,
+  "day-shift placebo family-wise p <= 0.05": false,
+  "beats holding the Nasdaq (whole-span Sharpe)": true,
+  "works on the S&P too (MES p2 and p3 profitable)": false,
+  "beats B1 (VIX stretch) on whole-span Sharpe": false,
+  "beats B2 (plain IBS) on whole-span Sharpe": false
+ },
+ "periods_real": [
+  {
+   "cost": "real",
+   "market": "Nasdaq (MNQ)",
+   "p1_n": 193,
+   "p1_sum": 87.5928317741942,
+   "p1_sh": 1.3074599398474989,
+   "p2_n": 62,
+   "p2_sum": 34.489929061677,
+   "p2_sh": 1.263338208548675,
+   "p3_n": 26,
+   "p3_sum": -0.4858936825063036,
+   "p3_sh": -0.04097996621537658,
+   "all_n": 281,
+   "all_sum": 121.59686715336488,
+   "all_sh": 1.1396112600671964
+  },
+  {
+   "cost": "real",
+   "market": "S&P (MES)",
+   "p1_n": 182,
+   "p1_sum": 40.18270909696189,
+   "p1_sh": 0.7179251443227491,
+   "p2_n": 66,
+   "p2_sum": 31.25692371427416,
+   "p2_sh": 1.514222160021123,
+   "p3_n": 23,
+   "p3_sum": -3.7472489205245463,
+   "p3_sh": -0.47055800502838485,
+   "all_n": 271,
+   "all_sum": 67.6923838907115,
+   "all_sh": 0.804446136459039
+  }
+ ],
+ "money_MNQ": {
+  "trades": 281,
+  "total": 21122.060000000005,
+  "per_year_avg": 1614.6572655922985,
+  "per_year": {
+   "2012": 91.78,
+   "2013": 639.66,
+   "2014": 908.9599999999998,
+   "2015": 706.0199999999998,
+   "2016": 718.9799999999998,
+   "2017": 1853.4599999999998,
+   "2018": -1415.0800000000002,
+   "2019": 2185.24,
+   "2020": 2201.72,
+   "2021": 6054.0,
+   "2022": -1627.5599999999997,
+   "2023": 3604.720000000001,
+   "2024": 5886.980000000001,
+   "2025": -686.8199999999997
+  },
+  "worst_month": -3858.9799999999996,
+  "max_drop": 3884.4600000000028,
+  "longest_losing_streak": 4,
+  "worst_trade": -2840.24,
+  "avg_trade": 75.16747330960855,
+  "win": 0.7508896797153025,
+  "without_top1pct": 17719.28000000001
+ },
+ "money_MES": {
+  "trades": 271,
+  "total": 10660.0,
+  "per_year_avg": 814.8943072415236,
+  "per_year": {
+   "2012": 86.25,
+   "2013": 618.75,
+   "2014": 515.0,
+   "2015": 796.25,
+   "2016": 502.5,
+   "2017": 971.25,
+   "2018": -1753.75,
+   "2019": 1453.75,
+   "2020": -530.0,
+   "2021": 3916.25,
+   "2022": 1118.75,
+   "2023": 931.25,
+   "2024": 2213.75,
+   "2025": -180.0
+  },
+  "worst_month": -1902.5,
+  "max_drop": 2877.5,
+  "longest_losing_streak": 3,
+  "worst_trade": -1231.25,
+  "avg_trade": 39.33579335793358,
+  "win": 0.7343173431734318,
+  "without_top1pct": 8317.5
+ },
+ "hold_days": {
+  "mean": 3.0818505338078293,
+  "median": 2.0,
+  "max": 10
+ },
+ "ttest_all": {
+  "n": 281,
+  "t": 4.082999249583732,
+  "p": 5.806594317853315e-05,
+  "p_bonf": 1.0
+ },
+ "ttest_family": {
+  "n": 281,
+  "t": 4.082999249583732,
+  "p": 5.806594317853315e-05,
+  "p_bonf": 0.03623314854340469
+ },
+ "mc": {
+  "n": 10000,
+  "trades": 281,
+  "final_R": 85.0984295282826,
+  "dd_real": 9.45130482329376,
+  "dd_median": 10.27687186439482,
+  "dd_p5": 7.150407993441853,
+  "dd_p95": 16.284779797432133,
+  "dd_worst": 30.76964584993525
+ },
+ "dsr": 0.23341898826351443,
+ "dsr_sr0": 1.3650973163514135,
+ "buyhold_sharpe_all": 0.9459859604700299,
+ "luck": {
+  "pick": "x=10,R=R2,H=10,F=F0",
+  "real": 0.8720387313192217,
+  "shuffle_single_p": 0.1878121878121878,
+  "shuffle_fw_p": 0.955044955044955,
+  "n_shuffles": 1000,
+  "null_median": 0.39748991745797424,
+  "null_p95": 1.3090198640744526,
+  "placebo_real": 0.8720387313192217,
+  "placebo_single_p": 0.35566188197767146,
+  "placebo_fw_p": 0.9968102073365231,
+  "n_shifts": 626,
+  "placebo_median": 0.7069872405378377,
+  "placebo_p95": 1.479144735475599
+ },
+ "mfi_bar": {
+  "worst trade cut": 0.0,
+  "worst month cut": -0.2728682068264878,
+  "worst drop cut": 8.881784197001252e-16,
+  "avg trade change": -0.1196020240648934,
+  "round4": {
+   "worst_trade": -2840.24,
+   "worst_month": -3031.72,
+   "max_drop": 3884.4600000000064,
+   "avg_trade": 85.37897106109327,
+   "per_year_avg": 2029.809986395982
+  },
+  "passes": false
+ },
+ "n_trials": 284764
+}

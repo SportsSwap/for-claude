@@ -1,0 +1,109 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
+//@version=6
+// R6-T3 idea 22 - EMA 34/55/200 ribbon pullback on 1 hour (long only - the p1 pick had shorts off).
+// Lab status: NEAR-MISS - failed "Sharpe 0.5 in p2" and "Sharpe 0.5 in p3", and the luck tests.
+// Lab result (Nasdaq-100 CFD, Dec 2012 - 31 Dec 2025, real MNQ cost $2.24 a round trip): daily Sharpe
+//   p1 0.36 / p2 0.40 / p3 0.30; 1 MNQ about $450 a year (p1 $3,523, p2 $1,735, p3 $685), worst drop about $2,050,
+//   687 trades, average only +0.02 R a trade (without the best 1% of trades only $1,256 in 13 years).
+//   Random long entries on the same stacked-uptrend bars did about as well (placebo p = 0.35): most of the result
+//   is the Nasdaq's own rise, not the pullback trigger. S&P 500 (MES) lost (-$1,359 in total). Weak - low priority.
+// Hold time: median about 21 hours, 71% held overnight, longest about 4 days.
+// Data range: the lab used data only to 31 Dec 2025 - 2026 was never seen, test it here.
+// Chart: MNQ1! / NQ1! (also MES1!, ES1!, QQQ, SPY) on a 1-hour chart (the lab pick; 30m was also in the grid).
+// Daily values (SMA50 filter) come from COMPLETED daily bars: request.security(..., "D", x[1], lookahead_on).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ set $0.62 per contract per side + 1 tick
+//   under Settings > Properties.
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise (input below).
+// Rules (lab pick, chosen on Dec 2012 - Sep 2021 only):
+//  Trend: EMA34 > EMA55 > EMA200, EMA55 above its value 5 bars ago, and yesterday's daily close > daily SMA50.
+//  Trigger bar (ends 10:00-16:00 NY): low <= EMA34, close > EMA55, close in the top 40% of the bar's range
+//  (close location >= 0.6). Buy at that bar's close. After a trigger, no new one until a bar's low is fully above EMA34.
+//  Stop = min(trigger low, EMA55) - 1 x ATR(14); target 2 x risk; also out at a close below EMA55, after 20 bars,
+//  or at the end of the 10th session.
+strategy("EMA 34/55/200 ribbon pullback 1h (long only) - NEAR-MISS (failed p2/p3 Sharpe 0.5 + luck) - UNTESTED in TradingView",
+     overlay = true, process_orders_on_close = true, initial_capital = 10000, pyramiding = 0,
+     margin_long = 0, margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.003,
+     slippage = 1)
+
+qMin    = input.float(0.6, "Close location needed (0.6 = top 40% of the bar)", minval = 0, maxval = 1)
+jAtr    = input.float(1.0, "Stop below min(low, EMA55) (x ATR14)", minval = 0)
+tgtR    = input.float(2.0, "Target (x risk; 0 = none)", minval = 0)
+capBars = input.int(20, "Time cap (bars)", minval = 1)
+maxSess = input.int(10, "Max hold (sessions)", minval = 1)
+smaLen  = input.int(50, "Daily SMA filter length")
+tz      = input.string("America/New_York", "Session time zone", group = "Sessions")
+sigLo   = input.int(600, "Trigger bar may END from (minutes after midnight; 600 = 10:00)", group = "Sessions")
+sigHi   = input.int(960, "Trigger bar may END until (960 = 16:00)", group = "Sessions")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (1 hour = the lab pick).")
+
+// yesterday's daily close vs its SMA (completed daily bars only)
+dUp = request.security(syminfo.tickerid, "D", (close > ta.sma(close, smaLen))[1], lookahead = barmerge.lookahead_on)
+
+e34 = ta.ema(close, 34)
+e55 = ta.ema(close, 55)
+e200 = ta.ema(close, 200)
+atr14 = ta.atr(14)
+minOf(t) => hour(t, tz) * 60 + minute(t, tz)
+endMin = minOf(time_close)
+sigOk = endMin >= sigLo and endMin <= sigHi
+
+rng = high - low
+clv = rng > 0 ? (close - low) / rng : 0.5
+trend = e34 > e55 and e55 > e200 and e55 > e55[5] and dUp == true
+cond = trend and low <= e34 and close > e55 and clv >= qMin
+
+var bool armed = true
+bool trig = false
+if cond and sigOk
+    if armed
+        trig := true
+        armed := false
+else if low > e34
+    armed := true
+
+var float stopPx = na
+var float tgtPx = na
+var int barsIn = 0
+var int sessCount = 0
+flat = strategy.position_size == 0
+newDay = ta.change(time("D")) != 0
+
+if trig and flat
+    stopPx := math.min(low, e55) - jAtr * atr14
+    risk = close - stopPx
+    tgtPx := tgtR > 0 ? close + tgtR * risk : na
+    strategy.entry("L", strategy.long, qty = orderQty())
+    strategy.exit("XL", "L", stop = stopPx, limit = tgtPx)
+    barsIn := 0
+    sessCount := 1
+else if strategy.position_size > 0
+    barsIn += 1
+    if newDay
+        sessCount += 1
+    strategy.exit("XL", "L", stop = stopPx, limit = tgtPx)
+    if close < e55
+        strategy.close("L", comment = "close below EMA55")
+    else if barsIn >= capBars
+        strategy.close("L", comment = "time cap")
+    else if sessCount >= maxSess and session.islastbar
+        strategy.close("L", comment = "max hold")
+
+plot(e34, "EMA34", color.teal)
+plot(e55, "EMA55", color.orange)
+plot(e200, "EMA200", color.red)
+plotshape(trig, "Ribbon pullback", shape.triangleup, location.belowbar, color.green, size = size.tiny)

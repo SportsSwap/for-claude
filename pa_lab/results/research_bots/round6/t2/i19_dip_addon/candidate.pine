@@ -1,0 +1,146 @@
+// NEAR-MISS - failed "Sharpe 0.5 in p2 and p3" by a little (add-on alone 0.47 / 0.40) - see LUCK line.
+// UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1-2 contracts only, not proven.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test),
+//   real MNQ cost ($0.62/side + 1 tick/side), Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Leg 1 alone (the IBS dip buy, already on your test page): 1.94 / 1.27 / 1.96, about $3,500 a year on 1 MNQ.
+//   The add-on (leg 2) alone: 0.79 / 0.47 / 0.40, about $358 a year on 1 MNQ, worst month -$1,685, worst drop
+//   -$2,128, ~15 add-ons a year; 2024 lost -$1,624. Both legs together: 1.81 / 1.28 / 1.89 (slightly LOWER Sharpe
+//   than leg 1 alone, but about $350 a year more). S&P 500 (MES) add-on: 0.60 / -0.36 / -0.32 (does not carry over).
+//   The dip context is real: the same add-on rule on NON-dip days lost money (-0.22), and 2,000 random
+//   non-dip samples never matched it (p 0.002). LUCK (slot shuffle): see results/research_bots/round6/t2/SCOREBOARD.md.
+// Rules (New York regular hours 09:30-16:00):
+//   Leg 1: at the 16:00 close buy 1 when IBS = (close - low) / (high - low) of the day is below 0.20. Sell at the
+//     first later 16:00 close above the 5-day average, or the 16:00 close of day 15. Stop 6 x ATR(14) below entry.
+//   Leg 2 (add-on, once per leg 1): during the first 2 sessions after the leg-1 buy, at the close of a 15-minute
+//     candle (10:00 ... 15:00) that is a bullish engulfing (green, the 15-minute candle before it red, close >= its
+//     open, open <= its close) and closes above the EMA50 of 15-minute closes -> buy 1 more. In that same session
+//     sell the add-on at a :00/:30 close below the day's VWAP (from 09:30); if it is still open at 16:00 it stays
+//     and leaves with leg 1 (same exit, same stop).
+// CHART: MNQ1!, NQ1!, MES1!, ES1!, QQQ or SPY on a 1, 3, 5 or 15-minute chart (the add-on needs 15-minute candles
+//   that start at 09:30). The day and the 15-minute candles are built from the chart's own candles.
+// Leg 1 can be placed at the US close (about 08:00 Sydney summer). Leg 2 trades 10:00-15:00 New York (02:00-07:00
+//   Sydney) - it needs AUTOMATION (TradingView alerts to a broker bridge).
+// Costs: preset to 0.003% a side + 1 tick. Set MNQ/MES $0.62 per contract per side + slippage 1 tick in Properties.
+// Position size: "Auto" = 1 contract per leg on futures, % of equity per leg otherwise (input).
+// Margin check off (margin 0%) so the contracts can trade on a small test account.
+//@version=6
+strategy("NEAR-MISS (failed p2/p3 by a little) - IBS dip + 15m engulfing add-on (MNQ/MES) - UNTESTED in TradingView",
+     shorttitle = "Dip + add-on", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 2)
+
+ibsMax   = input.float(0.20, "Leg 1: buy when IBS is below", step = 0.05)
+exitMa   = input.int(5, "Leg 1: sell at first close above this many days' average", minval = 1)
+maxDays  = input.int(15, "Leg 1: sell at the close of this day at the latest", minval = 1)
+stopK    = input.float(6.0, "Stop (x ATR 14 of the days)")
+addOn    = input.bool(true, "Leg 2: add-on")
+addDays  = input.int(2, "Leg 2: only in the first N sessions after the dip buy", minval = 1)
+emaLen   = input.int(50, "Leg 2: EMA of 15-minute closes", minval = 1)
+TZ       = input.string("America/New_York", "Session time zone", group = "Session")
+openM    = input.int(570, "Session open (minutes after midnight; 570 = 09:30)", group = "Session")
+closeM   = input.int(960, "Session close (960 = 16:00)", group = "Session")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size (per leg)", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(50.0, "% of equity per leg", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract per leg on futures; this % of equity per leg on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 900
+    runtime.error("Use a 1, 3, 5 or 15-minute chart.")
+
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+inRth = oMin >= openM and oMin < closeM
+isFirst = oMin == openM
+isLast = inRth and cMin == closeM
+
+// ---- the regular-hours day, session VWAP from 09:30, 15-minute candles and their EMA
+var float dH = na
+var float dL = na
+var float pv = 0.0
+var float vv = 0.0
+var float q15o = na
+var float q15oPrev = na
+var float q15cPrev = na
+var float e15 = na
+if isFirst
+    dH := high
+    dL := low
+    pv := 0.0
+    vv := 0.0
+else if inRth
+    dH := math.max(dH, high)
+    dL := math.min(dL, low)
+if inRth
+    pv += hlc3 * volume
+    vv += volume
+    if (oMin - openM) % 15 == 0
+        q15o := open
+vwapNow = vv > 0 ? pv / vv : close
+bool engulf = false
+bool is15 = inRth and (cMin - openM) % 15 == 0 and cMin > openM
+if is15
+    c15 = close
+    e15 := na(e15) ? c15 : e15 + 2.0 / (emaLen + 1) * (c15 - e15)
+    engulf := not na(q15cPrev) and c15 > q15o and q15cPrev < q15oPrev and c15 >= q15oPrev and q15o <= q15cPrev and c15 > e15
+    q15oPrev := q15o
+    q15cPrev := c15
+
+// ---- day history for SMA5 and ATR14 (Wilder)
+var closes = array.new_float()
+var float atr = na
+var int nDays = 0
+var float lastC = na
+float sma5 = na
+if isLast
+    tr = na(lastC) ? dH - dL : math.max(dH - dL, math.abs(dH - lastC), math.abs(dL - lastC))
+    nDays += 1
+    atr := na(atr) ? tr : nDays <= 14 ? atr + (tr - atr) / nDays : atr + (tr - atr) / 14
+    array.push(closes, close)
+    if array.size(closes) > exitMa
+        array.shift(closes)
+    sma5 := array.size(closes) == exitMa ? array.avg(closes) : na
+    lastC := close
+
+// ---- trades
+var float stopPx = na
+var int held = 0
+var bool addUsed = false
+var int addSession = -1
+var int addBar = -1
+legOpen = strategy.opentrades > 0
+if legOpen and isLast
+    held += 1
+    if (not na(sma5) and close > sma5) or held >= maxDays
+        strategy.close_all(comment = "leg 1 exit")
+// add-on entry: 15-minute engulfing above EMA50, 10:00-15:00, first N sessions after the dip buy
+if addOn and legOpen and not addUsed and held < addDays and is15 and engulf and cMin >= openM + 30 and cMin <= 900
+    strategy.entry("Add", strategy.long, qty = orderQty())
+    addUsed := true
+    addSession := held
+    addBar := bar_index
+// add-on exit in its own session: a :00/:30 close below VWAP (10:00-15:30)
+if strategy.position_size > 0 and addUsed and held == addSession and bar_index > addBar and inRth and (cMin - openM) % 30 == 0 and cMin >= openM + 30 and cMin <= 930 and close < vwapNow
+    strategy.close("Add", comment = "add-on below VWAP")
+// leg 1 entry at the 16:00 close
+if isLast and strategy.opentrades == 0 and dH > dL and not na(atr)
+    ibs = (close - dL) / (dH - dL)
+    if ibs < ibsMax and nDays >= 14
+        strategy.entry("IBS", strategy.long, qty = orderQty())
+        stopPx := close - stopK * atr
+        held := 0
+        addUsed := false
+        addSession := -1
+if strategy.opentrades > 0
+    strategy.exit("Stop", "IBS", stop = stopPx)
+    strategy.exit("StopA", "Add", stop = stopPx)
+
+plot(strategy.opentrades > 0 ? stopPx : na, "Stop", color.red, style = plot.style_linebr)
+plot(inRth ? vwapNow : na, "VWAP from 09:30", color.gray, style = plot.style_linebr)

@@ -1,0 +1,99 @@
+// NEAR-MISS - failed "Sharpe 0.5 in p3" (Aug 2024-Dec 2025 Sharpe -0.24) and the luck tests (see LUCK line).
+// UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1 contract only, not proven.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test),
+//   real MNQ cost ($0.62/side + 1 tick/side), Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Nasdaq (MNQ): 0.59 / 0.80 / -0.24, about $860 a year on 1 MNQ, but worst month -$2,200 and worst drop -$5,653;
+//   2025 lost -$1,996. ~63 trades a year, 63% held overnight (out at the next 09:30 open).
+//   S&P 500 (MES): 0.19 / 0.68 / -0.65, about $267 a year on 1 MES.
+//   The NR4 filter did NOT beat random day filters (p 0.18). LUCK: see results/research_bots/round6/t2/SCOREBOARD.md.
+// Rules (Toby Crabel "stretch", New York regular hours):
+//   - Only on days after an NR4 day (yesterday's range the smallest of the last 4 regular-hours days).
+//   - Stretch = 10-day average of min(high - open, open - low) of the regular-hours days, x 1.0.
+//   - From 09:31 to 15:30: buy stop at the 09:30 open + stretch, sell stop at the open - stretch. The first one that
+//     fills is the trade; the other level becomes its stop (live until 16:00).
+//   - Exit at the NEXT day's 09:30 open (or at 16:00 if you choose that input).
+// CHART: MNQ1!, NQ1!, MES1!, ES1!, QQQ or SPY on a 1, 3, 5, 10, 15 or 30-minute chart. Daily values come from the
+//   regular-hours daily bars (request.security of the previous day), so no long warm-up is needed. On futures,
+//   TradingView's regular-hours daily bar may end at 16:15 instead of 16:00 (small difference from the lab).
+// Needs AUTOMATION (orders live 09:31-15:30 New York = 01:31-07:30 Sydney summer), or bracket orders placed at the
+//   open - they are both known at 09:30 New York.
+// Costs: preset to 0.003% a side + 1 tick. Set MNQ/MES $0.62 per contract per side + slippage 1 tick in Properties.
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
+//@version=6
+strategy("NEAR-MISS (failed p3) - Crabel stretch breakout after NR4 days (MNQ/MES) - UNTESTED in TradingView",
+     shorttitle = "Crabel NR4", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, pyramiding = 0)
+
+TZ      = input.string("America/New_York", "Session time zone", group = "Session")
+openM   = input.int(570, "Session open (minutes after midnight; 570 = 09:30)", group = "Session")
+closeM  = input.int(960, "Session close (960 = 16:00)", group = "Session")
+lastM   = input.int(930, "Last entry (930 = 15:30)", group = "Session")
+mult    = input.float(1.0, "Stretch multiple", minval = 0.1)
+nAvg    = input.int(10, "Days for the stretch average", minval = 1)
+useNR4  = input.bool(true, "Only after an NR4 day")
+exitAt  = input.string("Next 09:30 open", "Exit", options = ["Next 09:30 open", "16:00 close"])
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 1800
+    runtime.error("Use an intraday chart (1 to 30 minutes).")
+
+// previous regular-hours day's values (completed days only)
+rthId = ticker.modify(syminfo.tickerid, session.regular)
+[noisePrev, nr4Prev] = request.security(rthId, "D", [ta.sma(math.min(high - open, open - low), nAvg)[1],
+     (high - low)[1] <= ta.lowest(high - low, 4)[1]], lookahead = barmerge.lookahead_on)
+
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+inRth = oMin >= openM and oMin < closeM
+isFirst = oMin == openM
+rthOnlyChart = syminfo.session == session.regular
+
+var float upL = na
+var float dnL = na
+if isFirst
+    upL := na
+    dnL := na
+    if strategy.position_size == 0 and (not useNR4 or nr4Prev) and not na(noisePrev) and noisePrev > 0
+        st = mult * noisePrev
+        upL := open + st
+        dnL := open - st
+        // placed at this candle's close -> live from the next candle (09:31 on a 1-minute chart)
+        strategy.entry("Long", strategy.long, qty = orderQty(), stop = upL, oca_name = "stretch", oca_type = strategy.oca.cancel)
+        strategy.entry("Short", strategy.short, qty = orderQty(), stop = dnL, oca_name = "stretch", oca_type = strategy.oca.cancel)
+
+if strategy.position_size > 0 and inRth
+    strategy.exit("XL", "Long", stop = dnL)
+if strategy.position_size < 0 and inRth
+    strategy.exit("XS", "Short", stop = upL)
+if inRth and cMin >= lastM
+    strategy.cancel("Long")
+    strategy.cancel("Short")
+
+// exits: at 16:00, or at the next 09:30 open (the stop is live only during regular hours, as in the lab)
+if exitAt == "16:00 close"
+    if inRth and cMin == closeM - (timeframe.in_seconds() / 60) and strategy.position_size != 0
+        strategy.close_all("16:00")
+else
+    if inRth and cMin == closeM
+        strategy.cancel("XL")
+        strategy.cancel("XS")
+        if rthOnlyChart and strategy.position_size != 0
+            strategy.close_all("next open")         // fills at the next candle's open = next day 09:30
+    if not rthOnlyChart and cMin == openM and strategy.position_size != 0
+        strategy.close_all("next open")             // the candle ending 09:30 -> fills at the 09:30 open
+
+plot(inRth ? upL : na, "Buy stop", color.green, style = plot.style_linebr)
+plot(inRth ? dnL : na, "Sell stop", color.red, style = plot.style_linebr)

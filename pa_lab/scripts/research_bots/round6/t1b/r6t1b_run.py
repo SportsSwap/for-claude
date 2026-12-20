@@ -145,6 +145,33 @@ def pick(idea, res):
 
 
 # ------------------------------------------------------------------ gate
+IWM_START = pd.Timestamp("2000-05-26")
+
+
+def gate_trades(M, p):
+    if p["idea"] == "vote3":                      # declared: the vote's gate starts when IWM exists
+        b = ri.build(M["F"], p)
+        b = dict(b, entry=b["entry"] & np.asarray(pd.DatetimeIndex(M["d"].date) >= IWM_START))
+        return trades(M, p, built=b, daily_bars=True)
+    return trades(M, p, daily_bars=True)
+
+
+def gate_etf_info():
+    """Addendum 2026-12-20: noise-band washout on QQQ / SPY bars (real opens), information only."""
+    import r6t1b_data as rd
+    rows = []
+    for mk in ("NQ", "ES"):
+        M = prepare(rd.gate_market(mk, bars="etf"))
+        n = len(M["d"])
+        for p in [q for q in ri.versions("noise_wash") if q["kind"] != "noise"]:
+            tr = trades(M, p, daily_bars=True)
+            net = rc.net_pct(tr, **COSTS["0.02%"]) if len(tr) else np.zeros(0)
+            daily = rc.book(tr.i_out, net, n) if len(tr) else np.zeros(n)
+            rows.append({"market": rd.MARKET[mk]["etf"], "version": ri.vname(p), "trades": len(tr),
+                         "sum_0.02%": float(net.sum()), "sh_0.02%": lc.sharpe(daily[M["lab"]])})
+    return pd.DataFrame(rows)
+
+
 def gate():
     import r6t1b_data as rd
     G = {mk: prepare(rd.gate_market(mk)) for mk in ("NQ", "ES")}
@@ -155,7 +182,7 @@ def gate():
         for mk, M in G.items():
             n = len(M["d"])
             for p in vs:
-                tr = trades(M, p, daily_bars=True)
+                tr = gate_trades(M, p)
                 r = {"market": mk, "version": ri.vname(p)}
                 for cn in ("0.02%", "0.005%"):
                     net = rc.net_pct(tr, **COSTS[cn]) if len(tr) else np.zeros(0)
@@ -192,8 +219,18 @@ def gate():
            "0.02% a round trip. Volume rules start when QQQ (1999-03) / SPY volume exists; idea 10 when IWM exists "
            "(2000-05). Noise-exit versions need minutes and are not run here. An idea dies if its MAIN version loses on "
            "either index, or fewer than half its versions make money on ^NDX.\n\n" + md(V) + "\n")
+    E = gate_etf_info()
+    mn = ri.vname(ri.main("noise_wash"))
+    txt += ("\n## Addendum 2026-12-20: noise-band washout on ETF bars (information only)\n\nYahoo ^NDX opens equal the "
+            "prior close on most days before 2003 (^GSPC before 2008), so on the index the 'cash-session move' is really "
+            "close to close in those years. The same versions on QQQ (from 1999-03) and SPY (from 1993-01) bars, which have "
+            "real opens, 0.02% a round trip: QQQ versions positive "
+            f"{int((E[E.market == 'QQQ']['sum_0.02%'] > 0).sum())}/24, SPY {int((E[E.market == 'SPY']['sum_0.02%'] > 0).sum())}/24; "
+            "main version:\n\n" + md(E[E.version == mn]) + "\n")
+    E.to_csv(OUT / "noise_wash" / "gate_etf_info.csv", index=False)
     (OUT / "GATE.md").write_text(txt)
-    log_trials(logs)
+    log_trials(logs + [("noise_wash", "gate info on QQQ/SPY bars: " + ri.vname(p), "gate Yahoo QQQ/SPY 1993..2012-11-30")
+                       for p in ri.versions("noise_wash") if p["kind"] != "noise"])
     print(txt)
 
 
@@ -701,11 +738,13 @@ def rw_family(seed=0, n=5000):
 
 
 def rw_report():
-    df = pd.concat([rw_family(seed=s, n=6000).assign(seed=s) for s in range(4)], ignore_index=True)
+    df = pd.concat([rw_family(seed=s, n=6000).assign(seed=s) for s in range(20)], ignore_index=True)
     g = df.groupby("idea").agg(versions=("version", "nunique"), median_sharpe=("sharpe", "median"),
                                mean_t=("t_pts", "mean"), share_abs_t_over_3=("t_pts", lambda x: float((x.abs() > 3).mean())))
-    txt = ("# R6-T1b random-walk check\n\nAll 624 versions on 4 driftless random-walk paths of 6,000 daily bars (random "
-           "volume, implied vol, IWM and S&P IBS). No edge may appear: median Sharpe near 0, average t near 0.\n\n"
+    txt = ("# R6-T1b random-walk check\n\nAll 624 versions on 20 driftless random-walk paths of 6,000 daily bars (random "
+           "volume, implied vol, IWM and S&P IBS). No edge may appear: median Sharpe near 0, average t near 0. Single paths "
+           "swing with how far that path happened to rise or fall (these rules are long only), so only the average over "
+           "many paths means anything.\n\n"
            + md(g.reset_index(), 3) + f"\n\nAll versions: median Sharpe {df.sharpe.median():.3f}, share with |t| > 3: "
            f"{(df.t_pts.abs() > 3).mean():.3%}.\n")
     (OUT / "RANDOM_WALK.md").write_text(txt)

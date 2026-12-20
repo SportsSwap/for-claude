@@ -1,0 +1,167 @@
+{
+ "idea": "month_flow",
+ "pick": "win=3-2,a_in=0.5,kind=ma5,H=5,k=6.0",
+ "p": {
+  "idea": "month_flow",
+  "win": "3-2",
+  "a_in": 0.5,
+  "kind": "ma5",
+  "H": 5,
+  "k": 6.0
+ },
+ "status": "PASSED all but luck test",
+ "checks": {
+  "Sharpe >= 0.5 in p2 and p3 (real cost)": true,
+  "profitable in p2 and p3 (real cost)": true,
+  "profitable at 0.02% (whole span)": true,
+  "luck test: family-wise day-shuffle p <= 0.05": false
+ },
+ "extra": {
+  ">= 30 trades in each period": false,
+  "Bonferroni t-test p <= 0.05 (x284,764 trials)": false,
+  "Bonferroni t-test p <= 0.05 (x624, this family)": true,
+  "deflated Sharpe probability >= 0.95": false,
+  "day-shift placebo family-wise p <= 0.05": false,
+  "beats holding the Nasdaq (whole-span Sharpe)": true,
+  "works on the S&P too (MES p2 and p3 profitable)": true,
+  "beats B1 (VIX stretch) on whole-span Sharpe": true,
+  "beats B2 (plain IBS) on whole-span Sharpe": false
+ },
+ "periods_real": [
+  {
+   "cost": "real",
+   "market": "Nasdaq (MNQ)",
+   "p1_n": 191,
+   "p1_sum": 122.97546004737265,
+   "p1_sh": 1.6547704017185862,
+   "p2_n": 61,
+   "p2_sum": 30.54378761069016,
+   "p2_sh": 1.0585872132037846,
+   "p3_n": 26,
+   "p3_sum": 7.674926430954915,
+   "p3_sh": 0.5010723562822497,
+   "all_n": 278,
+   "all_sum": 161.19417408901774,
+   "all_sh": 1.3594034414860743
+  },
+  {
+   "cost": "real",
+   "market": "S&P (MES)",
+   "p1_n": 197,
+   "p1_sum": 34.55937585979657,
+   "p1_sh": 0.4727835909339944,
+   "p2_n": 68,
+   "p2_sum": 28.208882591224267,
+   "p2_sh": 1.5328326185382042,
+   "p3_n": 27,
+   "p3_sum": 8.674563313477778,
+   "p3_sh": 0.27721706858117523,
+   "all_n": 292,
+   "all_sum": 71.4428217644986,
+   "all_sh": 0.6720748448332866
+  }
+ ],
+ "money_MNQ": {
+  "trades": 278,
+  "total": 27396.637142857144,
+  "per_year_avg": 2094.311786611254,
+  "per_year": {
+   "2012": 54.02,
+   "2013": 525.1800000000001,
+   "2014": 858.6999999999999,
+   "2015": 1337.4999999999998,
+   "2016": -240.0000000000001,
+   "2017": 740.4,
+   "2018": 1639.1571428571428,
+   "2019": 1216.6599999999999,
+   "2020": 8895.740000000002,
+   "2021": 3453.9400000000005,
+   "2022": 5223.980000000001,
+   "2023": 1964.9599999999998,
+   "2024": -1382.7800000000002,
+   "2025": 3109.1800000000003
+  },
+  "worst_month": -3130.2200000000003,
+  "max_drop": 4546.720000000045,
+  "longest_losing_streak": 3,
+  "worst_trade": -1908.74,
+  "avg_trade": 98.54905447070915,
+  "win": 0.7266187050359713,
+  "without_top1pct": 20944.35714285716
+ },
+ "money_MES": {
+  "trades": 292,
+  "total": 12906.25,
+  "per_year_avg": 986.6069092716617,
+  "per_year": {
+   "2012": 77.5,
+   "2013": 668.75,
+   "2014": 131.25,
+   "2015": 616.9642857142856,
+   "2016": -456.25,
+   "2017": 518.75,
+   "2018": -181.0714285714289,
+   "2019": 843.0357142857133,
+   "2020": -141.4285714285711,
+   "2021": 3451.25,
+   "2022": 4711.25,
+   "2023": 1361.25,
+   "2024": 337.5,
+   "2025": 967.5
+  },
+  "worst_month": -1515.0,
+  "max_drop": 3303.392857142858,
+  "longest_losing_streak": 7,
+  "worst_trade": -1761.25,
+  "avg_trade": 44.199486301369866,
+  "win": 0.7157534246575342,
+  "without_top1pct": 10488.75
+ },
+ "hold_days": {
+  "mean": 2.2661870503597124,
+  "median": 2.0,
+  "max": 5
+ },
+ "ttest_all": {
+  "n": 278,
+  "t": 4.493578346921708,
+  "p": 1.029842186572579e-05,
+  "p_bonf": 1.0
+ },
+ "ttest_family": {
+  "n": 278,
+  "t": 4.493578346921708,
+  "p": 1.029842186572579e-05,
+  "p_bonf": 0.006426215244212894
+ },
+ "mc": {
+  "n": 10000,
+  "trades": 278,
+  "final_R": 86.61007668256013,
+  "dd_real": 8.13437285742178,
+  "dd_median": 9.44202661930929,
+  "dd_p5": 6.589243168932139,
+  "dd_p95": 14.95268318044008,
+  "dd_worst": 24.51149286554078
+ },
+ "dsr": 0.4920376270285576,
+ "dsr_sr0": 1.3650973163514135,
+ "buyhold_sharpe_all": 0.9459859604700299,
+ "luck": {
+  "pick": "win=3-2,a_in=0.5,kind=ma5,H=5,k=6.0",
+  "real": 0.861747820229266,
+  "shuffle_single_p": 0.14085914085914086,
+  "shuffle_fw_p": 0.962037962037962,
+  "n_shuffles": 1000,
+  "null_median": 0.35226909406586754,
+  "null_p95": 1.2206693629277698,
+  "placebo_real": 0.861747820229266,
+  "placebo_single_p": 0.1594896331738437,
+  "placebo_fw_p": 0.9984051036682615,
+  "n_shifts": 626,
+  "placebo_median": 0.40194856735119855,
+  "placebo_p95": 1.2074830501135636
+ },
+ "mfi_bar": null,
+ "n_trials": 284764
+}

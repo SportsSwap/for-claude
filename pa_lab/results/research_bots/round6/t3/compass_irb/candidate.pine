@@ -1,0 +1,135 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
+//@version=6
+// R6-T3 idea 20 - Compass IRB: Hoffman inventory retracement bar on 30 minutes, taken only when the DAILY
+//   1/3/12-month trend compass points up (long only - the p1 pick had shorts off).
+// Lab status: NEAR-MISS - failed "Sharpe 0.5 in p3" (p3 Sharpe 0.37) and the family-wise luck test.
+// Lab result (Nasdaq-100 CFD, Dec 2012 - 31 Dec 2025, real MNQ cost $2.24 a round trip): daily Sharpe
+//   p1 1.17 / p2 1.20 / p3 0.37; 1 MNQ about $640 a year (p1 $4,572, p2 $2,857, p3 $901), worst drop about $1,450,
+//   worst month -$522, 402 trades. Lost in 2016 and 2024. All 72 versions tried were profitable in all three periods.
+//   Random-entry placebo: random long entries on the same allowed bars did much worse (p = 0.001 over all years).
+//   Slot-shuffle luck test: family-wise p is far above 0.05 (see RESULTS.md for the final number), so it is
+//   NOT a proven edge. S&P 500 (MES): about breakeven (p1 -$964, p2 +$1,606, p3 +$25).
+// Hold time: median about 16 hours, 71% held overnight, longest about 5 days (10-session cap).
+// Data range: the lab used data only to 31 Dec 2025 - 2026 was never seen, test it here.
+// Chart: MNQ1! / NQ1! (also MES1!, ES1!, QQQ, SPY) on a 30-minute chart (the lab pick). 15m and 1h also ran in
+//   the lab with these settings (not picked): 15m Sharpe 0.69/0.85/1.13, 1h 0.47/0.66/1.26.
+// Daily values (trend compass) come from COMPLETED daily bars: request.security(..., "D", x[1], lookahead_on).
+//   On futures the daily bar is the CME day (closes 17:00 NY); the lab used the 16:00 cash close - tiny difference.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ set $0.62 per contract per side + 1 tick
+//   under Settings > Properties (the lab used about $1.24 a round trip + 1 tick each side).
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise (input below).
+// Rules (lab pick, chosen on Dec 2012 - Sep 2021 only):
+//  Compass = average of sign(21-day return), sign(63-day), sign(252-day) of the daily close up to YESTERDAY.
+//  Longs only if compass >= 1/3 (at least 2 of the 3 horizons up).
+//  IRB long bar: (high - max(open, close)) >= 45% of the bar's range AND EMA20 - EMA20[5 bars ago] >= 0.5 x ATR(14);
+//  setup bar ends 10:00-15:00 New York. Buy stop 1 tick above its high for the next 3 bars (fills only 09:30-16:00 NY),
+//  cancelled if price trades 1 tick below the setup bar's low first or a newer setup appears.
+//  Stop 2 x ATR(14) below the fill; target 1.5 x risk; no trailing stop; out at the close of the 10th session.
+strategy("Compass IRB 30m (long only) - NEAR-MISS (failed p3 Sharpe 0.5 + luck test) - UNTESTED in TradingView",
+     overlay = true, process_orders_on_close = true, initial_capital = 10000, pyramiding = 0,
+     margin_long = 0, margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.003,
+     slippage = 1)
+
+cMin     = input.float(0.3, "Compass needed (0.3 = at least 2 of 3 horizons up; 1 = all 3)", minval = -1, maxval = 1, step = 0.1)
+wickPct  = input.float(0.45, "IRB wick share of the bar's range", minval = 0.1, maxval = 0.9)
+slopeAtr = input.float(0.5, "EMA20 rise over 5 bars (x ATR)", minval = 0)
+stopAtr  = input.float(2.0, "Stop (x ATR14)", minval = 0.1)
+tgtR     = input.float(1.5, "Target (x risk; 0 = none)", minval = 0)
+liveBars = input.int(3, "Buy stop lives for (bars)", minval = 1)
+maxSess  = input.int(10, "Max hold (sessions)", minval = 1)
+l1 = input.int(21, "Compass short lookback (days)")
+l2 = input.int(63, "Compass medium lookback (days)")
+l3 = input.int(252, "Compass long lookback (days)")
+tz       = input.string("America/New_York", "Session time zone", group = "Sessions")
+setupLo  = input.int(600, "Setup bar may END from (minutes after midnight; 600 = 10:00)", group = "Sessions")
+setupHi  = input.int(900, "Setup bar may END until (900 = 15:00)", group = "Sessions")
+cashLo   = input.int(570, "Entries fill from (570 = 09:30)", group = "Sessions")
+cashHi   = input.int(960, "Entries fill until (960 = 16:00)", group = "Sessions")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (30 minutes = the lab pick).")
+
+sgn(float x) => x > 0 ? 1.0 : x < 0 ? -1.0 : 0.0
+// compass from completed daily bars only (yesterday and earlier)
+compassD() => (sgn(close / close[l1] - 1) + sgn(close / close[l2] - 1) + sgn(close / close[l3] - 1)) / 3
+compass = request.security(syminfo.tickerid, "D", compassD()[1], lookahead = barmerge.lookahead_on)
+
+tick  = syminfo.mintick
+ema20 = ta.ema(close, 20)
+atr14 = ta.atr(14)
+minOf(t) => hour(t, tz) * 60 + minute(t, tz)
+endMin  = minOf(time_close)
+setupOk = endMin >= setupLo and endMin <= setupHi
+nextBarInCash = endMin >= cashLo and endMin < cashHi       // the next bar starts inside cash hours
+
+rng = high - low
+irbLong = rng > 0 and (high - math.max(open, close)) >= wickPct * rng and ema20 - ema20[5] >= slopeAtr * atr14
+          and not na(compass) and compass >= cMin
+
+var float pendLevel = na
+var float pendCancel = na
+var float pendAtr = na
+var bool  pending = false
+var int   pendLeft = 0
+var float stopPx = na
+var float tgtPx = na
+var int   sessCount = 0
+flat = strategy.position_size == 0
+
+// pending order bookkeeping: cancel on a break of the setup low, after the live bars, or once filled
+if pending
+    pendLeft -= 1
+    if low <= pendCancel or pendLeft <= 0 or not flat
+        pending := false
+        strategy.cancel("L")
+
+// new setup (replaces any pending order)
+if flat and setupOk and irbLong
+    pending := true
+    pendLevel := high + tick
+    pendCancel := low - tick
+    pendAtr := atr14
+    pendLeft := liveBars
+    strategy.cancel("L")
+
+if flat and pending
+    if nextBarInCash
+        q = orderQty()
+        strategy.entry("L", strategy.long, qty = q, stop = pendLevel)
+        // bracket attached with the order so the fill bar is protected (re-set from the real fill below)
+        strategy.exit("XL", "L", stop = pendLevel - stopAtr * pendAtr, limit = tgtR > 0 ? pendLevel + tgtR * stopAtr * pendAtr : na)
+    else
+        strategy.cancel("L")
+
+newDay = ta.change(time("D")) != 0
+if strategy.position_size > 0 and strategy.position_size[1] == 0
+    fillPx = strategy.position_avg_price
+    stopPx := fillPx - stopAtr * pendAtr
+    tgtPx := tgtR > 0 ? fillPx + tgtR * (fillPx - stopPx) : na
+    sessCount := 1
+    pending := false
+else if strategy.position_size > 0 and newDay
+    sessCount += 1
+if strategy.position_size > 0
+    strategy.exit("XL", "L", stop = stopPx, limit = tgtPx)
+    // out at the last bar of the 10th session
+    if sessCount >= maxSess and session.islastbar
+        strategy.close_all(comment = "max hold")
+
+plot(ema20, "EMA20", color.orange)
+plotshape(flat and setupOk and irbLong, "IRB long setup", shape.triangleup, location.belowbar, color.green, size = size.tiny)
+bgcolor(not na(compass) and compass >= cMin ? color.new(color.green, 94) : color.new(color.gray, 96))
+plot(compass, "Compass (-1..1)", display = display.data_window)

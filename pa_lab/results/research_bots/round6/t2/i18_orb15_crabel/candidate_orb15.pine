@@ -1,0 +1,134 @@
+// NEAR-MISS - failed "Sharpe 0.5 in p3" (Aug 2024-Dec 2025 Sharpe 0.19) and the luck tests (see LUCK line).
+// UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1 contract only, not proven.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; all of 2026 is left for your own TradingView test),
+//   real MNQ cost ($0.62/side + 1 tick/side = 1.12 pts a round trip), Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Nasdaq (MNQ): 0.68 / 0.95 / 0.19, about $714 a year on 1 MNQ, worst month -$1,057, worst drop -$2,182,
+//   longest losing streak 8, ~47 trades a year. Buys +$3,353, sells +$5,953. At $1.50/side + 1 tick: 0.55 overall.
+//   S&P 500 (MES), same settings: -0.06 / 0.61 / 0.35, about $163 a year on 1 MES.
+//   The NR4 day filter beat 2,000 random day filters with the same hit rate (p 0.008), BUT the days it removed
+//   made money after 2021 - so it may be fitted to 2013-2021. LUCK: see results/research_bots/round6/t2/SCOREBOARD.md.
+// Rules (New York time, regular hours):
+//   - Only on days after an NR4 day (yesterday's high-low range the smallest of the last 4 days).
+//   - Opening range = 09:30-09:45 high/low. Entry at the CLOSE of a 5-minute candle (09:50, 09:55, ... up to 11:30)
+//     that closes above the range high (buy) or below the range low (sell), and only if the last finished 1-hour
+//     regular-hours candle closed above (buy) / below (sell) its 50-period EMA.
+//   - Stop at the other side of the range; target 2 x the risk; flat at 15:55.
+//   - After an exit it re-arms once a 5-minute candle closes back inside the range; at most 3 trades a day.
+// CHART: MNQ1!, NQ1!, MES1!, ES1!, QQQ or SPY on a 1-minute or 5-minute chart (the 5-minute confirmation needs
+//   candles that end every 5 minutes). Regular or extended hours both work (the script uses 09:30-16:00 only).
+//   Session times are inputs (New York by default).
+// Needs AUTOMATION: it trades 09:50-15:55 New York = about 01:50-07:55 Sydney (summer) while you sleep - use
+//   TradingView alerts to a broker bridge, or only paper-test it.
+// TradingView fills a target on a touch; the lab needed price to trade THROUGH it (the lab's touch variant was the
+//   same here).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
+//@version=6
+strategy("NEAR-MISS (failed p3) - 15m ORB + 5m close + 1h EMA50 + NR4 day (MNQ/MES) - UNTESTED in TradingView",
+     shorttitle = "ORB15 NR4", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 0)
+
+TZ      = input.string("America/New_York", "Session time zone", group = "Session")
+openM   = input.int(570, "Session open (minutes after midnight; 570 = 09:30)", group = "Session")
+closeM  = input.int(960, "Session close (960 = 16:00)", group = "Session")
+rangeN  = input.int(15, "Opening range length (minutes)", minval = 1)
+confN   = input.int(5, "Confirm on candle closes every N minutes", minval = 1)
+cutM    = input.int(690, "Last entry (minutes after midnight; 690 = 11:30)")
+flatM   = input.int(955, "Flat at (minutes after midnight; 955 = 15:55)")
+rr      = input.float(2.0, "Target (x risk); 0 = no target", minval = 0)
+maxTr   = input.int(3, "Most trades a day (1 = no re-arm)", minval = 1)
+useH1   = input.bool(true, "1-hour EMA trend filter")
+emaLen  = input.int(50, "1-hour EMA length", minval = 1)
+useNR4  = input.bool(true, "Only after an NR4 day")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 300
+    runtime.error("Use a 1-minute or 5-minute chart.")
+
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+inRth = oMin >= openM and oMin < closeM
+isFirst = oMin == openM
+
+// ---- the regular-hours day: high, low, and yesterday's NR4 (from the chart's own candles)
+var float dH = na
+var float dL = na
+var ranges = array.new_float()
+var bool nr4Prev = false
+if isFirst
+    dH := high
+    dL := low
+else if inRth
+    dH := math.max(dH, high)
+    dL := math.min(dL, low)
+if inRth and cMin == closeM and not na(dH)
+    array.push(ranges, dH - dL)
+    if array.size(ranges) > 4
+        array.shift(ranges)
+    nr4Prev := array.size(ranges) == 4 and array.get(ranges, 3) <= array.min(ranges)
+
+// ---- 1-hour regular-hours candles (10:30, 11:30, ..., 15:30, 16:00) and their EMA
+var float hEma = na
+var float hLast = na
+if inRth and ((cMin - openM) % 60 == 0 or cMin == closeM) and cMin > openM
+    hEma := na(hEma) ? close : hEma + 2.0 / (emaLen + 1) * (close - hEma)
+    hLast := close
+
+// ---- opening range and the day's state
+var float orH = na
+var float orL = na
+var int nTr = 0
+var bool armed = true
+var bool dayOk = false
+var int seenClosed = 0
+if isFirst
+    orH := high
+    orL := low
+    nTr := 0
+    armed := true
+    dayOk := not useNR4 or nr4Prev
+else if inRth and oMin < openM + rangeN
+    orH := math.max(orH, high)
+    orL := math.min(orL, low)
+
+if strategy.closedtrades > seenClosed
+    seenClosed := strategy.closedtrades
+    armed := false
+
+isConf = inRth and cMin > openM + rangeN and (cMin - openM) % confN == 0 and cMin <= cutM
+flat = strategy.position_size == 0
+if isConf and flat and not armed and close <= orH and close >= orL
+    armed := true
+else if isConf and flat and armed and dayOk and nTr < maxTr and not na(orH)
+    bool upOk = not useH1 or (not na(hEma) and hLast > hEma)
+    bool dnOk = not useH1 or (not na(hEma) and hLast < hEma)
+    if close > orH and upOk
+        strategy.entry("Long", strategy.long, qty = orderQty())
+        risk = close - orL
+        strategy.exit("XL", "Long", stop = orL, limit = rr > 0 ? close + rr * risk : na)
+        nTr += 1
+    else if close < orL and dnOk
+        strategy.entry("Short", strategy.short, qty = orderQty())
+        risk = orH - close
+        strategy.exit("XS", "Short", stop = orH, limit = rr > 0 ? close - rr * risk : na)
+        nTr += 1
+
+if inRth and cMin >= flatM and strategy.position_size != 0
+    strategy.close_all("15:55")
+
+plot(inRth ? orH : na, "Range high", color.green, style = plot.style_linebr)
+plot(inRth ? orL : na, "Range low", color.red, style = plot.style_linebr)

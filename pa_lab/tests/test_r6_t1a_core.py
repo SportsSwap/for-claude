@@ -82,10 +82,10 @@ def test_close_exit_allowed_on_fill_day_for_intraday_fill():
 
 def test_unfilled_order_is_replaced_by_a_new_setup():
     rows = [(100, 101, 99, 100), (100, 101, 98, 99), (99, 100, 98.5, 98.6), (98, 99, 96, 98), (98, 99, 97, 98)]
-    op = np.array([np.nan, 97.0, 96.6, np.nan, np.nan])
+    op = np.array([np.nan, 97.0, 96.5, np.nan, np.nan])
     tr, orders = run(rows, [1, 2], 1, op, k=6.0, H=1)
     assert orders.filled.tolist() == [False, True]
-    assert tr.iloc[0].px_in == 96.6 and tr.iloc[0].i_sig == 2 and tr.iloc[0].i_in == 3
+    assert tr.iloc[0].px_in == 96.5 and tr.iloc[0].i_sig == 2 and tr.iloc[0].i_in == 3
 
 
 # ------------------------------------------------------------------ buy stop entry

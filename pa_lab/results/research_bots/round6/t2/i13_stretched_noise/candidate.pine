@@ -1,0 +1,129 @@
+// NEAR-MISS - failed "Sharpe 0.5 in p3" (Aug 2024-Dec 2025 Sharpe 0.19) and the placebo day-filter test (see LUCK).
+// UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1 contract only, not proven.
+// Noise-area intraday momentum (Zarattini, Aziz & Barbon 2024) traded ONLY on "trend-prone" days: yesterday was a
+//   compression day (NR4 or a "triangle" inside the 2 days before) AND the daily RSI(5) at yesterday's close < 50.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test),
+//   real MNQ cost ($0.62/side + 1 tick/side), Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Nasdaq (MNQ): 0.45 / 0.88 / 0.19, about $255 a year on 1 MNQ (only ~11 trades a year: 6% of days qualify),
+//   worst month -$492, worst drop -$925. S&P 500 (MES): 0.36 / 0.99 / -1.73.
+//   WARNING: the same rule on ALL days made more ($14,656 vs $3,303 over 2013-2025, Sharpe 0.66 vs 0.54), and random
+//   day filters with the same hit rate did about as well (family-wise p 0.78) - the day filter is probably luck.
+// Rules: bands around the 09:30 open = open x (1 +/- 1.0 x the average move from the open at that time of day over
+//   the last 14 days; the upper band also >= yesterday's close, the lower <= it). At :00 and :30 only (10:00-15:30):
+//   above the upper band buy, below the lower band sell - the FIRST entry of the day only. Exit at a :00/:30 close
+//   back through the band or VWAP (the tighter); flat at 16:00.
+// Daily values come from regular-hours daily bars (request.security of the previous day): no long warm-up needed.
+//   On futures TradingView's regular-hours daily bar may end at 16:15 instead of 16:00 (small difference).
+// Use on a 1, 5, 10, 15 or 30-minute chart of MNQ1!, NQ1!, MES1!, ES1!, QQQ or SPY. Session times are inputs.
+// Needs AUTOMATION: it trades 10:00-16:00 New York = 02:00-08:00 Sydney (summer) - use alerts to a broker bridge.
+// Costs: preset to 0.003% a side + 1 tick. Set MNQ/MES $0.62 per contract per side + slippage 1 tick in Properties.
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
+//@version=6
+strategy("NEAR-MISS (failed p3 + placebo) - Noise area on NR4/triangle + low-RSI days (MNQ/MES) - UNTESTED in TradingView",
+     shorttitle = "Noise area D7", overlay = true, process_orders_on_close = true, initial_capital = 10000,
+     margin_long = 0, margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+vm    = input.float(1.0, "Band width (x noise)", minval = 0.1)
+nDays = input.int(14, "Days for the noise average", minval = 2)
+useVW = input.bool(true, "Stop = tighter of band and VWAP (off = band only)")
+TZ    = input.string("America/New_York", "Session time zone")
+openM = input.int(570, "Session open (minutes after midnight; 570 = 09:30)")
+closeM = input.int(960, "Session close (minutes after midnight; 960 = 16:00)")
+firstOnly = input.bool(true, "Only the first entry of the day")
+useDay = input.bool(true, "Only after a compression day (NR4 or triangle) with RSI(5) < 50")
+rsiMax = input.float(50, "RSI(5) below")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of this bar, minutes after midnight
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+isFirst = oMin == openM                                            // bar opening 09:30
+isLast  = cMin == closeM                                            // bar closing 16:00
+isCheck = cMin >= openM + 30 and cMin <= closeM - 30 and (cMin - openM) % 30 == 0   // every 30 min after the open
+int slot = math.min(11, math.max(0, int((cMin - openM - 30) / 30)))   // 0 .. 11
+
+var float dayOpen = na
+var float prevClose = na
+var float lastClose = na
+var hist = array.new_float(12 * 200, na)                         // ring buffer: slot x day
+var int dayCount = 0
+if isFirst
+    dayOpen := open
+    prevClose := lastClose
+    dayCount += 1
+if timeframe.isdwm
+    runtime.error("Put this on an intraday chart (1 to 30 minutes).")
+rthId = ticker.modify(syminfo.tickerid, session.regular)
+[nr4P, triP, rsiP] = request.security(rthId, "D", [(high - low)[1] <= ta.lowest(high - low, 4)[1],
+     high[1] < math.min(high[2], high[3]) and low[1] > math.max(low[2], low[3]), ta.rsi(close, 5)[1]],
+     lookahead = barmerge.lookahead_on)
+var bool dayOk = true
+var bool tradedToday = false
+if isFirst
+    dayOk := not useDay or ((nr4P or triP) and rsiP < rsiMax)
+    tradedToday := false
+// VWAP from the 09:30 open (as the lab)
+var float pv = 0.0
+var float vv = 0.0
+if isFirst
+    pv := 0.0
+    vv := 0.0
+if oMin >= openM and oMin < closeM
+    pv += hlc3 * volume
+    vv += volume
+vw = vv > 0 ? pv / vv : close
+
+// average move from the open at this check time over the previous nDays days (today excluded)
+noiseAt(s) =>
+    float sm = 0.0
+    int n = 0
+    for k = 1 to nDays
+        int d = dayCount - k
+        if d >= 0
+            float v = array.get(hist, s * 200 + d % 200)
+            if not na(v)
+                sm += v
+                n += 1
+    n == nDays ? sm / n : na
+
+var float upB = na
+var float loB = na
+if isCheck and not na(dayOpen)
+    float sig = noiseAt(slot)
+    array.set(hist, slot * 200 + dayCount % 200, math.abs(close / dayOpen - 1))
+    if not na(sig) and not na(prevClose)
+        upB := math.max(dayOpen, prevClose) * (1 + vm * sig)
+        loB := math.min(dayOpen, prevClose) * (1 - vm * sig)
+        float pos = strategy.position_size
+        if pos > 0 and close < (useVW ? math.max(upB, vw) : upB)
+            strategy.close("Long", comment = "stop")
+            pos := 0
+        if pos < 0 and close > (useVW ? math.min(loB, vw) : loB)
+            strategy.close("Short", comment = "stop")
+            pos := 0
+        if pos == 0 and dayOk and not (firstOnly and tradedToday)
+            if close > upB
+                strategy.entry("Long", strategy.long, qty = orderQty())
+                tradedToday := true
+            else if close < loB
+                strategy.entry("Short", strategy.short, qty = orderQty())
+                tradedToday := true
+if isLast
+    strategy.close_all("16:00")
+    lastClose := close
+
+plot(upB, "Upper band", color.green, style = plot.style_stepline)
+plot(loB, "Lower band", color.red, style = plot.style_stepline)
+plot(vw, "VWAP", color.gray)

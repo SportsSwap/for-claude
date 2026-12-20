@@ -22,9 +22,6 @@ HOW = {1: "stop", 2: "target", 3: "time", 4: "exit"}
 
 
 @njit(cache=True)
-
-
-@njit(cache=True)
 def _rdn(x, tick):
     return np.floor(x / tick + 1e-9) * tick if tick > 0 else x
 

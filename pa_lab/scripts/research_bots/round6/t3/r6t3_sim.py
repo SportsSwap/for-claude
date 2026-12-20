@@ -40,6 +40,10 @@ class Book:
             lastpos = np.r_[si[1:] != si[:-1], True]
             rl[r[lastpos]] = True
         self.rth_last = rl
+        # last bar before a hole in the data (> 5 calendar days to the next session): trades are closed there
+        gap = np.r_[np.diff(self.sess_dates) > 5, False]
+        self.brk = np.zeros(len(sess), bool)
+        self.brk[self.sess_last_b[gap]] = True
         self.tf_last_b = tb["last_b"].to_numpy().astype(np.int64)
         n = len(self.c)
         self.is_tf_last = np.zeros(n, bool)
@@ -47,7 +51,7 @@ class Book:
         self.tfidx = np.searchsorted(self.tf_last_b, np.arange(n), side="left").astype(np.int64)
 
     def arrays(self):
-        return (self.o, self.h, self.l, self.c, self.sessidx, self.sess_last, self.rth, self.rth_last,
+        return (self.o, self.h, self.l, self.c, self.sessidx, self.sess_last, self.rth, self.rth_last, self.brk,
                 self.tf_last_b, self.is_tf_last, self.tfidx)
 
 
@@ -61,7 +65,7 @@ def _tighter(stop, cand, side):
 
 
 @njit(cache=True)
-def walk(o, h, l, c, sessidx, sess_last, rth, rth_last, tf_last_b, is_tf_last, tfidx,
+def walk(o, h, l, c, sessidx, sess_last, rth, rth_last, brk, tf_last_b, is_tf_last, tfidx,
          sj, ssd, slevel, scancel, sstop, sdist, stgt, kind, live, tR, trail, use_trail, xl, xs, tcap, eod_flat,
          through, tick, maxhold):
     """Trades as rows: entry_b, exit_b, side, entry, exit, risk, reason, j."""
@@ -96,7 +100,7 @@ def walk(o, h, l, c, sessidx, sess_last, rth, rth_last, tf_last_b, is_tf_last, t
             lev = slevel[s]
             can = scancel[s]
             for b in range(lb + 1, end + 1):
-                if eod_flat and sessidx[b] != sessidx[lb]:
+                if (eod_flat and sessidx[b] != sessidx[lb]) or brk[b - 1]:
                     break
                 fav = h[b] if side > 0 else l[b]
                 adv = l[b] if side > 0 else h[b]
@@ -167,6 +171,9 @@ def walk(o, h, l, c, sessidx, sess_last, rth, rth_last, tf_last_b, is_tf_last, t
                         break
                 if eod_flat and rth_last[b]:
                     xb = b; xp = c[b]; reason = 4
+                    break
+                if brk[b]:
+                    xb = b; xp = c[b]; reason = 5
                     break
                 if sess_last[b] and sessidx[b] - es >= maxhold - 1:
                     xb = b; xp = c[b]; reason = 5
