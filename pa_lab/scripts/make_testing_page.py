@@ -79,7 +79,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          failed="Lost money Oct 2021 - Jul 2024, the luck tests, and the S&P 500.",
          settings="Second pullback entry that touched the 20 EMA, strong signal bar, stop past the second leg, 1R target, break-even after 1R."),
     # ---- added 16 Dec 2026, group A (top 3), best to worst
-    dict(id="vixdip", name="Dip buy + VIX stretch (any timeframe)", status="keep", good="Very, very good - this could be the method.", note="But watch out for backtesting errors (the lab saw 2026 for this one).", added="16 Dec 2026", round="Round 3",
+    dict(id="vixdip", name="Dip buy + VIX stretch (any timeframe)", status="keep", good="Very, very good - this could be the method.", note="But watch out for backtesting errors - the lab backtested this up to 6 Nov 2026 (only 7 Nov 2026 onwards is unseen).", added="16 Dec 2026", round="Round 3",
          file=RB / "round3/d1_dip/vol_filter/candidate.pine",
          chart="MNQ1!, NQ1!, QQQ (with CBOE:VXN) or MES1!, ES1!, SPY (set the volatility symbol to CBOE:VIX) on any intraday chart (1-30 minutes best) or a daily chart. It builds the 09:30-16:00 day and trades at the 16:00 close - about 8 am Sydney.",
          result="Nasdaq + S&P, real costs: Sharpe 1.24 / 1.57 / 1.94 (2013-21 / 2021-24 / 2024-26), about $2,050 a year on 1 MNQ (and $1,000 on 1 MES), worst drop about $2,200. Beat holding Nasdaq. Profitable at the stress cost.",
@@ -266,7 +266,6 @@ document.getElementById('cards').innerHTML = S.map((s, i) => `
  ${s.info ? `<p class="infon">${esc(s.info)}</p>` : ''}
  ${s.note ? `<p class="redn">${esc(s.note)}</p>` : ''}
  <dl>
-  <dt>Data tested</dt><dd>${esc(s.tested)}</dd>
   <dt>Chart</dt><dd>${esc(s.chart)}</dd>
   <dt>Lab result</dt><dd>${esc(s.result)}</dd>
   <dt>Failed</dt><dd>${esc(s.failed)}</dd>
