@@ -128,7 +128,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="MNQ video rule, real costs: Sharpe 0.55 / 0.54 / 0.94, about $810 a year on 1 MNQ, worst drop about $2,700. All 15 versions made money.",
          failed="Far below holding QQQ/MNQ. The 200-day filter removed the better trades.",
          settings="Above the 200-day average, below the 5-day average and RSI(2) < 15 -> buy next open; sell at the first close above the 5-day average."),
-    dict(id="anti", name="Raschke Anti (4-hour)", status="fail", added="16 Dec 2026", round="Round 3",
+    dict(id="anti", name="Raschke Anti (4-hour)", status="fail", note="Bad - do not use.", added="16 Dec 2026", round="Round 3",
          file=RB / "round3/s1_pullbacks/raschke_anti/candidate.pine",
          chart="4-hour MNQ1! or NQ1! chart. Buys and sells, New York hours.",
          result="Real MNQ costs: Sharpe 0.94 / 0.95 / 0.02, about $320 a year on 1 MNQ, worst drop about $1,760.",
