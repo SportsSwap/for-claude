@@ -85,7 +85,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Nasdaq + S&P, real costs: Sharpe 1.24 / 1.57 / 1.94 (2013-21 / 2021-24 / 2024-26), about $2,050 a year on 1 MNQ (and $1,000 on 1 MES), worst drop about $2,200. Beat holding Nasdaq. Profitable at the stress cost.",
          failed="Only the luck tests: t-test after allowing for all versions (p 0.09), deflated Sharpe, and the shuffle over all 3,820 dip versions (p 0.21; it passes over the 8 dip picks, p 0.02). Other markets not checked.",
          settings="Buy at the close when any dip sign shows (IBS < 0.2, lowest close of 7 days, 3 down days, RSI(4) < 25) AND yesterday's VXN/VIX is 5% above its 10-day average; sell at the first close above the 5-day average or after 15 days; emergency stop 6 x ATR."),
-    dict(id="mfi2", name="QQQ 2-day MFI (any timeframe)", status="near", added="16 Dec 2026", round="Round 4",
+    dict(id="mfi2", name="QQQ 2-day MFI (any timeframe)", status="near", good="Pretty good.", note="I would look at the risk profile for this - it loses a lot when it loses.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/etf/idea4_mfi2/candidate.pine",
          chart="QQQ, SPY, MNQ1! or MES1! on any intraday chart (1-30 minutes best) or a daily chart; trades at the 16:00 close. For MNQ1!/NQ1! set the signal symbol to NASDAQ:QQQ (MES1!/ES1!: AMEX:SPY) - the lab traded MNQ on QQQ's volume.",
          result="MNQ, real costs: Sharpe 0.97 / 0.85 / 0.55, about $2,070 a year on 1 MNQ ($4,375 a year in 2023-25), worst drop about $4,500, 75% winners. All 15 versions made money.",
