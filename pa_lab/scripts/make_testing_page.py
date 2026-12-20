@@ -24,7 +24,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="BTC + ETH, Sep 2018 - Dec 2025, 0.1% a side: System 1 Sharpe 1.13 train / 1.49 test 2023-25, 1.02 and 1.03 in the lab's later periods, 1.44 at double cost. About 38% a year, worst drop 25% (holding BTC: 77%). All 30 Turtle versions made money in both train and test.",
          failed="Only the luck test, by a hair (family-wise 0.056, needs 0.05). The deflated Sharpe passed. On MNQ the same Turtle rules failed (round 5).",
          settings="Buy stop at the 20-day high, out at the 10-day low or a 2N stop, add a unit every 0.5N up to 4, 1% risk per unit, System 1 skip rule on."),
-    dict(id="vortex", name="Vortex + MACD (4-hour, crypto)", status="keep", added="16 Dec 2026", round="Round 4",
+    dict(id="vortex", name="Vortex + MACD (4-hour, crypto)", status="keep", note="Needs to be reviewed or removed.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/crypto4h/candidate.pine",
          chart="4-hour chart of BTCUSDT, ETHUSDT or another major coin. Long only.",
          result="8 Binance coins, test years 2023-2025: Sharpe 1.46 vs 1.08 for holding the coins and 0.92 for MACD 12/144/9. Worst drop 17% vs 54% holding. On MNQ: about $1,250 a year on 1 MNQ but not better than holding.",
@@ -214,6 +214,7 @@ header p{color:var(--mute);max-width:70ch;margin:12px 0 0}
 .badge{display:inline-block;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:600;color:#1a0f1f}
 .keep{background:var(--keep)}.near{background:var(--near)}.fail{background:var(--fail)}
 .meta{color:var(--mute);font-size:14px;margin-top:4px}
+.redn{color:#ff5a5f;font-weight:600;margin:8px 0 0}
 dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 16px;margin:16px 0}
 dt{color:var(--mute);font-size:14px}dd{margin:0}
 @media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
@@ -249,6 +250,7 @@ document.getElementById('cards').innerHTML = S.map((s, i) => `
 <article class="card" id="${esc(s.id)}">
  <div class="top"><h2>#${i+1} ${esc(s.name)}</h2><span class="badge ${esc(s.status)}">${esc(s.label)}</span></div>
  <div class="meta">${esc(s.round)} · added ${esc(s.added)}</div>
+ ${s.note ? `<p class="redn">${esc(s.note)}</p>` : ''}
  <dl>
   <dt>Chart</dt><dd>${esc(s.chart)}</dd>
   <dt>Lab result</dt><dd>${esc(s.result)}</dd>
