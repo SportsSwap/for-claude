@@ -122,7 +122,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="8 coins, video rule: Sharpe 1.21 then 1.05 in 2023-25, 29 of 30 versions positive. MNQ: lost (about -$126 a year on 1 MNQ, 24 trades in 13 years).",
          failed="Just below holding the coins (1.08) and the 8h MACD (1.24); dead on MNQ.",
          settings="Recent squeeze (band width in its lowest quarter), close above the upper band, ROC(10) > 4%, above EMA200; out below the middle band; stop 3 x ATR, 3R target (video: 8h, stop 2, no target)."),
-    dict(id="connors", name="Connors RSI(2) (any timeframe)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="connors", name="Connors RSI(2) (any timeframe)", status="fail", info="It's fine - nothing crazy though.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/etf/idea1_connors_rsi2/candidate.pine",
          chart="QQQ, SPY, MNQ1! or MES1! on any intraday chart (1-30 minutes best) or a daily chart. Decides at the 16:00 close and buys at the next day's 09:30 open (for MNQ: RSI below 5 with a 2 x ATR stop).",
          result="MNQ video rule, real costs: Sharpe 0.55 / 0.54 / 0.94, about $810 a year on 1 MNQ, worst drop about $2,700. All 15 versions made money.",
