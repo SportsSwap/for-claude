@@ -11,7 +11,7 @@
 meta:
   title: PA Lab project map
   repo_blob: "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/"
-  updated: "2026-12-16"
+  updated: "2026-12-20"
   memory_notes:
     - "The user trades MNQ from Sydney (GMT+11), is not a programmer, and wants plain words."
     - "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses."
@@ -19,6 +19,7 @@ meta:
     - "Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?"
     - "New strategies are tested only up to 31 Dec 2025. All of 2026 is kept unseen for the user's own TradingView test (the user, 2026-12-16)."
     - "Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16)."
+    - "Testing before PA Lab page: https://claude.ai/artifact/EsUamHYoxRN6iwz9LWSYJB (built by scripts/make_testing_page.py). New lab scripts (survivors, 'passed all but the luck test', near-misses) go there first, ranked best to worst, for the user's TradingView test; they move to PA Lab only when the user says so."
   user_likes:
     - "The Supertrend Day Trade and the Daily Fair Value Gap - the research bots were asked to find more like these two."
     - "Results checked on TradingView (real CME futures) next to the lab's long-history tests."
@@ -60,6 +61,9 @@ markets:
   - {id: xlp, name: XLP (consumer staples ETF)}
   - {id: spy_gld_tlt, name: SPY + GLD + TLT (stocks / gold / bonds ETFs)}
   - {id: crypto8, name: 8 crypto coins (Binance majors), note: "BTC ETH BNB SOL XRP ADA DOGE LTC"}
+  - {id: btc, name: Bitcoin (BTC; Binance spot / perps)}
+  - {id: eth, name: Ether (ETH; Binance spot / perps)}
+  - {id: crypto_top20, name: Top-20 crypto coins (point-in-time), note: "Top 20 Binance USDT coins by 30-day median volume, chosen each month from all 565 coins incl. delisted ones (round 5)."}
 
 timeframes:
   - {id: m1, name: 1 minute, group: day trade}
@@ -97,6 +101,7 @@ checks:
   - {id: second_market, name: Works on the S&P 500 too, plain: "The same rule should not fall apart on the second US index."}
   - {id: audit_match, name: Independent re-run matches, plain: "The auditor rebuilds it from the rule text alone and must get the same numbers."}
   - {id: random_dirs, name: Beats random directions, plain: "Taking the same trades in random directions must do worse."}
+  - {id: luck_dayshift, name: Luck test (day-shift placebo), plain: "Round 5, for long-only / trend rules: the same in/out pattern slid to random other dates (1,000 times) must do worse (p 0.05 or less, family-wise over all versions)."}
 
 ingredients:
   - {id: atr_stop, name: ATR stop, kind: exit, plain: "Stop a set number of ATRs from the entry."}
@@ -128,6 +133,7 @@ ingredients:
   - {id: oversold_osc, name: Oversold oscillator trigger, kind: entry, plain: "Buy when a short oscillator is very low (RSI(2), MFI(2), close far below recent highs)."}
   - {id: indicator_cross, name: Indicator cross trigger, kind: entry, plain: "Enter when indicators cross (MACD, Vortex, RSI vs its average, EMA 34/55)."}
   - {id: volume_filter, name: Volume above average, kind: filter, plain: "Trade only when volume is above its 20-bar average."}
+  - {id: donchian_break, name: Channel breakout (new N-day high / low), kind: entry, plain: "Enter when price makes a new N-day high (Donchian / Turtle); exit on a shorter channel or its midpoint."}
 
 creators:
   # social / video
@@ -182,6 +188,8 @@ creators:
   - {id: novy_marx, name: Novy-Marx & Velikov, kind: academics}
   - {id: bailey, name: Bailey, Borwein, Lopez de Prado & Zhu, kind: academics}
   - {id: daniel_moskowitz, name: Daniel & Moskowitz; Barroso & Santa-Clara, kind: academics}
+  - {id: concretum, name: "Zarattini, Barbon et al. (Concretum Group)", kind: academics / fund, url: "https://concretumgroup.com"}
+  - {id: dennis_faith, name: Richard Dennis / Curtis Faith (Turtle traders), kind: traders / author}
 
 sources:
   # videos / posts the user sent
@@ -206,6 +214,11 @@ sources:
   - {id: yt_vwap_macd, name: "YouTube: rolling VWAP + MACD 4h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 11)."}
   - {id: yt_ema_34_55, name: "YouTube: EMA 34/55/200 4h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 12)."}
   - {id: yt_3green, name: "YouTube: 3 green candles 8h crypto", kind: video, by: [r4_youtube], file: results/research_bots/round4/ROUND4_IDEAS.md, note: "Sent by the user (round 4, idea 13)."}
+  # round 5: research batch sent by the user (16 Dec 2026); rules as sent in results/research_bots/round5/BRIEF.md
+  - {id: r5_report, name: '"Trading strategy research for bots" report (round 5)', kind: research report, by: [the_user], file: results/research_bots/round5/BRIEF.md, note: "7 ideas sent by the user from another chat; figures quoted are the sources' claims."}
+  - {id: beat_the_market_2024, name: "Zarattini, Aziz & Barbon 2024 - Beat the Market (noise-area intraday momentum)", kind: paper, by: [concretum], year: 2024, claim: "SPY 2007-24 net 19.6% a year, Sharpe 1.33"}
+  - {id: crypto_trends_2025, name: "Zarattini, Pagani & Barbon 2025 - Catching Crypto Trends (SSRN 5209907)", kind: paper, by: [concretum], year: 2025, url: "https://concretumgroup.com/wp-content/uploads/2026/02/Catching-Crypto-Trends.pdf", claim: "Donchian ensemble on top coins: Sharpe 1.57, 18% a year net (2015-Mar 2025)"}
+  - {id: turtle_rules, name: "Turtle Trading rules (System 1 20/10, System 2 55/20, 2N stop)", kind: book / rules, by: [dennis_faith], note: "Dennis' 1983 Turtle rules as published by Curtis Faith (Way of the Turtle)."}
   # creators (round 3 scout_social / scout_sites)
   - {id: holy_grail_src, name: "Holy Grail (Street Smarts, 1995)", kind: book / video, by: [raschke, connors]}
   - {id: anti_src, name: Raschke "Anti" setup, kind: video / book, by: [raschke]}
@@ -272,6 +285,7 @@ studies:
   - {id: r3_s1, name: "Round 3 S1: trend pullbacks", folder: results/research_bots/round3/s1_pullbacks, date: 16 Dec 2026, summary: "6 pullback setups, 103,680 versions, 15m-4h. Nothing holds up; Hoffman IRB best near-miss.", files: [results/research_bots/round3/s1_pullbacks/SCOREBOARD.md], code: [scripts/research_bots/round3/s1_pullbacks]}
   - {id: r3_s2, name: "Round 3 S2: other setups", folder: results/research_bots/round3/s2_setups, date: 15 Dec 2026, summary: "TTM Squeeze, Brooks H2, ICT Silver Bullet; 83,328 versions per market. All failed.", files: [results/research_bots/round3/s2_setups/SCOREBOARD.md], code: [scripts/research_bots/round3/s2_setups]}
   - {id: r4, name: "Round 4: 13 YouTube ideas", folder: results/research_bots/round4, date: 16 Dec 2026, summary: "13 YouTube strategies sent by the user: 7 daily / weekly / monthly ETF rules (tester R4-E, 144 versions) and 6 crypto 4h / 8h indicator systems also run on MNQ (tester R4-C, 494 versions). Video rules judged as sent, with fees and slippage; train to 2022, test 2023-2025, plus p1/p2/p3; each must beat buy-and-hold AND MACD(12,144,9). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. None beat simply holding MNQ; two passed all but the luck test (IWM end of June, Vortex + MACD crypto).", files: [results/research_bots/round4/BRIEF.md, results/research_bots/round4/ROUND4_IDEAS.md, results/research_bots/round4/etf/RANKING.md, results/research_bots/round4/crypto4h/RANKING.md, results/research_bots/round4/etf/DECLARATION.md, results/research_bots/round4/crypto4h/DECLARATION.md], code: [scripts/research_bots/round4/etf, scripts/research_bots/round4/crypto4h]}
+  - {id: r5, name: "Round 5: 7 research ideas", folder: results/research_bots/round5, date: 17 Dec 2026, summary: "7 research ideas sent by the user: 5 on MNQ (tester R5-M, 84 versions: noise-area momentum, last 30 minutes, multi-horizon trend, Turtle, 5-minute ORB control) and 3 on crypto (tester R5-C, 144 versions: Donchian ensemble, BTC above SMA50, Turtle on BTC+ETH). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. MNQ cost $1.50 a side + 1 tick ($4 / 2 points a round trip). Luck test matched to the rule (day-shift placebo for long-only). None held up fully; passed all but the luck test: multi-horizon trend (MNQ), Turtle S1/S2 and BTC SMA50 (crypto). The ORB control came out ~0 after costs, as expected - the fill/cost model looks right.", files: [results/research_bots/round5/BRIEF.md, results/research_bots/round5/mnq/SCOREBOARD.md, results/research_bots/round5/crypto/RESULTS.md, results/research_bots/round5/mnq/COMMON_DECLARATION.md, results/research_bots/round5/crypto/DECLARATION.md], code: [scripts/research_bots/round5/mnq, scripts/research_bots/round5/crypto]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -1259,6 +1273,170 @@ strategies:
     scoreboard: {file: results/research_bots/round4/crypto4h/RESULTS.md, row: "11 Rolling VWAP+MACD | video: ls, 4h, stop=3ATR, target=none, exit=video | 0.76"}
     files: [results/research_bots/round4/crypto4h/RESULTS.md, results/research_bots/round4/crypto4h/RANKING.md]
 
+  # ---------------- Round 5 (7 research ideas; data to 31 Dec 2025, 2026 kept for the user's TradingView test) ----------------
+  - id: r5_multi_trend
+    name: Multi-horizon trend 1/3/12 months (Nasdaq-100)
+    study: r5
+    verdict: near_miss
+    near_miss_of: tsmom
+    caveat: "PASSED all but the luck test (the user's 2026-12-16 rule: that is not a scrap), but it does NOT beat holding at the same risk; its value is sitting out bear markets. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r5_report, tsmom_2012]
+    markets: [nq]
+    timeframes: [d1, wk]
+    uses: [trend_filter, vol_sizing, long_only, close_entry]
+    passed: [gate_1993, first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, t_test]
+    failed: [luck_dayshift, beats_hold, deflated_sharpe]
+    sharpe: {p1: 0.84, p2: 0.92, p3: 0.77}
+    sharpe_note: "Round-5 MNQ cost ($1.50 a side + 1 tick). 1986-2012: 0.65; 0.84 at the 0.02% stress, 0.82 at 2x cost. Holding at the same volatility: 0.93."
+    dollars_per_year: 3100
+    summary: "At the close, average the signs of the 1, 3 and 12-month Nasdaq-100 returns; hold in proportion (long-only pick, weekly rebalance, 20-day vol, sized to ~15% a year). All 12 versions positive in 1986-2012 and p1. 1 MNQ ~$3,100 a year (31 trades), worst month -$1,535, worst drop -$2,127, only losing year 2022 (-$2,127 vs -$10,761 holding); $29,160 of $39,450 without the best 1% of trades. t-test p 0.04 after allowance; day-shift placebo p 0.25 (family 0.43) - fails. Mostly the market's own rise. Acts near the NY close once a week."
+    scoreboard: {file: results/research_bots/round5/mnq/SCOREBOARD.md, row: "3 Multi-horizon trend"}
+    files: [results/research_bots/round5/mnq/i3_multi_trend/RESULTS.md, results/research_bots/round5/mnq/i3_multi_trend/DECLARATION.md, results/research_bots/round5/mnq/SCOREBOARD.md]
+    code: [scripts/research_bots/round5/mnq]
+    scripts: [results/research_bots/round5/mnq/i3_multi_trend/candidate.pine]
+  - id: r5_noise_area
+    name: Noise-area intraday momentum (MNQ, :00/:30 checks)
+    study: r5
+    verdict: near_miss
+    near_miss_of: noise_band
+    caveat: "NEAR-MISS: the pattern is real before costs (slot-shuffle p 0.001), but it failed 2013-2021 at MNQ cost and loses on the S&P. Trades during the NY session (would need automation). Results stop at 31 Dec 2025."
+    sources: [beat_the_market_2024, r5_report]
+    markets: [nq, es]
+    timeframes: [m30, m1]
+    uses: [time_window, trailing, session_exit, vol_sizing, close_entry]
+    passed: [luck_shuffle, p2_sharpe, p3_sharpe, p2p3_profit]
+    failed: [first_screen, real_cost, second_market, t_test, deflated_sharpe]
+    sharpe: {p1: -0.07, p2: 1.31, p3: 1.13}
+    sharpe_note: "Round-5 MNQ cost ($1.50 a side + 1 tick). Overall 0.70 at the lab's 1.12-pt cost, 0.62 at 0.02%; before costs every version 0.9-1.5. Source sizing min(4x, 2%/vol): 0.37."
+    dollars_per_year: 1070
+    summary: "Bands round the open from the usual move-from-open by that time of day (pick: 1.5x, 20 days); at :00 / :30 buy above the top band, sell below the bottom; out back through the band or VWAP; flat at 16:00. 18 versions, none positive in p1 at MNQ cost. 1 MNQ ~$1,070 a year, nearly all in 2018/2021/2022/2024/2025; 2013-20 lost a little each year. Worst drop -$2,285, 14 losses in a row, -$812 without the best 1% (fragile). Buys and sells balanced. S&P ~$0. Why: a $4 round trip was 0.07-0.15% of the index in 2013-20 but ~0.01-0.02% now."
+    scoreboard: {file: results/research_bots/round5/mnq/SCOREBOARD.md, row: "1 Noise area"}
+    files: [results/research_bots/round5/mnq/i1_noise_area/RESULTS.md, results/research_bots/round5/mnq/i1_noise_area/DECLARATION.md]
+    code: [scripts/research_bots/round5/mnq]
+    scripts: [results/research_bots/round5/mnq/i1_noise_area/candidate.pine]
+  - id: r5_orb5
+    name: 5-minute opening range breakout (control)
+    study: r5
+    verdict: failed
+    near_miss_of: ss_rounds_1_4
+    sources: [r5_report]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [close_entry, tight_stop, no_target, session_exit]
+    failed: [first_screen, real_cost, luck_shuffle, second_market]
+    why: "control - about zero after costs, as two replications found (confirms the fill/cost model)"
+    sharpe: {p1: -0.18, p2: 0.39, p3: 0.89}
+    sharpe_note: "Round-5 MNQ cost. Before costs ~0.8 on NQ (wide-range years); shuffled markets median gross ~0.1."
+    dollars_per_year: 800
+    summary: "Trade the first 5-minute candle's direction at 09:35, stop at the other end, hold to 16:00. 24 versions, none positive in p1; profit only 2018 and 2021-25, -$17,964 without the best 1% of trades, 30 losses in a row; S&P loses in all 24. A sanity control: no big edge means the simulator's fills and costs are honest."
+    scoreboard: {file: results/research_bots/round5/mnq/SCOREBOARD.md, row: "7 ORB 5-minute"}
+    files: [results/research_bots/round5/mnq/i7_orb5/RESULTS.md, results/research_bots/round5/mnq/i7_orb5/DECLARATION.md]
+  - id: r5_turtle_mnq
+    name: Turtle System 1 / 2 on MNQ
+    study: r5
+    verdict: failed
+    near_miss_of: ss_rounds_1_4
+    sources: [turtle_rules, r5_report]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [donchian_break, stop_entry, atr_stop, trailing, vol_sizing, scale_in]
+    passed: [gate_1993]
+    failed: [first_screen, luck_dayshift]
+    why: "dead at the first screen (no p1 pick reached 0.3); the shorts lose; the same rules worked on crypto"
+    sharpe: {p1: -0.04, p2: 0.34, p3: 0.39}
+    sharpe_note: "System 2 pick (55/20, 1.5N, 1 unit), round-5 MNQ cost. System 1 pick 0.08 / 0.02 / -0.42 (~$70 a year)."
+    dollars_per_year: 970
+    summary: "Donchian 20/10 (S1) and 55/20 (S2) breakouts with an N (ATR) stop. 18 versions, all a little positive 1986-2012 but only 7 positive in p1. S2: buys +$22,112, sells -$9,711; worst drop -$4,581; day-shift placebo p 0.89 (S1 0.96). The source's 4-unit pyramid lost on every S1 version 2013-2025."
+    scoreboard: {file: results/research_bots/round5/mnq/SCOREBOARD.md, row: "6 Turtle S1 / S2"}
+    files: [results/research_bots/round5/mnq/i6_turtle/RESULTS.md, results/research_bots/round5/mnq/i6_turtle/DECLARATION.md]
+  - id: r5_last30
+    name: Last-30-minute momentum (MNQ)
+    study: r5
+    verdict: failed
+    near_miss_of: late_day_momentum
+    sources: [baltussen_2021, r5_report]
+    markets: [nq, es]
+    timeframes: [m30]
+    uses: [close_entry, session_exit, vol_filter]
+    failed: [first_screen, real_cost, p2p3_profit, luck_shuffle, second_market]
+    why: "no version positive in any period at MNQ cost; about zero even before costs (as Bot A found)"
+    sharpe: {p1: -0.88, p2: 0.01, p3: -0.67}
+    dollars_per_year: -445
+    summary: "Sign of the prior close -> 15:30 move sets the 15:30-16:00 trade. 12 versions; pick (1-sigma days only, no stop) -$445 a year, worst drop -$6,400; buys and sells both lose; S&P loses too; slot-shuffle p 0.47. The 1-sigma filter removed trades that lost even more, but what is left still loses; stops made it worse."
+    scoreboard: {file: results/research_bots/round5/mnq/SCOREBOARD.md, row: "2 Last-30-minute momentum"}
+    files: [results/research_bots/round5/mnq/i2_last30/RESULTS.md, results/research_bots/round5/mnq/i2_last30/DECLARATION.md]
+  - id: r5_turtle_crypto
+    name: Turtle System 1 / 2 on BTC + ETH
+    study: r5
+    verdict: near_miss
+    caveat: "PASSED all but the luck test (family-wise 0.056, the narrowest miss; the user's 2026-12-16 rule: not a scrap). Did not beat holding BTC by a proven margin - the gain is much smaller drops. Results stop at 31 Dec 2025."
+    sources: [turtle_rules, r5_report]
+    markets: [btc, eth]
+    timeframes: [d1, h1]
+    uses: [donchian_break, stop_entry, atr_stop, trailing, vol_sizing, scale_in, long_only]
+    passed: [p2_sharpe, p3_sharpe, p2p3_profit, stress_cost, deflated_sharpe]
+    failed: [luck_dayshift, t_test, beats_hold]
+    sharpe: {p2: 1.02, p3: 1.03}
+    sharpe_note: "Crypto, not MNQ: BTC+ETH 50/50 spot, 0.1% a side. S1 source (20/10, 2N, 4 units, skip): train 2018-22 1.13 / test 2023-25 1.49; 1.44 at 2x cost; S2 1.20 / 1.13; pick (S1, 3N, 1 unit) 1.40 / 1.20. Holding BTC: 0.64 / 1.42. $ = per $10,000 account: S1 $3,751 a year in the test."
+    summary: "Long-only spot Turtle, 1% of equity per N, orders worked through 1-hour bars. All 30 versions positive in train AND test. S1: 38% a year, worst drop 25% vs 77% holding BTC; per year 2018 -7%, 2020 +145%, 2022 -11%, 2025 +12%; 34% winners, 11 losses in a row; still +364% of +499% without the best 1% of trades. Long/short perps worse in 2023-25. Placebo p 0.011 alone, 0.056 family-wise; deflated Sharpe 0.98 passes."
+    scoreboard: {file: results/research_bots/round5/crypto/RESULTS.md, row: "S1 20/10, 2N, 4 units, skip rule (source)"}
+    files: [results/research_bots/round5/crypto/RESULTS.md, results/research_bots/round5/crypto/DECLARATION.md]
+    code: [scripts/research_bots/round5/crypto]
+    scripts: [results/research_bots/round5/crypto/idea6_turtle_candidate.pine]
+  - id: r5_btc_sma50
+    name: BTC above SMA(50), else cash
+    study: r5
+    verdict: near_miss
+    caveat: "PASSED all but the luck test (family-wise 0.096). Not proven better than holding BTC. Results stop at 31 Dec 2025."
+    sources: [r5_report]
+    markets: [btc]
+    timeframes: [d1]
+    uses: [trend_filter, close_entry, long_only]
+    passed: [p2_sharpe, p3_sharpe, p2p3_profit, stress_cost]
+    failed: [luck_dayshift, t_test, beats_hold, deflated_sharpe]
+    sharpe: {p2: 0.82, p3: 0.86}
+    sharpe_note: "Crypto, not MNQ: BTC spot, 0.1% a side. Train 2018-22 1.16 / test 2023-25 1.57; 1.51 at 2x cost, 1.42 on perps. Pick (SMA100) 1.24 / 1.19. $ per $10,000 account: $5,607 a year in the test."
+    summary: "Hold BTC while its close is above the 50-day average. All 28 BTC versions positive. 60% a year, worst drop 58% (27% in the test) vs 77% holding; per year 2020 +314%, 2022 -50%, 2025 +4%; 24% winners, 11 losses in a row; 710% -> 296% without the best 1% of trades. Placebo p 0.004 alone, 0.096 family-wise; deflated Sharpe 0.89. A 20% stop never triggered."
+    scoreboard: {file: results/research_bots/round5/crypto/RESULTS.md, row: "BTC SMA50 (source)"}
+    files: [results/research_bots/round5/crypto/RESULTS.md]
+    code: [scripts/research_bots/round5/crypto]
+    scripts: [results/research_bots/round5/crypto/idea5_sma_filter_candidate.pine]
+  - id: r5_donchian_ensemble
+    name: Donchian ensemble on top coins (Catching Crypto Trends)
+    study: r5
+    verdict: near_miss
+    near_miss_of: ss_rounds_1_4
+    caveat: "NEAR-MISS: positive in every test, but the paper's claim (Sharpe 1.57) was not reproduced (0.92 here) and it clearly fails the luck test (family-wise 0.61). Results stop at 31 Dec 2025."
+    sources: [crypto_trends_2025, r5_report]
+    markets: [crypto_top20, btc, eth]
+    timeframes: [d1]
+    uses: [donchian_break, trailing, vol_sizing, close_entry, long_only]
+    passed: [p3_sharpe, p2p3_profit, stress_cost]
+    failed: [p2_sharpe, luck_dayshift, deflated_sharpe, beats_hold]
+    sharpe: {p2: 0.40, p3: 0.69}
+    sharpe_note: "Crypto, not MNQ. Paper portfolio (B=20, 9 lookbacks 5-360 days, 20% threshold): train 0.93 / test 0.90; pick (B=5, fast lookbacks) 1.26 / 1.11; BTC alone 1.26 / 1.06 (p3 0.40). $ per $10,000: $713 a year (paper), $1,103 (pick)."
+    summary: "Enter on a close at a new N-day high, trail at the channel midpoint, 25% vol target per coin, 2x cap; averaged over many lookbacks. All 72 versions positive in train and test, but 7% a year with 13% worst drop: the per-coin vol target leaves the account ~92% in cash (average 0.08x), and Binance data from 2018 misses the paper's 2015-17. Per year 2022 -6%, 2025 -3%; 7 losing months in a row. Placebo p 0.21 alone / 0.61 family-wise."
+    scoreboard: {file: results/research_bots/round5/crypto/RESULTS.md, row: "Portfolio B=20, 9 lookbacks, 20% threshold (paper)"}
+    files: [results/research_bots/round5/crypto/RESULTS.md]
+    code: [scripts/research_bots/round5/crypto]
+    scripts: [results/research_bots/round5/crypto/idea4_donchian_ensemble_candidate.pine]
+  - id: r5_alt_btc_filter
+    name: Alt coins while BTC is above SMA(50)
+    study: r5
+    verdict: failed
+    sources: [r5_report]
+    markets: [crypto_top20]
+    timeframes: [d1]
+    uses: [trend_filter, htf_filter, long_only]
+    passed: [stress_cost]
+    failed: [p2_sharpe, p3_sharpe, beats_hold]
+    why: "test 2023-25 Sharpe 0.47, p3 0.02; alts far behind BTC"
+    sharpe: {p2: 0.22, p3: 0.02}
+    sharpe_note: "Crypto top-20 equal weight, 0.1% a side. Train 1.02 / test 0.47; pick (own close > SMA50 too) 1.14 / 0.73, p2 0.25, p3 0.53."
+    summary: "Hold the top-20 alts while BTC is above its 50-day average. Worst drop 63%. The own-SMA filter did remove the weak part (0.02%/day removed vs 0.35% kept), but alts still trail BTC alone."
+    scoreboard: {file: results/research_bots/round5/crypto/RESULTS.md, row: "Alt top-20 when BTC > SMA50 (source)"}
+    files: [results/research_bots/round5/crypto/RESULTS.md]
+
 lessons:
   - id: wide_stops
     name: Wide stops beat tight stops
@@ -1302,17 +1480,22 @@ lessons:
     plain: "Dip and calendar rules on US indices made money in almost every version, but a shuffled market that keeps the upward drift does nearly as well. Always split buys vs sells and compare with holding the index."
     ingredients: [long_only]
     sources: [tsb_tests]
-    evidence: [ibs, dip_ensemble, ss_rounds_1_4, chew_50ema, fomc_cycle, tsmom, rsi25, r4_connors_rsi2, r4_rubber_band, r4_mfi2, r4_vortex_macd]
+    evidence: [ibs, dip_ensemble, ss_rounds_1_4, chew_50ema, fomc_cycle, tsmom, rsi25, r4_connors_rsi2, r4_rubber_band, r4_mfi2, r4_vortex_macd,
+      {strategy: r5_multi_trend, note: "Same positions slid to random dates did nearly as well (Sharpe 0.70 vs 0.84, p 0.25): mostly the market's rise."}]
   - id: decay_after_publication
     name: Published effects fade after publication
     plain: "Paper effects were real in the papers' years and faded after 2021 or after publication (expect ~1/3 to ~58% less)."
     sources: [hlz_2016]
-    evidence: [fomc_cycle, pension_rebalance, mac_reversal, pre_fomc, turn_of_month, overnight_drift, late_day_momentum, halloween, r4_turn_of_month, r4_xlp_rsi2, r4_3green]
+    evidence: [fomc_cycle, pension_rebalance, mac_reversal, pre_fomc, turn_of_month, overnight_drift, late_day_momentum, halloween, r4_turn_of_month, r4_xlp_rsi2, r4_3green,
+      {strategy: r5_last30, note: "Baltussen's last-30-minute effect: about zero even before costs on 2013-2025 Nasdaq (as Bot A found)."},
+      {strategy: r5_donchian_ensemble, note: "Paper claim Sharpe 1.57; reproduced 0.92 on Binance 2018-2025."}]
   - id: many_versions_luck
     name: Try enough versions and luck looks like skill
     plain: "With 100,000+ versions, a reshuffled patternless market produces picks just as good (S1: best shuffled p2+p3 Sharpe 1.06-2.06). Random-walk picks still passed the p1 screen with Sharpes 0.36-0.90."
     sources: [bailey_2014, hlz_2016]
-    evidence: [hoffman_irb, chew_50ema, brooks_h2, two_breaks, ibs, vix_dip, r4_vortex_macd, r4_iwm_june]
+    evidence: [hoffman_irb, chew_50ema, brooks_h2, two_breaks, ibs, vix_dip, r4_vortex_macd, r4_iwm_june,
+      {strategy: r5_turtle_crypto, note: "Placebo p 0.011 for one version, 0.056 once all 30 versions are counted."},
+      {strategy: r5_btc_sma50, note: "p 0.004 alone, 0.096 family-wise over 42 versions."}]
   - id: video_claims_overstate
     name: Video claims overstate
     plain: "'88% win rate' was 45-60%; '+224R in 5 weeks' counted each trade at its best price; JadeCap '70%' tested at 41%. Only ~10 of 70 creator strategies made money when someone else coded them."
@@ -1344,7 +1527,9 @@ lessons:
     plain: "Volatility-managed QQQ had smaller drops and a slightly better Sharpe than holding, but could be luck; the papers warn many vol-managed versions fail out of sample."
     ingredients: [vol_sizing, vol_filter]
     sources: [moreira_muir_2017, momentum_crashes]
-    evidence: [vol_managed_qqq, vix_dip]
+    evidence: [vol_managed_qqq, vix_dip,
+      {strategy: r5_noise_area, note: "The paper's min(4x, 2%/vol) sizing cut the Sharpe from 0.70 to 0.37."},
+      {strategy: r5_multi_trend, note: "Vol-targeted trend: smoother, but below holding at the same volatility."}]
   - id: fixed_levels_dont_pay
     name: Yesterday's high/low is not a level that pays
     plain: "Both fading and breaking yesterday's high/low lost before costs on 1993-2012 QQQ/SPY."
@@ -1361,12 +1546,28 @@ lessons:
       - {strategy: r4_vortex_macd, note: "Beat holding on crypto, below holding on MNQ."}
       - {strategy: r4_bb_squeeze, note: "Steady on crypto, loses on MNQ."}
       - {strategy: r4_ema_34_55, note: "Near holding on crypto, lost on MNQ from Aug 2024."}
+      - {strategy: r5_turtle_crypto, note: "Turtle S1/S2: all 30 versions positive on BTC+ETH; the same rules died at the first screen on MNQ."}
+      - {strategy: r5_turtle_mnq, note: "Failed on MNQ while it worked on crypto."}
+      - {strategy: r5_noise_area, note: "Positive on Nasdaq from 2021, about $0 on the S&P (no version positive 2013-2025)."}
+  - id: fixed_costs_old_years
+    name: Fixed costs bite harder when the index was lower
+    plain: "MNQ costs are a fixed few dollars a trade, so they were 0.07-0.15% of the Nasdaq in 2013-2020 but only ~0.01-0.02% at today's prices. An intraday edge can look fine since 2021 and still be dead in the older years - test the older years at real dollar costs."
+    sources: [novy_marx_2016]
+    evidence:
+      - {strategy: r5_noise_area, note: "Before costs Sharpe 0.9-1.5 in every version; at MNQ cost no version positive in 2013-21, 1.31 / 1.13 in p2 / p3."}
+      - {strategy: ce50, note: "Passed at 0.005% but about zero 2013-2022 at real MNQ costs."}
+      - {strategy: r5_orb5, note: "~0.8 before costs, about zero after; profit only in 2018 and 2021-25."}
+      - {strategy: overnight_drift, note: "~1.5 bp a night was less than the ~4 bp round trip."}
   - id: less_drop_less_return
     name: Smaller drops are not an edge - beat the baselines
     plain: "Most round-4 rules made money with far smaller drops (6-24% vs 36-83%) but sat in cash, so in 2023-25 holding beat all but one. Compare with buy-and-hold and MACD(12,144,9)."
     ingredients: [trend_filter, long_only]
     evidence: [r4_mfi2, r4_rubber_band, r4_connors_rsi2, r4_faber_3asset, faber_gtaa, vol_managed_qqq,
-      {strategy: r4_iwm_june, says: against, note: "Beat both baselines in 2023-25, but on only 3 trades."}]
+      {strategy: r4_iwm_june, says: against, note: "Beat both baselines in 2023-25, but on only 3 trades."},
+      {strategy: r5_multi_trend, note: "Trend system on MNQ: Sharpe 0.84 vs 0.93 holding at the same volatility; its value is 2022 (-$2,127 vs -$10,761)."},
+      {strategy: r5_turtle_crypto, note: "Worst drop 25% vs 77% holding BTC, but not proven better than holding (p 0.47)."},
+      {strategy: r5_btc_sma50, note: "Not proven better than holding BTC (p 0.35)."},
+      {strategy: r5_donchian_ensemble, note: "Small drops because ~92% of the time in cash; 7% a year."}]
 
 rules:
   - id: day_trading_loses

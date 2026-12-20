@@ -267,18 +267,39 @@
    "degree": 13
   },
   {
+   "id": "study:r5",
+   "name": "Round 5: 7 research ideas",
+   "folder": "results/research_bots/round5",
+   "date": "17 Dec 2026",
+   "summary": "7 research ideas sent by the user: 5 on MNQ (tester R5-M, 84 versions: noise-area momentum, last 30 minutes, multi-horizon trend, Turtle, 5-minute ORB control) and 3 on crypto (tester R5-C, 144 versions: Donchian ensemble, BTC above SMA50, Turtle on BTC+ETH). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. MNQ cost $1.50 a side + 1 tick ($4 / 2 points a round trip). Luck test matched to the rule (day-shift placebo for long-only). None held up fully; passed all but the luck test: multi-horizon trend (MNQ), Turtle S1/S2 and BTC SMA50 (crypto). The ORB control came out ~0 after costs, as expected - the fill/cost model looks right.",
+   "files": [
+    "results/research_bots/round5/BRIEF.md",
+    "results/research_bots/round5/mnq/SCOREBOARD.md",
+    "results/research_bots/round5/crypto/RESULTS.md",
+    "results/research_bots/round5/mnq/COMMON_DECLARATION.md",
+    "results/research_bots/round5/crypto/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round5/mnq",
+    "scripts/research_bots/round5/crypto"
+   ],
+   "key": "r5",
+   "type": "study",
+   "degree": 9
+  },
+  {
    "id": "market:nq",
    "name": "Nasdaq-100 (MNQ / NQ)",
    "key": "nq",
    "type": "market",
-   "degree": 51
+   "degree": 56
   },
   {
    "id": "market:es",
    "name": "S&P 500 (MES / ES)",
    "key": "es",
    "type": "market",
-   "degree": 29
+   "degree": 32
   },
   {
    "id": "market:qqq",
@@ -359,12 +380,34 @@
    "degree": 6
   },
   {
+   "id": "market:btc",
+   "name": "Bitcoin (BTC; Binance spot / perps)",
+   "key": "btc",
+   "type": "market",
+   "degree": 3
+  },
+  {
+   "id": "market:eth",
+   "name": "Ether (ETH; Binance spot / perps)",
+   "key": "eth",
+   "type": "market",
+   "degree": 2
+  },
+  {
+   "id": "market:crypto_top20",
+   "name": "Top-20 crypto coins (point-in-time)",
+   "note": "Top 20 Binance USDT coins by 30-day median volume, chosen each month from all 565 coins incl. delisted ones (round 5).",
+   "key": "crypto_top20",
+   "type": "market",
+   "degree": 2
+  },
+  {
    "id": "timeframe:m1",
    "name": "1 minute",
    "group": "day trade",
    "key": "m1",
    "type": "timeframe",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "timeframe:m3",
@@ -380,7 +423,7 @@
    "group": "day trade",
    "key": "m5",
    "type": "timeframe",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "timeframe:m10",
@@ -412,7 +455,7 @@
    "group": "day trade",
    "key": "m30",
    "type": "timeframe",
-   "degree": 5
+   "degree": 7
   },
   {
    "id": "timeframe:h1",
@@ -420,7 +463,7 @@
    "group": "swing",
    "key": "h1",
    "type": "timeframe",
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "timeframe:h2",
@@ -452,7 +495,7 @@
    "group": "swing",
    "key": "wk",
    "type": "timeframe",
-   "degree": 1
+   "degree": 2
   },
   {
    "id": "timeframe:d1",
@@ -460,7 +503,7 @@
    "group": "swing",
    "key": "d1",
    "type": "timeframe",
-   "degree": 30
+   "degree": 36
   },
   {
    "id": "timeframe:mo",
@@ -524,7 +567,7 @@
    "kind": "the user",
    "key": "the_user",
    "type": "creator",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "creator:r4_youtube",
@@ -898,6 +941,23 @@
    "degree": 1
   },
   {
+   "id": "creator:concretum",
+   "name": "Zarattini, Barbon et al. (Concretum Group)",
+   "kind": "academics / fund",
+   "url": "https://concretumgroup.com",
+   "key": "concretum",
+   "type": "creator",
+   "degree": 2
+  },
+  {
+   "id": "creator:dennis_faith",
+   "name": "Richard Dennis / Curtis Faith (Turtle traders)",
+   "kind": "traders / author",
+   "key": "dennis_faith",
+   "type": "creator",
+   "degree": 1
+  },
+  {
    "id": "source:two_breaks_video",
    "name": "\"2 Breaks 1 Tap\" video (+224R in 5 weeks)",
    "kind": "video",
@@ -1095,6 +1155,46 @@
    "degree": 2
   },
   {
+   "id": "source:r5_report",
+   "name": "\"Trading strategy research for bots\" report (round 5)",
+   "kind": "research report",
+   "file": "results/research_bots/round5/BRIEF.md",
+   "note": "7 ideas sent by the user from another chat; figures quoted are the sources' claims.",
+   "key": "r5_report",
+   "type": "source",
+   "degree": 10
+  },
+  {
+   "id": "source:beat_the_market_2024",
+   "name": "Zarattini, Aziz & Barbon 2024 - Beat the Market (noise-area intraday momentum)",
+   "kind": "paper",
+   "year": 2024,
+   "claim": "SPY 2007-24 net 19.6% a year, Sharpe 1.33",
+   "key": "beat_the_market_2024",
+   "type": "source",
+   "degree": 2
+  },
+  {
+   "id": "source:crypto_trends_2025",
+   "name": "Zarattini, Pagani & Barbon 2025 - Catching Crypto Trends (SSRN 5209907)",
+   "kind": "paper",
+   "year": 2025,
+   "url": "https://concretumgroup.com/wp-content/uploads/2026/02/Catching-Crypto-Trends.pdf",
+   "claim": "Donchian ensemble on top coins: Sharpe 1.57, 18% a year net (2015-Mar 2025)",
+   "key": "crypto_trends_2025",
+   "type": "source",
+   "degree": 2
+  },
+  {
+   "id": "source:turtle_rules",
+   "name": "Turtle Trading rules (System 1 20/10, System 2 55/20, 2N stop)",
+   "kind": "book / rules",
+   "note": "Dennis' 1983 Turtle rules as published by Curtis Faith (Way of the Turtle).",
+   "key": "turtle_rules",
+   "type": "source",
+   "degree": 3
+  },
+  {
    "id": "source:holy_grail_src",
    "name": "Holy Grail (Street Smarts, 1995)",
    "kind": "book / video",
@@ -1285,7 +1385,7 @@
    "year": 2012,
    "key": "tsmom_2012",
    "type": "source",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "source:overnight_2008",
@@ -1331,7 +1431,7 @@
    "year": 2021,
    "key": "baltussen_2021",
    "type": "source",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "source:gao_2018",
@@ -1468,7 +1568,7 @@
    "year": 2016,
    "key": "novy_marx_2016",
    "type": "source",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "source:bailey_2014",
@@ -1493,7 +1593,7 @@
    "plain": "Must make money on years nobody mined (1993-2012) before minute data is touched.",
    "key": "gate_1993",
    "type": "check",
-   "degree": 12
+   "degree": 14
   },
   {
    "id": "check:first_screen",
@@ -1501,7 +1601,7 @@
    "plain": "The pick chosen on 2013-2021 needs a Sharpe of at least 0.3 at real MNQ cost, or it is dead.",
    "key": "first_screen",
    "type": "check",
-   "degree": 19
+   "degree": 24
   },
   {
    "id": "check:p2_sharpe",
@@ -1509,7 +1609,7 @@
    "plain": "Sharpe at least 0.5 in Oct 2021 - Jul 2024 (years the pick never saw).",
    "key": "p2_sharpe",
    "type": "check",
-   "degree": 23
+   "degree": 29
   },
   {
    "id": "check:p3_sharpe",
@@ -1517,7 +1617,7 @@
    "plain": "Sharpe at least 0.5 in Aug 2024 - Nov 2026.",
    "key": "p3_sharpe",
    "type": "check",
-   "degree": 21
+   "degree": 27
   },
   {
    "id": "check:p2p3_profit",
@@ -1525,7 +1625,7 @@
    "plain": "Must make money in both later periods.",
    "key": "p2p3_profit",
    "type": "check",
-   "degree": 23
+   "degree": 29
   },
   {
    "id": "check:real_cost",
@@ -1533,7 +1633,7 @@
    "plain": "About $1.24 commission + 1 tick slippage each side (1.12 Nasdaq points a round trip).",
    "key": "real_cost",
    "type": "check",
-   "degree": 20
+   "degree": 24
   },
   {
    "id": "check:stress_cost",
@@ -1541,7 +1641,7 @@
    "plain": "Still profitable at 4x the normal cost assumption.",
    "key": "stress_cost",
    "type": "check",
-   "degree": 8
+   "degree": 13
   },
   {
    "id": "check:luck_shuffle",
@@ -1549,7 +1649,7 @@
    "plain": "A reshuffled, patternless market must not do as well (p 0.05 or less, counting every version tried).",
    "key": "luck_shuffle",
    "type": "check",
-   "degree": 28
+   "degree": 31
   },
   {
    "id": "check:t_test",
@@ -1557,7 +1657,7 @@
    "plain": "Average result per trade must stand out from zero after allowing for every version tried (Bonferroni).",
    "key": "t_test",
    "type": "check",
-   "degree": 6
+   "degree": 10
   },
   {
    "id": "check:deflated_sharpe",
@@ -1565,7 +1665,7 @@
    "plain": "Sharpe adjusted for the number of trials must give at least 95% chance of a real edge.",
    "key": "deflated_sharpe",
    "type": "check",
-   "degree": 8
+   "degree": 13
   },
   {
    "id": "check:min_trades",
@@ -1589,7 +1689,7 @@
    "plain": "Must do better (risk-adjusted) than simply holding the index.",
    "key": "beats_hold",
    "type": "check",
-   "degree": 25
+   "degree": 30
   },
   {
    "id": "check:beats_macd",
@@ -1615,7 +1715,7 @@
    "plain": "The same rule should not fall apart on the second US index.",
    "key": "second_market",
    "type": "check",
-   "degree": 11
+   "degree": 14
   },
   {
    "id": "check:audit_match",
@@ -1634,13 +1734,21 @@
    "degree": 2
   },
   {
+   "id": "check:luck_dayshift",
+   "name": "Luck test (day-shift placebo)",
+   "plain": "Round 5, for long-only / trend rules: the same in/out pattern slid to random other dates (1,000 times) must do worse (p 0.05 or less, family-wise over all versions).",
+   "key": "luck_dayshift",
+   "type": "check",
+   "degree": 5
+  },
+  {
    "id": "ingredient:atr_stop",
    "name": "ATR stop",
    "kind": "exit",
    "plain": "Stop a set number of ATRs from the entry.",
    "key": "atr_stop",
    "type": "ingredient",
-   "degree": 22
+   "degree": 24
   },
   {
    "id": "ingredient:wide_stop",
@@ -1658,7 +1766,7 @@
    "plain": "Stop just beyond the signal bar or a small fraction of ATR.",
    "key": "tight_stop",
    "type": "ingredient",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "ingredient:sweep_stop",
@@ -1685,7 +1793,7 @@
    "plain": "Exit only on a stop, signal or time.",
    "key": "no_target",
    "type": "ingredient",
-   "degree": 1
+   "degree": 2
   },
   {
    "id": "ingredient:exit_strength",
@@ -1712,7 +1820,7 @@
    "plain": "Flat at 16:00 New York.",
    "key": "session_exit",
    "type": "ingredient",
-   "degree": 8
+   "degree": 11
   },
   {
    "id": "ingredient:break_even",
@@ -1730,7 +1838,7 @@
    "plain": "Stop follows price (EMA, ATR or swing).",
    "key": "trailing",
    "type": "ingredient",
-   "degree": 10
+   "degree": 14
   },
   {
    "id": "ingredient:opposite_signal",
@@ -1748,7 +1856,7 @@
    "plain": "Only buy above (sell below) a long moving average.",
    "key": "trend_filter",
    "type": "ingredient",
-   "degree": 23
+   "degree": 26
   },
   {
    "id": "ingredient:htf_filter",
@@ -1757,7 +1865,7 @@
    "plain": "The bigger chart must point the same way.",
    "key": "htf_filter",
    "type": "ingredient",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "ingredient:vol_filter",
@@ -1766,7 +1874,7 @@
    "plain": "Trade only when volatility (VIX / range) is high or low.",
    "key": "vol_filter",
    "type": "ingredient",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "ingredient:time_window",
@@ -1775,7 +1883,7 @@
    "plain": "Only take trades in set hours (e.g. 09:30-13:45 New York).",
    "key": "time_window",
    "type": "ingredient",
-   "degree": 10
+   "degree": 11
   },
   {
    "id": "ingredient:news_filter",
@@ -1811,7 +1919,7 @@
    "plain": "Enter on a buy/sell stop beyond the trigger bar.",
    "key": "stop_entry",
    "type": "ingredient",
-   "degree": 12
+   "degree": 14
   },
   {
    "id": "ingredient:limit_entry",
@@ -1829,7 +1937,7 @@
    "plain": "Enter at the close of the signal bar.",
    "key": "close_entry",
    "type": "ingredient",
-   "degree": 19
+   "degree": 25
   },
   {
    "id": "ingredient:long_only",
@@ -1838,7 +1946,7 @@
    "plain": "Buys only, no sells.",
    "key": "long_only",
    "type": "ingredient",
-   "degree": 28
+   "degree": 33
   },
   {
    "id": "ingredient:vol_sizing",
@@ -1847,7 +1955,7 @@
    "plain": "Exposure shrinks when recent volatility is high.",
    "key": "vol_sizing",
    "type": "ingredient",
-   "degree": 3
+   "degree": 8
   },
   {
    "id": "ingredient:scale_in",
@@ -1856,7 +1964,7 @@
    "plain": "Add a unit if the dip deepens.",
    "key": "scale_in",
    "type": "ingredient",
-   "degree": 1
+   "degree": 3
   },
   {
    "id": "ingredient:calendar_window",
@@ -1893,6 +2001,15 @@
    "key": "volume_filter",
    "type": "ingredient",
    "degree": 2
+  },
+  {
+   "id": "ingredient:donchian_break",
+   "name": "Channel breakout (new N-day high / low)",
+   "kind": "entry",
+   "plain": "Enter when price makes a new N-day high (Donchian / Turtle); exit on a shorter channel or its midpoint.",
+   "key": "donchian_break",
+   "type": "ingredient",
+   "degree": 3
   },
   {
    "id": "strategy:breakout_15m",
@@ -1970,7 +2087,7 @@
    ],
    "key": "noise_band",
    "type": "strategy",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "strategy:first_candle",
@@ -2067,7 +2184,7 @@
    ],
    "key": "ce50",
    "type": "strategy",
-   "degree": 21
+   "degree": 22
   },
   {
    "id": "strategy:ss_rounds_1_4",
@@ -2087,7 +2204,7 @@
    ],
    "key": "ss_rounds_1_4",
    "type": "strategy",
-   "degree": 13
+   "degree": 16
   },
   {
    "id": "strategy:ss_round5_indicators",
@@ -2218,7 +2335,7 @@
    ],
    "key": "tsmom",
    "type": "strategy",
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "strategy:overnight_only",
@@ -2293,7 +2410,7 @@
     "Fate": "DEAD (screen)",
     "Why": "Too weak after costs in 2013-21; every version lost in 2024-26 (the last hour now tends to reverse)"
    },
-   "degree": 9
+   "degree": 10
   },
   {
    "id": "strategy:overnight_drift",
@@ -2320,7 +2437,7 @@
     "Fate": "DEAD (screen)",
     "Why": "Real before costs in 2013-21 (Sharpe 1.28) but ~1.5 bp a night < the ~4 bp MNQ round trip; gone after 2020 even before costs (as the authors now say)"
    },
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "strategy:supertrend_20m",
@@ -3795,6 +3912,334 @@
    "degree": 14
   },
   {
+   "id": "strategy:r5_multi_trend",
+   "name": "Multi-horizon trend 1/3/12 months (Nasdaq-100)",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but the luck test (the user's 2026-12-16 rule: that is not a scrap), but it does NOT beat holding at the same risk; its value is sitting out bear markets. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.84,
+    "p2": 0.92,
+    "p3": 0.77
+   },
+   "sharpe_note": "Round-5 MNQ cost ($1.50 a side + 1 tick). 1986-2012: 0.65; 0.84 at the 0.02% stress, 0.82 at 2x cost. Holding at the same volatility: 0.93.",
+   "dollars_per_year": 3100,
+   "summary": "At the close, average the signs of the 1, 3 and 12-month Nasdaq-100 returns; hold in proportion (long-only pick, weekly rebalance, 20-day vol, sized to ~15% a year). All 12 versions positive in 1986-2012 and p1. 1 MNQ ~$3,100 a year (31 trades), worst month -$1,535, worst drop -$2,127, only losing year 2022 (-$2,127 vs -$10,761 holding); $29,160 of $39,450 without the best 1% of trades. t-test p 0.04 after allowance; day-shift placebo p 0.25 (family 0.43) - fails. Mostly the market's own rise. Acts near the NY close once a week.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/mnq/SCOREBOARD.md",
+    "row": "3 Multi-horizon trend"
+   },
+   "files": [
+    "results/research_bots/round5/mnq/i3_multi_trend/RESULTS.md",
+    "results/research_bots/round5/mnq/i3_multi_trend/DECLARATION.md",
+    "results/research_bots/round5/mnq/SCOREBOARD.md"
+   ],
+   "code": [
+    "scripts/research_bots/round5/mnq"
+   ],
+   "scripts": [
+    "results/research_bots/round5/mnq/i3_multi_trend/candidate.pine"
+   ],
+   "key": "r5_multi_trend",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Rank": "1",
+    "Idea": "3 Multi-horizon trend (daily)",
+    "Pick (p1)": "weekly, 20-day vol, long-only",
+    "Sharpe p1/p2/p3": "0.84 / 0.92 / 0.77",
+    "1 MNQ $/yr": "~$3,100",
+    "Luck test": "day-shift p 0.25 (fam 0.43) - FAIL",
+    "Fate": "PASSED all but luck test; does not beat holding at the same volatility"
+   },
+   "degree": 26
+  },
+  {
+   "id": "strategy:r5_noise_area",
+   "name": "Noise-area intraday momentum (MNQ, :00/:30 checks)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: the pattern is real before costs (slot-shuffle p 0.001), but it failed 2013-2021 at MNQ cost and loses on the S&P. Trades during the NY session (would need automation). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": -0.07,
+    "p2": 1.31,
+    "p3": 1.13
+   },
+   "sharpe_note": "Round-5 MNQ cost ($1.50 a side + 1 tick). Overall 0.70 at the lab's 1.12-pt cost, 0.62 at 0.02%; before costs every version 0.9-1.5. Source sizing min(4x, 2%/vol): 0.37.",
+   "dollars_per_year": 1070,
+   "summary": "Bands round the open from the usual move-from-open by that time of day (pick: 1.5x, 20 days); at :00 / :30 buy above the top band, sell below the bottom; out back through the band or VWAP; flat at 16:00. 18 versions, none positive in p1 at MNQ cost. 1 MNQ ~$1,070 a year, nearly all in 2018/2021/2022/2024/2025; 2013-20 lost a little each year. Worst drop -$2,285, 14 losses in a row, -$812 without the best 1% (fragile). Buys and sells balanced. S&P ~$0. Why: a $4 round trip was 0.07-0.15% of the index in 2013-20 but ~0.01-0.02% now.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/mnq/SCOREBOARD.md",
+    "row": "1 Noise area"
+   },
+   "files": [
+    "results/research_bots/round5/mnq/i1_noise_area/RESULTS.md",
+    "results/research_bots/round5/mnq/i1_noise_area/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round5/mnq"
+   ],
+   "scripts": [
+    "results/research_bots/round5/mnq/i1_noise_area/candidate.pine"
+   ],
+   "key": "r5_noise_area",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Rank": "2",
+    "Idea": "1 Noise area (intraday)",
+    "Pick (p1)": "band 1.5x, 20 days, stop at checks",
+    "Sharpe p1/p2/p3": "-0.07 / 1.31 / 1.13",
+    "1 MNQ $/yr": "~$1,070",
+    "Luck test": "slot-shuffle p 0.001 - PASS",
+    "Fate": "DEAD at first screen (p1 costs); loses on the S&P - best near-miss"
+   },
+   "degree": 26
+  },
+  {
+   "id": "strategy:r5_orb5",
+   "name": "5-minute opening range breakout (control)",
+   "verdict": "failed",
+   "why": "control - about zero after costs, as two replications found (confirms the fill/cost model)",
+   "sharpe": {
+    "p1": -0.18,
+    "p2": 0.39,
+    "p3": 0.89
+   },
+   "sharpe_note": "Round-5 MNQ cost. Before costs ~0.8 on NQ (wide-range years); shuffled markets median gross ~0.1.",
+   "dollars_per_year": 800,
+   "summary": "Trade the first 5-minute candle's direction at 09:35, stop at the other end, hold to 16:00. 24 versions, none positive in p1; profit only 2018 and 2021-25, -$17,964 without the best 1% of trades, 30 losses in a row; S&P loses in all 24. A sanity control: no big edge means the simulator's fills and costs are honest.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/mnq/SCOREBOARD.md",
+    "row": "7 ORB 5-minute"
+   },
+   "files": [
+    "results/research_bots/round5/mnq/i7_orb5/RESULTS.md",
+    "results/research_bots/round5/mnq/i7_orb5/DECLARATION.md"
+   ],
+   "key": "r5_orb5",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Rank": "3",
+    "Idea": "7 ORB 5-minute (CONTROL)",
+    "Pick (p1)": "first-candle direction, full stop, no target",
+    "Sharpe p1/p2/p3": "-0.18 / 0.39 / 0.89",
+    "1 MNQ $/yr": "~$800",
+    "Luck test": "shuffle fam p 0.07",
+    "Fate": "DEAD - control behaves as expected (about zero after costs)"
+   },
+   "degree": 15
+  },
+  {
+   "id": "strategy:r5_turtle_mnq",
+   "name": "Turtle System 1 / 2 on MNQ",
+   "verdict": "failed",
+   "why": "dead at the first screen (no p1 pick reached 0.3); the shorts lose; the same rules worked on crypto",
+   "sharpe": {
+    "p1": -0.04,
+    "p2": 0.34,
+    "p3": 0.39
+   },
+   "sharpe_note": "System 2 pick (55/20, 1.5N, 1 unit), round-5 MNQ cost. System 1 pick 0.08 / 0.02 / -0.42 (~$70 a year).",
+   "dollars_per_year": 970,
+   "summary": "Donchian 20/10 (S1) and 55/20 (S2) breakouts with an N (ATR) stop. 18 versions, all a little positive 1986-2012 but only 7 positive in p1. S2: buys +$22,112, sells -$9,711; worst drop -$4,581; day-shift placebo p 0.89 (S1 0.96). The source's 4-unit pyramid lost on every S1 version 2013-2025.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/mnq/SCOREBOARD.md",
+    "row": "6 Turtle S1 / S2"
+   },
+   "files": [
+    "results/research_bots/round5/mnq/i6_turtle/RESULTS.md",
+    "results/research_bots/round5/mnq/i6_turtle/DECLARATION.md"
+   ],
+   "key": "r5_turtle_mnq",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Rank": "4",
+    "Idea": "6 Turtle S1 / S2",
+    "Pick (p1)": "S2 1.5N 1 unit; S1 1.5N 1 unit skip",
+    "Sharpe p1/p2/p3": "S2 -0.04 / 0.34 / 0.39; S1 0.08 / 0.02 / -0.42",
+    "1 MNQ $/yr": "S2 ~$970, S1 ~$70",
+    "Luck test": "day-shift p 0.89 / 0.96",
+    "Fate": "DEAD at first screen"
+   },
+   "degree": 16
+  },
+  {
+   "id": "strategy:r5_last30",
+   "name": "Last-30-minute momentum (MNQ)",
+   "verdict": "failed",
+   "why": "no version positive in any period at MNQ cost; about zero even before costs (as Bot A found)",
+   "sharpe": {
+    "p1": -0.88,
+    "p2": 0.01,
+    "p3": -0.67
+   },
+   "dollars_per_year": -445,
+   "summary": "Sign of the prior close -> 15:30 move sets the 15:30-16:00 trade. 12 versions; pick (1-sigma days only, no stop) -$445 a year, worst drop -$6,400; buys and sells both lose; S&P loses too; slot-shuffle p 0.47. The 1-sigma filter removed trades that lost even more, but what is left still loses; stops made it worse.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/mnq/SCOREBOARD.md",
+    "row": "2 Last-30-minute momentum"
+   },
+   "files": [
+    "results/research_bots/round5/mnq/i2_last30/RESULTS.md",
+    "results/research_bots/round5/mnq/i2_last30/DECLARATION.md"
+   ],
+   "key": "r5_last30",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Rank": "5",
+    "Idea": "2 Last-30-minute momentum",
+    "Pick (p1)": "1-sigma filter, no stop",
+    "Sharpe p1/p2/p3": "-0.88 / 0.01 / -0.67",
+    "1 MNQ $/yr": "-$445",
+    "Luck test": "shuffle p 0.47",
+    "Fate": "DEAD (as Bot A found)"
+   },
+   "degree": 16
+  },
+  {
+   "id": "strategy:r5_turtle_crypto",
+   "name": "Turtle System 1 / 2 on BTC + ETH",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but the luck test (family-wise 0.056, the narrowest miss; the user's 2026-12-16 rule: not a scrap). Did not beat holding BTC by a proven margin - the gain is much smaller drops. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p2": 1.02,
+    "p3": 1.03
+   },
+   "sharpe_note": "Crypto, not MNQ: BTC+ETH 50/50 spot, 0.1% a side. S1 source (20/10, 2N, 4 units, skip): train 2018-22 1.13 / test 2023-25 1.49; 1.44 at 2x cost; S2 1.20 / 1.13; pick (S1, 3N, 1 unit) 1.40 / 1.20. Holding BTC: 0.64 / 1.42. $ = per $10,000 account: S1 $3,751 a year in the test.",
+   "summary": "Long-only spot Turtle, 1% of equity per N, orders worked through 1-hour bars. All 30 versions positive in train AND test. S1: 38% a year, worst drop 25% vs 77% holding BTC; per year 2018 -7%, 2020 +145%, 2022 -11%, 2025 +12%; 34% winners, 11 losses in a row; still +364% of +499% without the best 1% of trades. Long/short perps worse in 2023-25. Placebo p 0.011 alone, 0.056 family-wise; deflated Sharpe 0.98 passes.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/crypto/RESULTS.md",
+    "row": "S1 20/10, 2N, 4 units, skip rule (source)"
+   },
+   "files": [
+    "results/research_bots/round5/crypto/RESULTS.md",
+    "results/research_bots/round5/crypto/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round5/crypto"
+   ],
+   "scripts": [
+    "results/research_bots/round5/crypto/idea6_turtle_candidate.pine"
+   ],
+   "key": "r5_turtle_crypto",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Version (BTC+ETH 50/50)": "S1 20/10, 2N, 4 units, skip rule (source)",
+    "Sharpe train / test": "1.13 / 1.49",
+    "p2 / p3": "1.02 / 1.03",
+    "Test at 2x / perp": "1.44 / 1.46",
+    "CAGR (test)": "38% (41%)",
+    "Worst drop all / test": "25% / 16%",
+    "$/yr test": "$3,751",
+    "Trades": "99"
+   },
+   "degree": 26
+  },
+  {
+   "id": "strategy:r5_btc_sma50",
+   "name": "BTC above SMA(50), else cash",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but the luck test (family-wise 0.096). Not proven better than holding BTC. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p2": 0.82,
+    "p3": 0.86
+   },
+   "sharpe_note": "Crypto, not MNQ: BTC spot, 0.1% a side. Train 2018-22 1.16 / test 2023-25 1.57; 1.51 at 2x cost, 1.42 on perps. Pick (SMA100) 1.24 / 1.19. $ per $10,000 account: $5,607 a year in the test.",
+   "summary": "Hold BTC while its close is above the 50-day average. All 28 BTC versions positive. 60% a year, worst drop 58% (27% in the test) vs 77% holding; per year 2020 +314%, 2022 -50%, 2025 +4%; 24% winners, 11 losses in a row; 710% -> 296% without the best 1% of trades. Placebo p 0.004 alone, 0.096 family-wise; deflated Sharpe 0.89. A 20% stop never triggered.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/crypto/RESULTS.md",
+    "row": "BTC SMA50 (source)"
+   },
+   "files": [
+    "results/research_bots/round5/crypto/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/round5/crypto"
+   ],
+   "scripts": [
+    "results/research_bots/round5/crypto/idea5_sma_filter_candidate.pine"
+   ],
+   "key": "r5_btc_sma50",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Version": "BTC SMA50 (source)",
+    "Sharpe train / test": "1.16 / 1.57",
+    "p2 / p3": "0.82 / 0.86",
+    "Test at 2x / perp": "1.51 / 1.42",
+    "CAGR (test)": "60% (64%)",
+    "Worst drop all / test": "58% / 27%",
+    "$/yr test": "$5,607",
+    "Trades": "74"
+   },
+   "degree": 18
+  },
+  {
+   "id": "strategy:r5_donchian_ensemble",
+   "name": "Donchian ensemble on top coins (Catching Crypto Trends)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: positive in every test, but the paper's claim (Sharpe 1.57) was not reproduced (0.92 here) and it clearly fails the luck test (family-wise 0.61). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p2": 0.4,
+    "p3": 0.69
+   },
+   "sharpe_note": "Crypto, not MNQ. Paper portfolio (B=20, 9 lookbacks 5-360 days, 20% threshold): train 0.93 / test 0.90; pick (B=5, fast lookbacks) 1.26 / 1.11; BTC alone 1.26 / 1.06 (p3 0.40). $ per $10,000: $713 a year (paper), $1,103 (pick).",
+   "summary": "Enter on a close at a new N-day high, trail at the channel midpoint, 25% vol target per coin, 2x cap; averaged over many lookbacks. All 72 versions positive in train and test, but 7% a year with 13% worst drop: the per-coin vol target leaves the account ~92% in cash (average 0.08x), and Binance data from 2018 misses the paper's 2015-17. Per year 2022 -6%, 2025 -3%; 7 losing months in a row. Placebo p 0.21 alone / 0.61 family-wise.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/crypto/RESULTS.md",
+    "row": "Portfolio B=20, 9 lookbacks, 20% threshold (paper)"
+   },
+   "files": [
+    "results/research_bots/round5/crypto/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/round5/crypto"
+   ],
+   "scripts": [
+    "results/research_bots/round5/crypto/idea4_donchian_ensemble_candidate.pine"
+   ],
+   "key": "r5_donchian_ensemble",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Version": "Portfolio B=20, 9 lookbacks, 20% threshold (paper)",
+    "Sharpe train / test": "0.93 / 0.90",
+    "p2 / p3": "0.40 / 0.69",
+    "Test at 2x / perp": "0.84 / 0.82",
+    "CAGR (test)": "7% (7%)",
+    "Worst drop all / test": "13% / 8%",
+    "$/yr test": "$713"
+   },
+   "degree": 23
+  },
+  {
+   "id": "strategy:r5_alt_btc_filter",
+   "name": "Alt coins while BTC is above SMA(50)",
+   "verdict": "failed",
+   "why": "test 2023-25 Sharpe 0.47, p3 0.02; alts far behind BTC",
+   "sharpe": {
+    "p2": 0.22,
+    "p3": 0.02
+   },
+   "sharpe_note": "Crypto top-20 equal weight, 0.1% a side. Train 1.02 / test 0.47; pick (own close > SMA50 too) 1.14 / 0.73, p2 0.25, p3 0.53.",
+   "summary": "Hold the top-20 alts while BTC is above its 50-day average. Worst drop 63%. The own-SMA filter did remove the weak part (0.02%/day removed vs 0.35% kept), but alts still trail BTC alone.",
+   "scoreboard": {
+    "file": "results/research_bots/round5/crypto/RESULTS.md",
+    "row": "Alt top-20 when BTC > SMA50 (source)"
+   },
+   "files": [
+    "results/research_bots/round5/crypto/RESULTS.md"
+   ],
+   "key": "r5_alt_btc_filter",
+   "type": "strategy",
+   "scoreboard_row": {
+    "Version": "Alt top-20 when BTC > SMA50 (source)",
+    "Sharpe train / test": "1.02 / 0.47",
+    "p2 / p3": "0.22 / 0.02",
+    "Test at 2x / perp": "0.43 / 0.39",
+    "CAGR (test)": "32% (11%)",
+    "Worst drop all / test": "63% / 62%",
+    "$/yr test": "$2,651",
+    "Trades": "-"
+   },
+   "degree": 11
+  },
+  {
    "id": "lesson:wide_stops",
    "name": "Wide stops beat tight stops",
    "plain": "2 x ATR stops beat 1 x ATR; stops smaller than ~1 ATR did worse (wickless); tight setup-bar stops with 3-4R targets were rarely near the top.",
@@ -3879,7 +4324,14 @@
    "plain": "Dip and calendar rules on US indices made money in almost every version, but a shuffled market that keeps the upward drift does nearly as well. Always split buys vs sells and compare with holding the index.",
    "key": "drift_is_not_edge",
    "type": "lesson",
-   "degree": 13
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r5_multi_trend",
+     "says": "supports",
+     "note": "Same positions slid to random dates did nearly as well (Sharpe 0.70 vs 0.84, p 0.25): mostly the market's rise."
+    }
+   ],
+   "degree": 14
   },
   {
    "id": "lesson:decay_after_publication",
@@ -3887,7 +4339,19 @@
    "plain": "Paper effects were real in the papers' years and faded after 2021 or after publication (expect ~1/3 to ~58% less).",
    "key": "decay_after_publication",
    "type": "lesson",
-   "degree": 12
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r5_last30",
+     "says": "supports",
+     "note": "Baltussen's last-30-minute effect: about zero even before costs on 2013-2025 Nasdaq (as Bot A found)."
+    },
+    {
+     "strategy": "strategy:r5_donchian_ensemble",
+     "says": "supports",
+     "note": "Paper claim Sharpe 1.57; reproduced 0.92 on Binance 2018-2025."
+    }
+   ],
+   "degree": 14
   },
   {
    "id": "lesson:many_versions_luck",
@@ -3895,7 +4359,19 @@
    "plain": "With 100,000+ versions, a reshuffled patternless market produces picks just as good (S1: best shuffled p2+p3 Sharpe 1.06-2.06). Random-walk picks still passed the p1 screen with Sharpes 0.36-0.90.",
    "key": "many_versions_luck",
    "type": "lesson",
-   "degree": 10
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r5_turtle_crypto",
+     "says": "supports",
+     "note": "Placebo p 0.011 for one version, 0.056 once all 30 versions are counted."
+    },
+    {
+     "strategy": "strategy:r5_btc_sma50",
+     "says": "supports",
+     "note": "p 0.004 alone, 0.096 family-wise over 42 versions."
+    }
+   ],
+   "degree": 12
   },
   {
    "id": "lesson:video_claims_overstate",
@@ -3943,7 +4419,19 @@
    "plain": "Volatility-managed QQQ had smaller drops and a slightly better Sharpe than holding, but could be luck; the papers warn many vol-managed versions fail out of sample.",
    "key": "vol_sizing_smooths",
    "type": "lesson",
-   "degree": 6
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r5_noise_area",
+     "says": "supports",
+     "note": "The paper's min(4x, 2%/vol) sizing cut the Sharpe from 0.70 to 0.37."
+    },
+    {
+     "strategy": "strategy:r5_multi_trend",
+     "says": "supports",
+     "note": "Vol-targeted trend: smoother, but below holding at the same volatility."
+    }
+   ],
+   "degree": 8
   },
   {
    "id": "lesson:fixed_levels_dont_pay",
@@ -3979,9 +4467,54 @@
      "strategy": "strategy:r4_ema_34_55",
      "says": "supports",
      "note": "Near holding on crypto, lost on MNQ from Aug 2024."
+    },
+    {
+     "strategy": "strategy:r5_turtle_crypto",
+     "says": "supports",
+     "note": "Turtle S1/S2: all 30 versions positive on BTC+ETH; the same rules died at the first screen on MNQ."
+    },
+    {
+     "strategy": "strategy:r5_turtle_mnq",
+     "says": "supports",
+     "note": "Failed on MNQ while it worked on crypto."
+    },
+    {
+     "strategy": "strategy:r5_noise_area",
+     "says": "supports",
+     "note": "Positive on Nasdaq from 2021, about $0 on the S&P (no version positive 2013-2025)."
     }
    ],
-   "degree": 7
+   "degree": 10
+  },
+  {
+   "id": "lesson:fixed_costs_old_years",
+   "name": "Fixed costs bite harder when the index was lower",
+   "plain": "MNQ costs are a fixed few dollars a trade, so they were 0.07-0.15% of the Nasdaq in 2013-2020 but only ~0.01-0.02% at today's prices. An intraday edge can look fine since 2021 and still be dead in the older years - test the older years at real dollar costs.",
+   "key": "fixed_costs_old_years",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r5_noise_area",
+     "says": "supports",
+     "note": "Before costs Sharpe 0.9-1.5 in every version; at MNQ cost no version positive in 2013-21, 1.31 / 1.13 in p2 / p3."
+    },
+    {
+     "strategy": "strategy:ce50",
+     "says": "supports",
+     "note": "Passed at 0.005% but about zero 2013-2022 at real MNQ costs."
+    },
+    {
+     "strategy": "strategy:r5_orb5",
+     "says": "supports",
+     "note": "~0.8 before costs, about zero after; profit only in 2018 and 2021-25."
+    },
+    {
+     "strategy": "strategy:overnight_drift",
+     "says": "supports",
+     "note": "~1.5 bp a night was less than the ~4 bp round trip."
+    }
+   ],
+   "degree": 5
   },
   {
    "id": "lesson:less_drop_less_return",
@@ -3994,9 +4527,29 @@
      "strategy": "strategy:r4_iwm_june",
      "says": "against",
      "note": "Beat both baselines in 2023-25, but on only 3 trades."
+    },
+    {
+     "strategy": "strategy:r5_multi_trend",
+     "says": "supports",
+     "note": "Trend system on MNQ: Sharpe 0.84 vs 0.93 holding at the same volatility; its value is 2022 (-$2,127 vs -$10,761)."
+    },
+    {
+     "strategy": "strategy:r5_turtle_crypto",
+     "says": "supports",
+     "note": "Worst drop 25% vs 77% holding BTC, but not proven better than holding (p 0.47)."
+    },
+    {
+     "strategy": "strategy:r5_btc_sma50",
+     "says": "supports",
+     "note": "Not proven better than holding BTC (p 0.35)."
+    },
+    {
+     "strategy": "strategy:r5_donchian_ensemble",
+     "says": "supports",
+     "note": "Small drops because ~92% of the time in cash; 7% a year."
     }
    ],
-   "degree": 9
+   "degree": 13
   },
   {
    "id": "rule:day_trading_loses",
@@ -4415,6 +4968,22 @@
    "degree": 1
   },
   {
+   "id": "script:results/research_bots/round3/d1_dip/vol_filter/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round3/d1_dip/vol_filter/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round3/d1_dip/vol_filter/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
    "id": "script:results/research_bots/round3/d2_flows/pension_rebalance/candidate.pine",
    "name": "candidate.pine",
    "on_pa_lab": false,
@@ -4431,6 +5000,22 @@
    "degree": 1
   },
   {
+   "id": "script:results/research_bots/round3/s1_pullbacks/chew_50ema/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round3/s1_pullbacks/chew_50ema/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round3/s1_pullbacks/chew_50ema/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
    "id": "script:results/research_bots/round3/s1_pullbacks/hoffman_irb/candidate.pine",
    "name": "candidate.pine",
    "on_pa_lab": false,
@@ -4445,6 +5030,38 @@
    "key": "results/research_bots/round3/s1_pullbacks/hoffman_irb/candidate.pine",
    "type": "script",
    "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round3/s1_pullbacks/holy_grail/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round3/s1_pullbacks/holy_grail/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round3/s1_pullbacks/holy_grail/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round3/s1_pullbacks/raschke_anti/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round3/s1_pullbacks/raschke_anti/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round3/s1_pullbacks/raschke_anti/candidate.pine",
+   "type": "script",
+   "degree": 0
   },
   {
    "id": "script:results/research_bots/round3/s2_setups/brooks_h2/candidate.pine",
@@ -4479,6 +5096,150 @@
    "degree": 1
   },
   {
+   "id": "script:results/research_bots/round4/crypto4h/idea10_rsi_ema9/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/crypto4h/idea10_rsi_ema9/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/crypto4h/idea10_rsi_ema9/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/crypto4h/idea11_vwap_macd/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/crypto4h/idea11_vwap_macd/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/crypto4h/idea11_vwap_macd/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/crypto4h/idea12_ema_34_55_200/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/crypto4h/idea12_ema_34_55_200/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/crypto4h/idea12_ema_34_55_200/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/crypto4h/idea13_three_green/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/crypto4h/idea13_three_green/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/crypto4h/idea13_three_green/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/crypto4h/idea9_bb_squeeze/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/crypto4h/idea9_bb_squeeze/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/crypto4h/idea9_bb_squeeze/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/etf/idea1_connors_rsi2/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/etf/idea1_connors_rsi2/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/etf/idea1_connors_rsi2/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/etf/idea2_turn_of_month/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/etf/idea2_turn_of_month/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/etf/idea2_turn_of_month/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/etf/idea3_rubber_band/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/etf/idea3_rubber_band/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/etf/idea3_rubber_band/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/etf/idea4_mfi2/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/etf/idea4_mfi2/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/etf/idea4_mfi2/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
    "id": "script:results/research_bots/round4/etf/idea5_iwm_june/candidate.pine",
    "name": "candidate.pine",
    "on_pa_lab": false,
@@ -4491,6 +5252,118 @@
    ],
    "in_repo": true,
    "key": "results/research_bots/round4/etf/idea5_iwm_june/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round4/etf/idea6_faber_spy_gld_tlt/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/etf/idea6_faber_spy_gld_tlt/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/etf/idea6_faber_spy_gld_tlt/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round4/etf/idea7_xlp_weekly_rsi2/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round4/etf/idea7_xlp_weekly_rsi2/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round4/etf/idea7_xlp_weekly_rsi2/candidate.pine",
+   "type": "script",
+   "degree": 0
+  },
+  {
+   "id": "script:results/research_bots/round5/crypto/idea4_donchian_ensemble_candidate.pine",
+   "name": "idea4_donchian_ensemble_candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round5/crypto/idea4_donchian_ensemble_candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round5/crypto/idea4_donchian_ensemble_candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round5/crypto/idea5_sma_filter_candidate.pine",
+   "name": "idea5_sma_filter_candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round5/crypto/idea5_sma_filter_candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round5/crypto/idea5_sma_filter_candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round5/crypto/idea6_turtle_candidate.pine",
+   "name": "idea6_turtle_candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round5/crypto/idea6_turtle_candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round5/crypto/idea6_turtle_candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round5/mnq/i1_noise_area/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round5/mnq/i1_noise_area/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round5/mnq/i1_noise_area/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round5/mnq/i3_multi_trend/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round5/mnq/i3_multi_trend/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round5/mnq/i3_multi_trend/candidate.pine",
    "type": "script",
    "degree": 1
   },
@@ -4621,6 +5494,26 @@
    "source": "source:yt_3green",
    "type": "made_by",
    "target": "creator:r4_youtube"
+  },
+  {
+   "source": "source:r5_report",
+   "type": "made_by",
+   "target": "creator:the_user"
+  },
+  {
+   "source": "source:beat_the_market_2024",
+   "type": "made_by",
+   "target": "creator:concretum"
+  },
+  {
+   "source": "source:crypto_trends_2025",
+   "type": "made_by",
+   "target": "creator:concretum"
+  },
+  {
+   "source": "source:turtle_rules",
+   "type": "made_by",
+   "target": "creator:dennis_faith"
   },
   {
    "source": "source:holy_grail_src",
@@ -8988,6 +9881,786 @@
    "target": "check:p2p3_profit"
   },
   {
+   "source": "strategy:r5_multi_trend",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "came_from",
+   "target": "source:tsmom_2012"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "uses_timeframe",
+   "target": "timeframe:wk"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "passed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "near_miss_of",
+   "target": "strategy:tsmom"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "came_from",
+   "target": "source:beat_the_market_2024"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "failed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "near_miss_of",
+   "target": "strategy:noise_band"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "uses",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "failed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "near_miss_of",
+   "target": "strategy:ss_rounds_1_4"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "came_from",
+   "target": "source:turtle_rules"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses",
+   "target": "ingredient:donchian_break"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "uses",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "near_miss_of",
+   "target": "strategy:ss_rounds_1_4"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "came_from",
+   "target": "source:baltussen_2021"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "failed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r5_last30",
+   "type": "near_miss_of",
+   "target": "strategy:late_day_momentum"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "came_from",
+   "target": "source:turtle_rules"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "tested_on",
+   "target": "market:btc"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "tested_on",
+   "target": "market:eth"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses_timeframe",
+   "target": "timeframe:h1"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:donchian_break"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "passed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "tested_on",
+   "target": "market:btc"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "came_from",
+   "target": "source:crypto_trends_2025"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "tested_on",
+   "target": "market:crypto_top20"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "tested_on",
+   "target": "market:btc"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "tested_on",
+   "target": "market:eth"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "uses",
+   "target": "ingredient:donchian_break"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "near_miss_of",
+   "target": "strategy:ss_rounds_1_4"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "part_of",
+   "target": "study:r5"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "came_from",
+   "target": "source:r5_report"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "tested_on",
+   "target": "market:crypto_top20"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "uses",
+   "target": "ingredient:htf_filter"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r5_alt_btc_filter",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
    "source": "lesson:wide_stops",
    "type": "came_from",
    "target": "source:kaminski_lo_2014"
@@ -9258,6 +10931,11 @@
    "target": "lesson:drift_is_not_edge"
   },
   {
+   "source": "strategy:r5_multi_trend",
+   "type": "evidence_for",
+   "target": "lesson:drift_is_not_edge"
+  },
+  {
    "source": "lesson:decay_after_publication",
    "type": "came_from",
    "target": "source:hlz_2016"
@@ -9318,6 +10996,16 @@
    "target": "lesson:decay_after_publication"
   },
   {
+   "source": "strategy:r5_last30",
+   "type": "evidence_for",
+   "target": "lesson:decay_after_publication"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "evidence_for",
+   "target": "lesson:decay_after_publication"
+  },
+  {
    "source": "lesson:many_versions_luck",
    "type": "came_from",
    "target": "source:bailey_2014"
@@ -9364,6 +11052,16 @@
   },
   {
    "source": "strategy:r4_iwm_june",
+   "type": "evidence_for",
+   "target": "lesson:many_versions_luck"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "evidence_for",
+   "target": "lesson:many_versions_luck"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
    "type": "evidence_for",
    "target": "lesson:many_versions_luck"
   },
@@ -9513,6 +11211,16 @@
    "target": "lesson:vol_sizing_smooths"
   },
   {
+   "source": "strategy:r5_noise_area",
+   "type": "evidence_for",
+   "target": "lesson:vol_sizing_smooths"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "evidence_for",
+   "target": "lesson:vol_sizing_smooths"
+  },
+  {
    "source": "lesson:fixed_levels_dont_pay",
    "type": "about",
    "target": "ingredient:limit_entry"
@@ -9578,6 +11286,46 @@
    "target": "lesson:one_market_is_not_enough"
   },
   {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "evidence_for",
+   "target": "lesson:one_market_is_not_enough"
+  },
+  {
+   "source": "strategy:r5_turtle_mnq",
+   "type": "evidence_for",
+   "target": "lesson:one_market_is_not_enough"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "evidence_for",
+   "target": "lesson:one_market_is_not_enough"
+  },
+  {
+   "source": "lesson:fixed_costs_old_years",
+   "type": "came_from",
+   "target": "source:novy_marx_2016"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "evidence_for",
+   "target": "lesson:fixed_costs_old_years"
+  },
+  {
+   "source": "strategy:ce50",
+   "type": "evidence_for",
+   "target": "lesson:fixed_costs_old_years"
+  },
+  {
+   "source": "strategy:r5_orb5",
+   "type": "evidence_for",
+   "target": "lesson:fixed_costs_old_years"
+  },
+  {
+   "source": "strategy:overnight_drift",
+   "type": "evidence_for",
+   "target": "lesson:fixed_costs_old_years"
+  },
+  {
    "source": "lesson:less_drop_less_return",
    "type": "about",
    "target": "ingredient:trend_filter"
@@ -9620,6 +11368,26 @@
   {
    "source": "strategy:r4_iwm_june",
    "type": "evidence_against",
+   "target": "lesson:less_drop_less_return"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "evidence_for",
+   "target": "lesson:less_drop_less_return"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "evidence_for",
+   "target": "lesson:less_drop_less_return"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "evidence_for",
+   "target": "lesson:less_drop_less_return"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "evidence_for",
    "target": "lesson:less_drop_less_return"
   },
   {
@@ -9961,10 +11729,35 @@
    "source": "strategy:r4_vortex_macd",
    "type": "has_script",
    "target": "script:results/research_bots/round4/crypto4h/candidate.pine"
+  },
+  {
+   "source": "strategy:r5_multi_trend",
+   "type": "has_script",
+   "target": "script:results/research_bots/round5/mnq/i3_multi_trend/candidate.pine"
+  },
+  {
+   "source": "strategy:r5_noise_area",
+   "type": "has_script",
+   "target": "script:results/research_bots/round5/mnq/i1_noise_area/candidate.pine"
+  },
+  {
+   "source": "strategy:r5_turtle_crypto",
+   "type": "has_script",
+   "target": "script:results/research_bots/round5/crypto/idea6_turtle_candidate.pine"
+  },
+  {
+   "source": "strategy:r5_btc_sma50",
+   "type": "has_script",
+   "target": "script:results/research_bots/round5/crypto/idea5_sma_filter_candidate.pine"
+  },
+  {
+   "source": "strategy:r5_donchian_ensemble",
+   "type": "has_script",
+   "target": "script:results/research_bots/round5/crypto/idea4_donchian_ensemble_candidate.pine"
   }
  ],
  "meta": {
-  "built": "2026-12-16 10:00",
+  "built": "2026-12-20 13:11",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -10003,14 +11796,15 @@
   },
   "title": "PA Lab project map",
   "repo_blob": "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/",
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "memory_notes": [
    "The user trades MNQ from Sydney (GMT+11), is not a programmer, and wants plain words.",
    "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses.",
    "The user trusts TradingView results (real CME futures) and wants them as a cross-check next to the lab's long-history tests.",
    "Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?",
    "New strategies are tested only up to 31 Dec 2025. All of 2026 is kept unseen for the user's own TradingView test (the user, 2026-12-16).",
-   "Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16)."
+   "Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16).",
+   "Testing before PA Lab page: https://claude.ai/artifact/EsUamHYoxRN6iwz9LWSYJB (built by scripts/make_testing_page.py). New lab scripts (survivors, 'passed all but the luck test', near-misses) go there first, ranked best to worst, for the user's TradingView test; they move to PA Lab only when the user says so."
   ],
   "user_likes": [
    "The Supertrend Day Trade and the Daily Fair Value Gap - the research bots were asked to find more like these two.",
@@ -10050,7 +11844,9 @@
    "R3-D1": 7641,
    "R3-S1": 103680,
    "R4-E": 144,
-   "R4-C": 494
+   "R4-C": 494,
+   "R5-M": 84,
+   "R5-C": 208
   }
  }
 }

@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-16 10:00)
+# PA Lab memory - short index (2026-12-20 13:11)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 
@@ -10,6 +10,7 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Before testing a new idea, check this file: has it (or something close) been tested, and what did it fail?
 - New strategies are tested only up to 31 Dec 2025. All of 2026 is kept unseen for the user's own TradingView test (the user, 2026-12-16).
 - Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16).
+- Testing before PA Lab page: https://claude.ai/artifact/EsUamHYoxRN6iwz9LWSYJB (built by scripts/make_testing_page.py). New lab scripts (survivors, 'passed all but the luck test', near-misses) go there first, ranked best to worst, for the user's TradingView test; they move to PA Lab only when the user says so.
 
 ## The user likes / doesn't like
 
@@ -35,8 +36,13 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - IBS (close near the day's low): NEAR-MISS · Daily (hold days) · Sharpe 1.84/1.03/1.83 · $3,307/yr · missed: Luck test (shuffled market), Deflated Sharpe
 - CE50 opening range (Nasdaq): NEAR-MISS · 1 minute, 3 minutes · Sharpe 0.52/0.55/1.42 · $1,670/yr · missed: Survives real MNQ costs, Works on the S&P 500 too, Sharpe 0.5 in p2
 - Hoffman Inventory Retracement Bar: NEAR-MISS · 30 minutes, 2 hours · Sharpe 0.90/0.72/1.42 · $923/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe, t-test with allowance
+- Noise-area intraday momentum (MNQ, :00/:30 checks): NEAR-MISS · 30 minutes, 1 minute · Sharpe -0.07/1.31/1.13 · $1,070/yr · missed: First screen (p1 Sharpe 0.3), Survives real MNQ costs, Works on the S&P 500 too, t-test with allowance, Deflated Sharpe
 - Chew 50 EMA two-touch + engulfing: NEAR-MISS · 1 hour · Sharpe 0.90/0.68/1.12 · $1,238/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe
 - Al Brooks High 2 / Low 2: NEAR-MISS · 2 hours · Sharpe 0.81/-0.70/1.04 · $339/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, Works on the S&P 500 too, Luck test (shuffled market)
+- Turtle System 1 / 2 on BTC + ETH: NEAR-MISS · Daily (hold days), 1 hour · Sharpe -/1.02/1.03 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index
+- BTC above SMA(50), else cash: NEAR-MISS · Daily (hold days) · Sharpe -/0.82/0.86 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index, Deflated Sharpe
+- Multi-horizon trend 1/3/12 months (Nasdaq-100): NEAR-MISS · Daily (hold days), Weekly (hold weeks) · Sharpe 0.84/0.92/0.77 · $3,100/yr · missed: Luck test (day-shift placebo), Beats holding the index, Deflated Sharpe
+- Donchian ensemble on top coins (Catching Crypto Trends): NEAR-MISS · Daily (hold days) · Sharpe -/0.40/0.69 · missed: Sharpe 0.5 in p2, Luck test (day-shift placebo), Deflated Sharpe, Beats holding the index
 - IWM end of June: NEAR-MISS · Daily (hold days) · Sharpe 0.49/0.26/0.61 · missed: t-test with allowance, Deflated Sharpe
 - Vortex + MACD 4h (crypto): NEAR-MISS · 4 hours · Sharpe 0.79/0.29/0.60 · $1,250/yr · missed: Luck test (shuffled market)
 - QQQ 2-day MFI below 10: NEAR-MISS · Daily (hold days) · Sharpe 0.97/0.85/0.55 · $2,073/yr · missed: Beats holding the index, Beats MACD(12
@@ -100,6 +106,10 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - RSI vs its EMA9 4h (crypto) (4 hours): crypto below holding with very deep drops; MNQ lost in p2
 - 3 green candles 8h (crypto) (8 hours): strong before 2023, weak since; MNQ p2 negative
 - Rolling VWAP + MACD 4h (crypto) (4 hours): weakest crypto idea (test 0.69); MNQ video version loses
+- 5-minute opening range breakout (control) (5 minutes): control - about zero after costs, as two replications found (confirms the fill/cost model)
+- Turtle System 1 / 2 on MNQ (Daily (hold days)): dead at the first screen (no p1 pick reached 0.3); the shorts lose; the same rules worked on crypto
+- Last-30-minute momentum (MNQ) (30 minutes): no version positive in any period at MNQ cost; about zero even before costs (as Bot A found)
+- Alt coins while BTC is above SMA(50) (Daily (hold days)): test 2023-25 Sharpe 0.47, p3 0.02; alts far behind BTC
 
 ## Listed, not tested yet
 
@@ -126,4 +136,5 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Sizing by volatility smooths, does not create, an edge
 - Yesterday's high/low is not a level that pays
 - One market is not enough
+- Fixed costs bite harder when the index was lower
 - Smaller drops are not an edge - beat the baselines
