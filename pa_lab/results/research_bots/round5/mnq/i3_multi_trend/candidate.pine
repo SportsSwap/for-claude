@@ -87,9 +87,12 @@ if decide
         mean = sm / volN
         vol := math.sqrt(math.max(0.0, sq / volN - mean * mean)) * math.sqrt(252)
     // last trading day of the week / month (judged on the trading day's date)
-    dow = dayofweek(dTime, sessTz)
+    // time_tradingday is midnight UTC of the trading day, so daily charts read the date in UTC (New York time would
+    //   show the evening before and Friday would never come); intraday charts read the candle's own New York date
+    dTz = isIntra ? sessTz : "UTC"
+    dow = dayofweek(dTime, dTz)
     nextD = dow == dayofweek.friday ? dTime + 3 * 86400000 : dTime + 86400000
-    isRebal := rebal == "Daily" ? true : rebal == "Weekly" ? dow == dayofweek.friday : month(nextD, sessTz) != month(dTime, sessTz)
+    isRebal := rebal == "Daily" ? true : rebal == "Weekly" ? dow == dayofweek.friday : month(nextD, dTz) != month(dTime, dTz)
 
 want = na(S) ? 0.0 : longOnly ? math.max(S, 0.0) : S
 dirn = want > 0 ? 1 : want < 0 ? -1 : 0
