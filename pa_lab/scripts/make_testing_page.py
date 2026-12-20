@@ -104,7 +104,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Thirds of SPY/GLD/TLT: Sharpe 0.87 / 0.79 / 1.78 (lab pick), worst drop 14% vs 23% holding. No MNQ dollars (not a Nasdaq rule).",
          failed="Equal-thirds buy-and-hold did better in 2023-25 (Sharpe 1.70 vs 1.52). Lowers drops, not returns.",
          settings="Hold an asset next month if its 2-month average is above its 8-month average (Faber's 3 vs 10 are inputs), else cash."),
-    dict(id="rubber", name="Rubber band (any timeframe)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="rubber", name="Rubber band (any timeframe)", status="fail", info="Works fine, but it holds trades a long time - usually 1-2 weeks.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/etf/idea3_rubber_band/candidate.pine",
          chart="SPY, QQQ, MNQ1! or MES1! on any intraday chart (1-30 minutes best) or a daily chart; trades at the 16:00 close (for MNQ: 3.0 stretch and a 3 x ATR stop).",
          result="MNQ, real costs: Sharpe 0.47 / 0.65 / 1.14, about $1,430 a year on 1 MNQ, worst drop about $5,900. SPY: 77% winners, positive in every period.",
