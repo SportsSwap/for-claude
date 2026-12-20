@@ -20,6 +20,8 @@
 // Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
 // Small differences: Pine's EMA/ATR start slightly differently from the lab's (only the first bars of a chart); in the
 //   lab a new entry may happen at the same close as an exit, here it waits a bar.
+// MNQ / MES / stocks: the 4% ROC rule is scaled to the market automatically ("ROC(10) rule" = Auto). That scaling
+//   was NOT lab-tested - only the crypto 4% version was. Any timeframe; the lab used 4h/8h.
 strategy("FAILED (below buy-and-hold) - BB squeeze 4h/8h crypto - for a look - UNTESTED in TradingView",
      shorttitle = "BB squeeze", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
@@ -27,7 +29,9 @@ strategy("FAILED (below buy-and-hold) - BB squeeze 4h/8h crypto - for a look - U
 stopK   = input.float(3.0, "Stop (x ATR 14; video 2)", step = 0.5)
 tgtR    = input.float(3.0, "Target (R, 0 = none; video none)", step = 1.0)
 useExit = input.bool(true, "Sell at a close below the middle band (video exit)")
-rocMin  = input.float(4.0, "ROC(10) above (%)", step = 0.5)
+rocMode = input.string("Auto", "ROC(10) rule", options = ["Auto", "Fixed %"],
+     tooltip = "Auto = 4% on coins (as tested); on futures, stocks and ETFs the same rule scaled to that market's normal 10-candle move (about 0.9 x its usual size), because 4% almost never happens on MNQ/MES.")
+rocMin  = input.float(4.0, "ROC(10) above (%) - used on coins, or everywhere with 'Fixed %'", step = 0.5)
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -48,8 +52,10 @@ bbw    = (up - lo) / mid
 tight  = bbw <= ta.percentile_linear_interpolation(bbw, 50, 25)
 squeezed = math.sum(tight ? 1 : 0, 15) >= 1
 roc10  = ta.roc(close, 10)
+// Auto: on coins the tested 4%; elsewhere 0.9 x the typical size of a 10-candle move (st. dev. of ROC(10) over 200 candles)
+rocNeed = rocMode == "Fixed %" or syminfo.type == "crypto" ? rocMin : 0.9 * ta.stdev(roc10, 200)
 
-longSig = close > ema200 and squeezed and close > up and roc10 > rocMin and not na(atr14)
+longSig = close > ema200 and squeezed and close > up and roc10 > rocNeed and not na(atr14)
 
 var int   entryBar = na
 var float stopPx = na
