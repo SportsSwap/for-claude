@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // R5-C idea 6 - Turtle System 1 (20/10) / System 2 (55/20), 2N stop, 1%-per-N units, pyramid every 0.5N (max 4).
 // Lab result (Binance BTC+ETH daily, orders worked through 1h bars, 0.1% per side, Sep 2018 - Dec 2025):
@@ -9,7 +11,7 @@
 //   (fractions only on coins). Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
 //   $0.62 per contract per side + 1 tick, under Settings > Properties.
 strategy("Turtle S1/S2 - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = true,
-         pyramiding = 4, initial_capital = 10000, commission_type = strategy.commission.percent, commission_value = 0.1,
+         pyramiding = 4, initial_capital = 10000, margin_long = 0, margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.1,
          default_qty_type = strategy.fixed)
 
 entryLen  = input.int(20, "Entry breakout (bars): S1 20, S2 55", minval = 2)

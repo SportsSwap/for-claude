@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (just below buy-and-hold on crypto with 80%+ drops; the video rule lost on MNQ Aug 2024 - Dec 2025)
 // - for a look - UNTESTED in TradingView.
@@ -17,7 +19,7 @@
 // Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs (input).
 // Small difference: Pine's EMA/ATR start slightly differently from the lab's (only the first bars of a chart).
 strategy("FAILED (below buy-and-hold) - EMA 34/55/200 4h crypto - for a look - UNTESTED in TradingView",
-     shorttitle = "EMA 34/55/200", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "EMA 34/55/200", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
 
 stopK   = input.float(3.0, "Stop (x ATR 14; video 2)", step = 0.5)

@@ -9,9 +9,11 @@
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 strategy("NEAR-MISS - failed out-of-sample & luck tests: Brooks H2/L2 2h (UNTESTED in TradingView - lab candidate)",
-     shorttitle="H2L2 near-miss", overlay=true, initial_capital=10000,
+     shorttitle="H2L2 near-miss", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type=strategy.commission.percent, commission_value=0.003, slippage=1)
 
 emaLen   = input.int(20, "EMA length")

@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // R4-C idea 8 - Vortex + MACD, 4h, long only. Lab pick (train 2017-2022 only): stop 2 x ATR14, no target, video exit.
 // Lab result (8 Binance coins, 0.30% a round trip): Sharpe train 1.56 / test 2023-2025 1.46; beat buy-and-hold (1.08)
@@ -11,7 +13,7 @@
 //   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
 // Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs.
 strategy("R4 Vortex+MACD 4h - PASSED all but luck test - UNTESTED in TradingView", overlay = true,
-     process_orders_on_close = true, pyramiding = 0, initial_capital = 10000,
+     process_orders_on_close = true, pyramiding = 0, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.15)   // 0.1% fee + 0.05% slippage per side
 
 stopMult = input.float(2.0, "Stop (x ATR)", step = 0.5)

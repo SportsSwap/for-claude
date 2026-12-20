@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // NEAR-MISS - failed the luck test (200 slot shuffles: family-wise p = 1.00 over all 103,680 versions; re-pick p = 0.075)
 // and did not confirm on the S&P 500 (p3 Sharpe 0.06).
@@ -19,7 +21,7 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("NEAR-MISS - failed luck test: Hoffman IRB 30m (UNTESTED in TradingView - lab candidate)", overlay = true,
-     pyramiding = 0, initial_capital = 10000,
+     pyramiding = 0, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 sessStr = input.session("0930-1600", "Cash session (signals end 15 min after the start to the end; fills inside)")

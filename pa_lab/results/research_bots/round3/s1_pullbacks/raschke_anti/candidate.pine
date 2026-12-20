@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (flat Aug 2024 - Nov 2026: p3 Sharpe 0.02 < 0.5, negative at the 0.02% cost) and failed the luck tests
 // - for a look - UNTESTED in TradingView.
@@ -24,7 +26,7 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("FAILED (flat 2024-26, luck test) - Raschke Anti 4h - for a look - UNTESTED in TradingView",
-     shorttitle = "Raschke Anti", overlay = true, initial_capital = 10000, pyramiding = 0,
+     shorttitle = "Raschke Anti", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, pyramiding = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 needD    = input.bool(true, "Pullback must reach the %D line")

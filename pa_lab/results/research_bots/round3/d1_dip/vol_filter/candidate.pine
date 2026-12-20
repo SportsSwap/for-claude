@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // PASSED all but luck test (Bonferroni t-test p 0.09, deflated Sharpe 0.17, all-version shuffle p 0.21)
 // UNTESTED in TradingView - PA Lab round 3, tester R3-D1, idea 8 (dip buying with the VIX filter).
@@ -23,7 +25,7 @@
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a bar.
 strategy("PASSED all but luck test - Dip buy + VIX stretch (daily) - UNTESTED in TradingView",
-     shorttitle = "Dip+VIX", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "Dip+VIX", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 volSym   = input.symbol("CBOE:VXN", "Volatility index (VXN for Nasdaq, VIX for S&P / others)")

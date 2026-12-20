@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (weakest of the six: below buy-and-hold on crypto, the tuned version fell to zero in 2023-25, the video rule
 // lost on MNQ) - for a look - UNTESTED in TradingView.
@@ -21,7 +23,7 @@
 // Small differences: Pine's EMA/ATR start slightly differently from the lab's (first bars only); in the lab a new entry
 //   may happen at the same close as an exit, here it waits a bar.
 strategy("FAILED (weakest, below buy-and-hold) - Rolling VWAP + MACD 4h crypto - for a look - UNTESTED in TradingView",
-     shorttitle = "VWAP+MACD", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "VWAP+MACD", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
 
 vwapBars = input.int(42, "Rolling VWAP length (bars; 42 = 7 days of 4h crypto bars)", minval = 2)

@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (below buy-and-hold on crypto, very deep drops; lost money on MNQ in Oct 2021 - Jul 2024) - for a look
 // - UNTESTED in TradingView. PA Lab round 4, tester R4-C, idea 10 (RSI vs its EMA9). Data to 31 Dec 2025; 2026 unseen.
@@ -18,7 +20,7 @@
 // Small differences: Pine's EMA/ATR start slightly differently from the lab's (first bars only); in the lab a new entry
 //   may happen at the same close as an exit, here it waits a bar.
 strategy("FAILED (below buy-and-hold) - RSI vs EMA9 4h/8h crypto - for a look - UNTESTED in TradingView",
-     shorttitle = "RSI vs EMA9", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "RSI vs EMA9", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
 
 stopK   = input.float(2.0, "Stop (x ATR 14; video 1.5)", step = 0.5)

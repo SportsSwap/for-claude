@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (well below buy-and-hold in 2023-2025) - for a look - UNTESTED in TradingView
 // PA Lab round 4, tester R4-E, idea 3 (rubber band). Data to 31 Dec 2025; 2026 kept unseen for your own test.
@@ -15,7 +17,7 @@
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a bar.
 strategy("FAILED (below buy-and-hold) - Rubber band (daily) - for a look - UNTESTED in TradingView",
-     shorttitle = "Rubber band", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "Rubber band", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 mult  = input.float(2.0, "Stretch (x 5-day range; video 2.5, lab SPY pick 2.0, MNQ pick 3.0)", step = 0.5)

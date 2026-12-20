@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // NEAR-MISS - failed the p3 Sharpe (0.31 < 0.5), p3 trade count (28 < 30) and family-wise luck test (p 0.745).
 // Lab pick for MES (S&P 500), R3-D2 idea 9, results/research_bots/round3/d2_flows/pension_rebalance/RESULTS.md.
@@ -14,7 +16,7 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("NEAR-MISS - failed p3 + luck test: 60/40 month-end rebalancing (MES) - UNTESTED in TradingView - lab candidate",
-     overlay = true, process_orders_on_close = true, initial_capital = 10000,
+     overlay = true, process_orders_on_close = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 bondSym = input.symbol("IEF", "Bond ETF")

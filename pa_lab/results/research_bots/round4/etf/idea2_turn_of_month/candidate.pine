@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (lost money Aug 2024 - Dec 2025 and below buy-and-hold in 2023-2025) - for a look - UNTESTED in TradingView
 // PA Lab round 4, tester R4-E, idea 2 (turn of the month). Data to 31 Dec 2025; 2026 kept unseen for your own test.
@@ -16,7 +18,7 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("FAILED (lost money 2024-25) - Turn of the month (daily) - for a look - UNTESTED in TradingView",
-     shorttitle = "Turn of month", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "Turn of month", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 entryNth = input.int(5, "Buy at the close of this trading day from the END of the month (5 = 5th-last)", minval = 1, maxval = 10)

@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (much weaker since 2023 on crypto, below buy-and-hold; the video rule is weak on MNQ) - for a look
 // - UNTESTED in TradingView. PA Lab round 4, tester R4-C, idea 13 (3 green candles). Data to 31 Dec 2025; 2026 unseen.
@@ -16,7 +18,7 @@
 // Small differences: Pine's EMA starts slightly differently from the lab's (first bars only); in the lab a new entry may
 //   happen at the same close as an exit, here it waits a bar.
 strategy("FAILED (below buy-and-hold) - 3 green candles 8h crypto - for a look - UNTESTED in TradingView",
-     shorttitle = "3 green", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "3 green", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)
 
 stopK   = input.float(0, "Stop (x ATR 14, 0 = none as sent; lab grid 2 or 3)", step = 0.5)

@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // FAILED (equal-thirds buy-and-hold did better) - for a look - UNTESTED in TradingView
 // PA Lab round 4, tester R4-E, idea 6 (Faber monthly trend, SPY / GLD / TLT). Data to 31 Dec 2025; 2026 kept unseen.
@@ -15,7 +17,7 @@
 //   (ETFs about 0.02% a side as in the lab; MNQ: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("FAILED (below buy-and-hold) - Faber monthly trend (run on SPY, GLD, TLT) - for a look - UNTESTED in TradingView",
-     shorttitle = "Faber monthly", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "Faber monthly", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 fastN = input.int(2, "Fast average (months; Faber 3)", minval = 1)

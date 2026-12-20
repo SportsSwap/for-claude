@@ -1,3 +1,5 @@
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
+//   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // NEAR-MISS - failed the luck tests (slot shuffle family-wise p 1.00 over 103,680 versions; re-pick p 0.164;
 // deflated Sharpe 0.00) and lost money on the S&P 500 in p1 and p3 - UNTESTED in TradingView.
@@ -23,7 +25,7 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 strategy("NEAR-MISS (failed luck test) - Chew 50 EMA two-touch + engulfing 1h - UNTESTED in TradingView",
-     shorttitle = "Chew 50EMA", overlay = true, initial_capital = 10000, process_orders_on_close = true,
+     shorttitle = "Chew 50EMA", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 emaLen   = input.int(50, "EMA length")
