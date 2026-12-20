@@ -60,7 +60,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Beat buy-and-hold and MACD in 2023-2025; positive in every period; about +1.5% of capital a year (about $69 a year on 1 micro Russell).",
          failed="t-test and deflated Sharpe of the luck tests; only 26 trades ever, 3 in 2023-2025.",
          settings="Buy at the close of the first trading day after 23 June, sell at the close of the first trading day of July."),
-    dict(id="donchian", name="Donchian ensemble (daily, one coin)", status="near", added="17 Dec 2026", round="Round 5",
+    dict(id="donchian", name="Donchian ensemble (daily, one coin)", status="near", info="Alright on MNQ and MES.", added="17 Dec 2026", round="Round 5",
          file=RB / "round5/crypto/idea4_donchian_ensemble_candidate.pine",
          chart="Daily chart of BTCUSDT (set bars per year to 252 for stocks). On MNQ1!/MES1! the weight becomes 0, 1 or 2 contracts (setting).",
          result="BTC alone: Sharpe 1.26 train / 1.06 test, worst drop 20%, about 18% a year. The paper's 20-coin portfolio did much worse than it claimed (Sharpe 0.90, 7% a year, mostly in cash).",
