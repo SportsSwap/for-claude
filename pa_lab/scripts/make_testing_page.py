@@ -116,7 +116,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="8 coins, 2023-25: Sharpe 1.00 (holding 1.08), worst drop 80%+. MNQ video rule: about $510 / $1,310 / -$3,250 a year on 1 MNQ (2013-21 / 2021-24 / 2024-25).",
          failed="Just below holding the coins; huge drops; lost money on MNQ in 2024-25.",
          settings="EMA34 crosses EMA55 with price on the same side of EMA55 and EMA200; out on the cross back; stop 3 x ATR (video 2)."),
-    dict(id="bbsq", name="Bollinger squeeze breakout (4h/8h, crypto)", status="fail", added="16 Dec 2026", round="Round 4",
+    dict(id="bbsq", name="Bollinger squeeze breakout (4h/8h, crypto)", status="fail", note="Not good - do not use.", added="16 Dec 2026", round="Round 4",
          file=RB / "round4/crypto4h/idea9_bb_squeeze/candidate.pine",
          chart="4-hour chart of a major coin (video: 8-hour). Long only. On MNQ1!/MES1! keep 'ROC(10) rule' on Auto: the 4% rule is scaled to the market, since 4% almost never happens there (not lab-tested).",
          result="8 coins, video rule: Sharpe 1.21 then 1.05 in 2023-25, 29 of 30 versions positive. MNQ: lost (about -$126 a year on 1 MNQ, 24 trades in 13 years).",
