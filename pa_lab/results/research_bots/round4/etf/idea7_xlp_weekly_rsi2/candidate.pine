@@ -7,13 +7,20 @@
 //   train pick (in < 10, out > 50) p1 1.15 / p2 0.89 / p3 0.13, test -0.07 vs holding 0.41. 76% winners. Good before
 //   2021, then stopped working. No MNQ version was tested.
 // Works on any stock, ETF, future or coin; lab-tested only on XLP.
-// Chart: WEEKLY chart of XLP.
+// CHARTS - works on XLP and on MNQ1!, NQ1!, MES1!, ES1!, QQQ, SPY (not lab-tested there) on:
+//   - a WEEKLY chart (as before): each bar = one week.
+//   - a DAILY chart: the week is built from the daily bars and the weekly close = the close of the week's last trading
+//     day (Friday, or Thursday when Friday is an NYSE holiday), dated by the trading day.
+//   - an INTRADAY chart (any size up to 1 hour): the script builds each 09:30-16:00 New York day from the chart's own
+//     candles; the weekly close = the close of the candle ending 16:00 (13:00 on half-days) on the week's last trading
+//     day. A weekly rule needs years of history: on intraday charts use 1 hour (or 30 minutes).
+//   On daily and intraday futures charts the weekly high/low cover 09:30-16:00 days (intraday) or the full daily bars.
 // Rules: 2-week RSI (Wilder RSI(2) on weekly closes) below 10 -> buy at that weekly close; sell at the weekly close
 //   when RSI(2) is above 50 (lab train pick; the video's 15 / 20 are inputs). Optional stop k x weekly ATR(14).
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (ETFs about 0.02% a side as in the lab; MNQ: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
-strategy("FAILED (lost money 2023-25) - XLP weekly RSI(2) - for a look - UNTESTED in TradingView",
+strategy("FAILED (lost money 2023-25) - XLP weekly RSI(2) (any timeframe) - for a look - UNTESTED in TradingView",
      shorttitle = "Weekly RSI2", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
@@ -33,23 +40,215 @@ orderQty() =>
         q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
     q
 
-if not timeframe.isweekly
-    runtime.error("Put this on a WEEKLY chart.")
+if timeframe.ismonthly
+    runtime.error("Use an intraday, daily or weekly chart.")
 
-rsi2  = ta.rsi(close, 2)
-atr14 = ta.sma(ta.tr(true), 14)
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+float dV = na
+bool  decide = false
+bool  newDay = false
+int   dTime = na
+var float curO = na
+var float curH = na
+var float curL = na
+var float curV = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    if bOpen >= sStart and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            newDay := true
+            curO := open
+            curH := high
+            curL := low
+            curV := nz(volume)
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+            curV += nz(volume)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dO := curO
+            dH := curH
+            dL := curL
+            dC := close
+            dV := curV
+            dTime := time
+            decide := true
+else
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    dV := volume
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+// ---------- day history kept in arrays (so it works on any timeframe)
+meanLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+maxLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.max(s, array.get(a, j))
+    s
+minLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.min(s, array.get(a, j))
+    s
+back(a, int k) =>
+    sz = array.size(a)
+    float v = na
+    if sz > k
+        v := array.get(a, sz - 1 - k)
+    v
+
+// ---------- NYSE holidays that can fall on a Friday (or end a week early)
+easter(int y) =>
+    a = y % 19
+    b = int(y / 100)
+    c = y % 100
+    d = int(b / 4)
+    e = b % 4
+    f = int((b + 8) / 25)
+    g = int((b - f + 1) / 3)
+    h = (19 * a + b - d - g + 15) % 30
+    i = int(c / 4)
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = int((a + 11 * h + 22 * l) / 451)
+    mon = int((h + l - 7 * m + 114) / 31)
+    dd = (h + l - 7 * m + 114) % 31 + 1
+    timestamp("UTC", y, mon, dd, 12, 0)
+
+isHolidayW(int y, int mo, int dd) =>
+    t = timestamp("UTC", y, mo, dd, 12, 0)
+    dow = dayofweek(t, "UTC")
+    gf = easter(y) - 2 * 86400000
+    goodFri = year(gf, "UTC") == y and month(gf, "UTC") == mo and dayofmonth(gf, "UTC") == dd
+    newYear = mo == 1 and dd == 1
+    july4 = mo == 7 and (dd == 4 or (dd == 3 and dow == dayofweek.friday) or (dd == 5 and dow == dayofweek.monday))
+    june19 = y >= 2022 and mo == 6 and (dd == 19 or (dd == 18 and dow == dayofweek.friday) or (dd == 20 and dow == dayofweek.monday))
+    xmas = mo == 12 and (dd == 25 or (dd == 24 and dow == dayofweek.friday) or (dd == 26 and dow == dayofweek.monday))
+    thanks = mo == 11 and dow == dayofweek.thursday and dd >= 22 and dd <= 28
+    goodFri or newYear or july4 or june19 or xmas or thanks
+
+// is this the week's last trading day? (no NYSE trading day left from tomorrow to Friday)
+lastOfWeek(int t) =>
+    dw = dayofweek(t, "UTC")
+    bool last = true
+    if dw >= dayofweek.monday and dw < dayofweek.friday
+        for j = 1 to dayofweek.friday - dw
+            tj = t + j * 86400000
+            if not isHolidayW(year(tj, "UTC"), month(tj, "UTC"), dayofmonth(tj, "UTC"))
+                last := false
+    last
+
+// ---------- weekly bars: the chart bar on a weekly chart, else built from the days
+var float wkH = na
+var float wkL = na
+float wC = na
+float wH = na
+float wL = na
+bool weekEnd = false
+if decide
+    wkH := na(wkH) ? dH : math.max(wkH, dH)
+    wkL := na(wkL) ? dL : math.min(wkL, dL)
+    // the trading day's date at noon UTC (New York candle date on intraday charts, time_tradingday on daily charts)
+    tNoon = timestamp("UTC", year(dTime, dTz), month(dTime, dTz), dayofmonth(dTime, dTz), 12, 0)
+    weekEnd := timeframe.isweekly or lastOfWeek(tNoon)
+    if weekEnd
+        wH := wkH
+        wL := wkL
+        wC := dC
+        wkH := na
+        wkL := na
+
+// ---------- weekly RSI(2) (Wilder, the same sums as ta.rsi) and weekly ATR(14) = simple mean of 14 true ranges
+var wTrs = array.new_float()
+var float prevWC = na
+var float rsU = na
+var float rsD = na
+var float rsSumU = 0.0
+var float rsSumD = 0.0
+var int   rsCnt = 0
+float rsi2 = na
+float atr14 = na
+if weekEnd
+    tr = na(prevWC) ? wH - wL : math.max(wH - wL, math.abs(wH - prevWC), math.abs(wL - prevWC))
+    if not na(prevWC)
+        ch = wC - prevWC
+        rsCnt += 1
+        if rsCnt <= 2
+            rsSumU += math.max(ch, 0)
+            rsSumD += math.max(-ch, 0)
+            if rsCnt == 2
+                rsU := rsSumU / 2
+                rsD := rsSumD / 2
+        else
+            rsU := (rsU + math.max(ch, 0)) / 2
+            rsD := (rsD + math.max(-ch, 0)) / 2
+    array.push(wTrs, tr)
+    if array.size(wTrs) > 20
+        array.shift(wTrs)
+    rsi2 := na(rsU) ? na : rsD == 0 ? 100 : rsU == 0 ? 0 : 100 - 100 / (1 + rsU / rsD)
+    atr14 := meanLast(wTrs, 14)
+    prevWC := wC
 
 var bool expectLong = false
-stoppedThisWeek = expectLong and strategy.position_size == 0
-if stoppedThisWeek
+var int  weekNo = 0
+var int  stopWeek = na
+if expectLong and strategy.position_size == 0
     expectLong := false
+    stopWeek := weekNo
+stoppedThisWeek = not na(stopWeek) and stopWeek == weekNo
 
-if strategy.position_size > 0 and rsi2 > outLvl
+if weekEnd and strategy.position_size > 0 and rsi2 > outLvl
     strategy.close("RSI2w", comment = "RSI above exit level")
     expectLong := false
 
-if strategy.position_size == 0 and not stoppedThisWeek and rsi2 < inLvl and not na(atr14)
+if weekEnd and strategy.position_size == 0 and not stoppedThisWeek and not na(rsi2) and rsi2 < inLvl and not na(atr14)
     strategy.entry("RSI2w", strategy.long, qty = orderQty())
     expectLong := true
     if stopK > 0
-        strategy.exit("Stop", "RSI2w", stop = close - stopK * atr14)
+        strategy.exit("Stop", "RSI2w", stop = wC - stopK * atr14)
+
+if weekEnd
+    weekNo += 1

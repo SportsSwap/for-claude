@@ -9,10 +9,12 @@
 // The paper's 20-coin rotating portfolio cannot be built in one Pine script (lab: test 0.90, failed the luck test).
 // Works on any chart / timeframe: set "bars per year" (365 for crypto daily, 252 for stock daily). 2026 never tested.
 // Any symbol: sizes use the contract point value, and whole contracts/shares are used on futures and stocks
-//   (fractions only on coins). Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
+//   (fractions only on coins). On futures (MNQ1!, MES1!...) the weight is turned into whole contracts with the
+//   "Futures: contracts at a weight of 1x" input (1 = 0, 1 or 2 contracts), because 1 MNQ is worth more than a small
+//   account. Margin check off (margin 0%); set your real margin under Settings > Properties. Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
 //   $0.62 per contract per side + 1 tick, under Settings > Properties.
 strategy("Donchian ensemble - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = false,
-         process_orders_on_close = true, initial_capital = 10000, margin_long = 50,
+         process_orders_on_close = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
          commission_type = strategy.commission.percent, commission_value = 0.1)
 
 target   = input.float(25.0, "Target volatility % per model", minval = 1)
@@ -20,6 +22,8 @@ cap      = input.float(2.0, "Max weight per model (x equity)", minval = 0.1, ste
 thresh   = input.float(20.0, "Rebalance threshold (% of equity)", minval = 0)
 barsYear = input.int(365, "Bars per year (365 crypto daily, 252 stocks daily)", minval = 1)
 volLen   = input.int(90, "Volatility window (bars)", minval = 10)
+futPer1x = input.float(1.0, "Futures: contracts at a weight of 1x (MNQ/MES; rounded to whole contracts)", minval = 0.1, step = 0.5,
+     tooltip = "On futures one contract is worth far more than a small account, so the weight (0 to 2x) is turned into contracts this way: weight x this number, rounded. 1 = up to 2 contracts.")
 
 donch(int n) =>
     var int pos = 0
@@ -56,12 +60,12 @@ size = na(vol) or vol <= 0 ? 0.0 : math.min(target / 100 / vol, cap)
 w    = size * (p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9) / 9
 sig  = c1 or c2 or c3 or c4 or c5 or c6 or c7 or c8 or c9
 
-curW = strategy.position_size * close * syminfo.pointvalue / strategy.equity
+curW = syminfo.type == "futures" ? strategy.position_size / futPer1x : strategy.position_size * close * syminfo.pointvalue / strategy.equity
 roundQty(float q) => syminfo.type == "crypto" ? math.floor(q * 1e6) / 1e6 : math.floor(q)
 
 if barstate.isconfirmed
     if sig or w == 0 or math.abs(w - curW) > thresh / 100
-        tgtQty = roundQty(w * strategy.equity / (close * syminfo.pointvalue))
+        tgtQty = syminfo.type == "futures" ? math.round(w * futPer1x) : roundQty(w * strategy.equity / (close * syminfo.pointvalue))
         d = tgtQty - strategy.position_size
         if d > 0
             strategy.order("buy", strategy.long, qty = d)

@@ -7,17 +7,21 @@
 //   MNQ, real costs: Sharpe p1 0.88 / p2 0.71 / p3 -0.17, about $1,429 a year on 1 MNQ, worst month -$2,786, worst drop
 //   $6,955. All 11 versions positive in train. Matches the lab's earlier finding that this effect has faded since 2024.
 // Works on any stock, ETF, future or coin; lab-tested only on SPY and MNQ.
-// Chart: DAILY chart of SPY (lab train pick: 5th-last day in, 3rd day out, stop 2 x ATR). For MNQ1!/NQ1! the lab's MNQ
+// CHARTS - works on SPY, QQQ, MNQ1!, NQ1!, MES1!, ES1! on:
+//   - an INTRADAY chart (1-30 minutes best, 1 hour fine): the script builds the 09:30-16:00 New York day from the
+//     chart's own candles and trades at the close of the candle ending 16:00 (13:00 on half-days), on the New York date.
+//   - a DAILY chart (as before): the daily bars, dated by the trading day (futures daily bars close at 17:00 New York).
+//   Lab train pick for SPY: 5th-last day in, 3rd day out, stop 2 x ATR. For MNQ1!/NQ1! the lab's MNQ
 //   pick was 4th-last day in, 4th day out, no stop.
 // Rules: buy at the close of the 5th-last trading day of the month; sell at the close of the 3rd trading day of the next
 //   month. Stop 2 x ATR(14) below the entry (lab pick; video: none).
 // Approximation: "5th-last trading day" needs the days still to come; the count skips weekends and the NYSE holidays
 //   that can fall at a month-end (Good Friday, Memorial Day, Thanksgiving, Christmas). On non-US markets other
-//   holidays can shift the entry by a day. Exit days are counted from the real bars.
+//   holidays can shift the entry by a day. Exit days are counted from the real days.
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
-strategy("FAILED (lost money 2024-25) - Turn of the month (daily) - for a look - UNTESTED in TradingView",
+strategy("FAILED (lost money 2024-25) - Turn of the month (any timeframe) - for a look - UNTESTED in TradingView",
      shorttitle = "Turn of month", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
@@ -37,9 +41,105 @@ orderQty() =>
         q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
     q
 
-if not timeframe.isdaily
-    runtime.error("Put this on a DAILY chart.")
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
 
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+float dV = na
+bool  decide = false
+bool  newDay = false
+int   dTime = na
+var float curO = na
+var float curH = na
+var float curL = na
+var float curV = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    if bOpen >= sStart and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            newDay := true
+            curO := open
+            curH := high
+            curL := low
+            curV := nz(volume)
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+            curV += nz(volume)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dO := curO
+            dH := curH
+            dL := curL
+            dC := close
+            dV := curV
+            dTime := time
+            decide := true
+else
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    dV := volume
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+// ---------- day history kept in arrays (so it works on any timeframe)
+meanLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+maxLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.max(s, array.get(a, j))
+    s
+minLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.min(s, array.get(a, j))
+    s
+back(a, int k) =>
+    sz = array.size(a)
+    float v = na
+    if sz > k
+        v := array.get(a, sz - 1 - k)
+    v
 // ---------- NYSE holidays that can fall near a month-end
 easter(int y) =>
     a = y % 19
@@ -71,14 +171,10 @@ isHoliday(int y, int mo, int dd) =>
 daysInMonth(int y, int mo) =>
     mo == 12 ? 31 : dayofmonth(timestamp("UTC", y, mo + 1, 1, 12, 0) - 86400000, "UTC")
 
-// trading days left in this month AFTER today (dates from the trading day, so futures daily bars that open the
-// evening before are counted on the right date)
-tday = time_tradingday
-daysLeft() =>
-    y = year(tday, "UTC")
-    mo = month(tday, "UTC")
+// trading days left in the month AFTER the given day
+daysLeft(int y, int mo, int day) =>
     n = 0
-    first = dayofmonth(tday, "UTC") + 1
+    first = day + 1
     last = daysInMonth(y, mo)
     if first <= last          // Pine counts DOWN when start > end, so guard the last day of the month
         for dd = first to last
@@ -87,28 +183,42 @@ daysLeft() =>
                 n += 1
     n
 
-atr14 = ta.sma(ta.tr(true), 14)          // lab: simple mean of 14 true ranges
-curMonth = month(tday, "UTC")
-left = daysLeft()
+// ---- daily ATR, updated only at the decision point
+var trs = array.new_float()
+var float prevDC = na
+float atr14 = na
+if decide
+    tr = na(prevDC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevDC), math.abs(dL - prevDC))
+    array.push(trs, tr)
+    if array.size(trs) > 20
+        array.shift(trs)
+    atr14 := meanLast(trs, 14)          // lab: simple mean of 14 true ranges
+    prevDC := dC
 
 var int tradedMonth = na      // month (year*12+month) of the last entry
 var int entryMonth = na
 var int dayCount = 0
-ym = year(tday, "UTC") * 12 + curMonth
+if decide
+    // the trading day's date (New York candle time on intraday charts, time_tradingday in UTC on daily charts)
+    dYr = year(dTime, dTz)
+    dMo = month(dTime, dTz)
+    dDom = dayofmonth(dTime, dTz)
+    left = daysLeft(dYr, dMo, dDom)
+    ym = dYr * 12 + dMo
 
-// count trading days of the new month while in a trade
-if strategy.position_size > 0 and ym != entryMonth
-    dayCount += 1
-    if dayCount >= exitDay
-        strategy.close("TOM", comment = "day " + str.tostring(exitDay))
+    // count trading days of the new month while in a trade
+    if strategy.position_size > 0 and ym != entryMonth
+        dayCount += 1
+        if dayCount >= exitDay
+            strategy.close("TOM", comment = "day " + str.tostring(exitDay))
 
-// entry: the Nth-last trading day (or the first day after it, if a holiday the calendar does not know shifted it)
-if strategy.position_size == 0 and left <= entryNth - 1 and (na(tradedMonth) or tradedMonth != ym) and not na(atr14)
-    tradedMonth := ym
-    entryMonth := ym
-    dayCount := 0
-    strategy.entry("TOM", strategy.long, qty = orderQty())
-    if stopK > 0
-        strategy.exit("Stop", "TOM", stop = close - stopK * atr14)
+    // entry: the Nth-last trading day (or the first day after it, if a holiday the calendar does not know shifted it)
+    if strategy.position_size == 0 and left <= entryNth - 1 and (na(tradedMonth) or tradedMonth != ym) and not na(atr14)
+        tradedMonth := ym
+        entryMonth := ym
+        dayCount := 0
+        strategy.entry("TOM", strategy.long, qty = orderQty())
+        if stopK > 0
+            strategy.exit("Stop", "TOM", stop = dC - stopK * atr14)
 
 bgcolor(strategy.position_size > 0 ? color.new(color.green, 92) : na)

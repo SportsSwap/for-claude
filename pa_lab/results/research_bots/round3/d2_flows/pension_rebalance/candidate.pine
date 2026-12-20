@@ -6,12 +6,16 @@
 // Rule: at the close 5 trading days before month-end, compare stocks vs Treasury bonds (IEF) month-to-date.
 //   Stocks ahead -> SHORT, bonds ahead -> LONG, but only if the gap is bigger than the median gap of the last 12 months.
 //   Hold to the close of the last trading day, then hold the OPPOSITE position for the first day of the new month.
-// The lab used 16:00 New York closes from minute data; a futures daily bar in TradingView closes at 17:00 New York, so
-// results will differ a little. The trading-day count knows Good Friday, Memorial Day, Thanksgiving and Christmas only
+// The lab used 16:00 New York closes from minute data. CHARTS - works on MES1!, ES1!, SPY, MNQ1!, NQ1!, QQQ on:
+//   - an INTRADAY chart (1-30 minutes best, 1 hour fine): the script builds each 09:30-16:00 New York day from the
+//     chart's own candles and trades at the close of the candle ending 16:00 (13:00 on half-days), exactly like the
+//     lab. The bond close is the bond ETF's candle ending at that same time (same candle size, no look-ahead).
+//   - a DAILY chart (as before): a futures daily bar closes at 17:00 New York, so results differ a little from the lab;
+//     the bond is the bond ETF's daily close.
+// The trading-day count knows Good Friday, Memorial Day, Thanksgiving and Christmas only
 // (the US holidays that can fall in the last week of a month); other closures can shift the entry by a day.
 // Works on any stock, ETF, future or coin; lab-tested only on the S&P 500 (MES) against IEF. On non-US markets the
 // holiday list is still the US one, and the bond input should be that market's bond ETF.
-// Chart: DAILY chart of MES1!/ES1! (or SPY).
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
@@ -36,10 +40,79 @@ orderQty() =>
         q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
     q
 
-if not timeframe.isdaily
-    runtime.error("Put this on a DAILY chart.")
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
 
-bond = request.security(bondSym, "D", close, lookahead = barmerge.lookahead_off)
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+float dV = na
+bool  decide = false
+bool  newDay = false
+int   dTime = na
+var float curO = na
+var float curH = na
+var float curL = na
+var float curV = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    if bOpen >= sStart and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            newDay := true
+            curO := open
+            curH := high
+            curL := low
+            curV := nz(volume)
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+            curV += nz(volume)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dO := curO
+            dH := curH
+            dL := curL
+            dC := close
+            dV := curV
+            dTime := time
+            decide := true
+else
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    dV := volume
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+
+// bond close: daily chart = the bond's daily close (as before); intraday = the bond's candle of the same size
+// ending at this candle's close (only completed candles, no look-ahead)
+bond = request.security(bondSym, isIntra ? timeframe.period : "D", close, lookahead = barmerge.lookahead_off)
 
 // ---------- NYSE holidays that can fall near a month-end
 easter(int y) =>
@@ -72,14 +145,10 @@ isHoliday(int y, int mo, int dd) =>
 daysInMonth(int y, int mo) =>
     mo == 12 ? 31 : dayofmonth(timestamp("UTC", y, mo + 1, 1, 12, 0) - 86400000, "UTC")
 
-// trading days left in this month AFTER today
-// dates from the trading day (futures daily bars open the evening before)
-tday = time_tradingday
-daysLeft() =>
-    y = year(tday, "UTC")
-    mo = month(tday, "UTC")
+// trading days left in the month AFTER the given day
+daysLeft(int y, int mo, int day) =>
     n = 0
-    first = dayofmonth(tday, "UTC") + 1
+    first = day + 1
     last = daysInMonth(y, mo)
     if first <= last          // Pine counts DOWN when start > end, so guard the last day of the month
         for dd = first to last
@@ -94,36 +163,38 @@ var int side = 0
 var bool revOpen = false
 var gaps = array.new_float()
 
-left = daysLeft()
+if decide
+    // the trading day's date (New York candle time on intraday charts, time_tradingday in UTC on daily charts)
+    left = daysLeft(year(dTime, dTz), month(dTime, dTz), dayofmonth(dTime, dTz))
 
-// 1) first trading day of a month: close the reversal-day position
-if revOpen
-    strategy.close_all(comment = "rev out")
-    revOpen := false
+    // 1) first trading day of a month: close the reversal-day position
+    if revOpen
+        strategy.close_all(comment = "rev out")
+        revOpen := false
 
-// 2) W days before month-end: decide
-if left == W and not na(refEq) and not na(refBond) and not na(bond)
-    gap = (close / refEq - 1) - (bond / refBond - 1)
-    keep = not useMag or (array.size(gaps) >= 12 and math.abs(gap) > array.median(gaps))
-    array.push(gaps, math.abs(gap))
-    if array.size(gaps) > 12
-        array.shift(gaps)
-    side := keep ? (gap > 0 ? -1 : gap < 0 ? 1 : 0) : 0
-    if side == 1
-        strategy.entry("Long", strategy.long, qty = orderQty())
-    else if side == -1
-        strategy.entry("Short", strategy.short, qty = orderQty())
-
-// 3) last trading day: exit, optionally flip for the first day of the new month, and reset month-to-date
-if left == 0
-    if side != 0 and useRev
+    // 2) W days before month-end: decide
+    if left == W and not na(refEq) and not na(refBond) and not na(bond)
+        gap = (dC / refEq - 1) - (bond / refBond - 1)
+        keepIt = not useMag or (array.size(gaps) >= 12 and math.abs(gap) > array.median(gaps))
+        array.push(gaps, math.abs(gap))
+        if array.size(gaps) > 12
+            array.shift(gaps)
+        side := keepIt ? (gap > 0 ? -1 : gap < 0 ? 1 : 0) : 0
         if side == 1
-            strategy.entry("RevShort", strategy.short, qty = orderQty())
+            strategy.entry("Long", strategy.long, qty = orderQty())
+        else if side == -1
+            strategy.entry("Short", strategy.short, qty = orderQty())
+
+    // 3) last trading day: exit, optionally flip for the first day of the new month, and reset month-to-date
+    if left == 0
+        if side != 0 and useRev
+            if side == 1
+                strategy.entry("RevShort", strategy.short, qty = orderQty())
+            else
+                strategy.entry("RevLong", strategy.long, qty = orderQty())
+            revOpen := true
         else
-            strategy.entry("RevLong", strategy.long, qty = orderQty())
-        revOpen := true
-    else
-        strategy.close_all(comment = "month end")
-    side := 0
-    refEq := close
-    refBond := bond
+            strategy.close_all(comment = "month end")
+        side := 0
+        refEq := dC
+        refBond := bond

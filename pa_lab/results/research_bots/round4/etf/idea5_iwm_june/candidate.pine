@@ -7,6 +7,11 @@
 // Luck tests: market-shuffle family-wise p = 0.04 (pass), t-test with allowance p = 0.08 (FAIL), deflated Sharpe FAIL;
 // only 26 trades (3 in 2023-2025), too few for a firm verdict. 2026 was kept unseen for the user's own check.
 // Works on any stock, ETF, future or coin; lab-tested only on IWM (daily). Chart: IWM daily (or M2K1! for micro Russell).
+// CHARTS - also works on MNQ1!, NQ1!, MES1!, ES1!, QQQ, SPY (not lab-tested there) on:
+//   - an INTRADAY chart (any size up to 1 hour): the script finds each New York trading day and trades at the close of
+//     the candle ending 16:00 (13:00 on half-days, e.g. 3 July), like the daily close.
+//   - a DAILY chart (as before): the daily bars, dated by the trading day (futures daily bars close at 17:00 New York).
+// Rules: buy at the close of the first trading day after 23 June; sell at the close of the first trading day of July.
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
@@ -28,28 +33,97 @@ orderQty() =>
         q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
     q
 
-if not timeframe.isdaily
-    runtime.error("Put this on a DAILY chart.")
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
 
-// dates from the trading day (futures daily bars open the evening before)
-mo = month(time_tradingday, "UTC")
-dom = dayofmonth(time_tradingday, "UTC")
-yr = year(time_tradingday, "UTC")
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+float dV = na
+bool  decide = false
+bool  newDay = false
+int   dTime = na
+var float curO = na
+var float curH = na
+var float curL = na
+var float curV = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    if bOpen >= sStart and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            newDay := true
+            curO := open
+            curH := high
+            curL := low
+            curV := nz(volume)
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+            curV += nz(volume)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dO := curO
+            dH := curH
+            dL := curL
+            dC := close
+            dV := curV
+            dTime := time
+            decide := true
+else
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    dV := volume
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
 
 var int enteredYear = na
 var int countAfter = 0
 
-isJuneLate = mo == 6 and dom > 23
-if mo == 6 and dom <= 23
-    countAfter := 0
-if isJuneLate
-    countAfter += 1
+if decide
+    // dates from the trading day (New York candle time on intraday charts; time_tradingday in UTC on daily charts,
+    // because futures daily bars open the evening before)
+    mo = month(dTime, dTz)
+    dom = dayofmonth(dTime, dTz)
+    yr = year(dTime, dTz)
 
-// buy at the close of the first trading day after 23 June (plus offset)
-if isJuneLate and countAfter == entryOffset + 1 and (na(enteredYear) or enteredYear != yr) and strategy.position_size == 0
-    strategy.entry("Long", strategy.long, qty = orderQty())
-    enteredYear := yr
+    isJuneLate = mo == 6 and dom > 23
+    if mo == 6 and dom <= 23
+        countAfter := 0
+    if isJuneLate
+        countAfter += 1
 
-// sell at the close of the first trading day of July
-if strategy.position_size > 0 and mo == 7
-    strategy.close("Long")
+    // buy at the close of the first trading day after 23 June (plus offset)
+    if isJuneLate and countAfter == entryOffset + 1 and (na(enteredYear) or enteredYear != yr) and strategy.position_size == 0
+        strategy.entry("Long", strategy.long, qty = orderQty())
+        enteredYear := yr
+
+    // sell at the close of the first trading day of July
+    if strategy.position_size > 0 and mo == 7
+        strategy.close("Long")

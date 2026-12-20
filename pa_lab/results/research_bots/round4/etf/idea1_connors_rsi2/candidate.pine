@@ -8,16 +8,25 @@
 //   drop $2,663, longest losing streak 3. All 15 versions positive. Luck tests not run (did not beat the baselines).
 //   Filter check: the 200-day filter REMOVED the better trades (below SMA200 +1.1% a trade vs +0.4% kept) - try it off.
 // Works on any stock, ETF, future or coin; lab-tested only on QQQ and MNQ (Nasdaq-100 daily bars).
-// Chart: DAILY chart of QQQ (lab train pick: RSI below 15, no stop). For MNQ1!/NQ1! the lab's MNQ pick was RSI below 5
+// CHARTS - works on QQQ, SPY, MNQ1!, NQ1!, MES1!, ES1! on:
+//   - an INTRADAY chart (1, 3, 5, 10, 15 or 30 minutes best): the script builds the 09:30-16:00 New York day from the
+//     chart's own candles, decides at the close of the candle ending 16:00 (13:00 on half-days) and buys at the open
+//     of the first candle at or after 09:30 the next trading day (on futures the order is sent on the candle ending
+//     09:30, so the overnight session is skipped). Exits happen at the 16:00 candle's close. 1-hour and bigger futures
+//     candles that do not line up with 09:30 buy at the first candle opening after 09:30 instead.
+//   - a DAILY chart (as before): buys at the next daily bar's open (on futures that is the 18:00 evening open).
+//   Lab train pick for QQQ: RSI below 15, no stop. For MNQ1!/NQ1! the lab's MNQ pick was RSI below 5
 //   with a 2 x ATR stop (inputs). The video traded up to 4 Nasdaq-100 stocks at once; a TradingView strategy trades one
 //   chart, so this is the single-instrument version the lab judged.
 // Rules: close above SMA(200), close below SMA(5) and RSI(2) (Wilder) below the level at the close -> buy at the NEXT
 //   open. Sell at the close of the first day the close is above SMA(5). Optional stop k x ATR(14) below the entry.
-// Approximation: the stop is placed from the signal close, then re-set from the real fill at the first close.
+// Approximation: the stop is placed from the signal close, then re-set from the real fill at the first candle's close.
+//   On futures intraday, a CME-open US holiday morning (e.g. Presidents' Day) can take the fill instead of the next
+//   NYSE day.
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
-strategy("FAILED (below buy-and-hold) - Connors RSI(2) (daily) - for a look - UNTESTED in TradingView",
+strategy("FAILED (below buy-and-hold) - Connors RSI(2) (any timeframe) - for a look - UNTESTED in TradingView",
      shorttitle = "Connors RSI2", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, pyramiding = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
@@ -38,21 +47,152 @@ orderQty() =>
         q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
     q
 
-if not timeframe.isdaily
-    runtime.error("Put this on a DAILY chart.")
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
 
-sma5   = ta.sma(close, 5)
-sma200 = ta.sma(close, 200)
-rsi2   = ta.rsi(close, 2)
-atr14  = ta.sma(ta.tr(true), 14)
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
 
-sig = close < sma5 and rsi2 < rsiMax and (not useTrend or close > sma200) and not na(atr14)
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+float dV = na
+bool  decide = false
+bool  newDay = false
+int   dTime = na
+var float curO = na
+var float curH = na
+var float curL = na
+var float curV = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    if bOpen >= sStart and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            newDay := true
+            curO := open
+            curH := high
+            curL := low
+            curV := nz(volume)
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+            curV += nz(volume)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dO := curO
+            dH := curH
+            dL := curL
+            dC := close
+            dV := curV
+            dTime := time
+            decide := true
+else
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    dV := volume
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+// ---------- day history kept in arrays (so it works on any timeframe)
+meanLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+maxLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.max(s, array.get(a, j))
+    s
+minLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.min(s, array.get(a, j))
+    s
+back(a, int k) =>
+    sz = array.size(a)
+    float v = na
+    if sz > k
+        v := array.get(a, sz - 1 - k)
+    v
+
+// ---- daily values, updated only at the decision point
+var closes = array.new_float()
+var trs    = array.new_float()
+var float rsU = na
+var float rsD = na
+var float rsSumU = 0.0
+var float rsSumD = 0.0
+var int   rsCnt = 0
+var float sma5 = na
+var float sma200 = na
+float rsi2 = na
+float atr14 = na
+if decide
+    prevC = back(closes, 0)
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    // Wilder RSI(2), the same sums as ta.rsi
+    if not na(prevC)
+        ch = dC - prevC
+        rsCnt += 1
+        if rsCnt <= 2
+            rsSumU += math.max(ch, 0)
+            rsSumD += math.max(-ch, 0)
+            if rsCnt == 2
+                rsU := rsSumU / 2
+                rsD := rsSumD / 2
+        else
+            rsU := (rsU + math.max(ch, 0)) / 2
+            rsD := (rsD + math.max(-ch, 0)) / 2
+    array.push(closes, dC)
+    array.push(trs, tr)
+    if array.size(closes) > 210
+        array.shift(closes)
+    if array.size(trs) > 20
+        array.shift(trs)
+    rsi2   := na(rsU) ? na : rsD == 0 ? 100 : rsU == 0 ? 0 : 100 - 100 / (1 + rsU / rsD)
+    sma5   := meanLast(closes, 5)
+    sma200 := meanLast(closes, 200)
+    atr14  := meanLast(trs, 14)
+
+sig = decide and not na(sma5) and dC < sma5 and not na(rsi2) and rsi2 < rsiMax and (not useTrend or (not na(sma200) and dC > sma200)) and not na(atr14)
 
 var float atrAtSig = na
 inPos  = strategy.position_size > 0
-exitNow = inPos and close > sma5
+exitNow = decide and inPos and dC > sma5
 
-// exits at this close (immediately = filled at this bar's close)
+// exits at this close (immediately = filled at this candle's close)
 if exitNow
     strategy.close("RSI2", comment = "close above SMA5", immediately = true)
 
@@ -61,13 +201,37 @@ if inPos and strategy.position_size[1] == 0 and stopK > 0 and not exitNow
     fill = strategy.position_avg_price
     strategy.exit("X", "RSI2", stop = fill - stopK * atrAtSig, limit = tgtR > 0 ? fill + tgtR * stopK * atrAtSig + syminfo.mintick : na)
 
-// signal at the close -> order for the next open
+// signal at the close -> order for the next open (daily: next bar; intraday: first candle at/after 09:30 next day)
+var bool  pending = false
+var float sigClose = na
+var bool  seenOutside = false      // does this chart have candles outside 09:30-16:00 (futures, extended hours)?
+if isIntra
+    bo3 = minOf(time)
+    if bo3 < sStart or bo3 >= sEnd
+        seenOutside := true
+
 if (not inPos or exitNow) and sig
     atrAtSig := atr14
-    strategy.entry("RSI2", strategy.long, qty = orderQty())
-    if stopK > 0
-        strategy.exit("X", "RSI2", stop = close - stopK * atr14, limit = tgtR > 0 ? close + tgtR * stopK * atr14 + syminfo.mintick : na)
+    if not isIntra or not seenOutside
+        // daily chart, or a regular-hours-only chart: the next candle is the next day's first one
+        strategy.entry("RSI2", strategy.long, qty = orderQty())
+        if stopK > 0
+            strategy.exit("X", "RSI2", stop = dC - stopK * atr14, limit = tgtR > 0 ? dC + tgtR * stopK * atr14 + syminfo.mintick : na)
+    else
+        pending := true
+        sigClose := dC
+
+// futures / extended hours: send the order on the candle that ends at (or runs past) 09:30, so it fills at the open of
+// the first candle at or after 09:30
+if isIntra and pending and not decide
+    bo4 = minOf(time)
+    bc4 = minOf(time_close)
+    if bo4 < sStart and bc4 >= sStart
+        strategy.entry("RSI2", strategy.long, qty = orderQty())
+        if stopK > 0
+            strategy.exit("X", "RSI2", stop = sigClose - stopK * atrAtSig, limit = tgtR > 0 ? sigClose + tgtR * stopK * atrAtSig + syminfo.mintick : na)
+        pending := false
 
 plotshape(sig and not inPos, "Signal (buy next open)", shape.triangleup, location.belowbar, color.green, size = size.small)
-plot(sma5, "SMA 5", color.new(color.orange, 30))
-plot(sma200, "SMA 200", color.new(color.blue, 30))
+plot(sma5, "SMA 5", color.new(color.orange, 30), style = plot.style_stepline)
+plot(sma200, "SMA 200", color.new(color.blue, 30), style = plot.style_stepline)

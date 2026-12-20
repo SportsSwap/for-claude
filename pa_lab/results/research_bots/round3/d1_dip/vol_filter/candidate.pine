@@ -9,8 +9,12 @@
 //   the 0.02% stress cost. It passes the shuffle counted over the 8 dip picks only (p 0.019), not over all 3,820
 //   dip versions (p 0.21). Confirmation markets were not run. Not proven - paper trade / 1 contract.
 // Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 and S&P 500 (regular-hours daily bars).
-// Chart: DAILY chart of QQQ or NDX (with CBOE:VXN) or SPY / SPX (set the volatility symbol to CBOE:VIX).
-//   NQ1!/MNQ1! daily bars include the night session, so signals there differ a little from the lab's.
+// CHARTS - works on MNQ1!, NQ1!, MES1!, ES1!, QQQ, SPY (Nasdaq: CBOE:VXN; S&P: set the volatility symbol to CBOE:VIX) on:
+//   - an INTRADAY chart (1, 3, 5, 10, 15 or 30 minutes best): the script builds the 09:30-16:00 New York day from the
+//     chart's own candles (like the lab's regular-hours bars) and trades at the close of the candle ending 16:00
+//     (13:00 on half-days). 1-hour and bigger candles that do not line up with 09:30 shift the day's start a little.
+//   - a DAILY chart (as before): QQQ / NDX / SPY bars as they are. NQ1!/MNQ1! daily bars include the night session,
+//     so signals there differ a little from the lab's - an intraday chart matches the lab better on futures.
 //   Orders at the 16:00 New York close = about 08:00 Sydney (summer) / 06:00 (winter).
 // Rules (lab p1 pick): count = (IBS < 0.2) + (close is the lowest close of the last 7) + (3-day lower highs AND lower
 //   lows, or 4 of the last 5 closes down, with close < SMA5) + (RSI(4) < 25). Buy at the close when count >= 1 AND
@@ -19,12 +23,13 @@
 //   Emergency stop 6 x ATR(14) below the entry (rarely hit). No 200-day trend filter (the source's own version had it:
 //   switch "Only buy above the 200-day average" on; the source also used a 5-day cap instead of 15).
 // Lab used ^VXN for Nasdaq (^VIX before VXN existed) and ^VIX for the S&P. The prior day's value is read with
-//   request.security(...close[1], lookahead_on), so nothing from today's volatility close (16:15 NY) is used.
+//   request.security(...close[1], lookahead_on), so nothing from today's volatility close (16:15 NY) is used
+//   (the same on intraday and daily charts: only completed volatility days).
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
-// Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a bar.
-strategy("PASSED all but luck test - Dip buy + VIX stretch (daily) - UNTESTED in TradingView",
+// Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a day.
+strategy("PASSED all but luck test - Dip buy + VIX stretch (any timeframe) - UNTESTED in TradingView",
      shorttitle = "Dip+VIX", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
@@ -47,54 +52,202 @@ orderQty() =>
         q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
     q
 
-if not timeframe.isdaily
-    runtime.error("Put this on a DAILY chart.")
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
 
-// ---- indicators (completed bars only)
-atr14  = ta.sma(ta.tr(true), 14)                 // lab: simple mean of the last 14 true ranges
-sma5   = ta.sma(close, 5)
-sma200 = ta.sma(close, 200)
-rsi4   = ta.rsi(close, 4)
-ibs    = high != low ? (close - low) / (high - low) : na
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
 
-c1 = not na(ibs) and ibs < 0.2
-c2 = close <= ta.lowest(close, 7)
-tdhl = high < high[1] and high[1] < high[2] and high[2] < high[3] and low < low[1] and low[1] < low[2] and low[2] < low[3]
-downs = math.sum(close < close[1] ? 1 : 0, 5)
-mdd  = downs >= 4
-c3 = (tdhl or mdd) and close < sma5
-c4 = not na(rsi4) and rsi4 < 25
-count = (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0) + (c4 ? 1 : 0)
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
 
-// PRIOR day's volatility close and the 10-day average of prior closes (ending with that one)
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+float dV = na
+bool  decide = false
+bool  newDay = false
+int   dTime = na
+var float curO = na
+var float curH = na
+var float curL = na
+var float curV = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    if bOpen >= sStart and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            newDay := true
+            curO := open
+            curH := high
+            curL := low
+            curV := nz(volume)
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+            curV += nz(volume)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dO := curO
+            dH := curH
+            dL := curL
+            dC := close
+            dV := curV
+            dTime := time
+            decide := true
+else
+    dO := open
+    dH := high
+    dL := low
+    dC := close
+    dV := volume
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+// ---------- day history kept in arrays (so it works on any timeframe)
+meanLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+maxLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.max(s, array.get(a, j))
+    s
+minLast(a, int n) =>
+    sz = array.size(a)
+    float s = na
+    if n >= 1 and sz >= n
+        for j = sz - n to sz - 1
+            s := na(s) ? array.get(a, j) : math.min(s, array.get(a, j))
+    s
+back(a, int k) =>
+    sz = array.size(a)
+    float v = na
+    if sz > k
+        v := array.get(a, sz - 1 - k)
+    v
+
+// PRIOR day's volatility close and the 10-day average of prior closes (ending with that one) - completed days only
 ivPrev = request.security(volSym, "D", close[1], lookahead = barmerge.lookahead_on)
 ivAvg  = request.security(volSym, "D", ta.sma(close, 10)[1], lookahead = barmerge.lookahead_on)
-volOk  = not na(ivPrev) and not na(ivAvg) and ivPrev >= (1 + stretch / 100) * ivAvg
 
-longSig = count >= minCount and volOk and (not useTrend or close > sma200) and not na(atr14)
+// ---- daily indicators, updated only at the day's decision point (completed days only)
+var closes = array.new_float()
+var highs  = array.new_float()
+var lows   = array.new_float()
+var trs    = array.new_float()
+var float rsU = na
+var float rsD = na
+var float rsSumU = 0.0
+var float rsSumD = 0.0
+var int   rsCnt = 0
+var float sma5 = na
+float atr14 = na
+float sma200 = na
+float rsi4 = na
+int count = 0
+if decide
+    prevC = back(closes, 0)
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    // Wilder RSI(4), the same sums as ta.rsi
+    if not na(prevC)
+        ch = dC - prevC
+        rsCnt += 1
+        if rsCnt <= 4
+            rsSumU += math.max(ch, 0)
+            rsSumD += math.max(-ch, 0)
+            if rsCnt == 4
+                rsU := rsSumU / 4
+                rsD := rsSumD / 4
+        else
+            rsU := (rsU * 3 + math.max(ch, 0)) / 4
+            rsD := (rsD * 3 + math.max(-ch, 0)) / 4
+    array.push(closes, dC)
+    array.push(highs, dH)
+    array.push(lows, dL)
+    array.push(trs, tr)
+    if array.size(closes) > 210
+        array.shift(closes)
+    if array.size(highs) > 10
+        array.shift(highs)
+        array.shift(lows)
+    if array.size(trs) > 20
+        array.shift(trs)
+    rsi4   := na(rsU) ? na : rsD == 0 ? 100 : rsU == 0 ? 0 : 100 - 100 / (1 + rsU / rsD)
+    atr14  := meanLast(trs, 14)                 // lab: simple mean of the last 14 true ranges
+    sma5   := meanLast(closes, 5)
+    sma200 := meanLast(closes, 200)
+    ibs = dH != dL ? (dC - dL) / (dH - dL) : na
+    c1 = not na(ibs) and ibs < 0.2
+    lo7 = minLast(closes, 7)
+    c2 = not na(lo7) and dC <= lo7
+    tdhl = array.size(highs) >= 4 and back(highs, 0) < back(highs, 1) and back(highs, 1) < back(highs, 2) and back(highs, 2) < back(highs, 3) and back(lows, 0) < back(lows, 1) and back(lows, 1) < back(lows, 2) and back(lows, 2) < back(lows, 3)
+    int downs = 0
+    if array.size(closes) >= 6
+        for j = 0 to 4
+            if back(closes, j) < back(closes, j + 1)
+                downs += 1
+    mdd = downs >= 4
+    c3 = (tdhl or mdd) and not na(sma5) and dC < sma5
+    c4 = not na(rsi4) and rsi4 < 25
+    count := (c1 ? 1 : 0) + (c2 ? 1 : 0) + (c3 ? 1 : 0) + (c4 ? 1 : 0)
 
-// ---- trade handling
-var bool  expectLong = false      // what we hold after this bar's close orders
+volOk   = not na(ivPrev) and not na(ivAvg) and ivPrev >= (1 + stretch / 100) * ivAvg
+longSig = decide and count >= minCount and volOk and (not useTrend or (not na(sma200) and dC > sma200)) and not na(atr14)
+
+// ---- trade handling (days are counted at each decision point)
+var bool  expectLong = false      // what we hold after the last decision's orders
 var float stopPx = na
-var int   entryBar = na
-stoppedToday = expectLong and strategy.position_size == 0     // the emergency stop hit during this bar
-if stoppedToday
+var int   dayNo = 0               // completed days so far
+var int   entryDay = na
+var int   stopDay = na
+if expectLong and strategy.position_size == 0     // the emergency stop was hit
     expectLong := false
+    stopDay := dayNo
+stoppedToday = not na(stopDay) and stopDay == dayNo
 
 if strategy.position_size > 0
-    if close > sma5 or bar_index - entryBar >= maxDays
-        strategy.close("Dip", comment = close > sma5 ? "above 5-day avg" : "time")
+    if decide and (dC > sma5 or dayNo - entryDay >= maxDays)
+        strategy.close("Dip", comment = dC > sma5 ? "above 5-day avg" : "time")
         expectLong := false
     else
         strategy.exit("Stop", "Dip", stop = stopPx)
 
-if strategy.position_size == 0 and not stoppedToday and longSig
-    stopPx := close - stopK * atr14
-    entryBar := bar_index
+if decide and strategy.position_size == 0 and not stoppedToday and longSig
+    stopPx := dC - stopK * atr14
+    entryDay := dayNo
     strategy.entry("Dip", strategy.long, qty = orderQty())
     strategy.exit("Stop", "Dip", stop = stopPx)
     expectLong := true
 
+if decide
+    dayNo += 1
+
 plotshape(longSig and strategy.position_size == 0, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
 plot(strategy.position_size > 0 ? stopPx : na, "Emergency stop", color.new(color.red, 40), style = plot.style_linebr)
-plot(sma5, "5-day average (exit)", color.new(color.orange, 30))
+plot(sma5, "5-day average (exit)", color.new(color.orange, 30), style = plot.style_stepline)
