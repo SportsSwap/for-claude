@@ -685,5 +685,15 @@
    "p_familywise": 0.7471
   },
   "draws": 2000
+ },
+ "slot_shuffle": {
+  "pick": "i13:D7,1.0,14,first,check",
+  "real_all_sharpe": 0.542,
+  "p_single": 0.01,
+  "p_familywise_idea": 0.1477,
+  "p_familywise_all_r6t2": 0.7824,
+  "null_median_pick": -0.118,
+  "n_shuffles": 500,
+  "n_versions_all": 714
  }
 }

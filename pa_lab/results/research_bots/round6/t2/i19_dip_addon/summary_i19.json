@@ -754,5 +754,15 @@
   "p95": 0.351,
   "p": 0.002,
   "draws": 2000
+ },
+ "slot_shuffle": {
+  "pick": "i19:2,L2,CH",
+  "real_all_sharpe": 0.692,
+  "p_single": 0.0279,
+  "p_familywise_idea": 0.0639,
+  "p_familywise_all_r6t2": 0.3473,
+  "null_median_pick": 0.091,
+  "n_shuffles": 500,
+  "n_versions_all": 714
  }
 }

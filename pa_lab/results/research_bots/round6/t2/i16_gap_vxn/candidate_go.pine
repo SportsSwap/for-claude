@@ -1,5 +1,6 @@
 // NEAR-MISS - failed "positive in p3" (Aug 2024-Dec 2025 Sharpe -0.78), the S&P check and the luck tests (see LUCK).
 // UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1 contract only, not proven.
+// LUCK: slot shuffle p 0.016 alone, 0.17 over its 36 versions, 0.84 over all 714 R6-T2 versions; placebo day filter 0.33 (FAIL).
 // Gap-and-go in calm markets (the "go" half of idea 16; the "fade on stress days" half died at the first screen).
 // Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test),
 //   real MNQ cost ($0.62/side + 1 tick/side), Sharpe 2013-21 / 2021-24 / 2024-25:

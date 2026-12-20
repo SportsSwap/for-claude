@@ -606,3 +606,5 @@
 {"utc": "2026-12-20T23:34:02+00:00", "event": "unlock_close", "step": "final_test", "pid": 1787, "argv": ["scripts/research_bots/round6/t1a/r6t1a_report.py"]}
 {"utc": "2026-12-20T23:34:02+00:00", "event": "unlock_open", "step": "final_test", "pid": 1787, "argv": ["scripts/research_bots/round6/t1a/r6t1a_report.py"]}
 {"utc": "2026-12-20T23:34:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 1787, "argv": ["scripts/research_bots/round6/t1a/r6t1a_report.py"]}
+{"utc": "2026-12-20T23:50:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 3970, "argv": ["scripts/research_bots/round6/t2/r6t2_run.py", "luck"]}
+{"utc": "2026-12-20T23:50:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 3970, "argv": ["scripts/research_bots/round6/t2/r6t2_run.py", "luck"]}

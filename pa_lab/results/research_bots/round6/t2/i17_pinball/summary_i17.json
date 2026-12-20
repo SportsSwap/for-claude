@@ -658,5 +658,15 @@
    "all_usd": 4183.0,
    "all_avg_pts": 7.866
   }
+ },
+ "slot_shuffle": {
+  "pick": "i17:LBR2,30/70,SMA200,60,True,2",
+  "real_all_sharpe": 0.507,
+  "p_single": 0.0619,
+  "p_familywise_idea": 0.4491,
+  "p_familywise_all_r6t2": 0.8523,
+  "null_median_pick": 0.093,
+  "n_shuffles": 500,
+  "n_versions_all": 714
  }
 }

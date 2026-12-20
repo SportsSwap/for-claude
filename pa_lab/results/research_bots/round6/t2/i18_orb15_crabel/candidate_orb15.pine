@@ -1,12 +1,13 @@
 // NEAR-MISS - failed "Sharpe 0.5 in p3" (Aug 2024-Dec 2025 Sharpe 0.19) and the luck tests (see LUCK line).
 // UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1 contract only, not proven.
+// LUCK: slot shuffle p 0.004 alone, 0.028 family-wise over its 144 versions, 0.37 over all 714 R6-T2 versions (FAIL); t-test with allowance 1.0, deflated Sharpe 0.00 (FAIL).
 // Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; all of 2026 is left for your own TradingView test),
 //   real MNQ cost ($0.62/side + 1 tick/side = 1.12 pts a round trip), Sharpe 2013-21 / 2021-24 / 2024-25:
 //   Nasdaq (MNQ): 0.68 / 0.95 / 0.19, about $714 a year on 1 MNQ, worst month -$1,057, worst drop -$2,182,
 //   longest losing streak 8, ~47 trades a year. Buys +$3,353, sells +$5,953. At $1.50/side + 1 tick: 0.55 overall.
 //   S&P 500 (MES), same settings: -0.06 / 0.61 / 0.35, about $163 a year on 1 MES.
 //   The NR4 day filter beat 2,000 random day filters with the same hit rate (p 0.008), BUT the days it removed
-//   made money after 2021 - so it may be fitted to 2013-2021. LUCK: see results/research_bots/round6/t2/SCOREBOARD.md.
+//   made money after 2021 - so it may be fitted to 2013-2021.
 // Rules (New York time, regular hours):
 //   - Only on days after an NR4 day (yesterday's high-low range the smallest of the last 4 days).
 //   - Opening range = 09:30-09:45 high/low. Entry at the CLOSE of a 5-minute candle (09:50, 09:55, ... up to 11:30)

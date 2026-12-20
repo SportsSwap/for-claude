@@ -816,5 +816,15 @@
    "vxn_stale": 0.008,
    "both_stale": 0.0
   }
+ },
+ "slot_shuffle": {
+  "pick": "i16fade:0.75,X2,09:35,half,GAP,12:00",
+  "real_all_sharpe": 0.279,
+  "p_single": 0.1357,
+  "p_familywise_idea": 0.8164,
+  "p_familywise_all_r6t2": 1.0,
+  "null_median_pick": -0.047,
+  "n_shuffles": 500,
+  "n_versions_all": 714
  }
 }

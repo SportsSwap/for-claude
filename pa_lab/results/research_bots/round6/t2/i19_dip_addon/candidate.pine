@@ -1,5 +1,6 @@
 // NEAR-MISS - failed "Sharpe 0.5 in p2 and p3" by a little (add-on alone 0.47 / 0.40) - see LUCK line.
 // UNTESTED in TradingView - PA Lab round 6, tester R6-T2 (2026-12-20). Paper trade / 1-2 contracts only, not proven.
+// LUCK: slot shuffle p 0.028 alone, 0.064 over its 12 versions, 0.35 over all 714 R6-T2 versions; t-test with allowance 0.17; deflated Sharpe 0.00 (FAIL).
 // Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test),
 //   real MNQ cost ($0.62/side + 1 tick/side), Sharpe 2013-21 / 2021-24 / 2024-25:
 //   Leg 1 alone (the IBS dip buy, already on your test page): 1.94 / 1.27 / 1.96, about $3,500 a year on 1 MNQ.
@@ -7,7 +8,7 @@
 //   -$2,128, ~15 add-ons a year; 2024 lost -$1,624. Both legs together: 1.81 / 1.28 / 1.89 (slightly LOWER Sharpe
 //   than leg 1 alone, but about $350 a year more). S&P 500 (MES) add-on: 0.60 / -0.36 / -0.32 (does not carry over).
 //   The dip context is real: the same add-on rule on NON-dip days lost money (-0.22), and 2,000 random
-//   non-dip samples never matched it (p 0.002). LUCK (slot shuffle): see results/research_bots/round6/t2/SCOREBOARD.md.
+//   non-dip samples never matched it (p 0.002).
 // Rules (New York regular hours 09:30-16:00):
 //   Leg 1: at the 16:00 close buy 1 when IBS = (close - low) / (high - low) of the day is below 0.20. Sell at the
 //     first later 16:00 close above the 5-day average, or the 16:00 close of day 15. Stop 6 x ATR(14) below entry.

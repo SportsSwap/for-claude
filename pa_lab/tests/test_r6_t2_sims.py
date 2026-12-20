@@ -213,3 +213,20 @@ def test_random_walk_no_edge_any_simulator():
         r = core.trade_pct(tr)
         t = r.mean() / (r.std(ddof=1) / np.sqrt(len(r)))
         assert abs(t) < 3.0, t
+
+
+def test_random_walk_no_edge_dip_and_addon():
+    m = core.lc.random_walk_bars(800, seed=11, session="rth")
+    g = core.R5.Grid(m)
+    D = core.Daily(g)
+    leg1, legs = S.leg1_trades(g, D)
+    c15, e15, _ = core.tf_ema(g, 15, 50)
+    sig = S.noise_sigma(g, 20)
+    ctl = S.addon_trades(g, legs, sig, c15, e15, 2, "L1", "NB1.0", control=True)
+    for tr in (leg1, ctl):
+        assert len(tr) > 30
+        r = core.trade_pct(tr)
+        assert abs(r.mean() / (r.std(ddof=1) / np.sqrt(len(r)))) < 3.0
+    add = S.addon_trades(g, legs, sig, c15, e15, 2, "L2", "CH")
+    assert set(add.day) <= set(g.days[[i for (i0, xj, xp, sb) in legs for i in range(i0 + 1, xj + 1)]])
+    assert (add.side == 1).all()

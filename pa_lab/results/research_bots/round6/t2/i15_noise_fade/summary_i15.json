@@ -757,5 +757,15 @@
   "all_trades": 339,
   "all_usd": -2251.0,
   "all_avg_pts": -2.2
+ },
+ "slot_shuffle": {
+  "pick": "i15:60,0.33,T1,S1,12:00",
+  "real_all_sharpe": -0.606,
+  "p_single": 0.9401,
+  "p_familywise_idea": 1.0,
+  "p_familywise_all_r6t2": 1.0,
+  "null_median_pick": -0.174,
+  "n_shuffles": 500,
+  "n_versions_all": 714
  }
 }
