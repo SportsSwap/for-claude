@@ -91,7 +91,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="MNQ, real costs: Sharpe 0.97 / 0.85 / 0.55, about $2,070 a year on 1 MNQ ($4,375 a year in 2023-25), worst drop about $4,500, 75% winners. All 15 versions made money.",
          failed="Did not beat simply holding the Nasdaq in 2023-25 (Sharpe 1.08 vs 1.52) and just missed MACD (1.12), so the luck tests were not run.",
          settings="Buy at the close when MFI(2) < 10; sell at the first close above the prior day's high or after 10 days; no stop."),
-    dict(id="chew", name="Chew 50 EMA two-touch + engulfing (1-hour)", status="near", added="16 Dec 2026", round="Round 3",
+    dict(id="chew", name="Chew 50 EMA two-touch + engulfing (1-hour)", status="near", info="Works better on smaller timeframes than on the bigger ones.", added="16 Dec 2026", round="Round 3",
          file=RB / "round3/s1_pullbacks/chew_50ema/candidate.pine",
          chart="1-hour MNQ1! or NQ1! chart. Signals in New York hours, buys and sells.",
          result="Real MNQ costs: Sharpe 0.90 / 0.68 / 1.12, about $1,240 a year on 1 MNQ, worst drop about $1,850. Buys made most of it.",
