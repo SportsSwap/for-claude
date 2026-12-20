@@ -48,7 +48,7 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Real MNQ costs: Sharpe 0.90 / 0.72 / 1.42, about $920 a year on 1 MNQ, worst drop about $1,800.",
          failed="Luck test (family-wise p 1.00; re-pick p 0.075) and not confirmed on the S&P 500.",
          settings="Pullback bar with open and close in the bottom 55%, steep 20 EMA, 2-hour trend agrees; stop 2 x ATR, 1R target, EMA trail, out after 10 sessions."),
-    dict(id="noisearea", name="Noise-area intraday momentum (:00/:30)", status="near", added="17 Dec 2026", round="Round 5",
+    dict(id="noisearea", name="Noise-area intraday momentum (:00/:30)", status="near", good="Very good to use.", added="17 Dec 2026", round="Round 5",
          file=RB / "round5/mnq/i1_noise_area/candidate.pine",
          chart="1 to 30-minute MNQ1! or NQ1! chart, New York hours (needs automation - trades while you sleep).",
          result="Before costs the direction call is real (passed the luck test, p 0.001). At MNQ cost: Sharpe -0.07 / 1.31 / 1.13 - about $1,070 a year overall, almost all since 2018.",
