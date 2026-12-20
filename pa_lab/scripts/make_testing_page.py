@@ -172,6 +172,16 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          settings="Buy at the weekly close when 2-week RSI < 10; sell when it is above 50 (video 15 / 20)."),
 ]
 
+R3_END = "6 Nov 2026 - the lab already saw most of 2026; only 7 Nov 2026 onwards is unseen"
+NEW_END = "31 Dec 2025 - all of 2026 is unseen (your fresh test)"
+STARTS = {'ibs': 'Dec 2012', 'irb': 'Dec 2012', 'pension': 'Dec 2012', 'brooks': 'Dec 2012', 'vixdip': 'Dec 2012', 'chew': 'Dec 2012', 'holygrail': 'Dec 2012', 'anti': 'Dec 2012', 'turtle': 'Sep 2018', 'btcsma': 'Sep 2018', 'donchian': 'Sep 2018', 'vortex': '2017 (each coin from its Binance listing)', 'multitrend': 'Dec 2012 (plus Nasdaq daily 1986-2012)', 'noisearea': 'Dec 2012', 'iwm': '2000', 'mfi2': '1999 on QQQ, Dec 2012 on MNQ', 'ema3455': '2017 (each coin from its Binance listing), Dec 2012 on MNQ', 'bbsq': '2017 (each coin from its Binance listing), Dec 2012 on MNQ', 'rsiema9': '2017 (each coin from its Binance listing), Dec 2012 on MNQ', 'green3': '2017 (each coin from its Binance listing), Dec 2012 on MNQ', 'vwapmacd': '2017 (each coin from its Binance listing), Dec 2012 on MNQ', 'faber': '2004 (when GLD started)', 'rubber': '1993 on SPY, Dec 2012 on MNQ', 'connors': '1999 on QQQ, Dec 2012 on MNQ', 'tom': '1993 on SPY, Dec 2012 on MNQ', 'xlp': '1998 (when XLP started)'}
+
+
+def tested(s):
+    start = STARTS.get(s["id"], "Dec 2012 (or the start of its data)")
+    end = R3_END if s["round"] == "Round 3" else NEW_END
+    return f"{start} to {end}"
+
 LABEL = {"keep": "Passed all but the luck test", "near": "Near-miss", "fail": "Failed (for a look only)"}
 
 
@@ -179,7 +189,7 @@ def build():
     cards = []
     for s in SCRIPTS:
         code = s["file"].read_text()
-        cards.append({k: (str(v) if k != "file" else str(s["file"].relative_to(LAB))) for k, v in s.items()} | {"code": code, "label": LABEL[s["status"]]})
+        cards.append({k: (str(v) if k != "file" else str(s["file"].relative_to(LAB))) for k, v in s.items()} | {"code": code, "label": LABEL[s["status"]], "tested": tested(s)})
     data = json.dumps(cards).replace("</", "<\\/")
     page = TEMPLATE.replace("__DATA__", data)
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -256,6 +266,7 @@ document.getElementById('cards').innerHTML = S.map((s, i) => `
  ${s.info ? `<p class="infon">${esc(s.info)}</p>` : ''}
  ${s.note ? `<p class="redn">${esc(s.note)}</p>` : ''}
  <dl>
+  <dt>Data tested</dt><dd>${esc(s.tested)}</dd>
   <dt>Chart</dt><dd>${esc(s.chart)}</dd>
   <dt>Lab result</dt><dd>${esc(s.result)}</dd>
   <dt>Failed</dt><dd>${esc(s.failed)}</dd>
