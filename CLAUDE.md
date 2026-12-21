@@ -43,6 +43,8 @@ Shared code for these checks: pa_lab/scripts/lab_checks.py.
   ingest with `LAB_UNLOCK=ingest PYTHONPATH=$PWD python -m lab.ingest --src vendor_input/dukascopy`.
   Sealed window reads need `LAB_UNLOCK=final_test` (logged). Minutes: scripts/noise_band_qqq.py load_minutes().
 - Pine v6: `x != na` is never true; use `na(x) or x != y`.
+- Dukascopy minute data has a hole 22 Feb - 22 May 2013 (NQ and ES): simulators must close any position at the
+  last close before a gap longer than 5 days (pa_lab/results/research_bots/DATA_HOLE_NOTE.md).
 - Commits end with the session's Co-Authored-By / Claude-Session lines. No PRs unless asked.
 
 ## The project map is a guide, not a rulebook (the user, 2026-12-16)
