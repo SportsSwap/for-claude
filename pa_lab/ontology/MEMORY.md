@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-20 13:11)
+# PA Lab memory - short index (2026-12-21 04:44)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 
@@ -11,6 +11,8 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - New strategies are tested only up to 31 Dec 2025. All of 2026 is kept unseen for the user's own TradingView test (the user, 2026-12-16).
 - Failing only the luck test does not mean scrap: keep it as 'PASSED all but luck test' with a candidate script (the user, 2026-12-16).
 - Testing before PA Lab page: https://claude.ai/artifact/EsUamHYoxRN6iwz9LWSYJB (built by scripts/make_testing_page.py). New lab scripts (survivors, 'passed all but the luck test', near-misses) go there first, ranked best to worst, for the user's TradingView test; they move to PA Lab only when the user says so.
+- Holding time (the user, 2026-12-20): from intraday up to about 2 weeks is fine; move AWAY from long holds (weeks to months, e.g. multi-horizon trend, Turtle, BTC SMA50) - only use one if it is clearly excellent. Prefer intraday to a few days.
+- Data hole (found 2026-12-21, results/research_bots/DATA_HOLE_NOTE.md): Dukascopy minute data (Nasdaq and S&P) has no data from about 22 Feb to 22 May 2013, so a position held over it books one fake trade (Nasdaq rose ~260-290 points). Simulators must close any position at the last close before a gap longer than 5 days. Affected (p1 slightly flattered, no verdict changes): IBS (+258 pts, 2.0% of p1), dip + VIX stretch (+287, 5.7%), dip ensemble, Double 7s, RSI-25, round-6 stretch-limit, noise-band washout, three-index vote, volume dip on MES. Hoffman IRB and Chew 50 EMA are clean.
 
 ## The user likes / doesn't like
 
@@ -34,20 +36,40 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Supertrend Day Trade (NQ 15m): PASSED · 15 minutes · Sharpe 0.93/1.41/1.12 · $1,565/yr · missed: Confirmation markets (2 of 3), Works on the S&P 500 too
 - Volatility filter on the dip signal: NEAR-MISS · Daily (hold days) · Sharpe 1.24/1.57/1.94 · $2,048/yr · missed: Luck test (shuffled market), t-test with allowance, Deflated Sharpe
 - IBS (close near the day's low): NEAR-MISS · Daily (hold days) · Sharpe 1.84/1.03/1.83 · $3,307/yr · missed: Luck test (shuffled market), Deflated Sharpe
+- Three-index washout vote (daily dip): NEAR-MISS · Daily (hold days) · Sharpe 1.23/1.12/1.47 · $2,678/yr · missed: Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - CE50 opening range (Nasdaq): NEAR-MISS · 1 minute, 3 minutes · Sharpe 0.52/0.55/1.42 · $1,670/yr · missed: Survives real MNQ costs, Works on the S&P 500 too, Sharpe 0.5 in p2
 - Hoffman Inventory Retracement Bar: NEAR-MISS · 30 minutes, 2 hours · Sharpe 0.90/0.72/1.42 · $923/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe, t-test with allowance
+- Dip + VIX stretch with a deeper limit entry: NEAR-MISS · Daily (hold days) · Sharpe 1.14/1.67/1.28 · $1,813/yr · missed: 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Noise-area intraday momentum (MNQ, :00/:30 checks): NEAR-MISS · 30 minutes, 1 minute · Sharpe -0.07/1.31/1.13 · $1,070/yr · missed: First screen (p1 Sharpe 0.3), Survives real MNQ costs, Works on the S&P 500 too, t-test with allowance, Deflated Sharpe
 - Chew 50 EMA two-touch + engulfing: NEAR-MISS · 1 hour · Sharpe 0.90/0.68/1.12 · $1,238/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe
 - Al Brooks High 2 / Low 2: NEAR-MISS · 2 hours · Sharpe 0.81/-0.70/1.04 · $339/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, Works on the S&P 500 too, Luck test (shuffled market)
 - Turtle System 1 / 2 on BTC + ETH: NEAR-MISS · Daily (hold days), 1 hour · Sharpe -/1.02/1.03 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index
+- Williams VIX Fix dip: NEAR-MISS · Daily (hold days) · Sharpe 0.95/0.44/0.97 · $1,296/yr · missed: Sharpe 0.5 in p2, 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- Noise-band washout dip (big open-to-close drop, close near the low): NEAR-MISS · Daily (hold days) · Sharpe 1.32/0.53/0.96 · $1,573/yr · missed: 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - BTC above SMA(50), else cash: NEAR-MISS · Daily (hold days) · Sharpe -/0.82/0.86 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index, Deflated Sharpe
+- Connors VIX RSI dip (2a): NEAR-MISS · Daily (hold days) · Sharpe 0.85/-0.02/0.85 · $246/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- Volume-confirmed dip (weak close on high volume): NEAR-MISS · Daily (hold days) · Sharpe 1.18/0.00/0.84 · $1,054/yr · missed: Sharpe 0.5 in p2, 30 trades per period, Works on the S&P 500 too, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- Larry Williams Smash Day (long): NEAR-MISS · Daily (hold days) · Sharpe 0.83/1.48/0.79 · $892/yr · missed: 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Multi-horizon trend 1/3/12 months (Nasdaq-100): NEAR-MISS · Daily (hold days), Weekly (hold weeks) · Sharpe 0.84/0.92/0.77 · $3,100/yr · missed: Luck test (day-shift placebo), Beats holding the index, Deflated Sharpe
 - Donchian ensemble on top coins (Catching Crypto Trends): NEAR-MISS · Daily (hold days) · Sharpe -/0.40/0.69 · missed: Sharpe 0.5 in p2, Luck test (day-shift placebo), Deflated Sharpe, Beats holding the index
+- Fear-curve dip (VIX/VIX3M flat or inverted + RSI(2) < 15): NEAR-MISS · Daily (hold days) · Sharpe 1.03/1.04/0.65 · $1,550/yr · missed: Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- VIX reversal dip (stretch + VIX opens lower, 2b): NEAR-MISS · Daily (hold days) · Sharpe 1.06/1.21/0.62 · $948/yr · missed: 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - IWM end of June: NEAR-MISS · Daily (hold days) · Sharpe 0.49/0.26/0.61 · missed: t-test with allowance, Deflated Sharpe
 - Vortex + MACD 4h (crypto): NEAR-MISS · 4 hours · Sharpe 0.79/0.29/0.60 · $1,250/yr · missed: Luck test (shuffled market)
 - QQQ 2-day MFI below 10: NEAR-MISS · Daily (hold days) · Sharpe 0.97/0.85/0.55 · $2,073/yr · missed: Beats holding the index, Beats MACD(12
+- Month-end flow dip (looser IBS at the turn of the month): NEAR-MISS · Daily (hold days) · Sharpe 1.65/1.06/0.50 · $2,094/yr · missed: 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Supertrend Day Trade on 20m bars: NEAR-MISS · 10 minutes, 20 minutes, 30 minutes · Sharpe 0.76/1.80/0.44 · $1,250/yr · missed: Sharpe 0.5 in p3
+- IBS dip + 15m engulfing add-on (second contract): NEAR-MISS · Daily (hold days), 15 minutes · Sharpe 0.79/0.47/0.40 · $358/yr · missed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Works on the S&P 500 too
+- Compass IRB (30m Hoffman IRB with the 1/3/12-month trend score): NEAR-MISS · 30 minutes · Sharpe 1.17/1.20/0.37 · $637/yr · missed: Sharpe 0.5 in p3, Luck test (shuffled market), Deflated Sharpe, Works on the S&P 500 too
 - Pension 60/40 month-end rebalancing: NEAR-MISS · Daily (hold days) · Sharpe 0.85/0.76/0.31 · $815/yr · missed: Sharpe 0.5 in p3, 30 trades per period, Luck test (shuffled market), Beats holding the index
+- EMA 34/55/200 ribbon pullback (1h, long only): NEAR-MISS · 1 hour · Sharpe 0.36/0.40/0.30 · $454/yr · missed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Luck test (shuffled market), Deflated Sharpe, Works on the S&P 500 too
+- Lower band + IBS (Quantitativo): NEAR-MISS · Daily (hold days) · Sharpe 1.26/1.30/0.28 · $2,071/yr · missed: Sharpe 0.5 in p3, 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- 15m opening range + 5m close + 1h EMA50, after NR4 days: NEAR-MISS · 15 minutes, 5 minutes · Sharpe 0.68/0.95/0.19 · $714/yr · missed: Sharpe 0.5 in p3, Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Works on the S&P 500 too
+- Noise area on NR4 / low-RSI(5) days only: NEAR-MISS · 30 minutes, 1 minute · Sharpe 0.45/0.88/0.19 · $255/yr · missed: Sharpe 0.5 in p3, Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Works on the S&P 500 too
+- MFI-2 guarded (regime filter + failed-bounce stop): NEAR-MISS · Daily (hold days) · Sharpe 1.31/1.26/-0.04 · $1,615/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- Crabel stretch breakout after NR4 days: NEAR-MISS · 5 minutes, Overnight hold · Sharpe 0.59/0.80/-0.24 · $860/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market), Works on the S&P 500 too
+- Gap-and-go on calm trend days: NEAR-MISS · 15 minutes, 5 minutes · Sharpe 0.42/1.10/-0.78 · $206/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market), Works on the S&P 500 too
+- Momentum Pinball (Raschke / Connors): NEAR-MISS · Daily (hold days), 1 hour · Sharpe 0.81/0.10/-0.91 · $321/yr · missed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market), t-test with allowance, Works on the S&P 500 too
 - QQQ noise band (intraday momentum): NEAR-MISS · 1 minute, 5 minutes · missed: Works on the S&P 500 too
 - Volatility-managed QQQ: NEAR-MISS · Monthly (hold months) · missed: Luck test (shuffled market), Works on the S&P 500 too
 - Faber GTAA 10-month MA: NEAR-MISS · Monthly (hold months) · missed: Beats holding the index, Luck test (shuffled market)
@@ -110,6 +132,14 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Turtle System 1 / 2 on MNQ (Daily (hold days)): dead at the first screen (no p1 pick reached 0.3); the shorts lose; the same rules worked on crypto
 - Last-30-minute momentum (MNQ) (30 minutes): no version positive in any period at MNQ cost; about zero even before costs (as Bot A found)
 - Alt coins while BTC is above SMA(50) (Daily (hold days)): test 2023-25 Sharpe 0.47, p3 0.02; alts far behind BTC
+- Dip reclaim buy-stop (Daily (hold days)): dead at the 1993-2012 gate (Nasdaq -138% summed, 12 of 72 versions positive); daily bars could not tell stop-before-fill, so inconclusive
+- Noise area with a pullback entry (30 minutes, 5 minutes): p1 0.28 < 0.3 at real cost; the plain immediate entry is better (0.31 / 1.44 / 1.19)
+- Opening gap fade on stress days (5 minutes): p1 0.24 < 0.3; slot shuffle 0.82
+- Noise fade on calm high-RSI days (30 minutes): no version positive in any period, even before costs - the mirror of the noise area loses, more evidence the noise-area momentum is real
+- Trend-day pullback (IRB / 50 EMA touch on days the open broke out) (15 minutes, 5 minutes): p1 0.15 < 0.3 at real cost (0.35 at 0.005%); strong 2021-2025 only
+- 1h %b / RSI(2) pullback in a daily uptrend (VXN gate) (1 hour): p1 0.27 < 0.3 on only 86 trades; strong only in 2021-2024
+- Chew 50 EMA on 5-15m with a day-type filter (15 minutes, 10 minutes, 5 minutes): p1 0.21 < 0.3 at real cost (0.46 at 0.005%); 5 of 72 versions positive in all periods; S&P loses
+- Value-zone MACD turn below rolling VWAP (1h) (1 hour): p1 0.14 < 0.3; it only looked like it passed (0.35) before the Feb-May 2013 data-hole fix
 
 ## Listed, not tested yet
 
@@ -138,3 +168,4 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - One market is not enough
 - Fixed costs bite harder when the index was lower
 - Smaller drops are not an edge - beat the baselines
+- None of round 6's 25 variations beat the originals the user kept (plain IBS, dip + VIX)

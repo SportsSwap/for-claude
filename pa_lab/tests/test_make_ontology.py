@@ -216,7 +216,7 @@ def test_memory_text_lists_notes_strategies_lessons_and_rules():
 
 def test_real_memory_file_is_short_enough_to_read_every_session(real):
     text = mo.memory_text(real)
-    assert len(text) < 70_000  # about 17k word-pieces: fine to read every session (raised from 50k, round 5)
+    assert len(text) < 110_000  # about 27k word-pieces (raised from 50k in round 5, from 70k in round 6)
     assert "small bars" not in text.lower() or "do not treat" in text.lower()
     for n in real["nodes"]:
         if n["type"] == "strategy":
@@ -248,7 +248,7 @@ def test_memory_index_is_short_and_sorts_tried_ideas_away():
 
 def test_real_memory_index_is_small(real):
     text = mo.memory_index(real)
-    assert len(text) < 14_000
+    assert len(text) < 24_000  # about 6k word-pieces (raised from 14k in round 6: 28 more strategies)
     for n in real["nodes"]:
         if n["type"] == "strategy":
             assert n["name"] in text
