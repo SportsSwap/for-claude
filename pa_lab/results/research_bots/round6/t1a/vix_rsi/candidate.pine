@@ -29,7 +29,7 @@
 //   and margin under Settings > Properties if you want TradingView to check it.
 // Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
 //@version=6
-strategy("NEAR-MISS (too few trades) - PA Lab VIX reversal dip (MNQ, MES, QQQ, SPY; any timeframe) - UNTESTED - needs to be backtested",
+strategy("NEAR-MISS (few trades) - PA Lab VIX reversal dip (any timeframe) - UNTESTED - needs to be backtested",
      shorttitle = "VIX reversal dip", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
      process_orders_on_close = true, backtest_fill_limits_assumption = 1, pyramiding = 1)

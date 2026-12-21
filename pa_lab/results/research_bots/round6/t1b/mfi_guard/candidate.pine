@@ -25,7 +25,7 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account; set your real margin
 //   under Settings > Properties if you want TradingView to check it.
 //@version=6
-strategy("NEAR-MISS - failed Sharpe 0.5 in p3; MFI loss-cut bar; luck test - PA Lab MFI-2 guarded (any timeframe) - UNTESTED - needs to be backtested", shorttitle="MFI-2 guarded", overlay=true, initial_capital=10000, margin_long=0, margin_short=0,
+strategy("NEAR-MISS (lost p3, luck) - PA Lab MFI-2 guarded (any timeframe) - UNTESTED - needs to be backtested", shorttitle="MFI-2 guarded", overlay=true, initial_capital=10000, margin_long=0, margin_short=0,
      max_bars_back=500, commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
      process_orders_on_close=true)
 
