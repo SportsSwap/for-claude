@@ -1,4 +1,4 @@
-# Idea 20 - Compass IRB (30m): results (R6-T3, 2026-12-20)
+# Idea 20 - Compass IRB (30m): results (R6-T3, 2026-12-21)
 
 Rules: DECLARATION.md here and ../COMMON_DECLARATION.md. 72 versions run on Nasdaq-100 (and the same on the S&P 500). Data Dec 2012 - 31 Dec 2025 only (2026 kept for the user's TradingView test). The pick was made on p1 (Dec 2012 - Sep 2021) only.
 
@@ -119,10 +119,10 @@ Trades of the same version with this filter switched off, split into the ones th
 
 ## Luck tests
 
-- t-test on R per trade (real cost), all trades: t = 3.75, p = 0.0002, Bonferroni x284,447 p = 1.000; p2+p3 only: t = 2.31, p = 0.0226, Bonferroni p = 1.000.
-- Deflated Sharpe (p1, 284,447 trials = every row of TRIALS.csv incl. these): probability the true Sharpe > 0 = 0.000; luck alone would give a best p1 Sharpe of about 2.67.
+- t-test on R per trade (real cost), all trades: t = 3.75, p = 0.0002, Bonferroni x285,151 p = 1.000; p2+p3 only: t = 2.31, p = 0.0226, Bonferroni p = 1.000.
+- Deflated Sharpe (p1, 285,151 trials = every row of TRIALS.csv incl. these): probability the true Sharpe > 0 = 0.000; luck alone would give a best p1 Sharpe of about 2.67.
 - Trade-order reshuffle (10,000) worst drop in $: median 1,271, 95% 2,012, worst 3,636; actual 1,446.
-- Slot-shuffle null (15 shuffles of the 5-minute bars; every one of the 384 R6-T3 versions re-run each time): real p2+p3 Sharpe 0.90; family-wise p (max over all 384 versions) = 0.875 (shuffle max median 1.14); over versions with 30+ p1 trades p = 0.875; max within this idea only p = 0.375; re-pick null (p1 pick re-made in every shuffle) this idea p = 0.125, max of the six ideas p = 0.500.
+- Slot-shuffle null (1000 shuffles of the 5-minute bars; every one of the 384 R6-T3 versions re-run each time): real p2+p3 Sharpe 0.90; family-wise p (max over all 384 versions) = 0.856 (shuffle max median 1.15); over versions with 30+ p1 trades p = 0.856; max within this idea only p = 0.237; re-pick null (p1 pick re-made in every shuffle) this idea p = 0.034, max of the six ideas p = 0.246.
 - Random-entry placebo (long-only pick; 1000 draws of random entries on the allowed bars, same count per year, same exits): real Sharpe all years 1.08 vs placebo median 0.36 (95% 0.75), p = 0.001; p2+p3 real 0.90 vs median 0.42, p = 0.123.
 - Random walk: the whole grid on a driftless random walk shows no edge (random_walk_counts.csv).
 

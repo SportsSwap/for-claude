@@ -8,8 +8,9 @@
 //   p1 1.17 / p2 1.20 / p3 0.37; 1 MNQ about $640 a year (p1 $4,572, p2 $2,857, p3 $901), worst drop about $1,450,
 //   worst month -$522, 402 trades. Lost in 2016 and 2024. All 72 versions tried were profitable in all three periods.
 //   Random-entry placebo: random long entries on the same allowed bars did much worse (p = 0.001 over all years).
-//   Slot-shuffle luck test: family-wise p is far above 0.05 (see RESULTS.md for the final number), so it is
-//   NOT a proven edge. S&P 500 (MES): about breakeven (p1 -$964, p2 +$1,606, p3 +$25).
+//   Slot-shuffle luck test (1,000 shuffles): family-wise p = 0.86 over all 384 versions tried (fails); re-pick
+//   null for this idea alone p = 0.034. So it is NOT a proven edge. S&P 500 (MES): about breakeven
+//   (p1 -$964, p2 +$1,606, p3 +$25).
 // Hold time: median about 16 hours, 71% held overnight, longest about 5 days (10-session cap).
 // Data range: the lab used data only to 31 Dec 2025 - 2026 was never seen, test it here.
 // Chart: MNQ1! / NQ1! (also MES1!, ES1!, QQQ, SPY) on a 30-minute chart (the lab pick). 15m and 1h also ran in

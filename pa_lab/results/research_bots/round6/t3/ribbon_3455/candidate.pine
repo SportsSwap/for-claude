@@ -2,7 +2,8 @@
 //   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
 // R6-T3 idea 22 - EMA 34/55/200 ribbon pullback on 1 hour (long only - the p1 pick had shorts off).
-// Lab status: NEAR-MISS - failed "Sharpe 0.5 in p2" and "Sharpe 0.5 in p3", and the luck tests.
+// Lab status: NEAR-MISS - failed "Sharpe 0.5 in p2" and "Sharpe 0.5 in p3", and the luck tests (slot shuffle
+//   family-wise p = 1.00, re-pick p = 0.38, random-entry placebo p = 0.35).
 // Lab result (Nasdaq-100 CFD, Dec 2012 - 31 Dec 2025, real MNQ cost $2.24 a round trip): daily Sharpe
 //   p1 0.36 / p2 0.40 / p3 0.30; 1 MNQ about $450 a year (p1 $3,523, p2 $1,735, p3 $685), worst drop about $2,050,
 //   687 trades, average only +0.02 R a trade (without the best 1% of trades only $1,256 in 13 years).

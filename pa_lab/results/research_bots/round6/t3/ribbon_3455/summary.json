@@ -26,19 +26,19 @@
   "dd_p95": 4519.535753071632,
   "dd_worst": 7591.3422796063805
  },
- "deflated_sharpe_prob": 2.2003257965483496e-12,
- "sharpe_expected_from_luck_p1": 2.671333117466328,
- "n_trials": 284447,
+ "deflated_sharpe_prob": 2.1865508192048424e-12,
+ "sharpe_expected_from_luck_p1": 2.671630631875487,
+ "n_trials": 285151,
  "luck": {
-  "shuffles": 15,
+  "shuffles": 1000,
   "p23_sharpe_real": 0.3704168351230962,
   "familywise_p_all_versions": 1.0,
   "familywise_p_eligible_versions": 1.0,
-  "p_within_this_idea_max": 0.625,
-  "repick_p_max_of_six": 0.8125,
-  "repick_p_this_idea": 0.5,
-  "shuffle_max_all_median": 1.140286146210708,
-  "shuffle_repick_this_idea_median": 0.2200631081648055
+  "p_within_this_idea_max": 0.7542457542457542,
+  "repick_p_max_of_six": 0.8281718281718282,
+  "repick_p_this_idea": 0.37962037962037964,
+  "shuffle_max_all_median": 1.1519371612137972,
+  "shuffle_repick_this_idea_median": 0.1953562491538718
  },
  "random_entry_placebo": {
   "draws": 1000,

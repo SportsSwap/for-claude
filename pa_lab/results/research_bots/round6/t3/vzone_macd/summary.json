@@ -26,19 +26,19 @@
   "dd_p95": 4964.933491166342,
   "dd_worst": 8428.425737631791
  },
- "deflated_sharpe_prob": 3.5020079534035114e-14,
- "sharpe_expected_from_luck_p1": 2.671333117466328,
- "n_trials": 284447,
+ "deflated_sharpe_prob": 3.478572302980018e-14,
+ "sharpe_expected_from_luck_p1": 2.671630631875487,
+ "n_trials": 285151,
  "luck": {
-  "shuffles": 15,
+  "shuffles": 1000,
   "p23_sharpe_real": 0.18080997718438613,
   "familywise_p_all_versions": 1.0,
   "familywise_p_eligible_versions": 1.0,
-  "p_within_this_idea_max": 1.0,
-  "repick_p_max_of_six": 1.0,
-  "repick_p_this_idea": 0.8125,
-  "shuffle_max_all_median": 1.140286146210708,
-  "shuffle_repick_this_idea_median": 0.31139673145811014
+  "p_within_this_idea_max": 0.8001998001998002,
+  "repick_p_max_of_six": 0.948051948051948,
+  "repick_p_this_idea": 0.44155844155844154,
+  "shuffle_max_all_median": 1.1519371612137972,
+  "shuffle_repick_this_idea_median": 0.12006196691000681
  },
  "random_entry_placebo": null,
  "buy_hold_sharpe": {
