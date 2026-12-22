@@ -287053,3 +287053,12 @@ R7-T2,i10open,"i10open:2.5,close,none,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pic
 R7-T2,i11atr05,"i11atr05:1.5,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
 R7-T2,i11,"i11sens:1.5,atr,3R,entry 09:36 [NQ] (report-only sensitivity)",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
 R7-T2,i11,"i11confirm:1.5,atr,3R on DAX/Nikkei/Russell (confirmation markets, unchanged)",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+r7verify,i11,"pick 1.5/atr/3R entry 09:35 open [NQ] independent re-implementation",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"pick 1.5/atr/3R entry 09:35 open [ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"pick touch-fill target [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"entry 09:34 close [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"entry 09:35 close [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"entry 09:36 open [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"entry 09:37 open [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"random days same count, 09:35 in m5 direction x200 [NQ+ES] (null)",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+r7verify,i11,"feed checks: lag-1 autocorr, 5-min->next-min at other times, jobs-Friday 08:31 continuation, timestamp/DST [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
