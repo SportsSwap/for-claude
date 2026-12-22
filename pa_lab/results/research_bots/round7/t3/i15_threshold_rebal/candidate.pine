@@ -1,0 +1,178 @@
+// NEAR-MISS - failed p3 (Sharpe -1.0; only 2 trades Aug 2024-Dec 2025) and the declared luck test (day-shift p 1.00).
+// UNTESTED in TradingView - PA Lab round 7, tester R7-T3, idea 15 (2026-12-22). Paper trade / 1 contract only.
+// Lab result (Dukascopy minute data Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test;
+//   real costs; Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025):
+//   MES 0.57 / 0.36 / -1.01, about $140 a year on 1 MES (34 trades in 13 years, avg $54 a trade, worst drop $2,122).
+//   MNQ 0.84 / 0.60 / -1.15, about $304 a year on 1 MNQ (34 trades, avg $117 a trade, worst drop $3,451).
+//   Rare: about 2-3 trades a year, almost all when VIX is high. Passed the 1993-2012 SPY/QQQ check (all versions +).
+//   Side note (not a trading result): across 2013-2025 the day after a big 60/40 drift did move the way the paper says
+//   (+0.08% on the S&P on average), but the rule's trades were too few to show it after 2021.
+// Source: Harvey, Mazzoleni & Melone (NBER 2025) "The Unintended Consequences of Rebalancing": balanced / pension
+//   funds rebalance to 60/40 when the stock weight drifts past a band, and that flow is predictable.
+// Rules (buys only; decisions at the 16:00 New York close): four simulated 60/40 portfolios (stocks = SPY, bonds = IEF)
+//   that reset to 60/40 when their stock weight drifts 0.5 / 1 / 1.5 / 2% away; the signal = their average drift
+//   (before today's reset). BUY when the signal <= -1% (bonds beat stocks: funds must buy stocks). Sell at the first
+//   close where |signal| < 0.5%, or after 3 trading days (or if the signal reaches +1%). Stop 3 x ATR(14) of the days.
+//   After a trade, a new one needs the signal to come back inside +/-0.5% first. Holds 1-3 trading days.
+// The portfolios are run on SPY / IEF daily closes (16:00); the lab used dividend-adjusted closes, so turn on
+//   "Adjust data for dividends" on the chart if you can, or accept small differences.
+// CHARTS - MES1!, ES1!, MNQ1!, NQ1!, NNQ1!, NES1!, SPY, QQQ:
+//   - INTRADAY chart (1-30 minutes best): builds the 09:30-16:00 day; trades at the close of the candle ending 16:00.
+//   - DAILY chart: the chart bar is the day (futures daily bars close at 17:00 New York, so fills differ a little).
+// Placing it from Sydney: at the US close = 08:00 Sydney (Nov-Mar, by hand) / 06:00 (Apr-Sep: automation).
+// Costs: preset to 0.003% a side + 1 tick. For MNQ/MES set commission $0.62 per contract per side + slippage 1 tick.
+// Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
+// NNQ/NES only trade since 24 Aug 2026: for long backtests use MNQ1!/MES1! (results x 1/10 for the nano).
+//@version=6
+strategy("NEAR-MISS (failed p3 + luck test) - 60/40 threshold-rebalancing front-run (MES/MNQ) - PA Lab - UNTESTED",
+     shorttitle = "60/40 threshold", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+stockSym = input.symbol("AMEX:SPY", "Stock leg (60%)")
+bondSym  = input.symbol("NASDAQ:IEF", "Bond leg (40%)")
+sThr     = input.float(1.0, "Buy when the average drift is at or below minus this (%)", step = 0.25) / 100
+maxDays  = input.int(3, "Sell after this many trading days at the latest", minval = 1)
+stopK    = input.float(3.0, "Emergency stop (x ATR 14)")
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Only daily warm-up values are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
+
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dH = na
+float dL = na
+float dC = na
+bool  decide = false
+int   dTime = na
+var float curH = na
+var float curL = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? 780 : 960
+    if bOpen >= 570 and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            curH := high
+            curL := low
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dH := curH
+            dL := curL
+            dC := close
+            dTime := time
+            decide := true
+else
+    dH := high
+    dL := low
+    dC := close
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+
+// ---------- ATR(14) of the days (true range from the previous day's close), kept in an array
+var closes = array.new_float()
+var trs = array.new_float()
+float atr14 = na
+hAtr = request.security(histTk, "D", ta.atr(14)[1], lookahead = barmerge.lookahead_on)
+if decide
+    prevC = array.size(closes) > 0 ? array.get(closes, array.size(closes) - 1) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(closes, dC)
+    array.push(trs, tr)
+    if array.size(closes) > 30
+        array.shift(closes)
+    if array.size(trs) > 14
+        array.shift(trs)
+    // warm-up (short intraday charts, NNQ/NES): the History symbol's daily ATR(14) of the previous completed day
+    atr14 := array.size(trs) >= 14 ? array.avg(trs) : hAtr
+
+// ---------- the four 60/40 portfolios, run on DAILY SPY / IEF closes; read as of the PREVIOUS completed day
+upd(float w, float rs, float rb, float band) =>
+    wn = w * rs / (w * rs + (1 - w) * rb)
+    math.abs(wn - 0.6) >= band - 1e-12 ? 0.6 : wn
+portState() =>
+    b = request.security(bondSym, "D", close)
+    var float w0 = 0.6
+    var float w1 = 0.6
+    var float w2 = 0.6
+    var float w3 = 0.6
+    var float ps = na
+    var float pb = na
+    if not na(ps) and not na(pb) and not na(b) and not na(close)
+        rs = close / ps
+        rb = b / pb
+        w0 := upd(w0, rs, rb, 0.005)
+        w1 := upd(w1, rs, rb, 0.010)
+        w2 := upd(w2, rs, rb, 0.015)
+        w3 := upd(w3, rs, rb, 0.020)
+    if not na(close) and not na(b)
+        ps := close
+        pb := b
+    [w0[1], w1[1], w2[1], w3[1], ps[1], pb[1]]
+[q0, q1, q2, q3, qs, qb] = request.security(stockSym, "D", portState(), lookahead = barmerge.lookahead_on)
+// today's SPY / IEF close: the candle of the same size ending now (intraday), or today's daily close (daily chart)
+sNow = request.security(stockSym, isIntra ? timeframe.period : "D", close, lookahead = barmerge.lookahead_off)
+bNow = request.security(bondSym, isIntra ? timeframe.period : "D", close, lookahead = barmerge.lookahead_off)
+drift(float w, float rs, float rb) =>
+    w * rs / (w * rs + (1 - w) * rb) - 0.6
+
+var bool  armed = true
+var int   held = 0
+var float stopPx = na
+float th = na
+if decide and not na(qs) and not na(qb) and not na(sNow) and not na(bNow)
+    rs = sNow / qs
+    rb = bNow / qb
+    th := (drift(q0, rs, rb) + drift(q1, rs, rb) + drift(q2, rs, rb) + drift(q3, rs, rb)) / 4
+    inPos = strategy.position_size > 0
+    if inPos
+        held += 1
+        if math.abs(th) < sThr / 2 or held >= maxDays or th >= sThr
+            strategy.close("Rebal", comment = "flow done")
+            armed := math.abs(th) < sThr / 2
+    else if not armed
+        if math.abs(th) < sThr / 2
+            armed := true
+    else if th <= -sThr and not na(atr14)
+        held := 0
+        stopPx := dC - stopK * atr14
+        strategy.entry("Rebal", strategy.long, qty = orderQty())
+        strategy.exit("Stop", "Rebal", stop = stopPx)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Rebal", stop = stopPx)
+
+plot(strategy.position_size > 0 ? stopPx : na, "Emergency stop", color.new(color.red, 40), style = plot.style_linebr)
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : na)

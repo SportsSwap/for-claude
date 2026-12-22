@@ -1,0 +1,11 @@
+{
+ "kind": "day-shift placebo (month calendar moved 20-60 trading days)",
+ "draws": 1000,
+ "pick": "D:theta=0,entry=close_D-1,exit=T+3,cal=adjusted",
+ "pick_real_p23": 0.8278091030063247,
+ "pick_p_single_p23": 0.03696303696303696,
+ "pick_p_family_p23": 0.17382617382617382,
+ "pick_real_all": 0.7974383301560383,
+ "pick_p_family_all": 0.08391608391608392,
+ "null_max_median_p23": 0.48917085525887494
+}

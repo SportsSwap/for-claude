@@ -1,0 +1,17 @@
+idea,mkt,name,trades,sum_pct,sharpe,main
+16,SPY,"D:theta=0,entry=close_D-1,exit=T-1,cal=adjusted",123,75.61638723685655,0.6096374200418,False
+16,SPY,"D:theta=0,entry=close_D-1,exit=T-1,cal=fixed_T-3",118,73.71008778305965,0.6008872700753058,False
+16,SPY,"D:theta=0,entry=close_D-1,exit=T+3,cal=adjusted",123,134.80985818940675,0.7655071592970666,True
+16,SPY,"D:theta=0,entry=close_D-1,exit=T+3,cal=fixed_T-3",118,128.69129492312857,0.7365070693190834,False
+16,SPY,"D:theta=-0.5sd,entry=close_D-1,exit=T-1,cal=adjusted",71,58.826122656357725,0.5470830396892263,False
+16,SPY,"D:theta=-0.5sd,entry=close_D-1,exit=T-1,cal=fixed_T-3",71,64.51915915886363,0.6021648479220122,False
+16,SPY,"D:theta=-0.5sd,entry=close_D-1,exit=T+3,cal=adjusted",71,95.01351428789613,0.6358522382792252,False
+16,SPY,"D:theta=-0.5sd,entry=close_D-1,exit=T+3,cal=fixed_T-3",71,100.67530942034251,0.6747790317001564,False
+16,QQQ,"D:theta=0,entry=close_D-1,exit=T-1,cal=adjusted",81,41.80589861245938,0.34583103640074486,False
+16,QQQ,"D:theta=0,entry=close_D-1,exit=T-1,cal=fixed_T-3",81,41.80589861245938,0.34583103640074486,False
+16,QQQ,"D:theta=0,entry=close_D-1,exit=T+3,cal=adjusted",81,60.2153656738943,0.3076904813764455,True
+16,QQQ,"D:theta=0,entry=close_D-1,exit=T+3,cal=fixed_T-3",81,60.2153656738943,0.3076904813764455,False
+16,QQQ,"D:theta=-0.5sd,entry=close_D-1,exit=T-1,cal=adjusted",53,45.23434763441368,0.43006138719859827,False
+16,QQQ,"D:theta=-0.5sd,entry=close_D-1,exit=T-1,cal=fixed_T-3",53,45.23434763441368,0.43006138719859827,False
+16,QQQ,"D:theta=-0.5sd,entry=close_D-1,exit=T+3,cal=adjusted",53,62.464333938823415,0.36637936460781123,False
+16,QQQ,"D:theta=-0.5sd,entry=close_D-1,exit=T+3,cal=fixed_T-3",53,62.464333938823415,0.36637936460781123,False

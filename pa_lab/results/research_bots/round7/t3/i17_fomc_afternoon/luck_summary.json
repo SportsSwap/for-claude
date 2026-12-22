@@ -1,0 +1,11 @@
+{
+ "kind": "placebo dates",
+ "draws": 1000,
+ "pick": "R:E=30,X=next10:00,T=none",
+ "pick_real_p23": 0.7860136604904717,
+ "pick_p_single_p23": 0.013986013986013986,
+ "pick_p_family_p23": 0.3196803196803197,
+ "pick_real_all": 0.6938558159881659,
+ "pick_p_family_all": 0.014985014985014986,
+ "null_max_median_p23": 0.6872878504272613
+}

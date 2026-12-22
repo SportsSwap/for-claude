@@ -1,0 +1,11 @@
+{
+ "kind": "day-shift placebo (signal moved 20-60 trading days)",
+ "draws": 1000,
+ "pick": "T:s=0.01,N=3,side=long",
+ "pick_real_p23": -0.4221371146311226,
+ "pick_p_single_p23": 0.7982017982017982,
+ "pick_p_family_p23": 1.0,
+ "pick_real_all": 0.3388956294354201,
+ "pick_p_family_all": 0.7862137862137862,
+ "null_max_median_p23": 0.6549413201819256
+}

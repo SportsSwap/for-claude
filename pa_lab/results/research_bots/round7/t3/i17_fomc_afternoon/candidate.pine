@@ -1,0 +1,121 @@
+// NEAR-MISS - failed the p3 test (Sharpe -0.55, only 9 trades Aug 2024-Dec 2025) and the declared luck test.
+// UNTESTED in TradingView - PA Lab round 7, tester R7-T3, idea 17 (2026-12-22). Paper trade / 1 contract only.
+// Lab result (Dukascopy minute data Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test;
+//   real costs; Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025):
+//   MNQ 0.57 / 1.19 / -0.51, about $365 a year on 1 MNQ (54 trades in 13 years, avg $88 a trade, worst drop $1,429).
+//   MES 0.80 / 0.95 / -0.47, about $246 a year on 1 MES (46 trades, avg $70 a trade). Pooled 0.70 / 1.12 / -0.55.
+//   Luck: placebo-date test p 0.32 on 2021-2025 (needs 0.05); over the whole 2013-2025 the real days beat the best
+//   of 28 versions on random days with p 0.015. Few trades (4-8 a year): treat the result as weak evidence.
+// Source: Boguth, Gregoire & Martineau (2019) - the move in the first half hour after the FOMC statement overshoots
+//   and comes back by the next day (price pressure), only on meetings WITH a press conference.
+// Rules (New York time), FOMC statement days with a press conference only (list below, through 2026):
+//   m = price at 14:30 / price at 14:10 - 1. If |m| >= 0.10%, enter AGAINST it at the 14:30 candle close.
+//   Stop: the 14:00-14:30 high (for a short) / low (for a long) plus/minus half of that range (resting stop).
+//   Exit at the close of the candle ending 10:00 the next trading day. Holds about 19.5 hours (one night).
+// CHART: an INTRADAY chart of MNQ1!, MES1!, NQ1!, ES1!, NNQ1!, NES1!, QQQ or SPY with 1, 2, 5 or 10-minute candles
+//   (the times 14:10, 14:30 and 10:00 must be candle closes). QQQ/SPY have no overnight session: the stop then only
+//   works in regular hours. No long look-back is used, so NNQ/NES need no History symbol.
+// Placing it from Sydney: entry 14:30 NY = 06:30 Sydney (Nov-Mar) / 04:30 (Apr-Oct); 8 nights a year: an alarm or
+//   a TradingView alert to your broker. The stop is a resting order; exit 10:00 NY = 02:00 / 00:00 Sydney - use a
+//   timed close or an alert (or the "next day 16:00" exit input, lab Sharpe 0.61 / 1.07 / -0.61, weaker).
+// FOMC dates: hard-coded from the Federal Reserve calendar (data/news in the lab) through Dec 2026. Add 2027+ dates
+//   (every meeting has a press conference since 2019) in the list below when the Fed publishes them.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ/MES set commission $0.62 per contract
+//   per side + slippage 1 tick under Settings > Properties.
+// Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
+//@version=6
+strategy("NEAR-MISS (failed p3 + luck test) - FOMC press-conference reversal, 1 night - PA Lab - UNTESTED in TradingView",
+     shorttitle = "FOMC reversal", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+E       = input.int(30, "Measure the move from 14:10 to 14:00 + this many minutes", options = [30, 50, 60])
+minMove = input.float(0.10, "Minimum move (%)", step = 0.05)
+exitAt  = input.string("Next day 10:00", "Exit", options = ["Same day 16:00", "Next day 10:00", "Next day 16:00"])
+useTgt  = input.bool(false, "Target: full retrace to the 14:10 price (lab pick: off)")
+allMtg  = input.bool(false, "Also trade meetings WITHOUT a press conference (2013-2018; lab: no effect there)")
+sessTz  = input.string("America/New_York", "Exchange time zone")
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 600
+    runtime.error("Use an intraday chart with 1, 2, 5 or 10-minute candles.")
+
+// FOMC statement days with a press conference (Mar/Jun/Sep/Dec 2013-2018, every meeting from 2019), yyyymmdd
+var pcDates = array.from(
+     20130320, 20130619, 20130918, 20131218, 20140319, 20140618, 20140917, 20141217, 20150318, 20150617,
+     20150917, 20151216, 20160316, 20160615, 20160921, 20161214, 20170315, 20170614, 20170920, 20171213,
+     20180321, 20180613, 20180926, 20181219, 20190130, 20190320, 20190501, 20190619, 20190731, 20190918,
+     20191030, 20191211, 20200129, 20200429, 20200610, 20200729, 20200916, 20201105, 20201216, 20210127,
+     20210317, 20210428, 20210616, 20210728, 20210922, 20211103, 20211215, 20220126, 20220316, 20220504,
+     20220615, 20220727, 20220921, 20221102, 20221214, 20230201, 20230322, 20230503, 20230614, 20230726,
+     20230920, 20231101, 20231213, 20240131, 20240320, 20240501, 20240612, 20240731, 20240918, 20241107,
+     20241218, 20250129, 20250319, 20250507, 20250618, 20250730, 20250917, 20251029, 20251210, 20260128,
+     20260318, 20260429, 20260617, 20260729, 20260916, 20261028, 20261209)
+// meetings without a press conference, 2013-2018 (only used if the input above is on)
+var otherDates = array.from(20130130, 20130501, 20130731, 20131030, 20140129, 20140430, 20140730, 20141029,
+     20150128, 20150429, 20150729, 20151028, 20160127, 20160427, 20160727, 20161102, 20170201, 20170503, 20170726,
+     20171101, 20180131, 20180502, 20180801, 20181108)
+
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+
+k   = dayKey(time)
+mo  = minOf(time)
+mc  = minOf(time_close)
+isEvent = array.includes(pcDates, k) or (allMtg and array.includes(otherDates, k))
+
+var float p10 = na
+var float wHi = na
+var float wLo = na
+var int   wKey = na
+var int   entryKey = na
+var float stopPx = na
+var float tgtPx = na
+
+// 14:00 .. 14:00+E window high / low (candles that open at/after 14:00 and close by 14:00+E)
+if isEvent and mo >= 840 and mc <= 840 + E
+    if na(wKey) or wKey != k
+        wKey := k
+        wHi := high
+        wLo := low
+    else
+        wHi := math.max(wHi, high)
+        wLo := math.min(wLo, low)
+if isEvent and mc == 850
+    p10 := close
+
+inPos = strategy.position_size != 0
+if isEvent and not inPos and mc == 840 + E and not na(p10) and wKey == k
+    m = close / p10 - 1
+    if math.abs(m) >= minMove / 100
+        rng = wHi - wLo
+        if m > 0
+            stopPx := wHi + 0.5 * rng
+            tgtPx := p10
+            strategy.entry("Fade", strategy.short, qty = orderQty())
+        else
+            stopPx := wLo - 0.5 * rng
+            tgtPx := p10
+            strategy.entry("Fade", strategy.long, qty = orderQty())
+        entryKey := k
+        strategy.exit("Stop", "Fade", stop = stopPx, limit = useTgt ? tgtPx : na)
+
+if inPos
+    strategy.exit("Stop", "Fade", stop = stopPx, limit = useTgt ? tgtPx : na)
+    nextDay = not na(entryKey) and k != entryKey
+    doExit = (exitAt == "Same day 16:00" and mc == 960) or (exitAt == "Next day 10:00" and nextDay and mc == 600) or
+         (exitAt == "Next day 16:00" and nextDay and mc == 960)
+    if doExit
+        strategy.close("Fade", comment = "time exit")
+
+plot(inPos ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
+bgcolor(isEvent ? color.new(color.blue, 93) : na)

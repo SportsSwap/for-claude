@@ -1,0 +1,203 @@
+// NEAR-MISS - failed p3 (lost Aug 2024-Dec 2025, only 11 trades) and the declared luck test (day-shift p 0.17).
+// UNTESTED in TradingView - PA Lab round 7, tester R7-T3, idea 16 (2026-12-22). Paper trade / 1 contract only.
+// Lab result (Dukascopy minute data Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test;
+//   real costs; Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025):
+//   MES 0.79 / 1.60 / -1.15, about $690 a year on 1 MES (62 trades in 13 years, avg $146 a trade, worst drop $2,554).
+//   MNQ 0.70 / 1.35 / -1.15, about $791 a year on 1 MNQ (55 trades, avg $188 a trade, worst drop $4,362).
+//   Holding the index: Sharpe 0.80 (MES) / 0.94 (MNQ) over the same years - this is NOT better than holding.
+//   Luck: moving the month calendar by 20-60 days does about as well (p 0.17 on 2021-2025, 0.08 over all years).
+//   The months it skips (the 5 days before rose) lost money in both p1 and 2021-2025 - the filter removes losers.
+// Source: Etula, Rinne, Suominen & Vaittinen (RFS 2020) "Dash for Cash": funds sell stocks for month-end cash on the
+//   last day that still settles before month-end, then the market recovers into the turn of the month.
+// Rules (buys only; decisions at the 16:00 New York close): settlement lag s = 3 days before 5 Sep 2017, 2 until
+//   28 May 2024, 1 after. On the close s+1 trading days before month-end (the day before the "dash day"), BUY if the
+//   market fell over the last 5 trading days (close vs the close 5 days earlier). Sell at the 16:00 close of the 3rd
+//   trading day of the new month. Emergency stop 3 x ATR(14) of the days (rarely hit). Holds about 5-8 trading days.
+// CHARTS - MES1!, ES1!, MNQ1!, NQ1!, NNQ1!, NES1!, SPY, QQQ:
+//   - INTRADAY chart (1-30 minutes best): the script builds the 09:30-16:00 day and trades at the close of the candle
+//     ending 16:00 (13:00 on half days), as the lab did.
+//   - DAILY chart: the chart bar is the day (futures daily bars close at 17:00 New York, so fills differ a little).
+// Placing it from Sydney: at the US close = 08:00 Sydney (Nov-Mar, by hand) / 06:00 (Apr-Sep: automation or a
+//   trade-at-settlement order). Two orders a month (buy, then sell 3 trading days into the next month).
+// The trading-day count knows the NYSE holidays from 2013 on; a one-off closure (e.g. 9 Jan 2025) can shift a day.
+// Costs: preset to 0.003% a side + 1 tick. For MNQ/MES set commission $0.62 per contract per side + slippage 1 tick.
+// Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
+// NNQ/NES only trade since 24 Aug 2026: for long backtests use MNQ1!/MES1! (results x 1/10 for the nano).
+//@version=6
+strategy("NEAR-MISS (failed p3 + luck test) - Dash-for-cash month-end dip buy (MES/MNQ) - PA Lab - UNTESTED in TradingView",
+     shorttitle = "Dash for cash", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+useAdj  = input.bool(true, "Move the dash day with the settlement rule (off = always 3 days before month-end)")
+winDays = input.int(5, "Look-back window (trading days)", minval = 1)
+exitDay = input.int(3, "Sell at the close of this trading day of the new month", minval = 1, maxval = 10)
+stopK   = input.float(3.0, "Emergency stop (x ATR 14)")
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Only daily warm-up values are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
+
+// ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
+// decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+isHalfDay(int y, int mo, int dd) =>
+    dw = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+    monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
+    blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
+    blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+
+float dH = na
+float dL = na
+float dC = na
+bool  decide = false
+int   dTime = na
+var float curH = na
+var float curL = na
+var int   curKey = na
+var int   lastDecKey = na
+if isIntra
+    bOpen = minOf(time)
+    bClose = minOf(time_close)
+    bKey = dayKey(time)
+    endM = isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? 780 : 960
+    if bOpen >= 570 and bOpen < endM
+        if na(curKey) or bKey != curKey
+            curKey := bKey
+            curH := high
+            curL := low
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+        if bClose >= endM and (na(lastDecKey) or lastDecKey != bKey)
+            lastDecKey := bKey
+            dH := curH
+            dL := curL
+            dC := close
+            dTime := time
+            decide := true
+else
+    dH := high
+    dL := low
+    dC := close
+    dTime := time_tradingday
+    decide := true
+// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+dTz = isIntra ? sessTz : "UTC"
+
+// ---------- ATR(14) of the days (true range from the previous day's close), kept in an array
+var closes = array.new_float()
+var trs = array.new_float()
+float atr14 = na
+hAtr = request.security(histTk, "D", ta.atr(14)[1], lookahead = barmerge.lookahead_on)
+if decide
+    prevC = array.size(closes) > 0 ? array.get(closes, array.size(closes) - 1) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(closes, dC)
+    array.push(trs, tr)
+    if array.size(closes) > 30
+        array.shift(closes)
+    if array.size(trs) > 14
+        array.shift(trs)
+    // warm-up (short intraday charts, NNQ/NES): the History symbol's daily ATR(14) of the previous completed day
+    atr14 := array.size(trs) >= 14 ? array.avg(trs) : hAtr
+
+// ---------- NYSE holidays (for "trading days left in the month")
+easter(int y) =>
+    a = y % 19
+    b = int(y / 100)
+    c = y % 100
+    d = int(b / 4)
+    e = b % 4
+    f = int((b + 8) / 25)
+    g = int((b - f + 1) / 3)
+    h = (19 * a + b - d - g + 15) % 30
+    i = int(c / 4)
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = int((a + 11 * h + 22 * l) / 451)
+    mon = int((h + l - 7 * m + 114) / 31)
+    dd = (h + l - 7 * m + 114) % 31 + 1
+    timestamp("UTC", y, mon, dd, 12, 0)
+
+isHoliday(int y, int mo, int dd) =>
+    t = timestamp("UTC", y, mo, dd, 12, 0)
+    dow = dayofweek(t, "UTC")
+    gf = easter(y) - 2 * 86400000
+    goodFri = year(gf, "UTC") == y and month(gf, "UTC") == mo and dayofmonth(gf, "UTC") == dd
+    memorial = mo == 5 and dow == dayofweek.monday and dd + 7 > 31
+    thanks = mo == 11 and dow == dayofweek.thursday and dd >= 22 and dd <= 28
+    xmas = mo == 12 and ((dd == 25 and dow != dayofweek.saturday and dow != dayofweek.sunday) or (dd == 24 and dow == dayofweek.friday) or (dd == 26 and dow == dayofweek.monday))
+    july4 = mo == 7 and ((dd == 4 and dow != dayofweek.saturday and dow != dayofweek.sunday) or (dd == 3 and dow == dayofweek.friday) or (dd == 5 and dow == dayofweek.monday))
+    labor = mo == 9 and dow == dayofweek.monday and dd <= 7
+    juneteenth = y >= 2022 and mo == 6 and ((dd == 19 and dow != dayofweek.saturday and dow != dayofweek.sunday) or (dd == 18 and dow == dayofweek.friday) or (dd == 20 and dow == dayofweek.monday))
+    goodFri or memorial or thanks or xmas or july4 or labor or juneteenth
+
+daysInMonth(int y, int mo) =>
+    mo == 12 ? 31 : dayofmonth(timestamp("UTC", y, mo + 1, 1, 12, 0) - 86400000, "UTC")
+
+// trading days left in the month AFTER the given day
+daysLeft(int y, int mo, int day) =>
+    n = 0
+    first = day + 1
+    last = daysInMonth(y, mo)
+    if first <= last
+        for dd = first to last
+            dow = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
+            if dow != dayofweek.saturday and dow != dayofweek.sunday and not isHoliday(y, mo, dd)
+                n += 1
+    n
+
+// close winDays trading days ago: own day history, else the History symbol's daily close (completed days)
+hPast = request.security(histTk, "D", close[winDays], lookahead = barmerge.lookahead_on)
+
+var int monthKey = na
+var int dayNum = 0
+var int entryMonth = na
+var float stopPx = na
+if decide
+    y = year(dTime, dTz)
+    mo = month(dTime, dTz)
+    dd = dayofmonth(dTime, dTz)
+    mk = y * 100 + mo
+    if na(monthKey) or mk != monthKey
+        monthKey := mk
+        dayNum := 1
+    else
+        dayNum += 1
+    left = daysLeft(y, mo, dd)
+    ymd = y * 10000 + mo * 100 + dd
+    lag = not useAdj ? 3 : ymd < 20170905 ? 3 : ymd < 20240528 ? 2 : 1
+    inPos = strategy.position_size > 0
+    if inPos and mk != entryMonth and dayNum >= exitDay
+        strategy.close("Dash", comment = "turn of month")
+        inPos := false
+    if not inPos and left == lag + 1 and not na(atr14)
+        sz = array.size(closes)
+        past = sz > winDays ? array.get(closes, sz - 1 - winDays) : hPast
+        if not na(past) and dC / past - 1 <= 0
+            stopPx := dC - stopK * atr14
+            entryMonth := mk
+            strategy.entry("Dash", strategy.long, qty = orderQty())
+            strategy.exit("Stop", "Dash", stop = stopPx)
+if strategy.position_size > 0
+    strategy.exit("Stop", "Dash", stop = stopPx)
+
+plot(strategy.position_size > 0 ? stopPx : na, "Emergency stop", color.new(color.red, 40), style = plot.style_linebr)
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 90) : na)
