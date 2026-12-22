@@ -286806,3 +286806,250 @@ R7-T1,fear_night,p=85|D=off|W=W1,Dukascopy USATECHIDXUSD Dec 2012 - 31 Dec 2025 
 R7-T1,fear_night,p=85|D=off|W=W2,Dukascopy USATECHIDXUSD Dec 2012 - 31 Dec 2025 (pick p1) and USA500IDXUSD unchanged,2026-12-22
 R7-T1,fear_night,p=85|D=on|W=W1,Dukascopy USATECHIDXUSD Dec 2012 - 31 Dec 2025 (pick p1) and USA500IDXUSD unchanged,2026-12-22
 R7-T1,fear_night,p=85|D=on|W=W2,Dukascopy USATECHIDXUSD Dec 2012 - 31 Dec 2025 (pick p1) and USA500IDXUSD unchanged,2026-12-22
+R7-T2,i8a,"i8a:1.3,close,0.6,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,close,0.6,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,close,0.75,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,close,0.75,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,1FH,0.6,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,1FH,0.6,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,1FH,0.75,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.3,1FH,0.75,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,close,0.6,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,close,0.6,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,close,0.75,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,close,0.75,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,1FH,0.6,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,1FH,0.6,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,1FH,0.75,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8a,"i8a:1.6,1FH,0.75,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.25,opp,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.25,opp,1FH [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.25,mid,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.25,mid,1FH [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.35,opp,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.35,opp,1FH [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.35,mid,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8b,"i8b:0.35,mid,1FH [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A0,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A0,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A0,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A0,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A1,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A1,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A1,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A1,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A2,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A2,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A2,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.0,A2,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A0,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A0,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A0,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A0,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A1,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A1,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A1,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A1,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A2,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A2,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A2,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9,"i9:1.5,A2,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,close,none,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,close,none,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,close,SMA50,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,close,SMA50,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,2R,none,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,2R,none,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,2R,SMA50,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.0,2R,SMA50,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,close,none,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,close,none,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,close,SMA50,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,close,SMA50,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,2R,none,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,2R,none,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,2R,SMA50,15 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10,"i10:2.5,2R,SMA50,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:1.5,range,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:1.5,range,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:1.5,atr,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:1.5,atr,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.0,range,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.0,range,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.0,atr,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.0,atr,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.5,range,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.5,range,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.5,atr,none [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11:2.5,atr,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,far,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,far,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,far,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,far,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,far,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,far,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a05,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a05,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a05,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a05,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a05,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a05,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a10,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a10,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a10,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a10,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a10,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,touch,a10,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,far,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,far,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,far,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,far,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,far,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,far,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a05,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a05,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a05,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a05,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a05,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a05,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a10,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a10,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a10,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a10,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a10,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:tokyo,close5,a10,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,far,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,far,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,far,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,far,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,far,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,far,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a05,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a05,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a05,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a05,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a05,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a05,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a10,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a10,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a10,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a10,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a10,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,touch,a10,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,far,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,far,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,far,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,far,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,far,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,far,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a05,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a05,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a05,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a05,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a05,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a05,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a10,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a10,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a10,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a10,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a10,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:asia,close5,a10,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,far,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,far,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,far,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,far,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,far,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,far,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a05,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a05,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a05,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a05,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a05,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a05,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a10,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a10,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a10,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a10,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a10,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,touch,a10,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,far,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,far,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,far,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,far,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,far,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,far,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a05,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a05,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a05,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a05,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a05,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a05,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a10,none,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a10,none,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a10,2R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a10,2R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a10,3R,16:00 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i12,"i12:prelondon,close5,a10,3R,11:30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:0.75,pc,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:0.75,pc,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:0.75,half,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:0.75,half,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.0,pc,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.0,pc,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.0,half,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.0,half,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.25,pc,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.25,pc,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.25,half,off [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13,"i13:1.25,half,on [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:0.5,16:00,pair [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:0.5,16:00,nq [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:0.5,12:00,pair [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:0.5,12:00,nq [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.0,16:00,pair [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.0,16:00,nq [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.0,12:00,pair [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.0,12:00,nq [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.5,16:00,pair [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.5,16:00,nq [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.5,12:00,pair [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14,"i14:1.5,12:00,nq [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8ctl,i8ctl:close [NQ+ES],Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i8ctl,i8ctl:1FH [NQ+ES],Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A0,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A0,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A0,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A0,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A1,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A1,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A1,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A1,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A2,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A2,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A2,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.0,A2,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A0,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A0,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A0,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A0,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A1,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A1,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A1,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A1,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A2,r5,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A2,r5,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A2,hold,first [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i9es,"i9es:1.5,A2,hold,all [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13mirror,i13mirror:0.75 [NQ+ES],Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13mirror,i13mirror:1.0 [NQ+ES],Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i13mirror,i13mirror:1.25 [NQ+ES],Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14es,"i14es:0.5,16:00 [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14es,"i14es:0.5,12:00 [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14es,"i14es:1.0,16:00 [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14es,"i14es:1.0,12:00 [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14es,"i14es:1.5,16:00 [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i14es,"i14es:1.5,12:00 [NQ with ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i10open,"i10open:2.5,close,none,30 [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11atr05,"i11atr05:1.5,3R [NQ+ES]",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11sens:1.5,atr,3R,entry 09:36 [NQ] (report-only sensitivity)",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22
+R7-T2,i11,"i11confirm:1.5,atr,3R on DAX/Nikkei/Russell (confirmation markets, unchanged)",Dec2012-Dec2025 (no 2026); pick p1,2026-12-22

@@ -1,0 +1,105 @@
+// PASSED all but the luck test - UNTESTED in TradingView - lab candidate (PA Lab round 7, tester R7-T2, 2026-12-22).
+// Paper trade / 1 contract only. Data used: Dukascopy minutes May 2013 - 31 Dec 2025 only (2026 kept for YOUR test).
+// What this is: idea 9 asked "trade the Nasdaq noise-area break only when the S&P 500 breaks its own band too". That
+//   agreement filter made it WORSE in every setting (the trades it removed were winners), so the lab pick is the plain
+//   noise area with the filter OFF: band 1.5 x the 14-day average move from the open, checked at :00 and :30, stop =
+//   the tighter of the band and VWAP (judged at the checks), new entries allowed after a stop, out at 16:00.
+//   This is the SAME rule as the noise-area script already on your testing page, with 14 days instead of 20.
+// Lab result on 1 MNQ (real costs $0.62/side + 1 tick/side), Sharpe 2013-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-2025:
+//   0.50 / 1.19 / 0.66. About $1,018 a year on 1 MNQ, average $7.89 a trade ($3.75 in 2013-2021), ~130 trades a year,
+//   worst drop about $2,080, worst month -$1,240, held ~1.7 hours on average. Without the best 1% of trades: +$765 in total.
+//   Luck test: shuffled-market p 0.006 within this idea but 0.079 over all 245 versions tested (needs <= 0.05) -> failed.
+//   At 2x costs 2013-2021 is about zero (Sharpe 0.07). On NNQ (bigger tick) only ~$0.6 a trade is left.
+//   Lab tested on the Nasdaq-100 (MNQ). On the S&P 500 (MES) this exact rule was weak (Sharpe -0.29 / 0.91 / 0.27).
+// CHART: MNQ1! (or NQ1!, NNQ1!, QQQ) on a 1, 5, 10, 15 or 30-minute chart. Needs automation: the checks run 10:00-15:30
+//   New York = 02:00-07:30 Sydney (Nov-Mar), 00:00-05:30 (Apr-Oct). Use TradingView alerts to a broker bridge.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set MNQ costs under Settings > Properties
+//   (commission $0.62 per contract per side, slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
+// Lookbacks are 14 days only, so NNQ/NES need no History symbol (NNQ trades since 24 Aug 2026).
+//@version=6
+strategy("PASSED all but luck test - Noise area band 1.5, 14 days (S&P filter off) - UNTESTED in TradingView - lab candidate",
+     overlay = true, process_orders_on_close = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
+
+vm    = input.float(1.5, "Band width (x noise)", minval = 0.1)
+nDays = input.int(14, "Days for the noise average", minval = 2)
+useVW = input.bool(true, "Stop = tighter of band and VWAP (off = band only)")
+TZ    = input.string("America/New_York", "Session time zone")
+openM = input.int(570, "Session open (minutes after midnight; 570 = 09:30)")
+closeM = input.int(960, "Session close (minutes after midnight; 960 = 16:00)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of this bar, minutes after midnight
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+isFirst = oMin == openM                                            // bar opening 09:30
+isLast  = cMin == closeM                                            // bar closing 16:00
+isCheck = cMin >= openM + 30 and cMin <= closeM - 30 and (cMin - openM) % 30 == 0   // every 30 min after the open
+int slot = math.min(11, math.max(0, int((cMin - openM - 30) / 30)))   // 0 .. 11
+
+var float dayOpen = na
+var float prevClose = na
+var float lastClose = na
+var hist = array.new_float(12 * 200, na)                         // ring buffer: slot x day
+var int dayCount = 0
+if isFirst
+    dayOpen := open
+    prevClose := lastClose
+    dayCount += 1
+if timeframe.isdwm
+    runtime.error("Put this on an intraday chart (1 to 30 minutes).")
+vw = ta.vwap(hlc3)
+
+// average move from the open at this check time over the previous nDays days (today excluded)
+noiseAt(s) =>
+    float sm = 0.0
+    int n = 0
+    for k = 1 to nDays
+        int d = dayCount - k
+        if d >= 0
+            float v = array.get(hist, s * 200 + d % 200)
+            if not na(v)
+                sm += v
+                n += 1
+    n == nDays ? sm / n : na
+
+var float upB = na
+var float loB = na
+if isCheck and not na(dayOpen)
+    float sig = noiseAt(slot)
+    array.set(hist, slot * 200 + dayCount % 200, math.abs(close / dayOpen - 1))
+    if not na(sig) and not na(prevClose)
+        upB := math.max(dayOpen, prevClose) * (1 + vm * sig)
+        loB := math.min(dayOpen, prevClose) * (1 - vm * sig)
+        float pos = strategy.position_size
+        if pos > 0 and close < (useVW ? math.max(upB, vw) : upB)
+            strategy.close("Long", comment = "stop")
+            pos := 0
+        if pos < 0 and close > (useVW ? math.min(loB, vw) : loB)
+            strategy.close("Short", comment = "stop")
+            pos := 0
+        if pos == 0
+            if close > upB
+                strategy.entry("Long", strategy.long, qty = orderQty())
+            else if close < loB
+                strategy.entry("Short", strategy.short, qty = orderQty())
+if isLast
+    strategy.close_all("16:00")
+    lastClose := close
+
+plot(upB, "Upper band", color.green, style = plot.style_stepline)
+plot(loB, "Lower band", color.red, style = plot.style_stepline)
+plot(vw, "VWAP", color.gray)

@@ -1,0 +1,125 @@
+// PASSED the lab tests, but FRAGILE - UNTESTED in TradingView - lab candidate (PA Lab round 7, tester R7-T2, 2026-12-22).
+// Paper trade / 1 contract only. Not proven. Data used: Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025 only
+//   (all of 2026 is kept for YOUR TradingView test).
+// Lab result on 1 MNQ (real costs $0.62/side + 1 tick/side), Sharpe 2013-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-2025:
+//   0.68 / 0.70 / 2.10. About $495 a year on 1 MNQ (2013-2025), average $8.59 a trade (only $3.57 in 2013-2021),
+//   ~58 trades a year, 34% winners, worst drop about $980, worst month -$351, longest losing streak 11, held ~23 minutes
+//   on average (median 10). Passed the shuffled-market luck test (p 0.018 over all 245 versions tried) and the
+//   confirmation markets (Nikkei, DAX barely; Russell lost).
+// WARNINGS: (1) it does NOT work on the S&P 500 (MES lost money); (2) it needs to be filled AT 09:35:00 New York: entering
+//   one minute later (09:36) removed the 2013-2021 edge; (3) on NNQ (E-nano) the bigger tick leaves only ~$0.6 a trade;
+//   (4) at 2x costs 2013-2021 was close to zero (Sharpe 0.13). Expect much less live than the backtest.
+// Rules (regular hours, New York): m5 = price at 09:35 - the 09:30 open. If |m5| >= 1.5 x its average over the previous
+//   20 days, at 09:35 buy (m5 up) or sell short (m5 down). Stop = 0.10 x ATR(14) of the 09:30-16:00 days from the entry,
+//   target = 3 x that distance, otherwise out at the 16:00 close. One trade a day.
+// CHART: MNQ1! (or NQ1!, NNQ1!, QQQ) on a 1-MINUTE chart (best, as the lab) or a 5-minute chart. Needs automation:
+//   09:35 New York = 01:35 Sydney (Nov-Mar) / 23:35 Sydney (Apr-Oct, you may be awake to place it by hand, but the
+//   order must go in within seconds of 09:35:00 - a TradingView alert to a broker bridge is the realistic way).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set MNQ costs under Settings > Properties:
+//   commission $0.62 per contract per side, slippage 1 tick (try 3 ticks too: the lab's "bad fills" run halved 2013-21).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks/ETFs (input). Margin 0% so 1 contract can trade on
+//   a small test account. Lookbacks are 14-20 days only, so NNQ/NES need no History symbol (NNQ trades since 24 Aug 2026).
+//@version=6
+strategy("PASSED lab tests, fragile - Open drive after a big first 5 min (MNQ 1m/5m) - UNTESTED in TradingView - lab candidate",
+     shorttitle = "Open drive", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, max_bars_back = 500)
+
+zMin   = input.float(1.5, "Trade when the first 5 minutes are at least this many times their average size", step = 0.1)
+nAvg   = input.int(20, "Days for that average", minval = 2)
+stopK  = input.float(0.10, "Stop distance (x ATR 14 of the 09:30-16:00 days)", step = 0.01, minval = 0.01)
+tgtR   = input.float(3.0, "Target (x the stop distance; 0 = none, out at 16:00)", step = 0.5, minval = 0)
+TZ     = input.string("America/New_York", "Session time zone")
+openM  = input.int(570, "Session open (minutes after midnight; 570 = 09:30)")
+closeM = input.int(960, "Session close (minutes after midnight; 960 = 16:00)")
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 300
+    runtime.error("Use a 1-minute (best) or 5-minute chart.")
+
+oMin = hour(time, TZ) * 60 + minute(time, TZ)
+cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+inRth = oMin >= openM and oMin < closeM
+isFirst = oMin == openM
+isSignalBar = cMin == openM + 5                 // the bar that closes at 09:35 (1m: 09:34 bar; 5m: 09:30 bar)
+isLast = cMin == closeM                         // the bar that closes at 16:00
+
+// ---- the day's regular-hours high/low, Wilder ATR(14) of completed full days, last 16:00 close
+var float dayOpen = na
+var float dH = na
+var float dL = na
+var float lastC = na
+var float atr = na
+var int nTr = 0
+var float trSum = 0.0
+if isFirst
+    dayOpen := open
+    dH := high
+    dL := low
+else if inRth and not na(dH)
+    dH := math.max(dH, high)
+    dL := math.min(dL, low)
+
+// ---- first-5-minute move and its average over the previous nAvg days (today excluded)
+var moves = array.new_float()
+float z = na
+float m5 = na
+if isSignalBar and not na(dayOpen)
+    m5 := close - dayOpen
+    if array.size(moves) >= nAvg
+        float s = 0.0
+        for j = array.size(moves) - nAvg to array.size(moves) - 1
+            s += array.get(moves, j)
+        float avg = s / nAvg
+        z := avg > 0 ? math.abs(m5) / avg : na
+    array.push(moves, math.abs(m5))
+    if array.size(moves) > nAvg
+        array.shift(moves)
+
+// ---- entry at the next bar's open (09:35), stop and target relative to the actual fill
+if isSignalBar and not na(z) and z >= zMin and not na(atr) and m5 != 0 and strategy.position_size == 0
+    float dist = stopK * atr
+    int lossT = math.max(1, int(math.round(dist / syminfo.mintick)))
+    int profT = math.max(1, int(math.round(tgtR * dist / syminfo.mintick)))
+    if m5 > 0
+        strategy.entry("Long", strategy.long, qty = orderQty())
+        if tgtR > 0
+            strategy.exit("Long out", "Long", loss = lossT, profit = profT)
+        else
+            strategy.exit("Long out", "Long", loss = lossT)
+    else
+        strategy.entry("Short", strategy.short, qty = orderQty())
+        if tgtR > 0
+            strategy.exit("Short out", "Short", loss = lossT, profit = profT)
+        else
+            strategy.exit("Short out", "Short", loss = lossT)
+
+// ---- out at the 16:00 close (or at the first bar outside regular hours, e.g. on a 13:00 half-day)
+if strategy.position_size != 0 and (isLast or not inRth)
+    strategy.close_all(comment = "16:00", immediately = true)
+
+// ---- update the day history at the 16:00 close (full days only, like the lab)
+if isLast and not na(dH)
+    float tr = na(lastC) ? dH - dL : math.max(dH - dL, math.abs(dH - lastC), math.abs(dL - lastC))
+    if nTr < 14
+        trSum += tr
+        nTr += 1
+        if nTr == 14
+            atr := trSum / 14
+    else
+        atr := (atr * 13 + tr) / 14
+    lastC := close
+
+plotshape(isSignalBar and not na(z) and z >= zMin and m5 > 0, "Big up open", shape.triangleup, location.belowbar, color.green, size = size.small)
+plotshape(isSignalBar and not na(z) and z >= zMin and m5 < 0, "Big down open", shape.triangledown, location.abovebar, color.red, size = size.small)
