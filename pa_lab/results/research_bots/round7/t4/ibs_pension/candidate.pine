@@ -1,0 +1,193 @@
+// PASSED all but the luck test - failed the family-wise day-shift placebo (p 0.12; single p 0.05) and the deflated
+//   Sharpe (0.08 < 0.95); the Bonferroni t-test passed (p 0.002). UNTESTED in TradingView - PA Lab round 7 (2026-12-22).
+// HONEST NOTE: this is the user's IBS dip with a 2nd contract on "pension flow" days. It does NOT beat plain IBS on
+//   quality (pooled Sharpe 1.42/1.18/1.98 vs plain IBS 1.59/1.11/2.62); it adds dollars with the extra contract.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 never used - it is your fresh test), real costs,
+//   Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Nasdaq (MNQ): 1.69 / 1.11 / 1.26, about $4,970 a year (1 or 2 MNQ), $127 per contract, worst drop about $7,100.
+//   S&P 500 (MES): 0.41 / 1.13 / 2.27, about $1,930 a year (1 or 2 MES), $53 per contract, worst drop about $5,370.
+//   About 30 trades a year per market, all buys, held 2-3 days on average (at most 12).
+// Rules: the day = REGULAR hours (09:30-16:00 New York). At the 16:00 close: buy when IBS = (close - low) / (high - low)
+//   of the day is below 0.20. Buy 2 contracts instead of 1 when the pension-flow signal says 60/40 funds are due to
+//   BUY stocks (signal <= 0, see below). Sell at the first later 16:00 close above the 5-day average, or at the 15th
+//   close at the latest. Emergency stop 6 x ATR(14) below the entry.
+// Pension-flow signal (Harvey, Mazzoleni & Melone 2025): four 60% stock / 40% bond portfolios (SPY / IEF, dividend-
+//   adjusted) drift with the market; each is reset to 60/40 when it drifts 0.5 / 1 / 1.5 / 2 percentage points away.
+//   Signal = their average drift from 60%. Below 0 = stocks are underweight = rebalancers must buy stocks.
+//   The signal needs a few months of chart history to settle (it starts at 60/40 on the chart's first day).
+// Mode "Only flow days" = the lab's FILTER version (skip IBS signals when the signal is above 0): fewer, bigger trades
+//   ($183 a trade on MNQ) but lower Sharpe (1.32/1.03/1.33 pooled) - shown for interest.
+// CHARTS - MNQ1!, NQ1!, MES1!, ES1!, NNQ1!, NES1!, QQQ, SPY: INTRADAY (1-30 minutes best; the day is built from the
+//   candles, trades at the candle ending 16:00) or DAILY (futures rebuild 09:30-16:00 from 30-minute candles).
+// Orders at the US close = about 08:00 Sydney (Nov-Mar) / 06:00 (Apr-Oct: TradingView alert or broker close order).
+// Costs: preset to 0.003% a side + 1 tick. Set MNQ/MES commission $0.62 per contract per side + 1 tick slippage under
+//   Settings > Properties. Position size: "Auto" = 1 contract on futures (2 on flow days), % of equity otherwise.
+//   Margin check off (0%). NNQ / NES only trade since 24 Aug 2026: use MNQ1! / MES1! for long backtests
+//   (no long lookbacks are used, so no History symbol is needed; SPY / IEF are read as their own symbols).
+//@version=6
+strategy("PASSED all but luck test - PA Lab IBS dip + pension-flow 2nd contract (MNQ/MES/QQQ/SPY) - UNTESTED in TradingView",
+     shorttitle="IBS + flow", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0, max_bars_back=500,
+     commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
+     process_orders_on_close=true)
+
+ibsMax    = input.float(0.20, "Buy when IBS is below", step=0.05)
+flowMode  = input.string("2nd contract on flow days", "Pension flow use", options = ["2nd contract on flow days", "Only flow days", "Off (plain IBS)"])
+flowMult  = input.int(2, "Contracts on flow days (x the normal size)", minval=1)
+exitMaLen = input.int(5, "Sell at first close above this many days' average", minval=1)
+maxDays   = input.int(15, "Sell at the close of this day at the latest", minval=1)
+stopK     = input.float(6.0, "Emergency stop (x ATR 14 of the days)")
+stockSym  = input.symbol("AMEX:SPY", "Stock leg (60%)", group = "Pension flow")
+bondSym   = input.symbol("NASDAQ:IEF", "Bond leg (40%)", group = "Pension flow")
+
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+dayMode = input.string("Auto", "On a DAILY chart use", options = ["Auto", "Chart bar", "Regular hours only"], group = "The day",
+     tooltip = "Auto = rebuild 09:30-16:00 on futures, the chart's own bar on everything else. Intraday charts always build 09:30-16:00.")
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(50.0, "% of equity (doubled on flow days)", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+
+// ---------- 1) the day's regular-hours high / low / close, and whether this bar is the day's decision point
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+
+var float curH = na
+var float curL = na
+var int   curKey = na
+if isIntra
+    mo = minOf(time)
+    mc = minOf(time_close)
+    inRth = mo >= sStart and mo < sEnd
+    if inRth
+        k = dayKey(time)
+        if na(curKey) or k != curKey
+            curKey := k
+            curH := high
+            curL := low
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+        if mc == sEnd or (mc > sEnd and mo < sEnd)
+            dH := curH
+            dL := curL
+            dC := close
+            decide := true
+
+useRth = dayMode == "Regular hours only" or (dayMode == "Auto" and syminfo.type == "futures")
+[tA, hA, lA, cA] = request.security_lower_tf(syminfo.tickerid, isIntra ? timeframe.period : "30", [time, high, low, close])
+if not isIntra
+    if useRth
+        if array.size(tA) > 0
+            for i = 0 to array.size(tA) - 1
+                m = minOf(array.get(tA, i))
+                if m >= sStart and m < sEnd
+                    dH := na(dH) ? array.get(hA, i) : math.max(dH, array.get(hA, i))
+                    dL := na(dL) ? array.get(lA, i) : math.min(dL, array.get(lA, i))
+                    dC := array.get(cA, i)
+    else
+        dH := high
+        dL := low
+        dC := close
+    decide := not na(dC)
+
+// ---------- 2) the pension-flow signal from SPY / IEF closes at the same moment (dividend-adjusted)
+// intraday chart: the legs' candle of the same size ending at this candle's close; daily chart: their daily close
+stockTk = ticker.modify(stockSym, session.regular, adjustment.dividends)
+bondTk  = ticker.modify(bondSym, session.regular, adjustment.dividends)
+legTf = isIntra ? timeframe.period : "D"
+sC = request.security(stockTk, legTf, close, lookahead = barmerge.lookahead_off)
+bC = request.security(bondTk, legTf, close, lookahead = barmerge.lookahead_off)
+
+var float lastS = na
+var float lastB = na
+var w = array.from(0.6, 0.6, 0.6, 0.6)
+var deltas = array.from(0.005, 0.01, 0.015, 0.02)
+float flowSig = na
+if decide and not na(sC) and not na(bC)
+    if not na(lastS) and not na(lastB)
+        rS = sC / lastS - 1
+        rB = bC / lastB - 1
+        float s = 0.0
+        for j = 0 to 3
+            wj = array.get(w, j)
+            wn = wj * (1 + rS) / (wj * (1 + rS) + (1 - wj) * (1 + rB))
+            dev = wn - 0.6
+            s += dev / 4
+            array.set(w, j, math.abs(dev) >= array.get(deltas, j) ? 0.6 : wn)
+        flowSig := s
+    lastS := sC
+    lastB := bC
+
+// ---------- 3) day history kept in arrays (so it works on any timeframe)
+var closes = array.new_float()
+var trs    = array.new_float()
+lastN(a, n) =>
+    sz = array.size(a)
+    float s = na
+    if sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+
+float ibs = na
+float smaX = na
+float atr14 = na
+if decide
+    prevC = array.size(closes) > 0 ? array.get(closes, array.size(closes) - 1) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(closes, dC)
+    array.push(trs, tr)
+    if array.size(closes) > 30
+        array.shift(closes)
+    if array.size(trs) > 20
+        array.shift(trs)
+    ibs   := dH != dL ? (dC - dL) / (dH - dL) : na
+    smaX  := lastN(closes, exitMaLen)
+    atr14 := lastN(trs, 14)
+
+// ---------- 4) trades, only at the day's decision point (the 16:00 close)
+var float stopPx = na
+var int   daysHeld = 0
+flowDay = not na(flowSig) and flowSig <= 0
+ibsSig  = decide and not na(ibs) and ibs < ibsMax and not na(atr14)
+longSig = ibsSig and (flowMode != "Only flow days" or flowDay)
+mult    = flowMode == "2nd contract on flow days" and flowDay ? flowMult : 1
+
+inTrade = strategy.position_size > 0
+if inTrade and decide
+    daysHeld += 1
+    strength = not na(smaX) and dC > smaX
+    if strength or daysHeld >= maxDays
+        strategy.close("IBS", comment = strength ? "strength" : "time")
+if inTrade
+    strategy.exit("Stop", "IBS", stop=stopPx)
+
+if not inTrade and longSig
+    stopPx := close - stopK * atr14
+    daysHeld := 0
+    strategy.entry("IBS", strategy.long, qty=orderQty() * mult, comment = mult > 1 ? "IBS x2 (flow)" : "IBS")
+    strategy.exit("Stop", "IBS", stop=stopPx)
+
+plotshape(longSig and not inTrade and mult > 1, "Buy x2 (flow day)", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.normal)
+plotshape(longSig and not inTrade and mult == 1, "Buy x1", shape.triangleup, location.belowbar, color.new(color.teal, 30), size=size.small)
+plot(inTrade ? stopPx : na, "Emergency stop", color.new(color.red, 40), style=plot.style_linebr)

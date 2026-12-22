@@ -1,0 +1,229 @@
+// NEAR-MISS - failed the luck tests (day-shift placebo family-wise p 0.41, deflated Sharpe 0.00) and had 29 trades in
+//   Aug 2024 - Dec 2025 (30 needed). UNTESTED in TradingView - PA Lab round 7 (2026-12-22). Paper trade / 1 contract only.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025 only; 2026 never used - it is your fresh test), real costs,
+//   Sharpe 2013-21 / 2021-24 / 2024-25:
+//   Nasdaq (MNQ): 0.96 / 0.97 / 1.65, about $1,710 a year on 1 MNQ, $162 a trade, worst drop about $2,540, worst month -$1,995.
+//   S&P 500 (MES): 1.03 / 0.40 / 1.94, about $1,035 a year on 1 MES, $109 a trade, worst drop about $1,980.
+//   About 10 trades a year per market, all buys, held 3 days on average (at most 10). 73% of the trades are on days the
+//   daily IBS dip does NOT enter, so it adds new trades to the user's IBS rule.
+// Rules: the day = REGULAR hours (09:30-16:00 New York); the week = its regular-hours days (Mon-Fri).
+//   At the 16:00 close of the LAST full session of the week (Friday; Thursday or Wednesday in holiday weeks):
+//   weekly IBS = (week close - week low) / (week high - week low). Buy when it is below 0.25.
+//   Sell at the first later 16:00 close above the 5-day average, or at the 10th close at the latest. No stop in the lab
+//   pick (an optional ATR stop is below; 0 = off).
+// CHARTS - MNQ1!, NQ1!, MES1!, ES1!, NNQ1!, NES1!, QQQ, SPY or any stock/ETF:
+//   - INTRADAY chart (1-30 minutes best): the script builds the 09:30-16:00 day from the chart's candles and trades at
+//     the close of the candle ending 16:00, as the lab did. Half-days (13:00 close) are not used, as in the lab.
+//   - DAILY chart: QQQ/SPY bars as they are; on futures it rebuilds 09:30-16:00 from 30-minute candles.
+// Orders at the Friday US close = Saturday about 08:00 Sydney (Nov-Mar) / 06:00 (Apr-Oct; use a TradingView alert or a
+//   broker "at the close" order then). The exit is also at a 16:00 close.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, 100% of equity on stocks/ETFs (input). Margin check off (0%).
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too; they only trade since 24 Aug 2026, so use MNQ1! / MES1! for
+//   long backtests. No long lookbacks are used (5-day average, 14-day ATR), so no History symbol is needed.
+// US holidays are built in (New Year, MLK, Presidents, Good Friday, Memorial, Juneteenth, 4 July, Labor, Thanksgiving,
+//   Christmas, and the 13:00 half-days); a rare unscheduled closure can move the week's last session by a day.
+//@version=6
+strategy("NEAR-MISS failed luck test + p3 trade count - PA Lab Weekly Flush (weekly IBS dip, MNQ/MES) - UNTESTED in TradingView",
+     shorttitle="Weekly flush", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0, max_bars_back=500,
+     commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
+     process_orders_on_close=true)
+
+wibsMax   = input.float(0.25, "Buy when the WEEK's IBS is below", step=0.05)
+exitMaLen = input.int(5, "Sell at first close above this many days' average", minval=1)
+maxDays   = input.int(10, "Sell at the close of this day at the latest", minval=1)
+stopK     = input.float(0.0, "Optional stop (x ATR 14 of the days; 0 = off, the lab pick)", minval=0)
+
+sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+sStart  = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group = "The day")
+sEnd    = input.int(960, "Regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+dayMode = input.string("Auto", "On a DAILY chart use", options = ["Auto", "Chart bar", "Regular hours only"], group = "The day",
+     tooltip = "Auto = rebuild 09:30-16:00 on futures, the chart's own bar on everything else. Intraday charts always build 09:30-16:00.")
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
+
+isIntra = timeframe.isintraday
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+
+// ---------- US market calendar (full sessions only; half-days count as no session, as in the lab)
+easter(int y) =>
+    a = y % 19
+    b = int(y / 100)
+    c = y % 100
+    d = int(b / 4)
+    e = b % 4
+    f = int((b + 8) / 25)
+    g = int((b - f + 1) / 3)
+    h = (19 * a + b - d - g + 15) % 30
+    i = int(c / 4)
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = int((a + 11 * h + 22 * l) / 451)
+    mon = int((h + l - 7 * m + 114) / 31)
+    dd = (h + l - 7 * m + 114) % 31 + 1
+    timestamp("UTC", y, mon, dd, 12, 0)
+
+fullSession(int t) =>
+    y = year(t, "UTC")
+    mo = month(t, "UTC")
+    dd = dayofmonth(t, "UTC")
+    dow = dayofweek(t, "UTC")
+    wkday = dow >= dayofweek.monday and dow <= dayofweek.friday
+    gf = easter(y) - 2 * 86400000
+    goodFri = year(gf, "UTC") == y and month(gf, "UTC") == mo and dayofmonth(gf, "UTC") == dd
+    newYear = mo == 1 and (dd == 1 or (dd == 2 and dow == dayofweek.monday))
+    mlk = mo == 1 and dow == dayofweek.monday and dd >= 15 and dd <= 21
+    pres = mo == 2 and dow == dayofweek.monday and dd >= 15 and dd <= 21
+    memorial = mo == 5 and dow == dayofweek.monday and dd >= 25
+    june = y >= 2022 and mo == 6 and (dd == 19 or (dd == 20 and dow == dayofweek.monday) or (dd == 18 and dow == dayofweek.friday))
+    july = mo == 7 and (dd == 4 or (dd == 5 and dow == dayofweek.monday) or (dd == 3 and dow == dayofweek.friday))
+    labor = mo == 9 and dow == dayofweek.monday and dd <= 7
+    thanks = mo == 11 and dow == dayofweek.thursday and dd >= 22 and dd <= 28
+    xmas = mo == 12 and (dd == 25 or (dd == 26 and dow == dayofweek.monday) or (dd == 24 and dow == dayofweek.friday))
+    monThu = dow >= dayofweek.monday and dow <= dayofweek.thursday
+    half = (mo == 11 and dow == dayofweek.friday and dd >= 23 and dd <= 29) or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+    wkday and not (goodFri or newYear or mlk or pres or memorial or june or july or labor or thanks or xmas or half)
+
+// true when no full session is left in this calendar week after day t (t = midnight UTC of the day)
+lastOfWeek(int t) =>
+    bool later = false
+    for k = 1 to 4
+        nt = t + k * 86400000 + 12 * 3600000
+        if dayofweek(nt, "UTC") == dayofweek.saturday
+            break
+        if fullSession(nt)
+            later := true
+    not later
+
+// ---------- 1) the day's regular-hours high / low / close, and whether this bar is the day's decision point
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+int dTime = na
+
+var float curH = na
+var float curL = na
+var int   curKey = na
+if isIntra
+    mo = minOf(time)
+    mc = minOf(time_close)
+    inRth = mo >= sStart and mo < sEnd
+    if inRth
+        k = dayKey(time)
+        if na(curKey) or k != curKey
+            curKey := k
+            curH := high
+            curL := low
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+        if mc == sEnd or (mc > sEnd and mo < sEnd)
+            dH := curH
+            dL := curL
+            dC := close
+            decide := true
+            dTime := timestamp("UTC", year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz), 0, 0)
+
+useRth = dayMode == "Regular hours only" or (dayMode == "Auto" and syminfo.type == "futures")
+[tA, hA, lA, cA] = request.security_lower_tf(syminfo.tickerid, isIntra ? timeframe.period : "30", [time, high, low, close])
+if not isIntra
+    int nIn = 0
+    if useRth
+        if array.size(tA) > 0
+            for i = 0 to array.size(tA) - 1
+                m = minOf(array.get(tA, i))
+                if m >= sStart and m < sEnd
+                    nIn += 1
+                    dH := na(dH) ? array.get(hA, i) : math.max(dH, array.get(hA, i))
+                    dL := na(dL) ? array.get(lA, i) : math.min(dL, array.get(lA, i))
+                    dC := array.get(cA, i)
+        if nIn < 10                      // fewer than 5 hours of regular trading (a half-day): not used, as in the lab
+            dC := na
+    else
+        dH := high
+        dL := low
+        dC := close
+    decide := not na(dC)
+    dTime := time_tradingday            // midnight UTC of the trading day (read it in UTC)
+
+// ---------- 2) day and week history
+var closes = array.new_float()
+var trs    = array.new_float()
+lastN(a, n) =>
+    sz = array.size(a)
+    float s = na
+    if sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+
+var int   wkKey = na
+var float wkH = na
+var float wkL = na
+float smaX = na
+float atr14 = na
+float wIbs = na
+bool weekEnd = false
+if decide
+    prevC = array.size(closes) > 0 ? array.get(closes, array.size(closes) - 1) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(closes, dC)
+    array.push(trs, tr)
+    if array.size(closes) > 30
+        array.shift(closes)
+    if array.size(trs) > 20
+        array.shift(trs)
+    smaX  := lastN(closes, exitMaLen)
+    atr14 := lastN(trs, 14)
+    dow = dayofweek(dTime + 12 * 3600000, "UTC")
+    monday = dTime - (dow - dayofweek.monday) * 86400000
+    if na(wkKey) or monday != wkKey
+        wkKey := monday
+        wkH := dH
+        wkL := dL
+    else
+        wkH := math.max(wkH, dH)
+        wkL := math.min(wkL, dL)
+    wIbs := wkH != wkL ? (dC - wkL) / (wkH - wkL) : na
+    weekEnd := lastOfWeek(dTime)
+
+// ---------- 3) trades, only at the day's decision point (the 16:00 close)
+var float stopPx = na
+var int   daysHeld = 0
+longSig = decide and weekEnd and not na(wIbs) and wIbs < wibsMax
+
+inTrade = strategy.position_size > 0
+if inTrade and decide
+    daysHeld += 1
+    strength = not na(smaX) and dC > smaX
+    if strength or daysHeld >= maxDays
+        strategy.close("WF", comment = strength ? "strength" : "time")
+if inTrade and stopK > 0
+    strategy.exit("Stop", "WF", stop=stopPx)
+
+if not inTrade and longSig
+    stopPx := stopK > 0 and not na(atr14) ? close - stopK * atr14 : na
+    daysHeld := 0
+    strategy.entry("WF", strategy.long, qty=orderQty())
+    if stopK > 0 and not na(stopPx)
+        strategy.exit("Stop", "WF", stop=stopPx)
+
+plotshape(longSig and not inTrade, "Buy signal (week's last 16:00 close)", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.small)
+plot(inTrade and stopK > 0 ? stopPx : na, "Stop", color.new(color.red, 40), style=plot.style_linebr)
