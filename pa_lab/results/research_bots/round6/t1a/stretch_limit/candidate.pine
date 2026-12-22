@@ -30,6 +30,11 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account; set your real account size
 //   and margin under Settings > Properties if you want TradingView to check it.
 // Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney) and the decision is that day's close; rules are scale-free.
+//   Volatility index (Auto): CBOE:GVZ on gold, ASX:XVI on ASX; VXN / VIX on US charts as before.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -42,19 +47,29 @@ sMin    = input.float(0.08, "Volatility index at least this much above its 10-da
 entMode = input.string("Buy at the close", "Entry", options = ["Buy at the close", "Limit only (next day)", "Close + second limit (2 units)"])
 limF    = input.float(0.5, "Limit price = close minus this x ATR(14)", step = 0.25)
 exitSel = input.string("Close above 5-day average", "Sell on strength", options = ["Close above 5-day average", "Close above prior day's high", "Prior day's high + resting sell limit"])
-volSel  = input.string("Auto", "Volatility index", options = ["Auto", "VXN", "VIX"], group = "Volatility",
-     tooltip = "Auto = VXN on Nasdaq symbols (NQ, MNQ, QQQ, NDX), VIX on everything else (as the lab).")
+volSel  = input.string("Auto", "Volatility index", options = ["Auto", "VXN", "VIX", "GVZ", "XVI"], group = "Volatility",
+     tooltip = "Auto: CBOE:GVZ (gold volatility) on gold, ASX:XVI (S&P/ASX 200 VIX) on ASX, else as the lab: VXN on Nasdaq symbols (NQ, MNQ, QQQ, NDX), VIX on everything else.")
 vxnSym  = input.symbol("CBOE:VXN", "VXN symbol", group = "Volatility")
 vixSym  = input.symbol("CBOE:VIX", "VIX symbol", group = "Volatility")
 
 stopK   = input.float(6.0, "Emergency stop (x ATR 14 of the days below the entry)", minval = 0.5)
 maxDays = input.int(7, "Sell at the 16:00 close of this day after the fill day at the latest", minval = 1)
 
-sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
-sStart  = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group = "The day")
-sEnd    = input.int(960, "Regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 dayMode = input.string("Auto", "On a DAILY chart use", options = ["Auto", "Chart bar", "Regular hours only"], group = "The day",
-     tooltip = "Auto = rebuild 09:30-16:00 on futures, the chart's own bar on everything else. Intraday charts always build 09:30-16:00.")
+     tooltip = "Auto = rebuild the Market hours day (09:30-16:00 on US charts) on futures, the chart's own bar on everything else. Intraday charts always build the Market hours day.")
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -249,8 +264,9 @@ inTrade = strategy.position_size > 0
 
 isNas = str.contains(syminfo.root, "NQ") or str.contains(syminfo.ticker, "QQQ") or str.contains(syminfo.ticker, "NDX")
 [xC1, xO1, xO0, xS1, xR1] = volVals(vxnSym)
-[vC1, vO1, vO0, vS1, vR1] = volVals(vixSym)
-useVxn = volSel == "VXN" or (volSel == "Auto" and isNas)
+otherVol = volSel == "GVZ" or (volSel == "Auto" and isGold) ? "CBOE:GVZ" : volSel == "XVI" or (volSel == "Auto" and isAsx) ? "ASX:XVI" : vixSym
+[vC1, vO1, vO0, vS1, vR1] = volVals(otherVol)
+useVxn = volSel == "VXN" or (volSel == "Auto" and isNas and not isGold and not isAsx)
 ivp = useVxn ? xC1 : vC1
 ivs = useVxn ? xS1 : vS1
 dip = (not na(ibs) and ibs < 0.2) or low7 or dhl3 or mdd or (not na(rsi4) and rsi4 < 25)

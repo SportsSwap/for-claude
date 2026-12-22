@@ -29,6 +29,13 @@
 //   Daily charts are not supported (the rule needs times of day). QQQ/SPY: only regular-hours candles exist, so any
 //   overnight part of the rule happens at the next regular-hours candle.
 // Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney); the '09:30' / '15:55' / '16:00' times below become that
+//   session's open / 5 minutes before its close / its close.
+//   'From 18:00 (overnight)' = from 18:00 New York on gold, from 17:10 Sydney (the SPI night session) on ASX futures.
+//   Volatility index (Auto): CBOE:GVZ on gold, ASX:XVI on ASX; VXN / VIX on US charts as before.
 //@version=6
 strategy("NEAR-MISS (few trades) - PA Lab dip-day limit day trade (MNQ/MES/NNQ 1-15m) - UNTESTED - needs to be backtested",
      shorttitle = "Dip limit day", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -55,7 +62,20 @@ string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.r
 if not timeframe.isintraday
     runtime.error("Use an intraday chart (1-15 minutes best): this rule acts at set times of day.")
 
-sessTz = "America/New_York"
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mOpen = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
+nightM  = str.contains(mktName, "SPI") ? 1030 : 1080   // overnight session start: 17:10 Sydney (SPI), else 18:00
 minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
 dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
 mo = minOf(time)
@@ -74,11 +94,12 @@ winSel  = input.string("09:30-15:55 only", "Limit works", options = ["09:30-15:5
 exitSel = input.string("Target at the signal day's close, else 16:00", "Exit", options = ["Target at the signal day's close, else 16:00", "16:00 close only", "Target fill + 0.5 x ATR, else 16:00", "Target fill + 1 x ATR, else 16:00"])
 stopSel = input.string("None", "Stop", options = ["None", "1 x ATR(14)", "1.5 x ATR(14)"])
 doShort = input.bool(false, "Also shorts (lab: lost in 2021-2025)")
-volSel  = input.string("Auto", "Volatility index", options = ["Auto", "VXN", "VIX"], group = "Volatility")
+volSel  = input.string("Auto", "Volatility index", options = ["Auto", "VXN", "VIX", "GVZ", "XVI"], group = "Volatility",
+     tooltip = "Auto: CBOE:GVZ (gold volatility) on gold, ASX:XVI (S&P/ASX 200 VIX) on ASX, else as the lab: VXN on Nasdaq symbols (NQ, MNQ, QQQ, NDX), VIX on everything else.")
 vxnSym  = input.symbol("CBOE:VXN", "VXN symbol", group = "Volatility")
 vixSym  = input.symbol("CBOE:VIX", "VIX symbol", group = "Volatility")
 
-// ---------- the day's regular-hours open / high / low / close, decided at the candle ending 960
+// ---------- the day's regular-hours open / high / low / close, decided at the candle ending at the close (960 on US charts)
 float dO = na
 float dH = na
 float dL = na
@@ -88,7 +109,7 @@ var float curO = na
 var float curH = na
 var float curL = na
 var int   curKey = na
-if mo >= 570 and mo < 960
+if mo >= mOpen and mo < mClose
     k = dayKey(time)
     if na(curKey) or k != curKey
         curKey := k
@@ -98,7 +119,7 @@ if mo >= 570 and mo < 960
     else
         curH := math.max(curH, high)
         curL := math.min(curL, low)
-    if endsAt(960)
+    if endsAt(mClose)
         dO := curO
         dH := curH
         dL := curL
@@ -140,8 +161,9 @@ volVals(sym) =>
     [same ? c1 : c0, same ? s1 : s0]
 isNas = str.contains(syminfo.root, "NQ") or str.contains(syminfo.ticker, "QQQ") or str.contains(syminfo.ticker, "NDX")
 [xC1, xS1] = volVals(vxnSym)
-[vC1, vS1] = volVals(vixSym)
-useVxn = volSel == "VXN" or (volSel == "Auto" and isNas)
+otherVol = volSel == "GVZ" or (volSel == "Auto" and isGold) ? "CBOE:GVZ" : volSel == "XVI" or (volSel == "Auto" and isAsx) ? "ASX:XVI" : vixSym
+[vC1, vS1] = volVals(otherVol)
+useVxn = volSel == "VXN" or (volSel == "Auto" and isNas and not isGold and not isAsx)
 ivp = useVxn ? xC1 : vC1
 ivs = useVxn ? xS1 : vS1
 stretched = not na(ivs) and ivp >= (1 + sMin) * ivs
@@ -170,14 +192,14 @@ if decide
         sigC := dC
         sigAtr := atr14
 rthOnly = syminfo.type != "futures"
-placeNow = rthOnly ? decide : winSel == "09:30-15:55 only" ? endsAt(570) : (mo >= 1080 and not decide)
+placeNow = rthOnly ? decide : winSel == "09:30-15:55 only" ? endsAt(mOpen) : (mo >= nightM and not decide)
 if pendDir != 0 and not armed and placeNow
     if pendDir > 0
         strategy.entry("Dip", strategy.long, qty = orderQty(), limit = pendL)
     else
         strategy.entry("Pop", strategy.short, qty = orderQty(), limit = pendL)
     armed := true
-if armed and endsAt(955) and strategy.position_size == 0
+if armed and endsAt(mClose - 5) and strategy.position_size == 0
     strategy.cancel("Dip")
     strategy.cancel("Pop")
     pendDir := 0

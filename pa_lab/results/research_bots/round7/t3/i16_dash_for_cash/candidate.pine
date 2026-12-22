@@ -23,6 +23,13 @@
 // Costs: preset to 0.003% a side + 1 tick. For MNQ/MES set commission $0.62 per contract per side + slippage 1 tick.
 // Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
 // NNQ/NES only trade since 24 Aug 2026: for long backtests use MNQ1!/MES1! (results x 1/10 for the nano).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney) and the decision is that day's close.
+//   Dash for cash on ASX: Australian funds' own month-end dash - the ASX holiday calendar and ASX settlement (T+3 until
+//   7 Mar 2016, T+2 after); 24 / 31 Dec close 14:10. On gold it keeps the US calendar and US settlement lag: a US fund
+//   flow idea on a market that is not stocks - the least sensible of the three, test it only out of interest.
 //@version=6
 strategy("NEAR-MISS (failed p3 + luck test) - Dash-for-cash month-end dip buy (MES/MNQ) - PA Lab - UNTESTED in TradingView",
      shorttitle = "Dash for cash", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -53,7 +60,20 @@ if timeframe.isweekly or timeframe.ismonthly
 
 // ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
 // decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
-sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
+useAsxCal = sessTz == "Australia/Sydney"   // ASX holidays, half-days and settlement on the ASX hours
 isIntra = timeframe.isintraday
 minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
 dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
@@ -62,6 +82,9 @@ isHalfDay(int y, int mo, int dd) =>
     monThu = dw >= dayofweek.monday and dw <= dayofweek.thursday
     blackFri = mo == 11 and dw == dayofweek.friday and dd >= 23 and dd <= 29
     blackFri or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
+// the day's decision time: US half-days 13:00 on the New York day, ASX 24 / 31 Dec 14:10, else the Market hours close
+endOfDay(int y, int mo, int dd) =>
+    useAsxCal ? (mo == 12 and (dd == 24 or dd == 31) ? 850 : sEnd) : sStart == 570 and sEnd == 960 and isHalfDay(y, mo, dd) ? 780 : sEnd
 
 float dH = na
 float dL = na
@@ -76,8 +99,8 @@ if isIntra
     bOpen = minOf(time)
     bClose = minOf(time_close)
     bKey = dayKey(time)
-    endM = isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? 780 : 960
-    if bOpen >= 570 and bOpen < endM
+    endM = endOfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz))
+    if bOpen >= sStart and bOpen < endM
         if na(curKey) or bKey != curKey
             curKey := bKey
             curH := high
@@ -98,7 +121,7 @@ else
     dC := close
     dTime := time_tradingday
     decide := true
-// dates of the trading day: candle time in New York on intraday charts; time_tradingday (midnight UTC) on daily charts
+// dates of the trading day: candle time in the market's time zone on intraday charts; time_tradingday (midnight UTC) on daily charts
 dTz = isIntra ? sessTz : "UTC"
 
 // ---------- ATR(14) of the days (true range from the previous day's close), kept in an array
@@ -149,6 +172,22 @@ isHoliday(int y, int mo, int dd) =>
     juneteenth = y >= 2022 and mo == 6 and ((dd == 19 and dow != dayofweek.saturday and dow != dayofweek.sunday) or (dd == 18 and dow == dayofweek.friday) or (dd == 20 and dow == dayofweek.monday))
     goodFri or memorial or thanks or xmas or july4 or labor or juneteenth
 
+// ASX holidays (used on the ASX hours)
+isHolidayAsx(int y, int mo, int dd) =>
+    t = timestamp("UTC", y, mo, dd, 12, 0)
+    dow = dayofweek(t, "UTC")
+    ea = easter(y)
+    gf = ea - 2 * 86400000
+    em = ea + 86400000
+    goodFri = month(gf, "UTC") == mo and dayofmonth(gf, "UTC") == dd
+    eastMon = month(em, "UTC") == mo and dayofmonth(em, "UTC") == dd
+    newYear = mo == 1 and (dd == 1 or ((dd == 2 or dd == 3) and dow == dayofweek.monday))
+    ausDay = mo == 1 and (dd == 26 or ((dd == 27 or dd == 28) and dow == dayofweek.monday))
+    anzac = mo == 4 and dd == 25
+    king = mo == 6 and dow == dayofweek.monday and dd >= 8 and dd <= 14
+    xmas = mo == 12 and (dd == 25 or dd == 26 or ((dd == 27 or dd == 28) and (dow == dayofweek.monday or dow == dayofweek.tuesday)))
+    goodFri or eastMon or newYear or ausDay or anzac or king or xmas
+
 daysInMonth(int y, int mo) =>
     mo == 12 ? 31 : dayofmonth(timestamp("UTC", y, mo + 1, 1, 12, 0) - 86400000, "UTC")
 
@@ -160,7 +199,7 @@ daysLeft(int y, int mo, int day) =>
     if first <= last
         for dd = first to last
             dow = dayofweek(timestamp("UTC", y, mo, dd, 12, 0), "UTC")
-            if dow != dayofweek.saturday and dow != dayofweek.sunday and not isHoliday(y, mo, dd)
+            if dow != dayofweek.saturday and dow != dayofweek.sunday and not (useAsxCal ? isHolidayAsx(y, mo, dd) : isHoliday(y, mo, dd))
                 n += 1
     n
 
@@ -183,7 +222,7 @@ if decide
         dayNum += 1
     left = daysLeft(y, mo, dd)
     ymd = y * 10000 + mo * 100 + dd
-    lag = not useAdj ? 3 : ymd < 20170905 ? 3 : ymd < 20240528 ? 2 : 1
+    lag = not useAdj ? 3 : useAsxCal ? (ymd < 20160307 ? 3 : 2) : ymd < 20170905 ? 3 : ymd < 20240528 ? 2 : 1
     inPos = strategy.position_size > 0
     if inPos and mk != entryMonth and dayNum >= exitDay
         strategy.close("Dash", comment = "turn of month")

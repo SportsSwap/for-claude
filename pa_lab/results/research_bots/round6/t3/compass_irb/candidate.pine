@@ -1,5 +1,11 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
 //   account size and margin under Settings > Properties if you want TradingView to check it.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the session windows follow that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30
+//   New York, ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney), as minutes after the open / before the close.
+//   Setup bar may end from 30 minutes after the open to 60 minutes before the close; buy stops fill only in the session.
+//   The compass reads the chart's own daily bars, so it works on any market.
 //@version=6
 // R6-T3 idea 20 - Compass IRB: Hoffman inventory retracement bar on 30 minutes, taken only when the DAILY
 //   1/3/12-month trend compass points up (long only - the p1 pick had shorts off).
@@ -52,11 +58,23 @@ histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "Hi
      tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
 string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
 bool useHist = histTk != syminfo.tickerid
-tz       = input.string("America/New_York", "Session time zone", group = "Sessions")
-setupLo  = input.int(600, "Setup bar may END from (minutes after midnight; 600 = 10:00)", group = "Sessions")
-setupHi  = input.int(900, "Setup bar may END until (900 = 15:00)", group = "Sessions")
-cashLo   = input.int(570, "Entries fill from (570 = 09:30)", group = "Sessions")
-cashHi   = input.int(960, "Entries fill until (960 = 16:00)", group = "Sessions")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+tz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+cashLo = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+cashHi = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
+setupAft = input.int(30, "Setup bar may END from this many minutes after the open (30 = 10:00 New York)", group = "Sessions")
+setupBef = input.int(60, "Setup bar may END until this many minutes before the close (60 = 15:00 New York)", group = "Sessions")
+setupLo  = cashLo + setupAft
+setupHi  = cashHi - setupBef
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")

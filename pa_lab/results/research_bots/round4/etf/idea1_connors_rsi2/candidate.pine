@@ -30,6 +30,10 @@
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 //   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
 //   completed days only); orders and fills stay on the chart.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On ASX the day is the Sydney session; US half-days are not used there (ASX early closes are skipped days).
+//   On ASX SPI (break before 09:50) and GLD the buy fills at the open of the day's second candle, not the first.
 strategy("FAILED (below buy-and-hold) - Connors RSI(2) (any timeframe) - for a look - UNTESTED in TradingView",
      shorttitle = "Connors RSI2", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, pyramiding = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
@@ -62,10 +66,21 @@ if timeframe.isweekly or timeframe.ismonthly
 
 // ---------- the day: on INTRADAY charts the 09:30-16:00 New York day is built from the chart's own candles and the
 // decision is made at the close of the candle ending 16:00 (13:00 on half-days); on DAILY charts the chart bar is used.
-sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
-sStart  = input.int(570, "Regular hours start on intraday charts (minutes after midnight; 570 = 09:30)", group = "The day")
-sEnd    = input.int(960, "Decision time = regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+// ---- Market hours (gold / ASX). Auto = New York 09:30-16:00 on US markets and coins (as before), COMEX gold
+//   08:20-13:30 New York on GC/MGC/1OZ/XAUUSD/GLD, ASX SPI futures 09:50-16:30 or ASX shares 10:00-16:00 Sydney on ASX ----
+mktIn    = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 symbols (or a Sydney time zone) -> ASX SPI futures hours on futures, ASX shares hours otherwise; GC / MGC / 1OZ, XAU or GLD -> COMEX gold (main pit session, settles 13:30 New York); everything else -> New York 09:30-16:00 (as before). Custom = the two settings below.")
+custSess = input.session("0930-1600", "Custom hours", group = "Market")
+custTz   = input.string("America/New_York", "Custom time zone", group = "Market")
+bool   isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool   isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt    = mktIn != "Auto" ? mktIn : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmAt(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+string sessTz = mkt == "Custom" ? custTz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+int    sStart = mkt == "Custom" ? hhmmAt(custSess, 0) : mkt == "COMEX gold 08:20-13:30 New York" ? 500 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 590 : mkt == "ASX shares 10:00-16:00 Sydney" ? 600 : 570
+int    sEnd   = mkt == "Custom" ? hhmmAt(custSess, 5) : mkt == "COMEX gold 08:20-13:30 New York" ? 810 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 990 : 960
 halfEnd = input.int(780, "Half-day close (day after Thanksgiving, 24 Dec, 3 Jul; 780 = 13:00, 0 = skip those days)", group = "The day")
+bool usHalf = sessTz == "America/New_York"     // the US half-days apply on New York hours (incl. gold), not on ASX
 
 isIntra = timeframe.isintraday
 minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
@@ -94,7 +109,7 @@ if isIntra
     bOpen = minOf(time)
     bClose = minOf(time_close)
     bKey = dayKey(time)
-    endM = halfEnd > 0 and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
+    endM = halfEnd > 0 and usHalf and isHalfDay(year(time, sessTz), month(time, sessTz), dayofmonth(time, sessTz)) ? halfEnd : sEnd
     if bOpen >= sStart and bOpen < endM
         if na(curKey) or bKey != curKey
             curKey := bKey
@@ -219,6 +234,7 @@ if inPos and strategy.position_size[1] == 0 and stopK > 0 and not exitNow
 // signal at the close -> order for the next open (daily: next bar; intraday: first candle at/after 09:30 next day)
 var bool  pending = false
 var float sigClose = na
+var int   sigKey = na
 var bool  seenOutside = false      // does this chart have candles outside 09:30-16:00 (futures, extended hours)?
 if isIntra
     bo3 = minOf(time)
@@ -235,13 +251,15 @@ if (not inPos or exitNow) and sig
     else
         pending := true
         sigClose := dC
+        sigKey := dayKey(time)
 
-// futures / extended hours: send the order on the candle that ends at (or runs past) 09:30, so it fills at the open of
-// the first candle at or after 09:30
+// futures / extended hours: send the order on the candle that ends at (or runs past) the open (09:30 NY), so it
+// fills at the open of the first candle at or after it. If no candle ends at the open (ASX SPI's break before
+// 09:50, GLD on gold hours) the order goes on the next day's first candle inside the hours (fills one candle later).
 if isIntra and pending and not decide
     bo4 = minOf(time)
     bc4 = minOf(time_close)
-    if bo4 < sStart and bc4 >= sStart
+    if (bo4 < sStart and bc4 >= sStart) or (bo4 >= sStart and bo4 < sEnd and dayKey(time) != sigKey)
         strategy.entry("RSI2", strategy.long, qty = orderQty())
         if stopK > 0
             strategy.exit("X", "RSI2", stop = sigClose - stopK * atrAtSig, limit = tgtR > 0 ? sigClose + tgtR * stopK * atrAtSig + syminfo.mintick : na)

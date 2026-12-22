@@ -24,6 +24,13 @@
 //   Settings > Properties. Position size: "Auto" = 1 contract on futures (2 on flow days), % of equity otherwise.
 //   Margin check off (0%). NNQ / NES only trade since 24 Aug 2026: use MNQ1! / MES1! for long backtests
 //   (no long lookbacks are used, so no History symbol is needed; SPY / IEF are read as their own symbols).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney) and the decision is that day's close; rules are scale-free.
+//   Pension flow on gold / ASX: SPY / IEF stay the legs (inputs) - it is a US 60/40 fund flow signal there, not that
+//   market's own (on ASX it reads last night's US closes; on gold the SPY / IEF prices at the 13:30 New York close).
+//   'Off (plain IBS)' is the plain IBS dip on any market.
 //@version=6
 strategy("PASSED all but luck test - PA Lab IBS dip + pension-flow 2nd contract (MNQ/MES/QQQ/SPY) - UNTESTED in TradingView",
      shorttitle="IBS + flow", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0, max_bars_back=500,
@@ -39,11 +46,21 @@ stopK     = input.float(6.0, "Emergency stop (x ATR 14 of the days)")
 stockSym  = input.symbol("AMEX:SPY", "Stock leg (60%)", group = "Pension flow")
 bondSym   = input.symbol("NASDAQ:IEF", "Bond leg (40%)", group = "Pension flow")
 
-sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
-sStart  = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group = "The day")
-sEnd    = input.int(960, "Regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 dayMode = input.string("Auto", "On a DAILY chart use", options = ["Auto", "Chart bar", "Regular hours only"], group = "The day",
-     tooltip = "Auto = rebuild 09:30-16:00 on futures, the chart's own bar on everything else. Intraday charts always build 09:30-16:00.")
+     tooltip = "Auto = rebuild the Market hours day (09:30-16:00 on US charts) on futures, the chart's own bar on everything else. Intraday charts always build the Market hours day.")
 
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
 sizePct  = input.float(50.0, "% of equity (doubled on flow days)", minval = 0.1, maxval = 100, group = "Position size",

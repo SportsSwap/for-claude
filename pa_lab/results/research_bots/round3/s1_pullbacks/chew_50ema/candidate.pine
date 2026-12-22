@@ -10,8 +10,8 @@
 //   without the best 1% of trades $9,178. Buys $13,251, sells $3,993 (sells lost money in p2).
 // Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (MNQ costs) and S&P 500 (where it failed).
 // Chart: 1-hour (60 minute) MNQ1! or NQ1! chart, full session. The lab used 1-hour bars; other bar sizes run but were
-//   weaker in the lab. The cash-session filter uses New York times (inputs): for a non-US market set that market's
-//   hours and time zone.
+//   weaker in the lab. The cash-session filter uses the Market hours input (Auto picks New York, COMEX gold or
+//   ASX hours; Custom for others).
 // Rules (lab p1 pick; the source = Trader's Second Brain coding: 1 touch in the last 2 bars, swing stop, 2R, no filter):
 //   Long signal bar: green bar after a red bar whose body it engulfs (close >= prior open, open <= prior close, bigger
 //   body), close above the 50 EMA, and at least 2 of the last 5 bars (this one included) touched the 50 EMA
@@ -26,6 +26,8 @@
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
 strategy("NEAR-MISS (failed luck test) - Chew 50 EMA two-touch + engulfing 1h - UNTESTED in TradingView",
      shorttitle = "Chew 50EMA", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
@@ -33,10 +35,21 @@ strategy("NEAR-MISS (failed luck test) - Chew 50 EMA two-touch + engulfing 1h - 
 emaLen   = input.int(50, "EMA length")
 twoTouch = input.bool(true, "Need 2 touching bars in the last 5 (off = 1 touch in the last 2, the source's coding)")
 useSess  = input.bool(true, "Cash-session filter")
-sessStr  = input.session("0930-1600", "Cash session (signal bar must end from 15 min after the start to the end)")
-sessTz   = input.string("America/New_York", "Session time zone")
 useHtf   = input.bool(false, "Higher-timeframe bias (EMA10 > EMA30 on the last completed bar)")
 htfTf    = input.timeframe("240", "Higher timeframe")
+// ---- Market hours (gold / ASX). Auto = New York 09:30-16:00 on US markets and coins (as before), COMEX gold
+//   08:20-13:30 New York on GC/MGC/1OZ/XAUUSD/GLD, ASX SPI futures 09:50-16:30 or ASX shares 10:00-16:00 Sydney on ASX ----
+mktIn    = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 symbols (or a Sydney time zone) -> ASX SPI futures hours on futures, ASX shares hours otherwise; GC / MGC / 1OZ, XAU or GLD -> COMEX gold (main pit session, settles 13:30 New York); everything else -> New York 09:30-16:00 (as before). Custom = the two settings below.")
+custSess = input.session("0930-1600", "Custom hours", group = "Market")
+custTz   = input.string("America/New_York", "Custom time zone", group = "Market")
+bool   isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool   isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt    = mktIn != "Auto" ? mktIn : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmAt(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+string sessTz = mkt == "Custom" ? custTz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+int    sStart = mkt == "Custom" ? hhmmAt(custSess, 0) : mkt == "COMEX gold 08:20-13:30 New York" ? 500 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 590 : mkt == "ASX shares 10:00-16:00 Sydney" ? 600 : 570
+int    sEnd   = mkt == "Custom" ? hhmmAt(custSess, 5) : mkt == "COMEX gold 08:20-13:30 New York" ? 810 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 990 : 960
 stopAtr  = input.float(2.0, "Stop (x ATR 14)", step = 0.5)
 tgtR     = input.float(2.0, "Target (R, 0 = none)", step = 0.5)
 useBE    = input.bool(true, "Break-even after 1R")
@@ -64,9 +77,9 @@ ema   = ta.ema(close, emaLen)
 atr14 = ta.atr(14)
 htfDiff = request.security(syminfo.tickerid, htfTf, (ta.ema(close, 10) - ta.ema(close, 30))[1], lookahead = barmerge.lookahead_on)
 
-// session window from the input string "HHMM-HHMM"
-sMin = int(str.tonumber(str.substring(sessStr, 0, 2))) * 60 + int(str.tonumber(str.substring(sessStr, 2, 4)))
-eMin = int(str.tonumber(str.substring(sessStr, 5, 7))) * 60 + int(str.tonumber(str.substring(sessStr, 7, 9)))
+// session window = the Market hours (signal bar must end from 15 min after the start to the end)
+sMin = sStart
+eMin = sEnd
 endMin = hour(time_close, sessTz) * 60 + minute(time_close, sessTz)
 sessOk = not useSess or (endMin >= sMin + 15 and endMin <= eMin)
 

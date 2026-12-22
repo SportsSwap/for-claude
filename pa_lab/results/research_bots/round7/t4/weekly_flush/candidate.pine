@@ -24,6 +24,13 @@
 //   long backtests. No long lookbacks are used (5-day average, 14-day ATR), so no History symbol is needed.
 // US holidays are built in (New Year, MLK, Presidents, Good Friday, Memorial, Juneteenth, 4 July, Labor, Thanksgiving,
 //   Christmas, and the 13:00 half-days); a rare unscheduled closure can move the week's last session by a day.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney) and the decision is that day's close; rules are scale-free.
+//   Weekly flush on gold / ASX: the week's last session is read in the market's own time zone (Sydney on the ASX hours,
+//   New York for gold). Gold uses the US holiday calendar below; the ASX hours use an ASX calendar (New Year, Australia
+//   Day, Good Friday, Easter Monday, Anzac Day, King's Birthday, Christmas, Boxing Day; 24 / 31 Dec early closes skipped).
 //@version=6
 strategy("NEAR-MISS failed luck test + p3 trade count - PA Lab Weekly Flush (weekly IBS dip, MNQ/MES) - UNTESTED in TradingView",
      shorttitle="Weekly flush", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0, max_bars_back=500,
@@ -35,11 +42,21 @@ exitMaLen = input.int(5, "Sell at first close above this many days' average", mi
 maxDays   = input.int(10, "Sell at the close of this day at the latest", minval=1)
 stopK     = input.float(0.0, "Optional stop (x ATR 14 of the days; 0 = off, the lab pick)", minval=0)
 
-sessTz  = input.string("America/New_York", "Regular-hours time zone", group = "The day")
-sStart  = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group = "The day")
-sEnd    = input.int(960, "Regular hours end (minutes after midnight; 960 = 16:00)", group = "The day")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 dayMode = input.string("Auto", "On a DAILY chart use", options = ["Auto", "Chart bar", "Regular hours only"], group = "The day",
-     tooltip = "Auto = rebuild 09:30-16:00 on futures, the chart's own bar on everything else. Intraday charts always build 09:30-16:00.")
+     tooltip = "Auto = rebuild the Market hours day (09:30-16:00 on US charts) on futures, the chart's own bar on everything else. Intraday charts always build the Market hours day.")
 
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
 sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
@@ -98,6 +115,27 @@ fullSession(int t) =>
     half = (mo == 11 and dow == dayofweek.friday and dd >= 23 and dd <= 29) or (((mo == 12 and dd == 24) or (mo == 7 and dd == 3)) and monThu)
     wkday and not (goodFri or newYear or mlk or pres or memorial or june or july or labor or thanks or xmas or half)
 
+// ASX calendar (used on the ASX hours): full sessions only; 24 / 31 Dec early closes count as no session
+fullSessionAsx(int t) =>
+    y = year(t, "UTC")
+    mo = month(t, "UTC")
+    dd = dayofmonth(t, "UTC")
+    dow = dayofweek(t, "UTC")
+    wkday = dow >= dayofweek.monday and dow <= dayofweek.friday
+    ea = easter(y)
+    gf = ea - 2 * 86400000
+    em = ea + 86400000
+    goodFri = month(gf, "UTC") == mo and dayofmonth(gf, "UTC") == dd
+    eastMon = month(em, "UTC") == mo and dayofmonth(em, "UTC") == dd
+    newYear = mo == 1 and (dd == 1 or ((dd == 2 or dd == 3) and dow == dayofweek.monday))
+    ausDay = mo == 1 and (dd == 26 or ((dd == 27 or dd == 28) and dow == dayofweek.monday))
+    anzac = mo == 4 and dd == 25
+    king = mo == 6 and dow == dayofweek.monday and dd >= 8 and dd <= 14
+    xmas = mo == 12 and (dd == 25 or dd == 26 or ((dd == 27 or dd == 28) and (dow == dayofweek.monday or dow == dayofweek.tuesday)))
+    early = mo == 12 and (dd == 24 or dd == 31)
+    wkday and not (goodFri or eastMon or newYear or ausDay or anzac or king or xmas or early)
+useAsxCal = sessTz == "Australia/Sydney"
+
 // true when no full session is left in this calendar week after day t (t = midnight UTC of the day)
 lastOfWeek(int t) =>
     bool later = false
@@ -105,7 +143,7 @@ lastOfWeek(int t) =>
         nt = t + k * 86400000 + 12 * 3600000
         if dayofweek(nt, "UTC") == dayofweek.saturday
             break
-        if fullSession(nt)
+        if useAsxCal ? fullSessionAsx(nt) : fullSession(nt)
             later := true
     not later
 

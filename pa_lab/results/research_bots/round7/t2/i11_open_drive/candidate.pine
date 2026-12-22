@@ -19,6 +19,14 @@
 //   commission $0.62 per contract per side, slippage 1 tick (try 3 ticks too: the lab's "bad fills" run halved 2013-21).
 // Position size: "Auto" = 1 contract on futures, % of equity on stocks/ETFs (input). Margin 0% so 1 contract can trade on
 //   a small test account. Lookbacks are 14-20 days only, so NNQ/NES need no History symbol (NNQ trades since 24 Aug 2026).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the session is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney); every time of day below moves with it (minutes after the
+//   open / before the close). Use 1 or 5-minute candles (08:20 / 09:50 opens are not on a 15/30-min grid).
+//   Opening drive: '09:35' = 5 minutes after the open (gold 08:25 New York, SPI 09:55, ASX shares 10:05 Sydney);
+//   flat at the session close. ASX shares / XJO open in stages over 10:00-10:10, so their first 5 minutes are partly
+//   the opening auction - the SPI futures (AP1! / AM1!) are the cleaner ASX test.
 //@version=6
 strategy("PASSED lab tests, fragile - Open drive after a big first 5 min (MNQ 1m/5m) - UNTESTED in TradingView - lab candidate",
      shorttitle = "Open drive", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -29,9 +37,19 @@ zMin   = input.float(1.5, "Trade when the first 5 minutes are at least this many
 nAvg   = input.int(20, "Days for that average", minval = 2)
 stopK  = input.float(0.10, "Stop distance (x ATR 14 of the 09:30-16:00 days)", step = 0.01, minval = 0.01)
 tgtR   = input.float(3.0, "Target (x the stop distance; 0 = none, out at 16:00)", step = 0.5, minval = 0)
-TZ     = input.string("America/New_York", "Session time zone")
-openM  = input.int(570, "Session open (minutes after midnight; 570 = 09:30)")
-closeM = input.int(960, "Session close (minutes after midnight; 960 = 16:00)")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+TZ = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+openM = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+closeM = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -107,7 +125,7 @@ if isSignalBar and not na(z) and z >= zMin and not na(atr) and m5 != 0 and strat
 
 // ---- out at the 16:00 close (or at the first bar outside regular hours, e.g. on a 13:00 half-day)
 if strategy.position_size != 0 and (isLast or not inRth)
-    strategy.close_all(comment = "16:00", immediately = true)
+    strategy.close_all(comment = "session close", immediately = true)
 
 // ---- update the day history at the 16:00 close (full days only, like the lab)
 if isLast and not na(dH)

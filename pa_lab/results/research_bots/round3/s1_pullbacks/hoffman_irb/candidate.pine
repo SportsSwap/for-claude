@@ -16,18 +16,31 @@
 //  out at the close of the 10th session if still open.
 // Works on any stock, ETF, future or coin; lab-tested only on Nasdaq-100 (MNQ costs) and S&P 500.
 // The lab used 30-minute bars with a 2-hour trend check (other intraday sizes run; set the higher timeframe to suit).
-// Session times are inputs (New York): for a non-US market set that market's hours and time zone.
+// Session times: the Market hours input (Auto picks New York, COMEX gold or ASX hours; Custom for others).
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
 strategy("NEAR-MISS - failed luck test: Hoffman IRB 30m (UNTESTED in TradingView - lab candidate)", overlay = true,
      pyramiding = 0, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
-sessStr = input.session("0930-1600", "Cash session (signals end 15 min after the start to the end; fills inside)")
-sessTz  = input.string("America/New_York", "Session time zone")
+// ---- Market hours (gold / ASX). Auto = New York 09:30-16:00 on US markets and coins (as before), COMEX gold
+//   08:20-13:30 New York on GC/MGC/1OZ/XAUUSD/GLD, ASX SPI futures 09:50-16:30 or ASX shares 10:00-16:00 Sydney on ASX ----
+mktIn    = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 symbols (or a Sydney time zone) -> ASX SPI futures hours on futures, ASX shares hours otherwise; GC / MGC / 1OZ, XAU or GLD -> COMEX gold (main pit session, settles 13:30 New York); everything else -> New York 09:30-16:00 (as before). Custom = the two settings below.")
+custSess = input.session("0930-1600", "Custom hours", group = "Market")
+custTz   = input.string("America/New_York", "Custom time zone", group = "Market")
+bool   isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool   isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt    = mktIn != "Auto" ? mktIn : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmAt(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+string sessTz = mkt == "Custom" ? custTz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+int    sStart = mkt == "Custom" ? hhmmAt(custSess, 0) : mkt == "COMEX gold 08:20-13:30 New York" ? 500 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 590 : mkt == "ASX shares 10:00-16:00 Sydney" ? 600 : 570
+int    sEnd   = mkt == "Custom" ? hhmmAt(custSess, 5) : mkt == "COMEX gold 08:20-13:30 New York" ? 810 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 990 : 960
 htfTf   = input.timeframe("120", "Higher timeframe for the trend check (lab: 2h on a 30m chart)")
 
 // ---- Position size: works on any symbol ----
@@ -51,8 +64,9 @@ atr14 = ta.atr(14)
 // last COMPLETED 2-hour bar (no look-ahead): value of the previous 2h bar, read with lookahead on
 htfDiff = request.security(syminfo.tickerid, htfTf, (ta.ema(close, 10) - ta.ema(close, 30))[1], lookahead = barmerge.lookahead_on)
 
-sMin = int(str.tonumber(str.substring(sessStr, 0, 2))) * 60 + int(str.tonumber(str.substring(sessStr, 2, 4)))
-eMin = int(str.tonumber(str.substring(sessStr, 5, 7))) * 60 + int(str.tonumber(str.substring(sessStr, 7, 9)))
+// cash session = the Market hours: signals end 15 min after the start to the end; fills inside
+sMin = sStart
+eMin = sEnd
 endMin = hour(time_close, sessTz) * 60 + minute(time_close, sessTz)
 sigTime = endMin >= sMin + 15 and endMin <= eMin
 nextBarInCash = endMin >= sMin and endMin < eMin      // the next bar starts inside the cash session

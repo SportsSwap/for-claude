@@ -24,6 +24,13 @@
 //   Daily charts are not supported (the rule needs times of day). QQQ/SPY: only regular-hours candles exist, so any
 //   overnight part of the rule happens at the next regular-hours candle.
 // Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney); the last hour = the last 60 minutes of that session,
+//   entry at its close; exits '10:00' / '12:00' = 30 / 150 minutes after the next open.
+//   On gold / ASX the 60-day spread of the last hour comes from the chart's own days (US charts: the History symbol's
+//   1-hour candles, as before), so it needs 60 days on the chart before the first trade.
 //@version=6
 strategy("NEAR-MISS (few trades) - PA Lab last-hour fade, buy a weak last hour (MNQ/MES/NNQ) - UNTESTED - needs to be backtested",
      shorttitle = "Last-hour fade", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -50,7 +57,19 @@ string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.r
 if not timeframe.isintraday
     runtime.error("Use an intraday chart (1-15 minutes best): this rule acts at set times of day.")
 
-sessTz = "America/New_York"
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mOpen = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
 dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
 mo = minOf(time)
@@ -66,7 +85,7 @@ sides   = input.string("Buys only", "Sides", options = ["Buys only", "Both"])
 exitSel = input.string("16:00", "Exit next session at", options = ["10:00", "12:00", "16:00"])
 stopK   = input.float(1.0, "Stop (x ATR 14)", step = 0.5)
 
-// ---------- the day's regular-hours open / high / low / close, decided at the candle ending 960
+// ---------- the day's regular-hours open / high / low / close, decided at the candle ending at the close (960 on US charts)
 float dO = na
 float dH = na
 float dL = na
@@ -76,7 +95,7 @@ var float curO = na
 var float curH = na
 var float curL = na
 var int   curKey = na
-if mo >= 570 and mo < 960
+if mo >= mOpen and mo < mClose
     k = dayKey(time)
     if na(curKey) or k != curKey
         curKey := k
@@ -86,7 +105,7 @@ if mo >= 570 and mo < 960
     else
         curH := math.max(curH, high)
         curL := math.min(curL, low)
-    if endsAt(960)
+    if endsAt(mClose)
         dO := curO
         dH := curH
         dL := curL
@@ -121,7 +140,7 @@ if decide
     ibs := dH != dL ? (dC - dL) / (dH - dL) : 0.5
 
 var float c1500 = na
-if endsAt(900)
+if endsAt(mClose - 60)
     c1500 := close
 // 60-day st. dev. of the 15:00-16:00 move, from the History symbol's 1-hour candles (days before today only)
 lhStd() =>
@@ -135,14 +154,21 @@ lhStd() =>
     out
 sdH = request.security(histTk, "60", lhStd(), lookahead = barmerge.lookahead_off)
 var float sdKeep = na
-if not na(sdH)
+if not na(sdH) and mktUS
     sdKeep := sdH
+// gold / ASX hours: the 60-day spread of the last hour from the chart's own days (days before today only)
+var lhOwn = array.new_float()
+if not mktUS and decide and not na(c1500)
+    sdKeep := array.size(lhOwn) >= 60 ? array.stdev(lhOwn, false) : na
+    array.push(lhOwn, dC / c1500 - 1)
+    if array.size(lhOwn) > 60
+        array.shift(lhOwn)
 var int entryT = na
 if strategy.position_size != 0
     if exitSel == "16:00"
         if decide and time - entryT > 4 * 3600 * 1000
             strategy.close_all(comment = "next close")
-    else if atOrAfter(exitSel == "10:00" ? 600 : 720) and time - entryT > 4 * 3600 * 1000
+    else if atOrAfter(exitSel == "10:00" ? mOpen + 30 : mOpen + 150) and time - entryT > 4 * 3600 * 1000
         strategy.close_all(comment = "next session")
 if decide and strategy.position_size == 0 and not na(c1500) and not na(sdKeep) and not na(atr14)
     lh = dC / c1500 - 1

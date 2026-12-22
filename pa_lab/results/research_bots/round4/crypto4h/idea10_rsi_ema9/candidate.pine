@@ -21,6 +21,8 @@
 //   may happen at the same close as an exit, here it waits a bar.
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (bar-based:
+//   no market hours used). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
 strategy("FAILED (below buy-and-hold) - RSI vs EMA9 4h/8h crypto - for a look - UNTESTED in TradingView",
      shorttitle = "RSI vs EMA9", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.15)

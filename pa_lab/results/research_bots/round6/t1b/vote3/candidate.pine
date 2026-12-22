@@ -25,6 +25,13 @@
 // Position size: 'Auto' = 1 contract on futures, 100% of equity on stocks and ETFs (input).
 // Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account; set your real margin
 //   under Settings > Properties if you want TradingView to check it.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the day is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney) and the decision is that day's close; rules are scale-free.
+//   3-index vote on gold / ASX: vote 4 (MFI) uses GLD / ASX:STW, vote 6 uses GVZ / XVI (Volatility index, Auto). Votes
+//   2-3 stay US stocks (SPY and IWM IBS of the last COMPLETED New York day: on ASX last night's US session, on gold
+//   yesterday's) - a US 'washout' signal there, not that market's own. On gold it is mostly a gold dip + GVZ rule.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -38,11 +45,21 @@ exitMa    = input.int(5, "Sell at the first close above this many days' average"
 stopK   = input.float(6.0, "Emergency stop (x ATR 14 of the days; 0 = no stop)", minval=0)
 maxDays = input.int(7, "Sell at the 16:00 close of this day at the latest", minval=1)
 
-sessTz = input.string("America/New_York", "Regular-hours time zone", group="The day")
-sStart = input.int(570, "Regular hours start (minutes after midnight; 570 = 09:30)", group="The day")
-sEnd   = input.int(960, "Regular hours end / decision time (minutes after midnight; 960 = 16:00)", group="The day")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 sideIn = input.string("Auto", "Nasdaq or S&P side data", options=["Auto", "Nasdaq", "S&P 500"], group="Side data",
-     tooltip="Auto: Nasdaq for NQ / MNQ / QQQ / NDX charts, S&P 500 for everything else.")
+     tooltip="Auto: Nasdaq for NQ / MNQ / QQQ / NDX charts, S&P 500 for everything else (home ETF GLD on gold, STW on ASX).")
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options=["Auto", "1 contract/share", "% of equity"], group="Position size")
@@ -65,9 +82,11 @@ dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, se
 // candles used to build each 09:30-16:00 day: the chart's own on intraday charts, 30-minute candles on daily charts
 ltf = isIntra ? timeframe.period : "30"
 isNasdaq = sideIn == "Nasdaq" or (sideIn == "Auto" and (str.contains(syminfo.ticker, "NQ") or str.contains(syminfo.ticker, "QQQ") or str.contains(syminfo.ticker, "NDX")))
-homeEtf  = isNasdaq ? "NASDAQ:QQQ" : "AMEX:SPY"
-otherEtf = isNasdaq ? "AMEX:SPY" : "NASDAQ:QQQ"
-ivSym    = isNasdaq ? "CBOE:VXN" : "CBOE:VIX"
+homeEtf  = sideIn == "Auto" and isGold ? "AMEX:GLD" : sideIn == "Auto" and isAsx ? "ASX:STW" : isNasdaq ? "NASDAQ:QQQ" : "AMEX:SPY"
+otherEtf = isNasdaq or (sideIn == "Auto" and (isGold or isAsx)) ? "AMEX:SPY" : "NASDAQ:QQQ"
+volIdx   = input.string("Auto", "Volatility index", options = ["Auto", "VXN", "VIX", "GVZ", "XVI"], group = "Market",
+     tooltip = "Auto: CBOE:GVZ (gold volatility) on gold, ASX:XVI (S&P/ASX 200 VIX) on ASX, else VXN on Nasdaq symbols and VIX on everything else (as the lab).")
+ivSym    = volIdx == "VXN" ? "CBOE:VXN" : volIdx == "VIX" ? "CBOE:VIX" : volIdx == "GVZ" ? "CBOE:GVZ" : volIdx == "XVI" ? "ASX:XVI" : isGold ? "CBOE:GVZ" : isAsx ? "ASX:XVI" : isNasdaq ? "CBOE:VXN" : "CBOE:VIX"
 
 // ---------- 09:30-16:00 day of any symbol, built from candles (arrays); values are the day so far
 rthDay(array<int> aT, array<float> aO, array<float> aH, array<float> aL, array<float> aC, array<float> aV) =>
@@ -181,6 +200,16 @@ if decide
 [oK, oDo, oDh, oDl, oDc, oDv] = rthDay(oT, oO, oH, oL, oC, oV)
 [rT, rO, rH, rL, rC, rV] = request.security_lower_tf("AMEX:IWM", ltf, [time, open, high, low, close, volume])
 [rK, rDo, rDh, rDl, rDc, rDv] = rthDay(rT, rO, rH, rL, rC, rV)
+// on the gold / ASX hours: IBS of the US legs' last COMPLETED New York day (a daily bar is used only once it has closed)
+usDoneIbs(sym) =>
+    [tc, h0, l0, c0, h1, l1, c1] = request.security(sym, "D", [time_close, high, low, close, high[1], low[1], close[1]], lookahead=barmerge.lookahead_on)
+    done = not na(tc) and tc <= time_close
+    hh = done ? h0 : h1
+    ll = done ? l0 : l1
+    cc = done ? c0 : c1
+    hh != ll ? (cc - ll) / (hh - ll) : na
+oIbsUS = usDoneIbs(otherEtf)
+rIbsUS = usDoneIbs("AMEX:IWM")
 
 // ---------- implied vol: the PRIOR day's close only (VIX/VXN settle after the 16:00 decision)
 ivPrev = request.security(ivSym, "D", close[1], lookahead=barmerge.lookahead_on)
@@ -237,8 +266,8 @@ if decide and not na(prevC)
         rsi3 := ad == 0 ? 100.0 : 100 - 100 / (1 + au / ad)
 int votes = 0
 if decide
-    oIbs = oK == hK and oDh != oDl ? (oDc - oDl) / (oDh - oDl) : na
-    rIbs = rK == hK and rDh != rDl ? (rDc - rDl) / (rDh - rDl) : na
+    oIbs = not mktUS ? oIbsUS : oK == hK and oDh != oDl ? (oDc - oDl) / (oDh - oDl) : na
+    rIbs = not mktUS ? rIbsUS : rK == hK and rDh != rDl ? (rDc - rDl) / (rDh - rDl) : na
     votes := (not na(ibs) and ibs < 0.25 ? 1 : 0) + (not na(oIbs) and oIbs < 0.25 ? 1 : 0) + (not na(rIbs) and rIbs < 0.25 ? 1 : 0)
          + (not na(mfi2) and mfi2 < 20 ? 1 : 0) + (not na(rsi3) and rsi3 < 20 ? 1 : 0) + (ivStretch ? 1 : 0)
 buySig = decide and votes >= needVotes

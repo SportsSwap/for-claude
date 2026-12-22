@@ -23,6 +23,14 @@
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ/MES set commission $0.62 per contract
 //   per side + slippage 1 tick under Settings > Properties.
 // Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   FOMC times stay NEW YORK times on every market (14:00 statement, 14:10, 14:30). Gold trades them normally on
+//   Globex (needs a chart with the electronic session, e.g. GC1! / MGC1!; not GLD). On ASX they fall outside the ASX
+//   day session (04:00-07:30 Sydney): ASX shares / XJO make no trades; SPI futures (AP1! / AM1!) trade only if the chart
+//   shows the SPI night session (17:10-07:00 Sydney). Exits on gold / ASX use that market's hours (Market hours):
+//   'Next day 10:00' = 30 minutes after the next session's open, 'Next day 16:00' = the next session's close; 'Same day
+//   16:00' = 16:00 New York on gold (its 13:30 close is before the entry) and the next session's close on ASX.
 //@version=6
 strategy("NEAR-MISS (failed p3 + luck test) - FOMC press-conference reversal, 1 night - PA Lab - UNTESTED in TradingView",
      shorttitle = "FOMC reversal", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -34,7 +42,20 @@ minMove = input.float(0.10, "Minimum move (%)", step = 0.05)
 exitAt  = input.string("Next day 10:00", "Exit", options = ["Same day 16:00", "Next day 10:00", "Next day 16:00"])
 useTgt  = input.bool(false, "Target: full retrace to the 14:10 price (lab pick: off)")
 allMtg  = input.bool(false, "Also trade meetings WITHOUT a press conference (2013-2018; lab: no effect there)")
-sessTz  = input.string("America/New_York", "Exchange time zone")
+sessTz  = "America/New_York"   // FOMC times are New York times on every market
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+mTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mOpen = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
 sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
@@ -72,12 +93,21 @@ k   = dayKey(time)
 mo  = minOf(time)
 mc  = minOf(time_close)
 isEvent = array.includes(pcDates, k) or (allMtg and array.includes(otherDates, k))
+// the market's own session (for the exits on gold / ASX)
+mmo = hour(time, mTz) * 60 + minute(time, mTz)
+mmc = hour(time_close, mTz) * 60 + minute(time_close, mTz)
+inSess = mmo >= mOpen and mmo < mClose
+sKey = year(time, mTz) * 10000 + month(time, mTz) * 100 + dayofmonth(time, mTz)
+var int lastSessKey = na
+if inSess
+    lastSessKey := sKey
 
 var float p10 = na
 var float wHi = na
 var float wLo = na
 var int   wKey = na
 var int   entryKey = na
+var int   entrySessKey = na
 var float stopPx = na
 var float tgtPx = na
 
@@ -107,13 +137,22 @@ if isEvent and not inPos and mc == 840 + E and not na(p10) and wKey == k
             tgtPx := p10
             strategy.entry("Fade", strategy.long, qty = orderQty())
         entryKey := k
+        entrySessKey := lastSessKey
         strategy.exit("Stop", "Fade", stop = stopPx, limit = useTgt ? tgtPx : na)
 
 if inPos
     strategy.exit("Stop", "Fade", stop = stopPx, limit = useTgt ? tgtPx : na)
     nextDay = not na(entryKey) and k != entryKey
-    doExit = (exitAt == "Same day 16:00" and mc == 960) or (exitAt == "Next day 10:00" and nextDay and mc == 600) or
-         (exitAt == "Next day 16:00" and nextDay and mc == 960)
+    bool doExit = false
+    if mktUS
+        doExit := (exitAt == "Same day 16:00" and mc == 960) or (exitAt == "Next day 10:00" and nextDay and mc == 600) or
+             (exitAt == "Next day 16:00" and nextDay and mc == 960)
+    else
+        // gold / ASX: "next session" = the first session of the market that starts after the entry
+        nextSess = inSess and (na(entrySessKey) or sKey != entrySessKey)
+        isGoldHrs = str.contains(mktName, "COMEX")
+        doExit := (exitAt == "Same day 16:00" and (isGoldHrs ? mc == 960 : nextSess and mmc == mClose)) or
+             (exitAt == "Next day 10:00" and nextSess and mmc == mOpen + 30) or (exitAt == "Next day 16:00" and nextSess and mmc == mClose)
     if doExit
         strategy.close("Fade", comment = "time exit")
 

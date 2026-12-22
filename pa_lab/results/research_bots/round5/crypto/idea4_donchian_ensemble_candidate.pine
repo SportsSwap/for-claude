@@ -17,6 +17,9 @@
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 //   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
 //   completed days only); orders and fills stay on the chart.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (bar-based:
+//   no market hours used). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX daily charts set "Bars per year" to 252.
 strategy("Donchian ensemble - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = false,
          process_orders_on_close = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
          commission_type = strategy.commission.percent, commission_value = 0.1)

@@ -7,13 +7,16 @@
 // 2013-2020 price levels the $4 round trip ate it. Lab version shown: band 1.5 x noise, 20-day noise, stop judged at
 // the checks. 1 MNQ: about $1,070 a year over 2013-2025 (mostly 2022, 2024, 2025). Lost on the S&P 500.
 // Works on any stock, ETF, future or coin; lab-tested only on the Nasdaq-100 (MNQ) and S&P 500 (where it lost).
-// Use on a 1, 5, 10, 15 or 30-minute chart. Session times are inputs (New York by default): for a non-US market set
-//   that market's open, close and time zone.
+// Use on a 1, 5, 10, 15 or 30-minute chart. Session times: the Market hours input (Auto picks New York, COMEX gold
+//   or ASX hours; Custom for others). Checks are every 30 min after the open, the exit at the session close.
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: the lab used $1.50 per contract per side + 1 tick here; $0.62 is the usual IBKR MNQ commission).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   A candle must open exactly at the session open: on gold (08:20) and ASX SPI (09:50) use a 1, 5 or 10-minute chart.
 strategy("Noise area :00/:30 momentum - UNTESTED - needs to be backtested (lab NEAR-MISS: failed 2013-21 at MNQ cost)",
      overlay = true, process_orders_on_close = true, initial_capital = 100000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
@@ -21,9 +24,22 @@ strategy("Noise area :00/:30 momentum - UNTESTED - needs to be backtested (lab N
 vm    = input.float(1.5, "Band width (x noise)", minval = 0.1)
 nDays = input.int(20, "Days for the noise average", minval = 2)
 useVW = input.bool(true, "Stop = tighter of band and VWAP (off = band only)")
-TZ    = input.string("America/New_York", "Session time zone")
-openM = input.int(570, "Session open (minutes after midnight; 570 = 09:30)")
-closeM = input.int(960, "Session close (minutes after midnight; 960 = 16:00)")
+// ---- Market hours (gold / ASX). Auto = New York 09:30-16:00 on US markets and coins (as before), COMEX gold
+//   08:20-13:30 New York on GC/MGC/1OZ/XAUUSD/GLD, ASX SPI futures 09:50-16:30 or ASX shares 10:00-16:00 Sydney on ASX ----
+mktIn    = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 symbols (or a Sydney time zone) -> ASX SPI futures hours on futures, ASX shares hours otherwise; GC / MGC / 1OZ, XAU or GLD -> COMEX gold (main pit session, settles 13:30 New York); everything else -> New York 09:30-16:00 (as before). Custom = the two settings below.")
+custSess = input.session("0930-1600", "Custom hours", group = "Market")
+custTz   = input.string("America/New_York", "Custom time zone", group = "Market")
+bool   isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool   isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt    = mktIn != "Auto" ? mktIn : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmAt(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+string sessTz = mkt == "Custom" ? custTz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+int    sStart = mkt == "Custom" ? hhmmAt(custSess, 0) : mkt == "COMEX gold 08:20-13:30 New York" ? 500 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 590 : mkt == "ASX shares 10:00-16:00 Sydney" ? 600 : 570
+int    sEnd   = mkt == "Custom" ? hhmmAt(custSess, 5) : mkt == "COMEX gold 08:20-13:30 New York" ? 810 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 990 : 960
+TZ     = sessTz
+openM  = sStart
+closeM = sEnd
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -40,8 +56,8 @@ orderQty() =>
 
 cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of this bar, minutes after midnight
 oMin = hour(time, TZ) * 60 + minute(time, TZ)
-isFirst = oMin == openM                                            // bar opening 09:30
-isLast  = cMin == closeM                                            // bar closing 16:00
+isFirst = oMin == openM                                            // bar opening at the session open (09:30 NY)
+isLast  = cMin == closeM                                            // bar closing at the session close (16:00 NY)
 isCheck = cMin >= openM + 30 and cMin <= closeM - 30 and (cMin - openM) % 30 == 0   // every 30 min after the open
 int slot = math.min(11, math.max(0, int((cMin - openM - 30) / 30)))   // 0 .. 11
 
@@ -92,7 +108,7 @@ if isCheck and not na(dayOpen)
             else if close < loB
                 strategy.entry("Short", strategy.short, qty = orderQty())
 if isLast
-    strategy.close_all("16:00")
+    strategy.close_all("session close")
     lastClose := close
 
 plot(upB, "Upper band", color.green, style = plot.style_stepline)

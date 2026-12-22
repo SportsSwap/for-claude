@@ -24,6 +24,13 @@
 // Costs: preset to 0.003% a side + 1 tick. Set MNQ/MES $0.62 per contract per side + slippage 1 tick in Properties.
 // Position size: "Auto" = 1 contract per leg on futures, % of equity per leg otherwise (input).
 // Margin check off (margin 0%) so the contracts can trade on a small test account.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the session is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney); every time of day below moves with it (minutes after the
+//   open / before the close). Use 1, 5 or 10-minute candles there (08:20 / 09:50 opens are not on a 15/30-min grid).
+//   Leg 1 at the session close; the add-on on 15-minute candles from 30 minutes after the open to 60 minutes before
+//   the close; its VWAP exit until 30 minutes before the close.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -39,9 +46,19 @@ stopK    = input.float(6.0, "Stop (x ATR 14 of the days)")
 addOn    = input.bool(true, "Leg 2: add-on")
 addDays  = input.int(2, "Leg 2: only in the first N sessions after the dip buy", minval = 1)
 emaLen   = input.int(50, "Leg 2: EMA of 15-minute closes", minval = 1)
-TZ       = input.string("America/New_York", "Session time zone", group = "Session")
-openM    = input.int(570, "Session open (minutes after midnight; 570 = 09:30)", group = "Session")
-closeM   = input.int(960, "Session close (960 = 16:00)", group = "Session")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+TZ = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+openM = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+closeM = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size (per leg)", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -124,13 +141,13 @@ if legOpen and isLast
     if (not na(sma5) and close > sma5) or held >= maxDays
         strategy.close_all(comment = "leg 1 exit")
 // add-on entry: 15-minute engulfing above EMA50, 10:00-15:00, first N sessions after the dip buy
-if addOn and legOpen and not addUsed and held < addDays and is15 and engulf and cMin >= openM + 30 and cMin <= 900
+if addOn and legOpen and not addUsed and held < addDays and is15 and engulf and cMin >= openM + 30 and cMin <= closeM - 60
     strategy.entry("Add", strategy.long, qty = orderQty())
     addUsed := true
     addSession := held
     addBar := bar_index
 // add-on exit in its own session: a :00/:30 close below VWAP (10:00-15:30)
-if strategy.position_size > 0 and addUsed and held == addSession and bar_index > addBar and inRth and (cMin - openM) % 30 == 0 and cMin >= openM + 30 and cMin <= 930 and close < vwapNow
+if strategy.position_size > 0 and addUsed and held == addSession and bar_index > addBar and inRth and (cMin - openM) % 30 == 0 and cMin >= openM + 30 and cMin <= closeM - 30 and close < vwapNow
     strategy.close("Add", comment = "add-on below VWAP")
 // leg 1 entry at the 16:00 close
 if isLast and strategy.opentrades == 0 and dH > dL and not na(atr)

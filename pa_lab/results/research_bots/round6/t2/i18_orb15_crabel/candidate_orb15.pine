@@ -26,6 +26,13 @@
 //   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the session is that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30 New York,
+//   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney); every time of day below moves with it (minutes after the
+//   open / before the close). Use 1, 5 or 10-minute candles there (08:20 / 09:50 opens are not on a 15/30-min grid).
+//   Range = the first 15 minutes; entries until 2 hours after the open; flat 5 minutes before the close; the 1-hour
+//   candles are counted from the open.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -34,13 +41,25 @@ strategy("NEAR-MISS (failed p3) - 15m ORB + 5m close + 1h EMA50 + NR4 day (MNQ/M
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
      process_orders_on_close = true, pyramiding = 0)
 
-TZ      = input.string("America/New_York", "Session time zone", group = "Session")
-openM   = input.int(570, "Session open (minutes after midnight; 570 = 09:30)", group = "Session")
-closeM  = input.int(960, "Session close (960 = 16:00)", group = "Session")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+TZ = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+openM = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+closeM = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
 rangeN  = input.int(15, "Opening range length (minutes)", minval = 1)
 confN   = input.int(5, "Confirm on candle closes every N minutes", minval = 1)
-cutM    = input.int(690, "Last entry (minutes after midnight; 690 = 11:30)")
-flatM   = input.int(955, "Flat at (minutes after midnight; 955 = 15:55)")
+cutAft  = input.int(120, "Last entry: this many minutes after the open (120 = 11:30 New York)", minval = 1)
+flatBef = input.int(5, "Flat this many minutes before the close (5 = 15:55 New York)", minval = 0)
+cutM    = openM + cutAft
+flatM   = closeM - flatBef
 rr      = input.float(2.0, "Target (x risk); 0 = no target", minval = 0)
 maxTr   = input.int(3, "Most trades a day (1 = no re-arm)", minval = 1)
 useH1   = input.bool(true, "1-hour EMA trend filter")
@@ -131,7 +150,7 @@ else if isConf and flat and armed and dayOk and nTr < maxTr and not na(orH)
         nTr += 1
 
 if inRth and cMin >= flatM and strategy.position_size != 0
-    strategy.close_all("15:55")
+    strategy.close_all("before the close")
 
 plot(inRth ? orH : na, "Range high", color.green, style = plot.style_linebr)
 plot(inRth ? orL : na, "Range low", color.red, style = plot.style_linebr)

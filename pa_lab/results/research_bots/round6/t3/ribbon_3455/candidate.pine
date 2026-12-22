@@ -1,5 +1,10 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
 //   account size and margin under Settings > Properties if you want TradingView to check it.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   On gold / ASX the session windows follow that market's own hours (Market hours input; Auto = COMEX gold 08:20-13:30
+//   New York, ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney), as minutes after the open / before the close.
+//   Trigger bar may end from 30 minutes after the open until the close.
 //@version=6
 // R6-T3 idea 22 - EMA 34/55/200 ribbon pullback on 1 hour (long only - the p1 pick had shorts off).
 // Lab status: NEAR-MISS - failed "Sharpe 0.5 in p2" and "Sharpe 0.5 in p3", and the luck tests (slot shuffle
@@ -35,9 +40,23 @@ tgtR    = input.float(2.0, "Target (x risk; 0 = none)", minval = 0)
 capBars = input.int(20, "Time cap (bars)", minval = 1)
 maxSess = input.int(10, "Max hold (sessions)", minval = 1)
 smaLen  = input.int(50, "Daily SMA filter length")
-tz      = input.string("America/New_York", "Session time zone", group = "Sessions")
-sigLo   = input.int(600, "Trigger bar may END from (minutes after midnight; 600 = 10:00)", group = "Sessions")
-sigHi   = input.int(960, "Trigger bar may END until (960 = 16:00)", group = "Sessions")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours). Custom: same-day hours only.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+tz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mOpen = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS   = mktName == "New York 09:30-16:00" or mktName == "Custom"   // false on the gold / ASX hours
+sigAft  = input.int(30, "Trigger bar may END from this many minutes after the open (30 = 10:00 New York)", group = "Sessions")
+sigBef  = input.int(0, "Trigger bar may END until this many minutes before the close (0 = 16:00 New York)", group = "Sessions")
+sigLo   = mOpen + sigAft
+sigHi   = mClose - sigBef
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
