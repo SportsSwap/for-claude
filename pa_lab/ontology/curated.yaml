@@ -11,7 +11,7 @@
 meta:
   title: PA Lab project map
   repo_blob: "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/"
-  updated: "2026-12-21"
+  updated: "2026-12-22"
   memory_notes:
     - "The user trades MNQ from Sydney (GMT+11), is not a programmer, and wants plain words."
     - "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses."
@@ -196,6 +196,8 @@ creators:
   - {id: lab_scouts, name: Lab research scouts (round-6 Claude agents), kind: lab research, note: "Three scouts (combiner, papers, social) wrote the round-6 idea lists from the lab's notes and the web; no market data read."}
   - {id: quantitativo, name: Quantitativo, kind: website / newsletter}
   - {id: chris_moody, name: ChrisMoody (TradingView), kind: TradingView script author}
+  - {id: boguth_gm, name: "Boguth, Gregoire & Martineau", kind: academics}
+  - {id: etula_rsv, name: "Etula, Rinne, Suominen & Vaittinen", kind: academics}
 
 sources:
   # videos / posts the user sent
@@ -234,6 +236,12 @@ sources:
   - {id: vix_fix_src, name: "Williams VIX Fix (CM_Williams_Vix_Fix on TradingView)", kind: TradingView script, by: [larry_williams, chris_moody]}
   - {id: quantitativo_band, name: "Quantitativo: lower band + IBS mean reversion ('2.11 Sharpe')", kind: website, by: [quantitativo], claim: "Sharpe 2.11 (vendor, not checked)"}
   - {id: connors_vix_rsi, name: Connors VIX RSI / VIX reversal dip, kind: books / website, by: [connors]}
+  # round 7: three scout reports (22 Dec 2026) -> 25 shortlisted ideas (results/research_bots/round7/SHORTLIST.md)
+  - {id: r7_scout_designs, name: "Round-7 scout C: 12 original designs, 8 of them day trades", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round7/scout_designs.md, note: "Written from the lab notes only (no market data): shorter holds of the weak-close edge, weekly IBS, event and session designs."}
+  - {id: r7_scout_papers, name: "Round-7 scout P: papers and quant research (day trades first)", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round7/scout_papers.md, note: "9 day-trade and 3 few-day ideas from papers; figures quoted are the sources' claims."}
+  - {id: r7_scout_social, name: "Round-7 scout S: YouTube / Instagram / TradingView / forums / independent testers", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round7/scout_social.md, note: "Creator ideas with third-party tests where they exist; numbers are not lab results."}
+  - {id: fomc_press_2019, name: "Boguth, Gregoire & Martineau 2019 - FOMC press conferences and the first-half-hour overshoot", kind: paper, by: [boguth_gm], year: 2019, claim: "The first 30 minutes after a press-conference FOMC statement overshoot and reverse by the next day"}
+  - {id: dash_for_cash_2020, name: "Etula, Rinne, Suominen & Vaittinen 2020 - Dash for Cash (RFS)", kind: paper, by: [etula_rsv], year: 2020, claim: "Funds sell stocks for month-end cash on the last day that still settles in time; prices recover into the turn of the month"}
   # creators (round 3 scout_social / scout_sites)
   - {id: holy_grail_src, name: "Holy Grail (Street Smarts, 1995)", kind: book / video, by: [raschke, connors]}
   - {id: anti_src, name: Raschke "Anti" setup, kind: video / book, by: [raschke]}
@@ -302,6 +310,7 @@ studies:
   - {id: r4, name: "Round 4: 13 YouTube ideas", folder: results/research_bots/round4, date: 16 Dec 2026, summary: "13 YouTube strategies sent by the user: 7 daily / weekly / monthly ETF rules (tester R4-E, 144 versions) and 6 crypto 4h / 8h indicator systems also run on MNQ (tester R4-C, 494 versions). Video rules judged as sent, with fees and slippage; train to 2022, test 2023-2025, plus p1/p2/p3; each must beat buy-and-hold AND MACD(12,144,9). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. None beat simply holding MNQ; two passed all but the luck test (IWM end of June, Vortex + MACD crypto).", files: [results/research_bots/round4/BRIEF.md, results/research_bots/round4/ROUND4_IDEAS.md, results/research_bots/round4/etf/RANKING.md, results/research_bots/round4/crypto4h/RANKING.md, results/research_bots/round4/etf/DECLARATION.md, results/research_bots/round4/crypto4h/DECLARATION.md], code: [scripts/research_bots/round4/etf, scripts/research_bots/round4/crypto4h]}
   - {id: r5, name: "Round 5: 7 research ideas", folder: results/research_bots/round5, date: 17 Dec 2026, summary: "7 research ideas sent by the user: 5 on MNQ (tester R5-M, 84 versions: noise-area momentum, last 30 minutes, multi-horizon trend, Turtle, 5-minute ORB control) and 3 on crypto (tester R5-C, 144 versions: Donchian ensemble, BTC above SMA50, Turtle on BTC+ETH). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. MNQ cost $1.50 a side + 1 tick ($4 / 2 points a round trip). Luck test matched to the rule (day-shift placebo for long-only). None held up fully; passed all but the luck test: multi-horizon trend (MNQ), Turtle S1/S2 and BTC SMA50 (crypto). The ORB control came out ~0 after costs, as expected - the fill/cost model looks right.", files: [results/research_bots/round5/BRIEF.md, results/research_bots/round5/mnq/SCOREBOARD.md, results/research_bots/round5/crypto/RESULTS.md, results/research_bots/round5/mnq/COMMON_DECLARATION.md, results/research_bots/round5/crypto/DECLARATION.md], code: [scripts/research_bots/round5/mnq, scripts/research_bots/round5/crypto]}
   - {id: r6, name: "Round 6: 25 ideas like the ones the user kept", folder: results/research_bots/round6, date: 20-21 Dec 2026, summary: "Brief: 'more like the ones I kept' - variations and combinations of the strategies the user liked on the testing page (IBS, dip + VIX stretch, MFI, noise area, Hoffman IRB, Chew, EMA 34/55/200, VWAP + MACD), holds from intraday to about 2 weeks. Three scouts (combiner, papers, social) gave 25 ideas, run by 4 testers: T1a daily dips A (774 versions), T1b daily dips B (624), T2 intraday momentum (714), T3 pullbacks 5m-1h (384). Real MNQ / MES costs, data to 31 Dec 2025 (2026 kept for the user's TradingView test). Nothing held up fully. Passed all but the luck test: three-index vote, month-end flow dip, noise-band washout, fear-curve dip. 14 near-misses, 10 failed. None beat plain IBS or the user's dip + VIX stretch. T3 found the Feb-May 2013 data hole (DATA_HOLE_NOTE.md).", files: [results/research_bots/round6/BRIEF.md, results/research_bots/round6/SHORTLIST.md, results/research_bots/round6/COMMON_RULES_TESTERS.md, results/research_bots/round6/t1a/SCOREBOARD.md, results/research_bots/round6/t1b/SCOREBOARD.md, results/research_bots/round6/t2/SCOREBOARD.md, results/research_bots/round6/t3/SCOREBOARD.md, results/research_bots/DATA_HOLE_NOTE.md], code: [scripts/research_bots/round6/t1a, scripts/research_bots/round6/t1b, scripts/research_bots/round6/t2, scripts/research_bots/round6/t3]}
+  - {id: r7, name: "Round 7: 25 ideas, day trades first", folder: results/research_bots/round7, date: 22 Dec 2026, summary: "Brief: do the whole search again for strategies as good as the kept ones, new ideas welcome, day trades (under a day) first, holds up to about 2 weeks fine. Three scouts (designer, papers, social) gave 25 ideas, run by 4 testers: T1 close-to-next-day (680 stage-2 versions), T2 intraday flat by 16:00 (245), T3 events and flows (304 rows), T4 swings of 10 days or less (136). Real MNQ / MES costs plus 2x cost, bad fills and NNQ views; data to 31 Dec 2025 (2026 kept for the user's TradingView test). One pass: the opening drive after a big first 5 minutes (fragile - hinges on the first minute after 09:35; an independent re-check found no backtest error). Passed all but the luck test: IBS dip + pension-flow 2nd contract (not better than plain IBS per contract). 11 near-misses (best: dip-day limit day trade, Weekly Flush), 12 failed. Nothing beat plain IBS or dip + VIX stretch.", files: [results/research_bots/round7/BRIEF.md, results/research_bots/round7/SHORTLIST.md, results/research_bots/round7/COMMON_RULES_TESTERS.md, results/research_bots/round7/t1/SCOREBOARD.md, results/research_bots/round7/t2/SCOREBOARD.md, results/research_bots/round7/t3/SCOREBOARD.md, results/research_bots/round7/t4/SCOREBOARD.md, results/research_bots/round7/t2/i11_open_drive/VERIFY.md], code: [scripts/research_bots/round7/t1, scripts/research_bots/round7/t2, scripts/research_bots/round7/t3, scripts/research_bots/round7/t4, scripts/research_bots/round7/verify]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -1998,6 +2007,481 @@ strategies:
     files: [results/research_bots/round6/t3/vzone_macd/RESULTS.md, results/research_bots/round6/t3/vzone_macd/DECLARATION.md]
     code: [scripts/research_bots/round6/t3]
 
+  # ---------------- Round 7 (25 ideas, day trades first; data to 31 Dec 2025, 2026 kept for the user's TradingView test) ----------------
+  # Tester R7-T1: close-to-next-day engine (ideas 1-7; 680 stage-2 versions; luck = day-shift placebo over all of them)
+  - id: r7_dip_limit_day
+    name: Dip-day limit day trade
+    study: r7
+    verdict: near_miss
+    near_miss_of: [ibs, vix_dip, r6_stretch_limit]
+    caveat: "NEAR-MISS: too few trades (29 in p2, 8 in p3) and the S&P lost in p1 (-0.03). It is the only round-7 T1 idea that passed its family-wise luck test (day-shift p 0.011). A real day trade whose orders can be placed before bed. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r7_scout_papers, r7_scout_social]
+    markets: [nq, es]
+    timeframes: [d1, m5]
+    uses: [close_location, vol_filter, limit_entry, session_exit, long_only]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, luck_dayshift, t_test]
+    failed: [min_trades, second_market, deflated_sharpe]
+    sharpe: {p1: 1.22, p2: 1.25, p3: 1.24}
+    sharpe_note: "Nasdaq, real MNQ cost; 2x cost 1.15 / 1.23 / 1.23. S&P -0.03 / 1.23 / 0.39. t-test passes over the 680 family versions (p 0.022), not over all lab trials."
+    dollars_per_year: 612
+    summary: "At the 16:00 close, if IBS < 0.25 and yesterday's VXN (VIX for the S&P) is 5%+ above its 10-day average, place a buy limit at the close - 0.25 x ATR(14) for the next session; target = that signal day's close (resting limit), else out at 16:00; no stop. 576 versions, 483 positive in all three periods. 101 trades (~8 a year), 82% winners, $79 a trade, worst month -$717, worst drop -$1,292, 2 losses in a row, $5,792 of $7,933 without the best 1%; 1 MES $181 a year; 1 NNQ about $59. Holds 2.0 hours on average (median 48 minutes). The limit fills on 58% of signal days and misses the best bounces (unfilled days rose +1.6% next session); it keeps about 18% of the multi-day IBS points on the same days. The VXN gate removed weaker trades in every period (3.8 vs 39.3 points a trade). The short mirror (IBS > 0.75 below the 200-day average) lost in p2 and p3 (0.35 / -0.19 / -0.79)."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "Dip-day limit day trade"}
+    files: [results/research_bots/round7/t1/dip_limit_day/RESULTS_long.md, results/research_bots/round7/t1/dip_limit_day/RESULTS_short.md, results/research_bots/round7/t1/dip_limit_day/DECLARATION.md, results/research_bots/round7/t1/SCOREBOARD.md]
+    code: [scripts/research_bots/round7/t1]
+    scripts: [results/research_bots/round7/t1/dip_limit_day/candidate.pine]
+  - id: r7_last_hour_fade
+    name: Last-hour fade (buy a weak last hour)
+    study: r7
+    verdict: near_miss
+    near_miss_of: [ibs, r5_last30]
+    caveat: "NEAR-MISS: too few trades (25 in p2, 11 in p3), below simply holding the index, and the luck test (family-wise p 0.92). Results stop at 31 Dec 2025."
+    sources: [r7_scout_papers]
+    markets: [nq, es]
+    timeframes: [overnight, m5]
+    uses: [close_entry, atr_stop, time_stop, long_only]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, second_market]
+    failed: [min_trades, beats_hold, luck_dayshift, deflated_sharpe]
+    sharpe: {p1: 0.53, p2: 0.62, p3: 0.85}
+    sharpe_note: "Nasdaq, real MNQ cost. S&P 0.30 / 0.75 / 0.72. Holding the Nasdaq 1.13 / 0.53 / 0.96."
+    dollars_per_year: 709
+    summary: "If the last hour (15:00-16:00) fell by at least 1.5 x its 60-day standard deviation, buy the 16:00 close and sell at the next 16:00 close; 1 x ATR stop; buys only. 115 trades (~9 a year), 59% winners, $80 a trade, worst drop -$1,875; 1 MES $331 a year. 74% of its trades are also IBS < 0.2 days (a cousin of IBS); the other 26% made money too. Holds about one night (median 24 hours). Day-shift single p 0.049, family-wise 0.92."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "Last-hour fade, buys only"}
+    files: [results/research_bots/round7/t1/last_hour_fade/RESULTS.md, results/research_bots/round7/t1/last_hour_fade/DECLARATION.md]
+    code: [scripts/research_bots/round7/t1]
+    scripts: [results/research_bots/round7/t1/last_hour_fade/candidate.pine]
+  - id: r7_weak_mornings
+    name: Two weak opening half-hours + IBS
+    study: r7
+    verdict: near_miss
+    near_miss_of: [ibs]
+    caveat: "NEAR-MISS: lost money in p2 (Sharpe -0.45). Results stop at 31 Dec 2025."
+    sources: [r7_scout_social]
+    markets: [nq, es]
+    timeframes: [overnight, m30]
+    uses: [close_location, close_entry, time_stop, long_only]
+    passed: [first_screen, p3_sharpe, real_cost, stress_cost]
+    failed: [p2_sharpe, p2p3_profit, beats_hold, luck_dayshift]
+    sharpe: {p1: 0.55, p2: -0.45, p3: 0.84}
+    sharpe_note: "Nasdaq, real MNQ cost. S&P 0.18 / 0.54 / 0.86."
+    dollars_per_year: 347
+    summary: "After two weak opening half-hours (09:30-10:30 both down) and a close with IBS < 0.5, buy the 16:00 close, out at the next 16:00 close. 304 trades, $15 a trade, worst drop -$6,056, 9 losses in a row; -$18 without the best 1%. 1 MES $386 a year. Holds one night."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "Two weak opening half-hours"}
+    files: [results/research_bots/round7/t1/weak_mornings/RESULTS.md, results/research_bots/round7/t1/weak_mornings/DECLARATION.md]
+    code: [scripts/research_bots/round7/t1]
+    scripts: [results/research_bots/round7/t1/weak_mornings/candidate.pine]
+  - id: r7_pre_holiday
+    name: Pre-holiday close
+    study: r7
+    verdict: near_miss
+    near_miss_of: [turn_of_month]
+    caveat: "NEAR-MISS: lost money in p2 (pooled -1.05; Nasdaq -0.90), and the S&P is weak. Results stop at 31 Dec 2025."
+    sources: [r7_scout_designs]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [calendar_window, close_entry, time_stop, long_only]
+    passed: [first_screen, p3_sharpe, real_cost, stress_cost]
+    failed: [p2_sharpe, p2p3_profit, min_trades, second_market, luck_dayshift]
+    sharpe: {p1: 0.73, p2: -0.90, p3: 1.14}
+    sharpe_note: "Nasdaq, real MNQ cost. Judged pooled NQ + ES: 0.59 / -1.05 / 1.04. 0 of 6 versions positive in p2."
+    dollars_per_year: 203
+    summary: "Buy the 16:00 close before a market holiday, sell 2 closes later. 116 trades, $23 a trade, worst drop -$5,631; 1 MES -$80 a year. Holds 2-5 days (long weekends). Calendar effect that did not hold in 2021-2024."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "Pre-holiday close"}
+    files: [results/research_bots/round7/t1/pre_holiday/RESULTS.md, results/research_bots/round7/t1/pre_holiday/DECLARATION.md]
+    code: [scripts/research_bots/round7/t1]
+    scripts: [results/research_bots/round7/t1/pre_holiday/candidate.pine]
+  - id: r7_fear_night
+    name: High-VIX night window
+    study: r7
+    verdict: near_miss
+    near_miss_of: [overnight_drift, overnight_only]
+    caveat: "NEAR-MISS (weak): lost in p2, p3 only 0.14, fails at 2x cost and on the S&P. Fully by hand from Sydney (15:30-19:30 summer). Results stop at 31 Dec 2025."
+    sources: [r7_scout_papers]
+    markets: [nq, es]
+    timeframes: [overnight, m1]
+    uses: [vol_filter, time_window, time_stop, long_only]
+    passed: [first_screen]
+    failed: [p2_sharpe, p3_sharpe, p2p3_profit, stress_cost, second_market, luck_dayshift]
+    sharpe: {p1: 0.75, p2: -0.25, p3: 0.14}
+    sharpe_note: "Nasdaq, real MNQ cost; 2x cost p3 -0.05. S&P 0.69 / -0.68 / -0.13."
+    dollars_per_year: 317
+    summary: "When the VIX is at or above the 70th percentile of 252 days, hold long only 23:30-03:30 New York. 661 trades, about 3 points ($6) a trade: cost-sensitive. Worst drop -$3,312. 1 MES $119 a year. Holds 4 hours."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "High-VIX night window"}
+    files: [results/research_bots/round7/t1/fear_night/RESULTS.md, results/research_bots/round7/t1/fear_night/DECLARATION.md]
+    code: [scripts/research_bots/round7/t1]
+    scripts: [results/research_bots/round7/t1/fear_night/candidate.pine]
+  - id: r7_close_pressure_fade
+    name: Closing-pressure overnight fade
+    study: r7
+    verdict: near_miss
+    near_miss_of: [r5_last30, mac_reversal]
+    caveat: "NEAR-MISS (weak): p2 0.12 and lost in p3 (-0.37). Results stop at 31 Dec 2025."
+    sources: [r7_scout_designs]
+    markets: [nq, es]
+    timeframes: [overnight, m30]
+    uses: [close_entry, time_stop]
+    passed: [first_screen, real_cost, stress_cost]
+    failed: [p2_sharpe, p3_sharpe, p2p3_profit, min_trades, luck_dayshift]
+    sharpe: {p1: 0.54, p2: 0.12, p3: -0.37}
+    sharpe_note: "Nasdaq, real MNQ cost. S&P 0.59 / -0.14 / 0.13. Only 1 of 36 versions positive in p3."
+    dollars_per_year: 303
+    summary: "After a day that moved 2+ standard deviations with the last 30 minutes pushing the same way, fade it at the 16:00 close (both sides), out at 10:00 the next day. 138 trades, $28 a trade, worst drop -$3,563; 1 MES $320 a year. Holds one night (median 18 hours)."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "Closing-pressure overnight fade"}
+    files: [results/research_bots/round7/t1/close_pressure_fade/RESULTS.md, results/research_bots/round7/t1/close_pressure_fade/DECLARATION.md]
+    code: [scripts/research_bots/round7/t1]
+    scripts: [results/research_bots/round7/t1/close_pressure_fade/candidate.pine]
+  - id: r7_weak_close_night
+    name: Overnight weak-close bounce
+    study: r7
+    verdict: failed
+    near_miss_of: [ibs, overnight_only]
+    sources: [r7_scout_designs, r7_scout_social]
+    markets: [nq, es]
+    timeframes: [overnight]
+    uses: [close_location, close_entry, time_stop, long_only]
+    failed: [gate_1993, second_market]
+    why: "dead at the 1993-2012 gate: lost on the S&P (Nasdaq fine)"
+    summary: "The first night of the IBS dip alone. 448 versions: 203 of 224 positive on the Nasdaq, only 68 of 224 on the S&P (Yahoo S&P opens are stale before 2007, so the S&P test was only 2007-2011, with the 2008 crash). Says the first night alone is not reliably enough - not a bad sign for the multi-day IBS dip. Could be re-declared with SPY opens as a new, separately counted test. Hold would have been 11-24 hours."
+    scoreboard: {file: results/research_bots/round7/t1/SCOREBOARD.md, row: "Overnight weak-close bounce"}
+    files: [results/research_bots/round7/t1/weak_close_night/RESULTS.md, results/research_bots/round7/t1/weak_close_night/DECLARATION.md, results/research_bots/round7/t1/GATE.md]
+    code: [scripts/research_bots/round7/t1]
+  # Tester R7-T2: intraday session engine, flat by 16:00 (ideas 8-14; 245 versions; luck = slot shuffle over all of them)
+  - id: r7_open_drive
+    name: Opening drive after a big first 5 minutes
+    study: r7
+    verdict: passed
+    near_miss_of: [r5_orb5, first_candle]
+    caveat: "PASSED the lab bar (Sharpe >= 0.5 in p2 and p3, positive at 0.02% and 2x cost, slot shuffle family-wise p 0.018) but FRAGILE: entering one minute late (09:36) removes the 2013-2021 edge, it fails on the S&P, and the t-test over all 245 versions (p 0.12) and the deflated Sharpe. An independent re-check (VERIFY.md) found no look-ahead or timestamp error. Needs an automatic entry at exactly 09:35 New York. Results stop at 31 Dec 2025; 2026 on real MNQ 1-minute data is the user's real test."
+    sources: [r7_scout_papers]
+    markets: [nq, es, dax, nikkei, russell]
+    timeframes: [m1, m5]
+    uses: [time_window, tight_stop, r_target, session_exit]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, luck_shuffle, confirm_markets, audit_match]
+    failed: [second_market, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.68, p2: 0.70, p3: 2.10}
+    sharpe_note: "Real MNQ cost. 2x cost 0.13 / 0.54 / 1.99; bad fills 0.27 / 0.57 / 2.02; entry at 09:36 -0.00 / 0.24 / 1.52. MES -0.49 / -0.49 / 1.53. Whole span 0.85 vs holding 0.97, but uncorrelated with holding (0.01)."
+    dollars_per_year: 495
+    summary: "m5 = price at 09:35 - the 09:30 open. If |m5| >= 1.5 x its 20-day average, at 09:35 go with it (buy or short); stop 0.10 x ATR(14) of the regular-hours days, target 3 x the stop (traded through), else out 16:00. 12 versions, 11 positive in p1, 7 in all three periods. 753 trades (~58 a year), 34% winners, $8.59 a trade (only $3.57 in p1), worst month -$351, worst drop -$979, 11 losses in a row, $4,259 of $6,469 without the best 1%; buys and sells both made money; NNQ only $0.63 a trade. In p1, 1.67 of the 2.91 points a trade came from the first minute after entry. Confirmed on Nikkei and (barely) DAX; Russell lost. Holds 23 minutes on average (median 10)."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "11 Opening drive"}
+    files: [results/research_bots/round7/t2/i11_open_drive/RESULTS.md, results/research_bots/round7/t2/i11_open_drive/VERIFY.md, results/research_bots/round7/t2/i11_open_drive/DECLARATION.md, results/research_bots/round7/t2/SCOREBOARD.md]
+    code: [scripts/research_bots/round7/t2, scripts/research_bots/round7/verify]
+    scripts: [results/research_bots/round7/t2/i11_open_drive/candidate.pine]
+  - id: r7_two_index_noise
+    name: Two-index agreement noise area
+    study: r7
+    verdict: near_miss
+    near_miss_of: [r5_noise_area]
+    caveat: "The IDEA failed: the S&P-agreement filter made the noise area worse in all 8 matched settings, so the p1 pick was the control (plain noise area, band 1.5 x 14-day noise) - which passed all but the luck test (shuffle 0.079 over all 245 versions). The candidate script is that plain noise area. Results stop at 31 Dec 2025."
+    sources: [r7_scout_designs, beat_the_market_2024]
+    markets: [nq, es]
+    timeframes: [m30, m5]
+    uses: [breadth_vote, time_window, trailing, session_exit]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost]
+    failed: [luck_shuffle, t_test, deflated_sharpe, second_market]
+    sharpe: {p1: 0.50, p2: 1.19, p3: 0.66}
+    sharpe_note: "Real MNQ cost, the plain noise-area pick (23 May 2013 on, the days both indices have). The agreement versions had p1 -0.01 to 0.30, all below their plain twins. ES traded the same way: -0.29 / 0.91 / 0.27."
+    dollars_per_year: 1018
+    summary: "Noise-area day trade (round 5) on the Nasdaq, optionally only when the S&P is also outside its own noise band. The agreement removed winners. Plain pick: 1,628 trades (~130 a year), 40% winners, $7.89 a trade (NNQ $0.56), worst drop -$2,083, 14 losses in a row; only +$765 without the best 1% (big trend days carry it). Holds about 100 minutes."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "9 Two-index agreement"}
+    files: [results/research_bots/round7/t2/i9_two_index_noise/RESULTS.md, results/research_bots/round7/t2/i9_two_index_noise/DECLARATION.md]
+    code: [scripts/research_bots/round7/t2]
+    scripts: [results/research_bots/round7/t2/i9_two_index_noise/candidate.pine]
+  - id: r7_tod_expansion
+    name: Time-of-day expansion bar
+    study: r7
+    verdict: failed
+    sources: [r7_scout_designs]
+    markets: [nq, es]
+    timeframes: [m30]
+    uses: [time_window, tight_stop, session_exit, trend_filter]
+    passed: [p2p3_profit]
+    failed: [first_screen, luck_shuffle, second_market]
+    why: "p1 0.16 < 0.3; a few big short days made it"
+    sharpe: {p1: 0.16, p2: 0.38, p3: 0.70}
+    sharpe_note: "Real MNQ cost. S&P -0.12 / 0.24 / 0.01."
+    dollars_per_year: 504
+    summary: "A 30-minute bar at least 2.5 x its 40-day median for that time slot, closing in its outer quarter: follow it, stop at the bar's far end, out 16:00. 548 trades, $12 a trade (p1 $2.45); -$470 without the best 1%; sells made nearly all of it. The SMA50 trend option hurt in every pairing. Slot shuffle family-wise 0.93."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "10 Time-of-day expansion bar"}
+    files: [results/research_bots/round7/t2/i10_tod_expansion/RESULTS.md, results/research_bots/round7/t2/i10_tod_expansion/DECLARATION.md]
+    code: [scripts/research_bots/round7/t2]
+  - id: r7_asia_range
+    name: Asian 3-hour range breakout
+    study: r7
+    verdict: failed
+    sources: [r7_scout_social]
+    markets: [nq, es]
+    timeframes: [m1]
+    uses: [stop_entry, atr_stop, r_target, session_exit]
+    failed: [first_screen, luck_shuffle, second_market]
+    why: "p1 0.12 < 0.3; lost on the S&P; worst drop $23k"
+    sharpe: {p1: 0.12, p2: 0.22, p3: 0.73}
+    sharpe_note: "Real MNQ cost. S&P 0.11 / -0.33 / -0.56."
+    dollars_per_year: 531
+    summary: "The quiet Asian range is not a level New York respects. Tokyo (20:05-23:04 NY) range, OCO stop orders at its edges, 1 ATR stop, 2R target, out 16:00. 2,535 trades at $2.74 a trade; -$24,017 without the best 1%; buys made money, sells lost (it caught the up-drift). Dukascopy overnight quotes are patchy in some years. Holds about 13 hours. Easy to place from Sydney had it worked."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "12 Asian range breakout"}
+    files: [results/research_bots/round7/t2/i12_asia_range/RESULTS.md, results/research_bots/round7/t2/i12_asia_range/DECLARATION.md]
+    code: [scripts/research_bots/round7/t2]
+  - id: r7_fh_width
+    name: First-hour width switch
+    study: r7
+    verdict: failed
+    near_miss_of: [ib_range, r6_orb15_nr4]
+    sources: [r7_scout_designs, r7_scout_papers]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [stop_entry, session_exit, time_window]
+    failed: [first_screen, luck_shuffle, second_market]
+    why: "0 of 24 versions positive in p1"
+    sharpe: {p1: -0.05, p2: 0.83, p3: -0.50}
+    sharpe_note: "Real MNQ cost, the wide-day break pick. The narrow first-hour breakout (sub-grid B) lost everywhere (-0.48 / -1.28 / -1.12)."
+    dollars_per_year: 47
+    summary: "The width switch removed days that did as well or better, and the narrow-day fade hurt every time. Break the first hour on wide-first-hour days and fade it on narrow ones (sub-grid A), or break a narrow first hour (sub-grid B). Control - the break on every day: -0.12 / 1.22 / 0.51. $2.20 a trade; S&P about zero."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "8 First-hour width switch"}
+    files: [results/research_bots/round7/t2/i8_fh_width/RESULTS.md, results/research_bots/round7/t2/i8_fh_width/DECLARATION.md]
+    code: [scripts/research_bots/round7/t2]
+  - id: r7_em_fade
+    name: VXN/VIX implied-move band fade
+    study: r7
+    verdict: failed
+    sources: [r7_scout_social]
+    markets: [nq, es]
+    timeframes: [m1]
+    uses: [limit_entry, vol_filter, session_exit]
+    failed: [first_screen, p2p3_profit, luck_shuffle, second_market]
+    why: "0 of 12 positive; band days keep trending"
+    sharpe: {p1: -0.56, p2: -0.87, p3: -0.16}
+    sharpe_note: "Real MNQ cost. S&P -1.30 / -0.12 / -0.58."
+    dollars_per_year: -980
+    summary: "Resting limits at the prior close +/- k x the VXN-implied daily move, target the prior close. The claim is true (VXN overstates the move: real Nasdaq closed inside 1 implied move on 78% of days vs 67% for shuffled markets), but fading the band sells exactly the trend days. The mirror (follow the break) was positive (0.32 / 0.48 / 0.37) - the noise area in another coat. Worst drop $14,793."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "13 Implied-move band fade"}
+    files: [results/research_bots/round7/t2/i13_em_fade/RESULTS.md, results/research_bots/round7/t2/i13_em_fade/DECLARATION.md]
+    code: [scripts/research_bots/round7/t2]
+  - id: r7_gap_pair
+    name: NQ-vs-ES overnight-gap reversal pair
+    study: r7
+    verdict: failed
+    sources: [r7_scout_social]
+    markets: [nq, es]
+    timeframes: [m1]
+    uses: [session_exit]
+    failed: [first_screen, p2p3_profit, luck_shuffle]
+    why: "0 of 12 positive; the relative gap continues"
+    sharpe: {p1: -0.11, p2: -0.74, p3: -1.11}
+    sharpe_note: "Real cost, the Nasdaq leg alone (the pair versions were worse: p1 -1.18 to -2.27)."
+    dollars_per_year: -1010
+    summary: "When the Nasdaq gapped 1.5+ standard deviations more (or less) than the S&P overnight, trade the gap back from 09:31 to the close. -$39.94 a trade after costs, -$37.70 before: not a cost problem."
+    scoreboard: {file: results/research_bots/round7/t2/SCOREBOARD.md, row: "14 NQ-vs-ES gap reversal pair"}
+    files: [results/research_bots/round7/t2/i14_gap_pair/RESULTS.md, results/research_bots/round7/t2/i14_gap_pair/DECLARATION.md]
+    code: [scripts/research_bots/round7/t2]
+  # Tester R7-T3: events and institutional flows (ideas 15-20; 304 rows; luck = placebo dates / day-shift)
+  - id: r7_fomc_reversal
+    name: FOMC press-conference reversal
+    study: r7
+    verdict: near_miss
+    near_miss_of: [pre_fomc, fomc_cycle]
+    caveat: "NEAR-MISS: lost in p3 (-0.55 pooled, 9 trades) and the declared luck test on 2021-2025 (placebo dates p 0.32) - but over all of 2013-2025 the real FOMC days beat the best of 28 versions on random days (p 0.015), the clearest sign of a real effect in this group. Only 4-8 trades a year. Results stop at 31 Dec 2025."
+    sources: [r7_scout_papers, r7_scout_designs, fomc_press_2019]
+    markets: [nq, es]
+    timeframes: [overnight, m5]
+    uses: [calendar_window, atr_stop, time_stop]
+    passed: [first_screen, p2_sharpe, real_cost, stress_cost, second_market]
+    failed: [p3_sharpe, p2p3_profit, min_trades, luck_dayshift, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.57, p2: 1.19, p3: -0.51}
+    sharpe_note: "Nasdaq, real MNQ cost. MES 0.80 / 0.95 / -0.47; pooled 0.70 / 1.12 / -0.55. Luck here = placebo dates (same clock times on random non-event days)."
+    dollars_per_year: 365
+    summary: "On Fed days with a press conference: if 14:10-14:30 moved 0.10%+, trade against it at 14:30; stop beyond the 14:00-14:30 extreme plus half that range; out 10:00 next day; no target. Only works measured to 14:30 (not 14:50 / 15:00); weaker on meetings without a press conference (as the paper says); the afternoon-follow version lost. 54 trades, $88 a trade, 44% winners, worst drop -$1,429; 1 MES $246 a year. Buys and sells both made money. 2024 lost (-$1,208). Holds about 19.5 hours."
+    scoreboard: {file: results/research_bots/round7/t3/SCOREBOARD.md, row: "17 FOMC press-conference reversal"}
+    files: [results/research_bots/round7/t3/i17_fomc_afternoon/RESULTS.md, results/research_bots/round7/t3/i17_fomc_afternoon/DECLARATION.md, results/research_bots/round7/t3/SCOREBOARD.md]
+    code: [scripts/research_bots/round7/t3]
+    scripts: [results/research_bots/round7/t3/i17_fomc_afternoon/candidate.pine]
+  - id: r7_dash_for_cash
+    name: Dash-for-cash month-end dip buy
+    study: r7
+    verdict: near_miss
+    near_miss_of: [turn_of_month, r4_turn_of_month, r6_month_flow]
+    caveat: "NEAR-MISS: lost in p3 (11 trades) and the day-shift luck test (p 0.17); no better than holding the index. Results stop at 31 Dec 2025."
+    sources: [r7_scout_papers, dash_for_cash_2020]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [calendar_window, close_entry, time_stop, wide_stop, long_only]
+    passed: [gate_1993, first_screen, p2_sharpe, real_cost, stress_cost, second_market]
+    failed: [p3_sharpe, p2p3_profit, min_trades, luck_dayshift, beats_hold]
+    sharpe: {p1: 0.70, p2: 1.35, p3: -1.15}
+    sharpe_note: "Nasdaq, real MNQ cost. MES 0.79 / 1.60 / -1.15; pooled 0.78 / 1.50 / -1.19."
+    dollars_per_year: 791
+    summary: "Funds sell for month-end cash on the last day that still settles in time (3 / 2 / 1 days before month-end as the settlement rule changed). If the market fell over the 5 days before that dash day, buy the close the day before it and sell at the close of the 3rd trading day of the new month; 3 ATR emergency stop. 55 trades, $188 a trade, worst drop -$4,362; 1 MES $690 a year. The 'window fell' condition removed losing months in p1 and after. In the T+2 era the moved calendar beat a fixed one; in the T+1 era (from June 2024) both lost. Holds about 8 calendar days."
+    scoreboard: {file: results/research_bots/round7/t3/SCOREBOARD.md, row: "16 Dash-for-cash"}
+    files: [results/research_bots/round7/t3/i16_dash_for_cash/RESULTS.md, results/research_bots/round7/t3/i16_dash_for_cash/DECLARATION.md]
+    code: [scripts/research_bots/round7/t3]
+    scripts: [results/research_bots/round7/t3/i16_dash_for_cash/candidate.pine]
+  - id: r7_news_morning
+    name: CPI / jobs-report morning trades
+    study: r7
+    verdict: near_miss
+    near_miss_of: [r5_noise_area]
+    caveat: "NEAR-MISS: the 09:45 follow passed the first screen but lost in p2, and random non-news days do about as well (placebo p 0.79). Results stop at 31 Dec 2025."
+    sources: [r7_scout_designs, r7_scout_papers, r7_scout_social]
+    markets: [nq, es]
+    timeframes: [m5, m1]
+    uses: [calendar_window, stop_entry, r_target, session_exit]
+    passed: [first_screen, p3_sharpe, real_cost]
+    failed: [p2_sharpe, p2p3_profit, luck_dayshift, t_test, deflated_sharpe]
+    sharpe: {p1: 0.76, p2: -0.06, p3: 1.77}
+    sharpe_note: "Nasdaq, real MNQ cost. MES 0.48 / -0.24 / 1.02 (loses most of it at NES / bad-fill costs); pooled 0.71 / -0.15 / 1.51."
+    dollars_per_year: 354
+    summary: "On CPI and jobs-report days at 09:45: if the market is 0.25 ATR beyond yesterday's close AND beyond the 09:30 open, follow it; stop the other end of the 09:30-09:45 range, 2R target, else out 16:00. 111 trades, $42 a trade. The bedtime 08:25 bracket and the release-candle straddle lost in every period; the pre-release-range straddle and the noise area did well only after 2021. Holds about 1 hour."
+    scoreboard: {file: results/research_bots/round7/t3/SCOREBOARD.md, row: "18 CPI/NFP morning"}
+    files: [results/research_bots/round7/t3/i18_news_morning/RESULTS.md, results/research_bots/round7/t3/i18_news_morning/DECLARATION.md]
+    code: [scripts/research_bots/round7/t3]
+    scripts: [results/research_bots/round7/t3/i18_news_morning/candidate.pine]
+  - id: r7_threshold_rebal
+    name: 60/40 threshold-rebalancing front-run
+    study: r7
+    verdict: near_miss
+    near_miss_of: [pension_rebalance]
+    caveat: "NEAR-MISS (weak): passes the first screen on MES but only 2 trades in p3 (lost) and luck p 1.00. The drift does predict the next day a little in every period, but the p1 pick trades too rarely. Results stop at 31 Dec 2025."
+    sources: [r7_scout_papers, pension_2025]
+    markets: [es, nq]
+    timeframes: [d1]
+    uses: [close_entry, time_stop, long_only]
+    passed: [gate_1993, first_screen, p2_sharpe, real_cost]
+    failed: [p3_sharpe, p2p3_profit, min_trades, luck_dayshift, deflated_sharpe]
+    sharpe: {p1: 0.84, p2: 0.60, p3: -1.15}
+    sharpe_note: "Nasdaq, real MNQ cost (the pick was made on MES: 0.57 / 0.36 / -1.01)."
+    dollars_per_year: 304
+    summary: "Four make-believe SPY/IEF 60/40 funds rebalance at 0.5-2% drift; when their average drift is -1% or lower (they must buy stocks), buy the close, out when the drift is mostly gone or after 3 days; long only. 2-3 trades a year, $117 a trade on 1 MNQ; 1 MES $140 a year. The underlying effect is real (+0.06 to +0.12% next day on the S&P after a 0.5% drift) but too rare at this setting. Holds 1-2 days."
+    scoreboard: {file: results/research_bots/round7/t3/SCOREBOARD.md, row: "15 60/40 threshold-rebalancing"}
+    files: [results/research_bots/round7/t3/i15_threshold_rebal/RESULTS.md, results/research_bots/round7/t3/i15_threshold_rebal/DECLARATION.md]
+    code: [scripts/research_bots/round7/t3]
+    scripts: [results/research_bots/round7/t3/i15_threshold_rebal/candidate.pine]
+  - id: r7_monthend_lasthour
+    name: Month-end last-hour pension flow
+    study: r7
+    verdict: failed
+    near_miss_of: [pension_rebalance]
+    sources: [r7_scout_papers, pension_2025]
+    markets: [es, nq]
+    timeframes: [m5]
+    uses: [calendar_window, time_window, session_exit]
+    passed: [p2p3_profit]
+    failed: [first_screen]
+    why: "0 of 8 positive in p1 (7 of 8 in p2 and p3)"
+    sharpe: {p1: -0.04, p2: -0.12, p3: 0.92}
+    sharpe_note: "Pooled MES + MNQ, real cost, the p1 pick."
+    dollars_per_year: 25
+    summary: "On the last trading day of the month, if stocks beat bonds by 1-2% month-to-date, sell at 14:30 or 15:00 and buy back at 16:00 (and the reverse). $2-4 a trade, about the size of the cost. Holds 1-1.5 hours."
+    scoreboard: {file: results/research_bots/round7/t3/SCOREBOARD.md, row: "19 Month-end last-hour pension flow"}
+    files: [results/research_bots/round7/t3/i19_monthend_lasthour/RESULTS.md, results/research_bots/round7/t3/i19_monthend_lasthour/DECLARATION.md]
+    code: [scripts/research_bots/round7/t3]
+  - id: r7_noise_flows
+    name: Noise area with the rebalancing flow
+    study: r7
+    verdict: failed
+    near_miss_of: [r5_noise_area]
+    sources: [r7_scout_papers, pension_2025, beat_the_market_2024]
+    markets: [es, nq]
+    timeframes: [m30, m5]
+    uses: [time_window, trailing, session_exit]
+    failed: [first_screen]
+    why: "MES pick p1 -0.18 (MNQ, info only, 0.40 / 1.80 / 0.60)"
+    sharpe: {p1: -0.18, p2: 1.55, p3: 0.07}
+    sharpe_note: "MES, real cost (the declared pick). MNQ information only: 0.40 / 1.80 / 0.60."
+    summary: "The round-5 noise-area day trade, but on 60/40 flow days only in the flow's direction. MES pick about $428 a year at only $2.90 a trade (cost-sensitive: bad fills and NES cost turn p1 to -1.4 / -1.6)."
+    scoreboard: {file: results/research_bots/round7/t3/SCOREBOARD.md, row: "20 Noise area only with the flow"}
+    files: [results/research_bots/round7/t3/i20_noise_flows/RESULTS.md, results/research_bots/round7/t3/i20_noise_flows/DECLARATION.md, results/research_bots/round7/t3/i20_noise_flows/filter_removed_trades.md]
+    code: [scripts/research_bots/round7/t3]
+  # Tester R7-T4: swings of 10 days or less (ideas 21-25; 136 versions; luck = day-shift placebo over all of them)
+  - id: r7_ibs_pension
+    name: IBS dip + pension-flow 2nd contract
+    study: r7
+    verdict: near_miss
+    near_miss_of: [ibs, pension_rebalance]
+    caveat: "PASSED all but the luck test (day-shift family-wise p 0.12, deflated Sharpe; the Bonferroni t-test passed, p 0.002). Does NOT beat plain IBS on quality - same per contract, it just trades 2 contracts on pension-flow buy days. Results stop at 31 Dec 2025."
+    sources: [r7_scout_papers, pension_2025, ibs_2013]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [close_location, scale_in, exit_strength, wide_stop, close_entry, long_only]
+    passed: [gate_1993, first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, min_trades, t_test, second_market]
+    failed: [luck_dayshift, deflated_sharpe]
+    sharpe: {p1: 1.69, p2: 1.11, p3: 1.26}
+    sharpe_note: "Nasdaq, real MNQ cost. Pooled NQ + ES 1.42 / 1.18 / 1.98 vs plain IBS 1.59 / 1.11 / 2.62 (MNQ 1.82 / 1.03 / 1.92). MES 0.41 / 1.13 / 2.27."
+    dollars_per_year: 4973
+    summary: "The user's IBS dip (IBS < 0.2 at the close, out above the 5-day average or after 15 days, 6 ATR stop) with 2 contracts instead of 1 when the 60/40 rebalancing signal (four threshold-rebalanced SPY/IEF portfolios) is at or below 0. On the Nasdaq the flow days ARE the better dips (p1 $148 vs $74 a trade; p2+p3 $193 vs $123), but the other dips still make money, so filtering them out (FILTER mode: 1.32 / 1.03 / 1.33) loses; sizing up adds dollars ($4,973 vs $3,410 a year on MNQ, 1-2 contracts) with a bigger worst drop ($7,103). $168 a position = $127 a contract; ~30 trades a year; 2020 alone made $21,922. 1 MES $1,933 a year. Holds 2.6 sessions on average (max 12)."
+    scoreboard: {file: results/research_bots/round7/t4/SCOREBOARD.md, row: "25 IBS dip + pension-flow"}
+    files: [results/research_bots/round7/t4/ibs_pension/RESULTS.md, results/research_bots/round7/t4/ibs_pension/DECLARATION.md, results/research_bots/round7/t4/ibs_pension/vs_plain_ibs.csv, results/research_bots/round7/t4/SCOREBOARD.md]
+    code: [scripts/research_bots/round7/t4]
+    scripts: [results/research_bots/round7/t4/ibs_pension/candidate.pine]
+  - id: r7_weekly_flush
+    name: Weekly Flush (weekly IBS dip)
+    study: r7
+    verdict: near_miss
+    near_miss_of: [ibs]
+    caveat: "NEAR-MISS: failed the luck tests (day-shift family-wise p 0.41, deflated Sharpe, t-test p 0.24 after allowance) and had 29 pooled trades in p3 (30 needed). The most NEW idea of round 7: 73% of its MNQ trades are on days the daily IBS does not trade. Results stop at 31 Dec 2025."
+    sources: [r7_scout_designs, ibs_2013]
+    markets: [nq, es]
+    timeframes: [wk, d1]
+    uses: [close_location, exit_strength, time_stop, close_entry, long_only]
+    passed: [gate_1993, first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, second_market]
+    failed: [min_trades, luck_dayshift, t_test, deflated_sharpe]
+    sharpe: {p1: 0.96, p2: 0.97, p3: 1.65}
+    sharpe_note: "Nasdaq, real MNQ cost. Pooled 1.07 / 0.81 / 1.82; S&P 1.03 / 0.40 / 1.94. Holding the Nasdaq 1.11 / 0.53 / 0.96."
+    dollars_per_year: 1711
+    summary: "At the week's last 16:00 close (normally Friday), buy when the week's IBS (where it closed in its regular-hours high-low range) is below 0.25; sell at the first close above the 5-day average or the 10th close; no stop (3 ATR stops were worse). 32 versions all positive in p1 and p3. 138 trades (~10 a year), 71% winners, $162 a trade, worst month -$1,995, worst drop -$2,542; 1 MES $1,035 a year. Lost only in 2018. Costs hardly matter (NNQ $16 a trade). The 101 trades off the daily-IBS days made $21,082 of its $22,379. Holds about 3 sessions (max 10)."
+    scoreboard: {file: results/research_bots/round7/t4/SCOREBOARD.md, row: "22 Weekly Flush"}
+    files: [results/research_bots/round7/t4/weekly_flush/RESULTS.md, results/research_bots/round7/t4/weekly_flush/DECLARATION.md]
+    code: [scripts/research_bots/round7/t4]
+    scripts: [results/research_bots/round7/t4/weekly_flush/candidate.pine]
+  - id: r7_bear_rally_fade
+    name: Bear-rally fade (short hedge)
+    study: r7
+    verdict: failed
+    sources: [r7_scout_designs]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [trend_filter, close_location, exit_strength, atr_stop, close_entry]
+    passed: [gate_1993]
+    failed: [first_screen]
+    why: "p1 0.15 < 0.3; helped 2022 but hurts the IBS mix"
+    sharpe: {p1: 0.18, p2: 0.32, p3: 0.85}
+    sharpe_note: "Nasdaq, real MNQ cost; pooled 0.15 / 0.31 / 0.85 (p3 on 1-2 trades)."
+    dollars_per_year: 397
+    summary: "Made money in 2022 (+$3,019 on 1 MNQ) but over 13 years lowers the combined Sharpe with IBS and deepens the Nasdaq worst drop. Below the 200-day average, short the close of a sharp up day closing near its high; out below the 5-day average (max 5 closes); 3 ATR stop. 37 trades in 13 years, $140 a trade; uncorrelated with IBS but not a good standing hedge."
+    scoreboard: {file: results/research_bots/round7/t4/SCOREBOARD.md, row: "23 Bear-Rally Fade"}
+    files: [results/research_bots/round7/t4/bear_rally_fade/RESULTS.md, results/research_bots/round7/t4/bear_rally_fade/DECLARATION.md]
+    code: [scripts/research_bots/round7/t4]
+  - id: r7_weekly_or
+    name: Weekly opening range, trend side
+    study: r7
+    verdict: failed
+    near_miss_of: [r6_compass_irb, pdhl_break]
+    sources: [r7_scout_designs]
+    markets: [nq, es]
+    timeframes: [wk, d1]
+    uses: [stop_entry, trend_filter, r_target, time_stop]
+    passed: [gate_1993]
+    failed: [first_screen, second_market]
+    why: "p1 0.05 < 0.3; about zero after costs"
+    sharpe: {p1: 0.05, p2: -0.19, p3: 0.50}
+    sharpe_note: "Nasdaq, real MNQ cost. S&P -0.46 / -1.11 / -0.26."
+    dollars_per_year: 283
+    summary: "The trend filter removed losers, but what was left was about zero after costs - weekly levels behaved like the daily-level breakouts. After Monday's close, a buy stop above Monday's high when the 1/3/12-month trend is up (sell stop under the low when down), Tuesday-Friday; stop at Monday's midpoint, target 1 x Monday's range or out Friday. 503 trades at $7 a trade; MES -$473 a year."
+    scoreboard: {file: results/research_bots/round7/t4/SCOREBOARD.md, row: "24 Weekly Opening Range"}
+    files: [results/research_bots/round7/t4/weekly_or/RESULTS.md, results/research_bots/round7/t4/weekly_or/DECLARATION.md]
+    code: [scripts/research_bots/round7/t4]
+  - id: r7_washout_thrust
+    name: Washout thrust
+    study: r7
+    verdict: failed
+    sources: [r7_scout_designs]
+    markets: [nq, es]
+    timeframes: [d1]
+    uses: [close_entry, tight_stop, r_target, time_stop, long_only]
+    failed: [gate_1993]
+    why: "dead at the 1993-2012 gate (lost on both indices)"
+    summary: "The main version lost on both indices at the gate (^NDX -46%): bear-market thrust days after new lows failed within days. Buy the close of a big up day (1.5-2 x 20-day volatility, close in the top 30%) within 5-10 sessions of a 20-day-low close; stop under the thrust day's low. 22 of 48 versions positive on the Nasdaq. Buying strength after the low did not pay; buying the weak close (IBS) remains the better dip entry."
+    scoreboard: {file: results/research_bots/round7/t4/SCOREBOARD.md, row: "21 Washout Thrust"}
+    files: [results/research_bots/round7/t4/washout_thrust/RESULTS.md, results/research_bots/round7/t4/washout_thrust/DECLARATION.md, results/research_bots/round7/t4/washout_thrust/GATE.md]
+    code: [scripts/research_bots/round7/t4]
+
 lessons:
   - id: wide_stops
     name: Wide stops beat tight stops
@@ -2048,6 +2532,10 @@ lessons:
       - {strategy: r6_crabel_stretch, note: "Round 6: the NR4 filter did not beat random filters (p 0.18); removed days made money in every period."}
       - {strategy: r6_fear_curve, says: against, note: "Round 6: the VIX/VIX3M curve filter removed weaker trades (Nasdaq 0.45% vs 0.75% a trade kept)."}
       - {strategy: r6_vix_reversal, says: against, note: "Round 6: 'VIX opens lower today' removed weak trades (0.24% vs 1.49% a trade kept) - a real filter, but it leaves 3-4 trades a year."}
+      - {strategy: r7_two_index_noise, note: "Round 7: requiring the S&P to agree made the noise area worse in all 8 matched settings - it removed winners."}
+      - {strategy: r7_noise_flows, note: "Round 7: the 60/40 flow-direction filter helped the noise area 2013-2024 and hurt in p3."}
+      - {strategy: r7_dip_limit_day, says: against, note: "Round 7: the VXN/VIX stretch gate removed weaker trades in every period (3.8 vs 39.3 points a trade kept)."}
+      - {strategy: r7_dash_for_cash, says: against, note: "Round 7: the '5 days fell' condition removed losing months in p1 and in 2021-2025."}
   - id: drift_is_not_edge
     name: Long-only results are often just the market going up
     plain: "Dip and calendar rules on US indices made money in almost every version, but a shuffled market that keeps the upward drift does nearly as well. Always split buys vs sells and compare with holding the index."
@@ -2059,7 +2547,9 @@ lessons:
       {strategy: r6_fear_curve, note: "Day-shift single p 0.046, family-wise 0.95 over 774 versions."},
       r6_month_flow, r6_noise_wash, r6_band_ibs, r6_stretch_limit,
       {strategy: r6_ribbon_3455, note: "Random long entries matched it (p 0.35)."},
-      {strategy: r6_compass_irb, says: against, note: "Beat random long entries (p 0.001), though it still fails the family-wise shuffle."}]
+      {strategy: r6_compass_irb, says: against, note: "Beat random long entries (p 0.001), though it still fails the family-wise shuffle."},
+      {strategy: r7_dash_for_cash, note: "Round 7: moving the month calendar 20-60 trading days did about as well (p 0.17)."},
+      {strategy: r7_weekly_flush, note: "Round 7: day-shift placebo median 0.70 vs the real 1.12 (single p 0.12, family-wise 0.41)."}]
   - id: decay_after_publication
     name: Published effects fade after publication
     plain: "Paper effects were real in the papers' years and faded after 2021 or after publication (expect ~1/3 to ~58% less)."
@@ -2090,7 +2580,10 @@ lessons:
     evidence: [breakout_15m, daily_fvg, fvg_reference, ce50, two_breaks,
       {strategy: r6_trendday_pullback, note: "p1 0.15 vs p2 1.19 / p3 0.84."},
       {strategy: r6_pctb_rsi2_1h, note: "p1 0.27 vs p2 1.09."},
-      {strategy: r6_noise_pullback, note: "2013-2017 near zero, 2022-2025 +$3,100-3,600 a year."}]
+      {strategy: r6_noise_pullback, note: "2013-2017 near zero, 2022-2025 +$3,100-3,600 a year."},
+      {strategy: r7_monthend_lasthour, note: "Round 7: 0 of 8 versions positive in p1, 7 of 8 in p2 and p3."},
+      {strategy: r7_news_morning, note: "Round 7: the pre-release-range straddle was strong in 2021-2025 but about zero in 2013-2021."},
+      {strategy: r7_tod_expansion, note: "Round 7: p1 $2.45 a trade; 2022 / 2025 short days made it."}]
   - id: close_location
     name: Where the bar closes matters more than the pattern
     plain: "IBS (close near the low) was the only dip rule whose extra edge survived the t-test after a 275,000-trial allowance, and it held on Nikkei and Russell."
@@ -2099,7 +2592,9 @@ lessons:
     evidence: [ibs, turnaround_tue,
       {strategy: r6_vote3, note: "Round 6: dips where Nasdaq, S&P and Russell all closed near the low made the bulk of the money."},
       {strategy: r6_band_ibs, note: "Round 6: the IBS condition on the band dip kept the better trades ($198 vs $45 a trade in p2+p3)."},
-      {strategy: r6_vix_fix, note: "Round 6: IBS < 0.3 kept the better VIX Fix trades; trades outside plain IBS lost."}]
+      {strategy: r6_vix_fix, note: "Round 6: IBS < 0.3 kept the better VIX Fix trades; trades outside plain IBS lost."},
+      {strategy: r7_weekly_flush, note: "Round 7: the same idea on the WEEK's bar works too (weekly IBS < 0.25), mostly on days the daily IBS does not trade."},
+      {strategy: r7_washout_thrust, note: "Round 7: buying a strong up day after a low died at the 1993-2012 gate; buying the weak close stays the better dip entry."}]
   - id: second_entry
     name: Second entries beat first entries
     plain: "Brooks' H2 beat H1 in every period - real, but not big enough to pay after costs."
@@ -2143,6 +2638,8 @@ lessons:
       - {strategy: r6_ribbon_3455, note: "Round 6: MES about -$100 a year."}
       - {strategy: r6_noise_wash, says: against, note: "Round 6 daily dip: MES 1.25 / 0.51 / 0.76, profitable in p2 and p3."}
       - {strategy: r6_vote3, says: against, note: "Round 6 daily dip: MES whole span 0.94, $1,496 a year."}
+      - {strategy: r7_weak_close_night, note: "Round 7: the overnight weak-close bounce made money on the Nasdaq 1993-2012 but lost on the S&P (2007-2011 opens) and died at the gate."}
+      - {strategy: r7_open_drive, note: "Round 7: the opening drive lost on MES (-0.49 / -0.49 / 1.53) while passing on MNQ."}
   - id: fixed_costs_old_years
     name: Fixed costs bite harder when the index was lower
     plain: "MNQ costs are a fixed few dollars a trade, so they were 0.07-0.15% of the Nasdaq in 2013-2020 but only ~0.01-0.02% at today's prices. An intraday edge can look fine since 2021 and still be dead in the older years - test the older years at real dollar costs."
@@ -2174,7 +2671,57 @@ lessons:
       {strategy: r6_dip_addon, note: "IBS leg alone 1.94 / 1.27 / 1.96; with the add-on 1.81 / 1.28 / 1.89 - more money, lower Sharpe."},
       {strategy: r6_compass_irb, note: "p3 0.37 vs the round-3 Hoffman IRB pick's 1.42."},
       {strategy: r6_stretched_noise, note: "The day filter made the round-5 noise area worse."},
-      {strategy: r6_noise_pullback, note: "The pullback entry was worse than the plain immediate entry."}]
+      {strategy: r6_noise_pullback, note: "The pullback entry was worse than the plain immediate entry."},
+      {strategy: r7_ibs_pension, note: "Round 7: pooled 1.42 / 1.18 / 1.98 vs plain IBS 1.59 / 1.11 / 2.62 - the 2nd contract adds dollars, not quality."},
+      {strategy: r7_weekly_flush, note: "Round 7: the most new idea, but plain IBS is still the better rule on its own (MNQ 1.82 / 1.03 / 1.92)."},
+      {strategy: r7_dip_limit_day, note: "Round 7: as a 2-hour day trade it keeps about 18% of the multi-day dip's points on the same days."}]
+
+  - id: r7_dip_day_trade
+    name: The dip edge as a day trade keeps only a slice
+    plain: "Round 7 tried to squeeze the weak-close (IBS) edge into less than a day. A buy limit a little under a weak close on VXN-stretched days, out by the next 16:00, worked in every period (Nasdaq 1.22 / 1.25 / 1.24, 82% winners, ~2 hours) but trades only ~8 times a year and keeps about 18% of the multi-day dip's points; the limit misses the best bounces. The first night alone (buy the weak close, sell the next open) died on the S&P at the 1993-2012 gate. Most of the dip edge needs the days after."
+    ingredients: [close_location, limit_entry, session_exit, vol_filter]
+    evidence:
+      - {strategy: r7_dip_limit_day, note: "The day-trade version of IBS + VIX stretch; the only round-7 T1 idea to pass its family-wise luck test (p 0.011)."}
+      - {strategy: r7_weak_close_night, note: "Overnight weak-close bounce: Nasdaq fine, S&P lost - dead at the gate."}
+      - {strategy: r7_last_hour_fade, note: "A one-night cousin of IBS (74% of trades are IBS < 0.2 days): positive in every period but thin and below holding."}
+      - {strategy: r6_stretch_limit, note: "Round 6: the deeper limit also missed the best bounces."}
+  - id: r7_intraday_dead_ends
+    name: Round 7 intraday dead ends
+    plain: "Four intraday ideas lost at the first screen. Switching between breaking and fading the first hour by its width added nothing (0 of 24 positive in p1); fading the VXN-implied move sold exactly the trend days (the claim that VXN overstates the move is true, but the days that reach the band keep going); the Nasdaq-vs-S&P relative gap continues rather than reverses (lost before costs); the quiet Asian range is not a level New York respects (worst drop $23k). Fading intraday moves lost again; following them (noise area, opening drive) is where the intraday edge was."
+    ingredients: [time_window, limit_entry, stop_entry, session_exit]
+    evidence: [r7_fh_width, r7_em_fade, r7_gap_pair, r7_asia_range, r7_tod_expansion,
+      {strategy: r7_open_drive, says: against, note: "Following an unusually big first 5 minutes passed the lab bar (fragile)."}]
+  - id: r7_news_days_not_special
+    name: "CPI / jobs mornings: no better than random days"
+    plain: "On CPI and jobs-report days, the 09:45 follow, the 08:25 bedtime bracket, the release-candle straddle and the noise area did no better than the same rules on random non-news days (placebo p 0.79); the bracket and the straddle lost in every period. The FOMC press-conference reversal is the exception that showed a real day effect over 13 years (p 0.015), but on too few trades."
+    ingredients: [calendar_window, stop_entry, news_filter]
+    evidence:
+      - {strategy: r7_news_morning, note: "Placebo-date p 0.79; lost in p2."}
+      - {strategy: r7_fomc_reversal, says: against, note: "Real FOMC press-conference days beat the best of 28 versions on random days over 2013-2025 (p 0.015); 0.32 on the declared 2021-2025 test."}
+  - id: r7_flows_real_but_rare
+    name: Flow and event edges are real but too rare to pass
+    plain: "The fund-flow front-runs (60/40 rebalancing drift, month-end dash for cash, FOMC press-conference reversal) earn real money per trade ($90-$190 on 1 MNQ, costs hardly matter) and the effects show up in the data, but each has only 2-12 trades a year, so one bad stretch (Aug 2024 - Dec 2025 went against three of them) sinks a period and the luck tests cannot tell them from the market's drift. Use them, if at all, as small add-ons."
+    ingredients: [calendar_window, long_only]
+    sources: [pension_2025, dash_for_cash_2020, fomc_press_2019]
+    evidence:
+      - {strategy: r7_threshold_rebal, note: "The drift predicts the next day a little in every period, but the p1 pick traded 2 times in p3."}
+      - {strategy: r7_dash_for_cash, note: "Worked 2013-2024 ($188 a trade on MNQ), lost in the T+1 era."}
+      - {strategy: r7_fomc_reversal, note: "$88 a trade, 4-8 trades a year, 2024 lost."}
+      - {strategy: r7_monthend_lasthour, note: "Month-end last hour: $2-4 a trade, about the cost; dead in p1."}
+  - id: r7_first_minute_fragile
+    name: An edge in the first minute after entry is fragile
+    plain: "The opening drive (go with an unusually big first 5 minutes at 09:35) passed the lab bar, but in 2013-2021 more than half its gain came from 09:35-09:36 and entering at 09:36 removed the 2013-2021 edge; at 2x costs p1 was near zero. An independent rebuild found no look-ahead or timestamp error, so the effect is in the data - but whether real MNQ futures fill like the CFD feed can only be checked on real 1-minute data (the user's 2026 TradingView test) with automated entries."
+    ingredients: [time_window, tight_stop, r_target]
+    evidence:
+      - {strategy: r7_open_drive, note: "Sharpe 0.68 / 0.70 / 2.10; 09:36 entry -0.00 / 0.24 / 1.52; $3.57 a trade in p1."}
+  - id: r7_flow_sizing
+    name: "Pension-flow signal: size with it, do not filter"
+    plain: "On the Nasdaq, IBS dips on days the 60/40 rebalancers must buy stocks paid about double per trade ($148 vs $74 in p1; $193 vs $123 after 2021). But the other dips still made money, so skipping them lowered dollars and Sharpe; trading a 2nd contract on flow days raised dollars ($4,973 vs $3,410 a year) with deeper drops. On the S&P it was mixed. A signal that ranks trades is better used for sizing than as a filter."
+    ingredients: [scale_in, close_location]
+    sources: [pension_2025]
+    evidence:
+      - {strategy: r7_ibs_pension, note: "SIZE2 pick: passed all but the luck test; FILTER mode 1.32 / 1.03 / 1.33 pooled vs plain IBS 1.59 / 1.11 / 2.62."}
+      - {strategy: r6_dip_addon, note: "Round 6: an add-on contract also added money, not Sharpe."}
 
 rules:
   - id: day_trading_loses

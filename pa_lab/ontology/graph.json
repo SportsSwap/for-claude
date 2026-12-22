@@ -314,18 +314,45 @@
    "degree": 28
   },
   {
+   "id": "study:r7",
+   "name": "Round 7: 25 ideas, day trades first",
+   "folder": "results/research_bots/round7",
+   "date": "22 Dec 2026",
+   "summary": "Brief: do the whole search again for strategies as good as the kept ones, new ideas welcome, day trades (under a day) first, holds up to about 2 weeks fine. Three scouts (designer, papers, social) gave 25 ideas, run by 4 testers: T1 close-to-next-day (680 stage-2 versions), T2 intraday flat by 16:00 (245), T3 events and flows (304 rows), T4 swings of 10 days or less (136). Real MNQ / MES costs plus 2x cost, bad fills and NNQ views; data to 31 Dec 2025 (2026 kept for the user's TradingView test). One pass: the opening drive after a big first 5 minutes (fragile - hinges on the first minute after 09:35; an independent re-check found no backtest error). Passed all but the luck test: IBS dip + pension-flow 2nd contract (not better than plain IBS per contract). 11 near-misses (best: dip-day limit day trade, Weekly Flush), 12 failed. Nothing beat plain IBS or dip + VIX stretch.",
+   "files": [
+    "results/research_bots/round7/BRIEF.md",
+    "results/research_bots/round7/SHORTLIST.md",
+    "results/research_bots/round7/COMMON_RULES_TESTERS.md",
+    "results/research_bots/round7/t1/SCOREBOARD.md",
+    "results/research_bots/round7/t2/SCOREBOARD.md",
+    "results/research_bots/round7/t3/SCOREBOARD.md",
+    "results/research_bots/round7/t4/SCOREBOARD.md",
+    "results/research_bots/round7/t2/i11_open_drive/VERIFY.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1",
+    "scripts/research_bots/round7/t2",
+    "scripts/research_bots/round7/t3",
+    "scripts/research_bots/round7/t4",
+    "scripts/research_bots/round7/verify"
+   ],
+   "key": "r7",
+   "type": "study",
+   "degree": 25
+  },
+  {
    "id": "market:nq",
    "name": "Nasdaq-100 (MNQ / NQ)",
    "key": "nq",
    "type": "market",
-   "degree": 84
+   "degree": 109
   },
   {
    "id": "market:es",
    "name": "S&P 500 (MES / ES)",
    "key": "es",
    "type": "market",
-   "degree": 60
+   "degree": 85
   },
   {
    "id": "market:qqq",
@@ -360,21 +387,21 @@
    "name": "DAX (confirmation market)",
    "key": "dax",
    "type": "market",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "market:nikkei",
    "name": "Nikkei 225 (confirmation market)",
    "key": "nikkei",
    "type": "market",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "market:russell",
    "name": "Russell 2000 (confirmation market)",
    "key": "russell",
    "type": "market",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "market:iwm",
@@ -433,7 +460,7 @@
    "group": "day trade",
    "key": "m1",
    "type": "timeframe",
-   "degree": 11
+   "degree": 17
   },
   {
    "id": "timeframe:m3",
@@ -449,7 +476,7 @@
    "group": "day trade",
    "key": "m5",
    "type": "timeframe",
-   "degree": 18
+   "degree": 27
   },
   {
    "id": "timeframe:m10",
@@ -481,7 +508,7 @@
    "group": "day trade",
    "key": "m30",
    "type": "timeframe",
-   "degree": 11
+   "degree": 16
   },
   {
    "id": "timeframe:h1",
@@ -521,7 +548,7 @@
    "group": "swing",
    "key": "wk",
    "type": "timeframe",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "timeframe:d1",
@@ -529,7 +556,7 @@
    "group": "swing",
    "key": "d1",
    "type": "timeframe",
-   "degree": 51
+   "degree": 60
   },
   {
    "id": "timeframe:mo",
@@ -545,7 +572,7 @@
    "group": "swing",
    "key": "overnight",
    "type": "timeframe",
-   "degree": 3
+   "degree": 9
   },
   {
    "id": "creator:tradingnoir",
@@ -990,7 +1017,7 @@
    "note": "Three scouts (combiner, papers, social) wrote the round-6 idea lists from the lab's notes and the web; no market data read.",
    "key": "lab_scouts",
    "type": "creator",
-   "degree": 3
+   "degree": 6
   },
   {
    "id": "creator:quantitativo",
@@ -1005,6 +1032,22 @@
    "name": "ChrisMoody (TradingView)",
    "kind": "TradingView script author",
    "key": "chris_moody",
+   "type": "creator",
+   "degree": 1
+  },
+  {
+   "id": "creator:boguth_gm",
+   "name": "Boguth, Gregoire & Martineau",
+   "kind": "academics",
+   "key": "boguth_gm",
+   "type": "creator",
+   "degree": 1
+  },
+  {
+   "id": "creator:etula_rsv",
+   "name": "Etula, Rinne, Suominen & Vaittinen",
+   "kind": "academics",
+   "key": "etula_rsv",
    "type": "creator",
    "degree": 1
   },
@@ -1223,7 +1266,7 @@
    "claim": "SPY 2007-24 net 19.6% a year, Sharpe 1.33",
    "key": "beat_the_market_2024",
    "type": "source",
-   "degree": 5
+   "degree": 7
   },
   {
    "id": "source:crypto_trends_2025",
@@ -1313,6 +1356,56 @@
    "name": "Connors VIX RSI / VIX reversal dip",
    "kind": "books / website",
    "key": "connors_vix_rsi",
+   "type": "source",
+   "degree": 3
+  },
+  {
+   "id": "source:r7_scout_designs",
+   "name": "Round-7 scout C: 12 original designs, 8 of them day trades",
+   "kind": "lab research notes",
+   "file": "results/research_bots/round7/scout_designs.md",
+   "note": "Written from the lab notes only (no market data): shorter holds of the weak-close edge, weekly IBS, event and session designs.",
+   "key": "r7_scout_designs",
+   "type": "source",
+   "degree": 13
+  },
+  {
+   "id": "source:r7_scout_papers",
+   "name": "Round-7 scout P: papers and quant research (day trades first)",
+   "kind": "lab research notes",
+   "file": "results/research_bots/round7/scout_papers.md",
+   "note": "9 day-trade and 3 few-day ideas from papers; figures quoted are the sources' claims.",
+   "key": "r7_scout_papers",
+   "type": "source",
+   "degree": 13
+  },
+  {
+   "id": "source:r7_scout_social",
+   "name": "Round-7 scout S: YouTube / Instagram / TradingView / forums / independent testers",
+   "kind": "lab research notes",
+   "file": "results/research_bots/round7/scout_social.md",
+   "note": "Creator ideas with third-party tests where they exist; numbers are not lab results.",
+   "key": "r7_scout_social",
+   "type": "source",
+   "degree": 8
+  },
+  {
+   "id": "source:fomc_press_2019",
+   "name": "Boguth, Gregoire & Martineau 2019 - FOMC press conferences and the first-half-hour overshoot",
+   "kind": "paper",
+   "year": 2019,
+   "claim": "The first 30 minutes after a press-conference FOMC statement overshoot and reverse by the next day",
+   "key": "fomc_press_2019",
+   "type": "source",
+   "degree": 3
+  },
+  {
+   "id": "source:dash_for_cash_2020",
+   "name": "Etula, Rinne, Suominen & Vaittinen 2020 - Dash for Cash (RFS)",
+   "kind": "paper",
+   "year": 2020,
+   "claim": "Funds sell stocks for month-end cash on the last day that still settles in time; prices recover into the turn of the month",
+   "key": "dash_for_cash_2020",
    "type": "source",
    "degree": 3
   },
@@ -1581,7 +1674,7 @@
    "year": 2025,
    "key": "pension_2025",
    "type": "source",
-   "degree": 2
+   "degree": 8
   },
   {
    "id": "source:ibs_2013",
@@ -1590,7 +1683,7 @@
    "year": 2013,
    "key": "ibs_2013",
    "type": "source",
-   "degree": 3
+   "degree": 5
   },
   {
    "id": "source:mac5_2019",
@@ -1715,7 +1808,7 @@
    "plain": "Must make money on years nobody mined (1993-2012) before minute data is touched.",
    "key": "gate_1993",
    "type": "check",
-   "degree": 27
+   "degree": 35
   },
   {
    "id": "check:first_screen",
@@ -1723,7 +1816,7 @@
    "plain": "The pick chosen on 2013-2021 needs a Sharpe of at least 0.3 at real MNQ cost, or it is dead.",
    "key": "first_screen",
    "type": "check",
-   "degree": 51
+   "degree": 74
   },
   {
    "id": "check:p2_sharpe",
@@ -1731,7 +1824,7 @@
    "plain": "Sharpe at least 0.5 in Oct 2021 - Jul 2024 (years the pick never saw).",
    "key": "p2_sharpe",
    "type": "check",
-   "degree": 52
+   "degree": 66
   },
   {
    "id": "check:p3_sharpe",
@@ -1739,7 +1832,7 @@
    "plain": "Sharpe at least 0.5 in Aug 2024 - Nov 2026.",
    "key": "p3_sharpe",
    "type": "check",
-   "degree": 49
+   "degree": 63
   },
   {
    "id": "check:p2p3_profit",
@@ -1747,7 +1840,7 @@
    "plain": "Must make money in both later periods.",
    "key": "p2p3_profit",
    "type": "check",
-   "degree": 55
+   "degree": 73
   },
   {
    "id": "check:real_cost",
@@ -1755,7 +1848,7 @@
    "plain": "About $1.24 commission + 1 tick slippage each side (1.12 Nasdaq points a round trip).",
    "key": "real_cost",
    "type": "check",
-   "degree": 44
+   "degree": 57
   },
   {
    "id": "check:stress_cost",
@@ -1763,7 +1856,7 @@
    "plain": "Still profitable at 4x the normal cost assumption.",
    "key": "stress_cost",
    "type": "check",
-   "degree": 29
+   "degree": 41
   },
   {
    "id": "check:luck_shuffle",
@@ -1771,7 +1864,7 @@
    "plain": "A reshuffled, patternless market must not do as well (p 0.05 or less, counting every version tried).",
    "key": "luck_shuffle",
    "type": "check",
-   "degree": 52
+   "degree": 59
   },
   {
    "id": "check:t_test",
@@ -1779,7 +1872,7 @@
    "plain": "Average result per trade must stand out from zero after allowing for every version tried (Bonferroni).",
    "key": "t_test",
    "type": "check",
-   "degree": 26
+   "degree": 33
   },
   {
    "id": "check:deflated_sharpe",
@@ -1787,7 +1880,7 @@
    "plain": "Sharpe adjusted for the number of trials must give at least 95% chance of a real edge.",
    "key": "deflated_sharpe",
    "type": "check",
-   "degree": 30
+   "degree": 39
   },
   {
    "id": "check:min_trades",
@@ -1795,7 +1888,7 @@
    "plain": "Too few trades cannot be judged.",
    "key": "min_trades",
    "type": "check",
-   "degree": 17
+   "degree": 26
   },
   {
    "id": "check:confirm_markets",
@@ -1803,7 +1896,7 @@
    "plain": "Profitable unchanged on at least 2 of DAX, Nikkei, Russell 2000.",
    "key": "confirm_markets",
    "type": "check",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "check:beats_hold",
@@ -1811,7 +1904,7 @@
    "plain": "Must do better (risk-adjusted) than simply holding the index.",
    "key": "beats_hold",
    "type": "check",
-   "degree": 33
+   "degree": 38
   },
   {
    "id": "check:beats_macd",
@@ -1837,7 +1930,7 @@
    "plain": "The same rule should not fall apart on the second US index.",
    "key": "second_market",
    "type": "check",
-   "degree": 29
+   "degree": 45
   },
   {
    "id": "check:audit_match",
@@ -1845,7 +1938,7 @@
    "plain": "The auditor rebuilds it from the rule text alone and must get the same numbers.",
    "key": "audit_match",
    "type": "check",
-   "degree": 1
+   "degree": 2
   },
   {
    "id": "check:random_dirs",
@@ -1861,7 +1954,7 @@
    "plain": "Round 5, for long-only / trend rules: the same in/out pattern slid to random other dates (1,000 times) must do worse (p 0.05 or less, family-wise over all versions).",
    "key": "luck_dayshift",
    "type": "check",
-   "degree": 17
+   "degree": 29
   },
   {
    "id": "ingredient:atr_stop",
@@ -1870,7 +1963,7 @@
    "plain": "Stop a set number of ATRs from the entry.",
    "key": "atr_stop",
    "type": "ingredient",
-   "degree": 32
+   "degree": 36
   },
   {
    "id": "ingredient:wide_stop",
@@ -1879,7 +1972,7 @@
    "plain": "A far-away disaster stop (e.g. 6 x ATR); the real exit is something else.",
    "key": "wide_stop",
    "type": "ingredient",
-   "degree": 14
+   "degree": 16
   },
   {
    "id": "ingredient:tight_stop",
@@ -1888,7 +1981,7 @@
    "plain": "Stop just beyond the signal bar or a small fraction of ATR.",
    "key": "tight_stop",
    "type": "ingredient",
-   "degree": 9
+   "degree": 13
   },
   {
    "id": "ingredient:sweep_stop",
@@ -1906,7 +1999,7 @@
    "plain": "Take profit at a multiple of the risk.",
    "key": "r_target",
    "type": "ingredient",
-   "degree": 27
+   "degree": 33
   },
   {
    "id": "ingredient:no_target",
@@ -1924,7 +2017,7 @@
    "plain": "Out when the close is above the 5-day average / prior high / RSI recovers.",
    "key": "exit_strength",
    "type": "ingredient",
-   "degree": 26
+   "degree": 29
   },
   {
    "id": "ingredient:time_stop",
@@ -1933,7 +2026,7 @@
    "plain": "Out after N bars or days if nothing happened.",
    "key": "time_stop",
    "type": "ingredient",
-   "degree": 11
+   "degree": 23
   },
   {
    "id": "ingredient:session_exit",
@@ -1942,7 +2035,7 @@
    "plain": "Flat at 16:00 New York.",
    "key": "session_exit",
    "type": "ingredient",
-   "degree": 20
+   "degree": 33
   },
   {
    "id": "ingredient:break_even",
@@ -1960,7 +2053,7 @@
    "plain": "Stop follows price (EMA, ATR or swing).",
    "key": "trailing",
    "type": "ingredient",
-   "degree": 17
+   "degree": 19
   },
   {
    "id": "ingredient:opposite_signal",
@@ -1978,7 +2071,7 @@
    "plain": "Only buy above (sell below) a long moving average.",
    "key": "trend_filter",
    "type": "ingredient",
-   "degree": 36
+   "degree": 39
   },
   {
    "id": "ingredient:htf_filter",
@@ -1996,7 +2089,7 @@
    "plain": "Trade only when volatility (VIX / range) is high or low.",
    "key": "vol_filter",
    "type": "ingredient",
-   "degree": 26
+   "degree": 30
   },
   {
    "id": "ingredient:time_window",
@@ -2005,7 +2098,7 @@
    "plain": "Only take trades in set hours (e.g. 09:30-13:45 New York).",
    "key": "time_window",
    "type": "ingredient",
-   "degree": 18
+   "degree": 27
   },
   {
    "id": "ingredient:news_filter",
@@ -2014,7 +2107,7 @@
    "plain": "No trades on CPI / jobs / FOMC days.",
    "key": "news_filter",
    "type": "ingredient",
-   "degree": 1
+   "degree": 2
   },
   {
    "id": "ingredient:close_location",
@@ -2023,7 +2116,7 @@
    "plain": "Where the bar closed inside its range.",
    "key": "close_location",
    "type": "ingredient",
-   "degree": 15
+   "degree": 23
   },
   {
    "id": "ingredient:sweep_first",
@@ -2041,7 +2134,7 @@
    "plain": "Enter on a buy/sell stop beyond the trigger bar.",
    "key": "stop_entry",
    "type": "ingredient",
-   "degree": 23
+   "degree": 29
   },
   {
    "id": "ingredient:limit_entry",
@@ -2050,7 +2143,7 @@
    "plain": "Resting limit order at a level (FVG edge, wickless open, yesterday's high).",
    "key": "limit_entry",
    "type": "ingredient",
-   "degree": 10
+   "degree": 14
   },
   {
    "id": "ingredient:close_entry",
@@ -2059,7 +2152,7 @@
    "plain": "Enter at the close of the signal bar.",
    "key": "close_entry",
    "type": "ingredient",
-   "degree": 42
+   "degree": 53
   },
   {
    "id": "ingredient:long_only",
@@ -2068,7 +2161,7 @@
    "plain": "Buys only, no sells.",
    "key": "long_only",
    "type": "ingredient",
-   "degree": 51
+   "degree": 63
   },
   {
    "id": "ingredient:vol_sizing",
@@ -2086,7 +2179,7 @@
    "plain": "Add a unit if the dip deepens.",
    "key": "scale_in",
    "type": "ingredient",
-   "degree": 6
+   "degree": 8
   },
   {
    "id": "ingredient:calendar_window",
@@ -2095,7 +2188,7 @@
    "plain": "Trade only on set calendar days (turn of the month, late June).",
    "key": "calendar_window",
    "type": "ingredient",
-   "degree": 3
+   "degree": 10
   },
   {
    "id": "ingredient:oversold_osc",
@@ -2140,7 +2233,7 @@
    "plain": "Count how many markets or oscillators agree (e.g. Nasdaq, S&P and Russell all closed near the low) and trade on enough votes.",
    "key": "breadth_vote",
    "type": "ingredient",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "strategy:breakout_15m",
@@ -2238,7 +2331,7 @@
    ],
    "key": "first_candle",
    "type": "strategy",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "strategy:wickless",
@@ -2478,7 +2571,7 @@
    ],
    "key": "overnight_only",
    "type": "strategy",
-   "degree": 7
+   "degree": 9
   },
   {
    "id": "strategy:pre_fomc",
@@ -2490,7 +2583,7 @@
    ],
    "key": "pre_fomc",
    "type": "strategy",
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "strategy:turn_of_month",
@@ -2502,7 +2595,7 @@
    ],
    "key": "turn_of_month",
    "type": "strategy",
-   "degree": 9
+   "degree": 11
   },
   {
    "id": "strategy:halloween",
@@ -2568,7 +2661,7 @@
     "Fate": "DEAD (screen)",
     "Why": "Real before costs in 2013-21 (Sharpe 1.28) but ~1.5 bp a night < the ~4 bp MNQ round trip; gone after 2020 even before costs (as the authors now say)"
    },
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "strategy:supertrend_20m",
@@ -2779,7 +2872,7 @@
     "Versions positive (QQQ / SPY)": "0 / 0 of 8",
     "Fate": "dead"
    },
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "strategy:week_nr",
@@ -2887,7 +2980,7 @@
     "Versions positive at MNQ cost": "0 of 12",
     "Fate": "dead"
    },
-   "degree": 7
+   "degree": 8
   },
   {
    "id": "strategy:weekend_gap",
@@ -2967,7 +3060,7 @@
     "versions + in p1/p2/p3": "576/615/572",
     "fate": "NEAR-MISS (best of the group): deflated Sharpe probability >= 0.95; day-shuffle family-wise p 0.77 > 0.05"
    },
-   "degree": 38
+   "degree": 44
   },
   {
    "id": "strategy:double7",
@@ -3208,7 +3301,7 @@
     "versions + in p1/p2/p3": "528/398/528",
     "fate": "fails: Bonferroni t-test p <= 0.05 (x275,972); deflated Sharpe probability >= 0.95; day-shuffle family-wise p 0.20 > 0.05"
    },
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "strategy:pension_rebalance",
@@ -3244,7 +3337,7 @@
     "shuffle p (family-wise)": "0.745",
     "fate": "FAILS (p3 Sharpe, p3 trades, luck, below buy & hold) - **best near-miss**"
    },
-   "degree": 17
+   "degree": 20
   },
   {
    "id": "strategy:fomc_cycle",
@@ -3276,7 +3369,7 @@
     "shuffle p (family-wise)": "0.924 (placebo dates 0.962)",
     "fate": "FAILS"
    },
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "strategy:mac_reversal",
@@ -3308,7 +3401,7 @@
     "shuffle p (family-wise)": "1.000",
     "fate": "FAILS"
    },
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "strategy:holy_grail",
@@ -3825,7 +3918,7 @@
     "what happened (MAIN rule, real costs)": "Fine until 2024, then lost money: p3 Sharpe -0.49 on SPY, -0.17 on MNQ.",
     "verdict": "Fails: p3 negative, below both baselines in test. Matches the lab's earlier finding that this effect has faded."
    },
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "strategy:r4_xlp_rsi2",
@@ -4121,7 +4214,7 @@
     "Luck test": "slot-shuffle p 0.001 - PASS",
     "Fate": "DEAD at first screen (p1 costs); loses on the S&P - best near-miss"
    },
-   "degree": 32
+   "degree": 35
   },
   {
    "id": "strategy:r5_orb5",
@@ -4155,7 +4248,7 @@
     "Luck test": "shuffle fam p 0.07",
     "Fate": "DEAD - control behaves as expected (about zero after costs)"
    },
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "strategy:r5_turtle_mnq",
@@ -4222,7 +4315,7 @@
     "Luck test": "shuffle p 0.47",
     "Fate": "DEAD (as Bot A found)"
    },
-   "degree": 16
+   "degree": 18
   },
   {
    "id": "strategy:r5_turtle_crypto",
@@ -4454,7 +4547,7 @@
     "hold (avg/max days)": "2.3 / 5",
     "script": "month_flow/candidate.pine"
    },
-   "degree": 33
+   "degree": 34
   },
   {
    "id": "strategy:r6_noise_wash",
@@ -4744,7 +4837,7 @@
     "hold (avg / max days)": "2.8 / 7",
     "script": "stretch_limit/candidate.pine"
    },
-   "degree": 32
+   "degree": 34
   },
   {
    "id": "strategy:r6_vix_reversal",
@@ -4943,7 +5036,7 @@
     "Fate": "NEAR-MISS (p3, luck)",
     "Script": "i18_orb15_crabel/candidate_orb15.pine"
    },
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "strategy:r6_dip_addon",
@@ -4986,7 +5079,7 @@
     "Fate": "NEAR-MISS (p2/p3 just under 0.5, luck)",
     "Script": "i19_dip_addon/candidate.pine"
    },
-   "degree": 27
+   "degree": 28
   },
   {
    "id": "strategy:r6_crabel_stretch",
@@ -5310,7 +5403,7 @@
     "hold": "median 16 h, max ~5 days",
     "verdict": "NEAR-MISS: p3 Sharpe 0.37 < 0.5; fails family-wise shuffle (p 0.86); re-pick p 0.034; beats random long entries (p 0.001)"
    },
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "strategy:r6_ribbon_3455",
@@ -5505,6 +5598,1034 @@
    "degree": 18
   },
   {
+   "id": "strategy:r7_dip_limit_day",
+   "name": "Dip-day limit day trade",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: too few trades (29 in p2, 8 in p3) and the S&P lost in p1 (-0.03). It is the only round-7 T1 idea that passed its family-wise luck test (day-shift p 0.011). A real day trade whose orders can be placed before bed. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 1.22,
+    "p2": 1.25,
+    "p3": 1.24
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost; 2x cost 1.15 / 1.23 / 1.23. S&P -0.03 / 1.23 / 0.39. t-test passes over the 680 family versions (p 0.022), not over all lab trials.",
+   "dollars_per_year": 612,
+   "summary": "At the 16:00 close, if IBS < 0.25 and yesterday's VXN (VIX for the S&P) is 5%+ above its 10-day average, place a buy limit at the close - 0.25 x ATR(14) for the next session; target = that signal day's close (resting limit), else out at 16:00; no stop. 576 versions, 483 positive in all three periods. 101 trades (~8 a year), 82% winners, $79 a trade, worst month -$717, worst drop -$1,292, 2 losses in a row, $5,792 of $7,933 without the best 1%; 1 MES $181 a year; 1 NNQ about $59. Holds 2.0 hours on average (median 48 minutes). The limit fills on 58% of signal days and misses the best bounces (unfilled days rose +1.6% next session); it keeps about 18% of the multi-day IBS points on the same days. The VXN gate removed weaker trades in every period (3.8 vs 39.3 points a trade). The short mirror (IBS > 0.75 below the 200-day average) lost in p2 and p3 (0.35 / -0.19 / -0.79).",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "Dip-day limit day trade"
+   },
+   "files": [
+    "results/research_bots/round7/t1/dip_limit_day/RESULTS_long.md",
+    "results/research_bots/round7/t1/dip_limit_day/RESULTS_short.md",
+    "results/research_bots/round7/t1/dip_limit_day/DECLARATION.md",
+    "results/research_bots/round7/t1/SCOREBOARD.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t1/dip_limit_day/candidate.pine"
+   ],
+   "key": "r7_dip_limit_day",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "1",
+    "idea": "Dip-day limit day trade (IBS < 0.25 + VXN/VIX stretch, buy limit close - 0.25 ATR next session, target = prior close, flat 16:00)",
+    "status": "NEAR-MISS - too few trades (29 / 8 in p2 / p3), S&P lost in p1 (-0.03)",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "1.22 / 1.25 / 1.24",
+    "2x cost / bad fills p3": "1.23 / 1.24",
+    "1 MNQ $/yr": "612",
+    "avg $/trade": "79",
+    "1 MES $/yr": "181",
+    "hold": "2.0 h avg (0.8 median), day trade",
+    "script": "dip_limit_day/candidate.pine"
+   },
+   "degree": 30
+  },
+  {
+   "id": "strategy:r7_last_hour_fade",
+   "name": "Last-hour fade (buy a weak last hour)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: too few trades (25 in p2, 11 in p3), below simply holding the index, and the luck test (family-wise p 0.92). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.53,
+    "p2": 0.62,
+    "p3": 0.85
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. S&P 0.30 / 0.75 / 0.72. Holding the Nasdaq 1.13 / 0.53 / 0.96.",
+   "dollars_per_year": 709,
+   "summary": "If the last hour (15:00-16:00) fell by at least 1.5 x its 60-day standard deviation, buy the 16:00 close and sell at the next 16:00 close; 1 x ATR stop; buys only. 115 trades (~9 a year), 59% winners, $80 a trade, worst drop -$1,875; 1 MES $331 a year. 74% of its trades are also IBS < 0.2 days (a cousin of IBS); the other 26% made money too. Holds about one night (median 24 hours). Day-shift single p 0.049, family-wise 0.92.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "Last-hour fade, buys only"
+   },
+   "files": [
+    "results/research_bots/round7/t1/last_hour_fade/RESULTS.md",
+    "results/research_bots/round7/t1/last_hour_fade/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t1/last_hour_fade/candidate.pine"
+   ],
+   "key": "r7_last_hour_fade",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "2",
+    "idea": "Last-hour fade, buys only (last hour fell >= 1.5 sd -> buy 16:00, sell next 16:00)",
+    "status": "NEAR-MISS - too few trades (25 / 11), below holding the index; luck fails",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "0.53 / 0.62 / 0.85",
+    "2x cost / bad fills p3": "0.85 / 0.85",
+    "1 MNQ $/yr": "709",
+    "avg $/trade": "80",
+    "1 MES $/yr": "331",
+    "hold": "1 night (24 h median)",
+    "script": "last_hour_fade/candidate.pine"
+   },
+   "degree": 25
+  },
+  {
+   "id": "strategy:r7_weak_mornings",
+   "name": "Two weak opening half-hours + IBS",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: lost money in p2 (Sharpe -0.45). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.55,
+    "p2": -0.45,
+    "p3": 0.84
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. S&P 0.18 / 0.54 / 0.86.",
+   "dollars_per_year": 347,
+   "summary": "After two weak opening half-hours (09:30-10:30 both down) and a close with IBS < 0.5, buy the 16:00 close, out at the next 16:00 close. 304 trades, $15 a trade, worst drop -$6,056, 9 losses in a row; -$18 without the best 1%. 1 MES $386 a year. Holds one night.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "Two weak opening half-hours"
+   },
+   "files": [
+    "results/research_bots/round7/t1/weak_mornings/RESULTS.md",
+    "results/research_bots/round7/t1/weak_mornings/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t1/weak_mornings/candidate.pine"
+   ],
+   "key": "r7_weak_mornings",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "3",
+    "idea": "Two weak opening half-hours + IBS < 0.5, buy the close (out next 16:00)",
+    "status": "NEAR-MISS - lost in p2 (-0.45)",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "0.55 / -0.45 / 0.84",
+    "2x cost / bad fills p3": "0.82 / 0.82",
+    "1 MNQ $/yr": "347",
+    "avg $/trade": "15",
+    "1 MES $/yr": "386",
+    "hold": "1 night",
+    "script": "weak_mornings/candidate.pine"
+   },
+   "degree": 20
+  },
+  {
+   "id": "strategy:r7_pre_holiday",
+   "name": "Pre-holiday close",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: lost money in p2 (pooled -1.05; Nasdaq -0.90), and the S&P is weak. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.73,
+    "p2": -0.9,
+    "p3": 1.14
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. Judged pooled NQ + ES: 0.59 / -1.05 / 1.04. 0 of 6 versions positive in p2.",
+   "dollars_per_year": 203,
+   "summary": "Buy the 16:00 close before a market holiday, sell 2 closes later. 116 trades, $23 a trade, worst drop -$5,631; 1 MES -$80 a year. Holds 2-5 days (long weekends). Calendar effect that did not hold in 2021-2024.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "Pre-holiday close"
+   },
+   "files": [
+    "results/research_bots/round7/t1/pre_holiday/RESULTS.md",
+    "results/research_bots/round7/t1/pre_holiday/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t1/pre_holiday/candidate.pine"
+   ],
+   "key": "r7_pre_holiday",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "4",
+    "idea": "Pre-holiday close (out 2 closes later), judged pooled NQ+ES",
+    "status": "NEAR-MISS - lost in p2 (pooled 0.59 / -1.05 / 1.04), S&P",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "0.73 / -0.90 / 1.14",
+    "2x cost / bad fills p3": "1.14 / 1.14",
+    "1 MNQ $/yr": "203",
+    "avg $/trade": "23",
+    "1 MES $/yr": "-80",
+    "hold": "2-5 days (long weekends)",
+    "script": "pre_holiday/candidate.pine"
+   },
+   "degree": 20
+  },
+  {
+   "id": "strategy:r7_fear_night",
+   "name": "High-VIX night window",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (weak): lost in p2, p3 only 0.14, fails at 2x cost and on the S&P. Fully by hand from Sydney (15:30-19:30 summer). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.75,
+    "p2": -0.25,
+    "p3": 0.14
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost; 2x cost p3 -0.05. S&P 0.69 / -0.68 / -0.13.",
+   "dollars_per_year": 317,
+   "summary": "When the VIX is at or above the 70th percentile of 252 days, hold long only 23:30-03:30 New York. 661 trades, about 3 points ($6) a trade: cost-sensitive. Worst drop -$3,312. 1 MES $119 a year. Holds 4 hours.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "High-VIX night window"
+   },
+   "files": [
+    "results/research_bots/round7/t1/fear_night/RESULTS.md",
+    "results/research_bots/round7/t1/fear_night/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t1/fear_night/candidate.pine"
+   ],
+   "key": "r7_fear_night",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "5",
+    "idea": "High-VIX night window 23:30-03:30 NY (VIX >= 70th pct of 252 days)",
+    "status": "NEAR-MISS - lost in p2, p3 0.14, S&P",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "0.75 / -0.25 / 0.14",
+    "2x cost / bad fills p3": "-0.05 / -0.03",
+    "1 MNQ $/yr": "317",
+    "avg $/trade": "6",
+    "1 MES $/yr": "119",
+    "hold": "4 h (user awake)",
+    "script": "fear_night/candidate.pine"
+   },
+   "degree": 20
+  },
+  {
+   "id": "strategy:r7_close_pressure_fade",
+   "name": "Closing-pressure overnight fade",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (weak): p2 0.12 and lost in p3 (-0.37). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.54,
+    "p2": 0.12,
+    "p3": -0.37
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. S&P 0.59 / -0.14 / 0.13. Only 1 of 36 versions positive in p3.",
+   "dollars_per_year": 303,
+   "summary": "After a day that moved 2+ standard deviations with the last 30 minutes pushing the same way, fade it at the 16:00 close (both sides), out at 10:00 the next day. 138 trades, $28 a trade, worst drop -$3,563; 1 MES $320 a year. Holds one night (median 18 hours).",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "Closing-pressure overnight fade"
+   },
+   "files": [
+    "results/research_bots/round7/t1/close_pressure_fade/RESULTS.md",
+    "results/research_bots/round7/t1/close_pressure_fade/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t1/close_pressure_fade/candidate.pine"
+   ],
+   "key": "r7_close_pressure_fade",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "6",
+    "idea": "Closing-pressure overnight fade (move >= 2 sd, last 30 min same way; out 10:00)",
+    "status": "NEAR-MISS - lost in p3 (-0.37), p2 0.12",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "0.54 / 0.12 / -0.37",
+    "2x cost / bad fills p3": "-0.38 / -0.38",
+    "1 MNQ $/yr": "303",
+    "avg $/trade": "28",
+    "1 MES $/yr": "320",
+    "hold": "1 night (18 h median)",
+    "script": "close_pressure_fade/candidate.pine"
+   },
+   "degree": 19
+  },
+  {
+   "id": "strategy:r7_weak_close_night",
+   "name": "Overnight weak-close bounce",
+   "verdict": "failed",
+   "why": "dead at the 1993-2012 gate: lost on the S&P (Nasdaq fine)",
+   "summary": "The first night of the IBS dip alone. 448 versions: 203 of 224 positive on the Nasdaq, only 68 of 224 on the S&P (Yahoo S&P opens are stale before 2007, so the S&P test was only 2007-2011, with the 2008 crash). Says the first night alone is not reliably enough - not a bad sign for the multi-day IBS dip. Could be re-declared with SPY opens as a new, separately counted test. Hold would have been 11-24 hours.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t1/SCOREBOARD.md",
+    "row": "Overnight weak-close bounce"
+   },
+   "files": [
+    "results/research_bots/round7/t1/weak_close_night/RESULTS.md",
+    "results/research_bots/round7/t1/weak_close_night/DECLARATION.md",
+    "results/research_bots/round7/t1/GATE.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t1"
+   ],
+   "key": "r7_weak_close_night",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "-",
+    "idea": "Overnight weak-close bounce (C-D1 + S-1, 448 versions)",
+    "status": "DEAD at the 1993-2012 gate: main version lost on the S&P (2007-2011 real opens)",
+    "real-cost Sharpe p1 / p2 / p3 (Nasdaq)": "-",
+    "2x cost / bad fills p3": "-",
+    "1 MNQ $/yr": "-",
+    "avg $/trade": "-",
+    "1 MES $/yr": "-",
+    "hold": "-",
+    "script": "none"
+   },
+   "degree": 16
+  },
+  {
+   "id": "strategy:r7_open_drive",
+   "name": "Opening drive after a big first 5 minutes",
+   "verdict": "passed",
+   "caveat": "PASSED the lab bar (Sharpe >= 0.5 in p2 and p3, positive at 0.02% and 2x cost, slot shuffle family-wise p 0.018) but FRAGILE: entering one minute late (09:36) removes the 2013-2021 edge, it fails on the S&P, and the t-test over all 245 versions (p 0.12) and the deflated Sharpe. An independent re-check (VERIFY.md) found no look-ahead or timestamp error. Needs an automatic entry at exactly 09:35 New York. Results stop at 31 Dec 2025; 2026 on real MNQ 1-minute data is the user's real test.",
+   "sharpe": {
+    "p1": 0.68,
+    "p2": 0.7,
+    "p3": 2.1
+   },
+   "sharpe_note": "Real MNQ cost. 2x cost 0.13 / 0.54 / 1.99; bad fills 0.27 / 0.57 / 2.02; entry at 09:36 -0.00 / 0.24 / 1.52. MES -0.49 / -0.49 / 1.53. Whole span 0.85 vs holding 0.97, but uncorrelated with holding (0.01).",
+   "dollars_per_year": 495,
+   "summary": "m5 = price at 09:35 - the 09:30 open. If |m5| >= 1.5 x its 20-day average, at 09:35 go with it (buy or short); stop 0.10 x ATR(14) of the regular-hours days, target 3 x the stop (traded through), else out 16:00. 12 versions, 11 positive in p1, 7 in all three periods. 753 trades (~58 a year), 34% winners, $8.59 a trade (only $3.57 in p1), worst month -$351, worst drop -$979, 11 losses in a row, $4,259 of $6,469 without the best 1%; buys and sells both made money; NNQ only $0.63 a trade. In p1, 1.67 of the 2.91 points a trade came from the first minute after entry. Confirmed on Nikkei and (barely) DAX; Russell lost. Holds 23 minutes on average (median 10).",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "11 Opening drive"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i11_open_drive/RESULTS.md",
+    "results/research_bots/round7/t2/i11_open_drive/VERIFY.md",
+    "results/research_bots/round7/t2/i11_open_drive/DECLARATION.md",
+    "results/research_bots/round7/t2/SCOREBOARD.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2",
+    "scripts/research_bots/round7/verify"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t2/i11_open_drive/candidate.pine"
+   ],
+   "key": "r7_open_drive",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "1",
+    "Idea": "11 Opening drive after a big first 5 min",
+    "Pick": "Z 1.5, stop 0.1 ATR, 3R",
+    "Sharpe p1/p2/p3": "0.68 / 0.70 / 2.10",
+    "$/yr 1 MNQ": "495",
+    "$/yr 1 MES": "-12",
+    "avg $/trade MNQ (2x / bad / NNQ)": "8.59 (6.35 / 6.93 / 0.63)",
+    "Luck all (own)": "0.018 (0.003)",
+    "Hold": "~23 min",
+    "Fate": "PASSED lab bar, FRAGILE (fails MES, all-version t-test 0.12, deflated Sharpe; 1-min-later entry kills p1)",
+    "Script": "i11_open_drive/candidate.pine"
+   },
+   "degree": 32
+  },
+  {
+   "id": "strategy:r7_two_index_noise",
+   "name": "Two-index agreement noise area",
+   "verdict": "near_miss",
+   "caveat": "The IDEA failed: the S&P-agreement filter made the noise area worse in all 8 matched settings, so the p1 pick was the control (plain noise area, band 1.5 x 14-day noise) - which passed all but the luck test (shuffle 0.079 over all 245 versions). The candidate script is that plain noise area. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.5,
+    "p2": 1.19,
+    "p3": 0.66
+   },
+   "sharpe_note": "Real MNQ cost, the plain noise-area pick (23 May 2013 on, the days both indices have). The agreement versions had p1 -0.01 to 0.30, all below their plain twins. ES traded the same way: -0.29 / 0.91 / 0.27.",
+   "dollars_per_year": 1018,
+   "summary": "Noise-area day trade (round 5) on the Nasdaq, optionally only when the S&P is also outside its own noise band. The agreement removed winners. Plain pick: 1,628 trades (~130 a year), 40% winners, $7.89 a trade (NNQ $0.56), worst drop -$2,083, 14 losses in a row; only +$765 without the best 1% (big trend days carry it). Holds about 100 minutes.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "9 Two-index agreement"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i9_two_index_noise/RESULTS.md",
+    "results/research_bots/round7/t2/i9_two_index_noise/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t2/i9_two_index_noise/candidate.pine"
+   ],
+   "key": "r7_two_index_noise",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "2",
+    "Idea": "9 Two-index agreement noise area",
+    "Pick": "A0 = no agreement (plain noise area 1.5 / 14 d)",
+    "Sharpe p1/p2/p3": "0.50 / 1.19 / 0.66",
+    "$/yr 1 MNQ": "1,018",
+    "$/yr 1 MES": "177 (ES traded)",
+    "avg $/trade MNQ (2x / bad / NNQ)": "7.89 (5.65 / 5.89 / 0.56)",
+    "Luck all (own)": "0.079 (0.006)",
+    "Hold": "~1.7 h",
+    "Fate": "PASSED all but luck test - but only as the existing noise area; the agreement filter itself FAILED",
+    "Script": "i9_two_index_noise/candidate.pine"
+   },
+   "degree": 24
+  },
+  {
+   "id": "strategy:r7_tod_expansion",
+   "name": "Time-of-day expansion bar",
+   "verdict": "failed",
+   "why": "p1 0.16 < 0.3; a few big short days made it",
+   "sharpe": {
+    "p1": 0.16,
+    "p2": 0.38,
+    "p3": 0.7
+   },
+   "sharpe_note": "Real MNQ cost. S&P -0.12 / 0.24 / 0.01.",
+   "dollars_per_year": 504,
+   "summary": "A 30-minute bar at least 2.5 x its 40-day median for that time slot, closing in its outer quarter: follow it, stop at the bar's far end, out 16:00. 548 trades, $12 a trade (p1 $2.45); -$470 without the best 1%; sells made nearly all of it. The SMA50 trend option hurt in every pairing. Slot shuffle family-wise 0.93.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "10 Time-of-day expansion bar"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i10_tod_expansion/RESULTS.md",
+    "results/research_bots/round7/t2/i10_tod_expansion/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2"
+   ],
+   "key": "r7_tod_expansion",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "3",
+    "Idea": "10 Time-of-day expansion bar",
+    "Pick": "2.5 x, 30m, out 16:00",
+    "Sharpe p1/p2/p3": "0.16 / 0.38 / 0.70",
+    "$/yr 1 MNQ": "504",
+    "$/yr 1 MES": "25",
+    "avg $/trade MNQ (2x / bad / NNQ)": "12.03 (9.79 / 10.03 / 0.98)",
+    "Luck all (own)": "0.93 (0.37)",
+    "Hold": "~3 h",
+    "Fate": "DEAD (first screen)",
+    "Script": "none"
+   },
+   "degree": 15
+  },
+  {
+   "id": "strategy:r7_asia_range",
+   "name": "Asian 3-hour range breakout",
+   "verdict": "failed",
+   "why": "p1 0.12 < 0.3; lost on the S&P; worst drop $23k",
+   "sharpe": {
+    "p1": 0.12,
+    "p2": 0.22,
+    "p3": 0.73
+   },
+   "sharpe_note": "Real MNQ cost. S&P 0.11 / -0.33 / -0.56.",
+   "dollars_per_year": 531,
+   "summary": "The quiet Asian range is not a level New York respects. Tokyo (20:05-23:04 NY) range, OCO stop orders at its edges, 1 ATR stop, 2R target, out 16:00. 2,535 trades at $2.74 a trade; -$24,017 without the best 1%; buys made money, sells lost (it caught the up-drift). Dukascopy overnight quotes are patchy in some years. Holds about 13 hours. Easy to place from Sydney had it worked.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "12 Asian range breakout"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i12_asia_range/RESULTS.md",
+    "results/research_bots/round7/t2/i12_asia_range/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2"
+   ],
+   "key": "r7_asia_range",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "4",
+    "Idea": "12 Asian range breakout",
+    "Pick": "Tokyo, touch, 1 ATR stop, 2R",
+    "Sharpe p1/p2/p3": "0.12 / 0.22 / 0.73",
+    "$/yr 1 MNQ": "531",
+    "$/yr 1 MES": "-578",
+    "avg $/trade MNQ (2x / bad / NNQ)": "2.74 (0.50 / 0.75 / 0.05)",
+    "Luck all (own)": "0.98 (0.57)",
+    "Hold": "~13 h",
+    "Fate": "DEAD (first screen; worst drop $23k)",
+    "Script": "none"
+   },
+   "degree": 13
+  },
+  {
+   "id": "strategy:r7_fh_width",
+   "name": "First-hour width switch",
+   "verdict": "failed",
+   "why": "0 of 24 versions positive in p1",
+   "sharpe": {
+    "p1": -0.05,
+    "p2": 0.83,
+    "p3": -0.5
+   },
+   "sharpe_note": "Real MNQ cost, the wide-day break pick. The narrow first-hour breakout (sub-grid B) lost everywhere (-0.48 / -1.28 / -1.12).",
+   "dollars_per_year": 47,
+   "summary": "The width switch removed days that did as well or better, and the narrow-day fade hurt every time. Break the first hour on wide-first-hour days and fade it on narrow ones (sub-grid A), or break a narrow first hour (sub-grid B). Control - the break on every day: -0.12 / 1.22 / 0.51. $2.20 a trade; S&P about zero.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "8 First-hour width switch"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i8_fh_width/RESULTS.md",
+    "results/research_bots/round7/t2/i8_fh_width/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2"
+   ],
+   "key": "r7_fh_width",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "5",
+    "Idea": "8 First-hour width switch (+ narrow-FH break)",
+    "Pick": "wide-day break only",
+    "Sharpe p1/p2/p3": "-0.05 / 0.83 / -0.50",
+    "$/yr 1 MNQ": "47",
+    "$/yr 1 MES": "-65",
+    "avg $/trade MNQ (2x / bad / NNQ)": "2.20 (-0.04 / 0.20 / 0.0)",
+    "Luck all (own)": "1.0 (0.70)",
+    "Hold": "~3.7 h",
+    "Fate": "DEAD (0 of 24 positive in p1)",
+    "Script": "none"
+   },
+   "degree": 15
+  },
+  {
+   "id": "strategy:r7_em_fade",
+   "name": "VXN/VIX implied-move band fade",
+   "verdict": "failed",
+   "why": "0 of 12 positive; band days keep trending",
+   "sharpe": {
+    "p1": -0.56,
+    "p2": -0.87,
+    "p3": -0.16
+   },
+   "sharpe_note": "Real MNQ cost. S&P -1.30 / -0.12 / -0.58.",
+   "dollars_per_year": -980,
+   "summary": "Resting limits at the prior close +/- k x the VXN-implied daily move, target the prior close. The claim is true (VXN overstates the move: real Nasdaq closed inside 1 implied move on 78% of days vs 67% for shuffled markets), but fading the band sells exactly the trend days. The mirror (follow the break) was positive (0.32 / 0.48 / 0.37) - the noise area in another coat. Worst drop $14,793.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "13 Implied-move band fade"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i13_em_fade/RESULTS.md",
+    "results/research_bots/round7/t2/i13_em_fade/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2"
+   ],
+   "key": "r7_em_fade",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "6",
+    "Idea": "13 Implied-move band fade",
+    "Pick": "k 0.75, target prior close",
+    "Sharpe p1/p2/p3": "-0.56 / -0.87 / -0.16",
+    "$/yr 1 MNQ": "-980",
+    "$/yr 1 MES": "-740",
+    "avg $/trade MNQ (2x / bad / NNQ)": "-7.13",
+    "Luck all (own)": "1.0",
+    "Hold": "~3 h",
+    "Fate": "DEAD (0 of 12 positive anywhere)",
+    "Script": "none"
+   },
+   "degree": 13
+  },
+  {
+   "id": "strategy:r7_gap_pair",
+   "name": "NQ-vs-ES overnight-gap reversal pair",
+   "verdict": "failed",
+   "why": "0 of 12 positive; the relative gap continues",
+   "sharpe": {
+    "p1": -0.11,
+    "p2": -0.74,
+    "p3": -1.11
+   },
+   "sharpe_note": "Real cost, the Nasdaq leg alone (the pair versions were worse: p1 -1.18 to -2.27).",
+   "dollars_per_year": -1010,
+   "summary": "When the Nasdaq gapped 1.5+ standard deviations more (or less) than the S&P overnight, trade the gap back from 09:31 to the close. -$39.94 a trade after costs, -$37.70 before: not a cost problem.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t2/SCOREBOARD.md",
+    "row": "14 NQ-vs-ES gap reversal pair"
+   },
+   "files": [
+    "results/research_bots/round7/t2/i14_gap_pair/RESULTS.md",
+    "results/research_bots/round7/t2/i14_gap_pair/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t2"
+   ],
+   "key": "r7_gap_pair",
+   "type": "strategy",
+   "scoreboard_row": {
+    "#": "7",
+    "Idea": "14 NQ-vs-ES gap reversal pair",
+    "Pick": "NQ leg, 1.5 std",
+    "Sharpe p1/p2/p3": "-0.11 / -0.74 / -1.11",
+    "$/yr 1 MNQ": "-1,010",
+    "$/yr 1 MES": "n/a",
+    "avg $/trade MNQ (2x / bad / NNQ)": "-39.94",
+    "Luck all (own)": "1.0",
+    "Hold": "6.5 h",
+    "Fate": "DEAD (0 of 12 positive)",
+    "Script": "none"
+   },
+   "degree": 10
+  },
+  {
+   "id": "strategy:r7_fomc_reversal",
+   "name": "FOMC press-conference reversal",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: lost in p3 (-0.55 pooled, 9 trades) and the declared luck test on 2021-2025 (placebo dates p 0.32) - but over all of 2013-2025 the real FOMC days beat the best of 28 versions on random days (p 0.015), the clearest sign of a real effect in this group. Only 4-8 trades a year. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.57,
+    "p2": 1.19,
+    "p3": -0.51
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. MES 0.80 / 0.95 / -0.47; pooled 0.70 / 1.12 / -0.55. Luck here = placebo dates (same clock times on random non-event days).",
+   "dollars_per_year": 365,
+   "summary": "On Fed days with a press conference: if 14:10-14:30 moved 0.10%+, trade against it at 14:30; stop beyond the 14:00-14:30 extreme plus half that range; out 10:00 next day; no target. Only works measured to 14:30 (not 14:50 / 15:00); weaker on meetings without a press conference (as the paper says); the afternoon-follow version lost. 54 trades, $88 a trade, 44% winners, worst drop -$1,429; 1 MES $246 a year. Buys and sells both made money. 2024 lost (-$1,208). Holds about 19.5 hours.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t3/SCOREBOARD.md",
+    "row": "17 FOMC press-conference reversal"
+   },
+   "files": [
+    "results/research_bots/round7/t3/i17_fomc_afternoon/RESULTS.md",
+    "results/research_bots/round7/t3/i17_fomc_afternoon/DECLARATION.md",
+    "results/research_bots/round7/t3/SCOREBOARD.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t3"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t3/i17_fomc_afternoon/candidate.pine"
+   ],
+   "key": "r7_fomc_reversal",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "1",
+    "idea": "17 FOMC press-conference reversal, 1 night",
+    "pick (p1)": "fade the 14:10-14:30 move, out next day 10:00",
+    "Sharpe p1 / p2 / p3 (real cost)": "pooled 0.70 / 1.12 / -0.55 (MNQ 0.57 / 1.19 / -0.51; MES 0.80 / 0.95 / -0.47)",
+    "$ a year 1 MNQ / 1 MES": "$365 / $246",
+    "avg $ a trade MNQ / MES": "$88 / $70",
+    "hold": "~19.5 h (one night), 4-8 a year",
+    "verdict": "NEAR-MISS: p3 negative on 9 trades; placebo family-wise p 0.32 on 2021-25 (but 0.015 over 2013-25)"
+   },
+   "degree": 28
+  },
+  {
+   "id": "strategy:r7_dash_for_cash",
+   "name": "Dash-for-cash month-end dip buy",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: lost in p3 (11 trades) and the day-shift luck test (p 0.17); no better than holding the index. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.7,
+    "p2": 1.35,
+    "p3": -1.15
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. MES 0.79 / 1.60 / -1.15; pooled 0.78 / 1.50 / -1.19.",
+   "dollars_per_year": 791,
+   "summary": "Funds sell for month-end cash on the last day that still settles in time (3 / 2 / 1 days before month-end as the settlement rule changed). If the market fell over the 5 days before that dash day, buy the close the day before it and sell at the close of the 3rd trading day of the new month; 3 ATR emergency stop. 55 trades, $188 a trade, worst drop -$4,362; 1 MES $690 a year. The 'window fell' condition removed losing months in p1 and after. In the T+2 era the moved calendar beat a fixed one; in the T+1 era (from June 2024) both lost. Holds about 8 calendar days.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t3/SCOREBOARD.md",
+    "row": "16 Dash-for-cash"
+   },
+   "files": [
+    "results/research_bots/round7/t3/i16_dash_for_cash/RESULTS.md",
+    "results/research_bots/round7/t3/i16_dash_for_cash/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t3"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t3/i16_dash_for_cash/candidate.pine"
+   ],
+   "key": "r7_dash_for_cash",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "2",
+    "idea": "16 Dash-for-cash turn of month (settlement-moved)",
+    "pick (p1)": "buy the close before the dash day after a down 5 days, out T+3",
+    "Sharpe p1 / p2 / p3 (real cost)": "pooled 0.78 / 1.50 / -1.19 (MES 0.79 / 1.60 / -1.15; MNQ 0.70 / 1.35 / -1.15)",
+    "$ a year 1 MNQ / 1 MES": "$791 / $690",
+    "avg $ a trade MNQ / MES": "$188 / $146",
+    "hold": "~8 days",
+    "verdict": "NEAR-MISS: p3 negative on 11 trades; day-shift p 0.17; no better than holding the index"
+   },
+   "degree": 29
+  },
+  {
+   "id": "strategy:r7_news_morning",
+   "name": "CPI / jobs-report morning trades",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: the 09:45 follow passed the first screen but lost in p2, and random non-news days do about as well (placebo p 0.79). Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.76,
+    "p2": -0.06,
+    "p3": 1.77
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. MES 0.48 / -0.24 / 1.02 (loses most of it at NES / bad-fill costs); pooled 0.71 / -0.15 / 1.51.",
+   "dollars_per_year": 354,
+   "summary": "On CPI and jobs-report days at 09:45: if the market is 0.25 ATR beyond yesterday's close AND beyond the 09:30 open, follow it; stop the other end of the 09:30-09:45 range, 2R target, else out 16:00. 111 trades, $42 a trade. The bedtime 08:25 bracket and the release-candle straddle lost in every period; the pre-release-range straddle and the noise area did well only after 2021. Holds about 1 hour.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t3/SCOREBOARD.md",
+    "row": "18 CPI/NFP morning"
+   },
+   "files": [
+    "results/research_bots/round7/t3/i18_news_morning/RESULTS.md",
+    "results/research_bots/round7/t3/i18_news_morning/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t3"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t3/i18_news_morning/candidate.pine"
+   ],
+   "key": "r7_news_morning",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "3",
+    "idea": "18 CPI/NFP morning: 09:45 follow",
+    "pick (p1)": "g 0.25 ATR beyond yesterday's close + beyond the open, 2R target",
+    "Sharpe p1 / p2 / p3 (real cost)": "pooled 0.71 / -0.15 / 1.51 (MNQ 0.76 / -0.06 / 1.77; MES 0.48 / -0.24 / 1.02)",
+    "$ a year 1 MNQ / 1 MES": "$354 / $95",
+    "avg $ a trade MNQ / MES": "$42 / $10",
+    "hold": "~1 h (day trade)",
+    "verdict": "NEAR-MISS: p2 negative; placebo p 0.79 (random days do as well)"
+   },
+   "degree": 24
+  },
+  {
+   "id": "strategy:r7_threshold_rebal",
+   "name": "60/40 threshold-rebalancing front-run",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (weak): passes the first screen on MES but only 2 trades in p3 (lost) and luck p 1.00. The drift does predict the next day a little in every period, but the p1 pick trades too rarely. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.84,
+    "p2": 0.6,
+    "p3": -1.15
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost (the pick was made on MES: 0.57 / 0.36 / -1.01).",
+   "dollars_per_year": 304,
+   "summary": "Four make-believe SPY/IEF 60/40 funds rebalance at 0.5-2% drift; when their average drift is -1% or lower (they must buy stocks), buy the close, out when the drift is mostly gone or after 3 days; long only. 2-3 trades a year, $117 a trade on 1 MNQ; 1 MES $140 a year. The underlying effect is real (+0.06 to +0.12% next day on the S&P after a 0.5% drift) but too rare at this setting. Holds 1-2 days.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t3/SCOREBOARD.md",
+    "row": "15 60/40 threshold-rebalancing"
+   },
+   "files": [
+    "results/research_bots/round7/t3/i15_threshold_rebal/RESULTS.md",
+    "results/research_bots/round7/t3/i15_threshold_rebal/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t3"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t3/i15_threshold_rebal/candidate.pine"
+   ],
+   "key": "r7_threshold_rebal",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "4",
+    "idea": "15 60/40 threshold-rebalancing front-run",
+    "pick (p1)": "drift <= -1%, long only, max 3 days",
+    "Sharpe p1 / p2 / p3 (real cost)": "MES 0.57 / 0.36 / -1.01 (MNQ 0.84 / 0.60 / -1.15)",
+    "$ a year 1 MNQ / 1 MES": "$304 / $140",
+    "avg $ a trade MNQ / MES": "$117 / $54",
+    "hold": "1-2 days, 2-3 a year",
+    "verdict": "NEAR-MISS (weak): 2 trades in p3, luck p 1.00"
+   },
+   "degree": 21
+  },
+  {
+   "id": "strategy:r7_monthend_lasthour",
+   "name": "Month-end last-hour pension flow",
+   "verdict": "failed",
+   "why": "0 of 8 positive in p1 (7 of 8 in p2 and p3)",
+   "sharpe": {
+    "p1": -0.04,
+    "p2": -0.12,
+    "p3": 0.92
+   },
+   "sharpe_note": "Pooled MES + MNQ, real cost, the p1 pick.",
+   "dollars_per_year": 25,
+   "summary": "On the last trading day of the month, if stocks beat bonds by 1-2% month-to-date, sell at 14:30 or 15:00 and buy back at 16:00 (and the reverse). $2-4 a trade, about the size of the cost. Holds 1-1.5 hours.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t3/SCOREBOARD.md",
+    "row": "19 Month-end last-hour pension flow"
+   },
+   "files": [
+    "results/research_bots/round7/t3/i19_monthend_lasthour/RESULTS.md",
+    "results/research_bots/round7/t3/i19_monthend_lasthour/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t3"
+   ],
+   "key": "r7_monthend_lasthour",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "5",
+    "idea": "19 Month-end last-hour pension flow",
+    "pick (p1)": "-",
+    "Sharpe p1 / p2 / p3 (real cost)": "best pooled p1 -0.04 (0 of 8 positive in p1; 7 of 8 positive in p2 and p3)",
+    "$ a year 1 MNQ / 1 MES": "~$25 / ~$15",
+    "avg $ a trade MNQ / MES": "~$4 / ~$2",
+    "hold": "1-1.5 h",
+    "verdict": "DEAD at the first screen"
+   },
+   "degree": 14
+  },
+  {
+   "id": "strategy:r7_noise_flows",
+   "name": "Noise area with the rebalancing flow",
+   "verdict": "failed",
+   "why": "MES pick p1 -0.18 (MNQ, info only, 0.40 / 1.80 / 0.60)",
+   "sharpe": {
+    "p1": -0.18,
+    "p2": 1.55,
+    "p3": 0.07
+   },
+   "sharpe_note": "MES, real cost (the declared pick). MNQ information only: 0.40 / 1.80 / 0.60.",
+   "summary": "The round-5 noise-area day trade, but on 60/40 flow days only in the flow's direction. MES pick about $428 a year at only $2.90 a trade (cost-sensitive: bad fills and NES cost turn p1 to -1.4 / -1.6).",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t3/SCOREBOARD.md",
+    "row": "20 Noise area only with the flow"
+   },
+   "files": [
+    "results/research_bots/round7/t3/i20_noise_flows/RESULTS.md",
+    "results/research_bots/round7/t3/i20_noise_flows/DECLARATION.md",
+    "results/research_bots/round7/t3/i20_noise_flows/filter_removed_trades.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t3"
+   ],
+   "key": "r7_noise_flows",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "6",
+    "idea": "20 Noise area only with the flow",
+    "pick (p1)": "-",
+    "Sharpe p1 / p2 / p3 (real cost)": "MES best p1 -0.18 (MNQ, info only: 0.40 / 1.80 / 0.60)",
+    "$ a year 1 MNQ / 1 MES": "-",
+    "avg $ a trade MNQ / MES": "-",
+    "hold": "intraday",
+    "verdict": "DEAD at the first screen (MES pick, declared)"
+   },
+   "degree": 14
+  },
+  {
+   "id": "strategy:r7_ibs_pension",
+   "name": "IBS dip + pension-flow 2nd contract",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but the luck test (day-shift family-wise p 0.12, deflated Sharpe; the Bonferroni t-test passed, p 0.002). Does NOT beat plain IBS on quality - same per contract, it just trades 2 contracts on pension-flow buy days. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 1.69,
+    "p2": 1.11,
+    "p3": 1.26
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. Pooled NQ + ES 1.42 / 1.18 / 1.98 vs plain IBS 1.59 / 1.11 / 2.62 (MNQ 1.82 / 1.03 / 1.92). MES 0.41 / 1.13 / 2.27.",
+   "dollars_per_year": 4973,
+   "summary": "The user's IBS dip (IBS < 0.2 at the close, out above the 5-day average or after 15 days, 6 ATR stop) with 2 contracts instead of 1 when the 60/40 rebalancing signal (four threshold-rebalanced SPY/IEF portfolios) is at or below 0. On the Nasdaq the flow days ARE the better dips (p1 $148 vs $74 a trade; p2+p3 $193 vs $123), but the other dips still make money, so filtering them out (FILTER mode: 1.32 / 1.03 / 1.33) loses; sizing up adds dollars ($4,973 vs $3,410 a year on MNQ, 1-2 contracts) with a bigger worst drop ($7,103). $168 a position = $127 a contract; ~30 trades a year; 2020 alone made $21,922. 1 MES $1,933 a year. Holds 2.6 sessions on average (max 12).",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t4/SCOREBOARD.md",
+    "row": "25 IBS dip + pension-flow"
+   },
+   "files": [
+    "results/research_bots/round7/t4/ibs_pension/RESULTS.md",
+    "results/research_bots/round7/t4/ibs_pension/DECLARATION.md",
+    "results/research_bots/round7/t4/ibs_pension/vs_plain_ibs.csv",
+    "results/research_bots/round7/t4/SCOREBOARD.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t4"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t4/ibs_pension/candidate.pine"
+   ],
+   "key": "r7_ibs_pension",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "1",
+    "idea": "25 IBS dip + pension-flow 2nd contract (SIZE2, k 6)",
+    "status": "PASSED all but luck test - but does NOT beat plain IBS",
+    "real-cost Sharpe p1 / p2 / p3": "1.42 / 1.18 / 1.98 pooled (MNQ 1.69 / 1.11 / 1.26)",
+    "1 MNQ $/yr": "4,973 (1-2 contracts)",
+    "1 MES $/yr": "1,933",
+    "avg $/trade MNQ": "168 a position, 127 a contract",
+    "hold (mean / max sessions)": "2.6 / 12",
+    "script": "ibs_pension/candidate.pine"
+   },
+   "degree": 30
+  },
+  {
+   "id": "strategy:r7_weekly_flush",
+   "name": "Weekly Flush (weekly IBS dip)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: failed the luck tests (day-shift family-wise p 0.41, deflated Sharpe, t-test p 0.24 after allowance) and had 29 pooled trades in p3 (30 needed). The most NEW idea of round 7: 73% of its MNQ trades are on days the daily IBS does not trade. Results stop at 31 Dec 2025.",
+   "sharpe": {
+    "p1": 0.96,
+    "p2": 0.97,
+    "p3": 1.65
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. Pooled 1.07 / 0.81 / 1.82; S&P 1.03 / 0.40 / 1.94. Holding the Nasdaq 1.11 / 0.53 / 0.96.",
+   "dollars_per_year": 1711,
+   "summary": "At the week's last 16:00 close (normally Friday), buy when the week's IBS (where it closed in its regular-hours high-low range) is below 0.25; sell at the first close above the 5-day average or the 10th close; no stop (3 ATR stops were worse). 32 versions all positive in p1 and p3. 138 trades (~10 a year), 71% winners, $162 a trade, worst month -$1,995, worst drop -$2,542; 1 MES $1,035 a year. Lost only in 2018. Costs hardly matter (NNQ $16 a trade). The 101 trades off the daily-IBS days made $21,082 of its $22,379. Holds about 3 sessions (max 10).",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t4/SCOREBOARD.md",
+    "row": "22 Weekly Flush"
+   },
+   "files": [
+    "results/research_bots/round7/t4/weekly_flush/RESULTS.md",
+    "results/research_bots/round7/t4/weekly_flush/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t4"
+   ],
+   "scripts": [
+    "results/research_bots/round7/t4/weekly_flush/candidate.pine"
+   ],
+   "key": "r7_weekly_flush",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "2",
+    "idea": "22 Weekly Flush (weekly IBS < 0.25)",
+    "status": "NEAR-MISS - failed luck tests + 29 trades in p3 (30 needed)",
+    "real-cost Sharpe p1 / p2 / p3": "1.07 / 0.81 / 1.82 pooled (MNQ 0.96 / 0.97 / 1.65)",
+    "1 MNQ $/yr": "1,711",
+    "1 MES $/yr": "1,035",
+    "avg $/trade MNQ": "162",
+    "hold (mean / max sessions)": "3.2 / 10",
+    "script": "weekly_flush/candidate.pine"
+   },
+   "degree": 29
+  },
+  {
+   "id": "strategy:r7_bear_rally_fade",
+   "name": "Bear-rally fade (short hedge)",
+   "verdict": "failed",
+   "why": "p1 0.15 < 0.3; helped 2022 but hurts the IBS mix",
+   "sharpe": {
+    "p1": 0.18,
+    "p2": 0.32,
+    "p3": 0.85
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost; pooled 0.15 / 0.31 / 0.85 (p3 on 1-2 trades).",
+   "dollars_per_year": 397,
+   "summary": "Made money in 2022 (+$3,019 on 1 MNQ) but over 13 years lowers the combined Sharpe with IBS and deepens the Nasdaq worst drop. Below the 200-day average, short the close of a sharp up day closing near its high; out below the 5-day average (max 5 closes); 3 ATR stop. 37 trades in 13 years, $140 a trade; uncorrelated with IBS but not a good standing hedge.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t4/SCOREBOARD.md",
+    "row": "23 Bear-Rally Fade"
+   },
+   "files": [
+    "results/research_bots/round7/t4/bear_rally_fade/RESULTS.md",
+    "results/research_bots/round7/t4/bear_rally_fade/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t4"
+   ],
+   "key": "r7_bear_rally_fade",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "-",
+    "idea": "23 Bear-Rally Fade (short hedge)",
+    "status": "DEAD at first screen (p1 0.15)",
+    "real-cost Sharpe p1 / p2 / p3": "0.15 / 0.31 / 0.85 pooled",
+    "1 MNQ $/yr": "397",
+    "1 MES $/yr": "206",
+    "avg $/trade MNQ": "140",
+    "hold (mean / max sessions)": "3.5 / 5",
+    "script": "none"
+   },
+   "degree": 12
+  },
+  {
+   "id": "strategy:r7_weekly_or",
+   "name": "Weekly opening range, trend side",
+   "verdict": "failed",
+   "why": "p1 0.05 < 0.3; about zero after costs",
+   "sharpe": {
+    "p1": 0.05,
+    "p2": -0.19,
+    "p3": 0.5
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost. S&P -0.46 / -1.11 / -0.26.",
+   "dollars_per_year": 283,
+   "summary": "The trend filter removed losers, but what was left was about zero after costs - weekly levels behaved like the daily-level breakouts. After Monday's close, a buy stop above Monday's high when the 1/3/12-month trend is up (sell stop under the low when down), Tuesday-Friday; stop at Monday's midpoint, target 1 x Monday's range or out Friday. 503 trades at $7 a trade; MES -$473 a year.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t4/SCOREBOARD.md",
+    "row": "24 Weekly Opening Range"
+   },
+   "files": [
+    "results/research_bots/round7/t4/weekly_or/RESULTS.md",
+    "results/research_bots/round7/t4/weekly_or/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t4"
+   ],
+   "key": "r7_weekly_or",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "-",
+    "idea": "24 Weekly Opening Range, trend side",
+    "status": "DEAD at first screen (p1 0.05)",
+    "real-cost Sharpe p1 / p2 / p3": "0.05 / -0.19 / 0.50 NQ",
+    "1 MNQ $/yr": "283",
+    "1 MES $/yr": "-473",
+    "avg $/trade MNQ": "7",
+    "hold (mean / max sessions)": "0.7 / 4",
+    "script": "none"
+   },
+   "degree": 15
+  },
+  {
+   "id": "strategy:r7_washout_thrust",
+   "name": "Washout thrust",
+   "verdict": "failed",
+   "why": "dead at the 1993-2012 gate (lost on both indices)",
+   "summary": "The main version lost on both indices at the gate (^NDX -46%): bear-market thrust days after new lows failed within days. Buy the close of a big up day (1.5-2 x 20-day volatility, close in the top 30%) within 5-10 sessions of a 20-day-low close; stop under the thrust day's low. 22 of 48 versions positive on the Nasdaq. Buying strength after the low did not pay; buying the weak close (IBS) remains the better dip entry.",
+   "scoreboard": {
+    "file": "results/research_bots/round7/t4/SCOREBOARD.md",
+    "row": "21 Washout Thrust"
+   },
+   "files": [
+    "results/research_bots/round7/t4/washout_thrust/RESULTS.md",
+    "results/research_bots/round7/t4/washout_thrust/DECLARATION.md",
+    "results/research_bots/round7/t4/washout_thrust/GATE.md"
+   ],
+   "code": [
+    "scripts/research_bots/round7/t4"
+   ],
+   "key": "r7_washout_thrust",
+   "type": "strategy",
+   "scoreboard_row": {
+    "rank": "-",
+    "idea": "21 Washout Thrust",
+    "status": "DEAD at the 1993-2012 gate",
+    "real-cost Sharpe p1 / p2 / p3": "-",
+    "1 MNQ $/yr": "-",
+    "1 MES $/yr": "-",
+    "avg $/trade MNQ": "-",
+    "hold (mean / max sessions)": "-",
+    "script": "none"
+   },
+   "degree": 12
+  },
+  {
    "id": "lesson:wide_stops",
    "name": "Wide stops beat tight stops",
    "plain": "2 x ATR stops beat 1 x ATR; stops smaller than ~1 ATR did worse (wickless); tight setup-bar stops with 3-4R targets were rarely near the top.",
@@ -5641,9 +6762,29 @@
      "strategy": "strategy:r6_vix_reversal",
      "says": "against",
      "note": "Round 6: 'VIX opens lower today' removed weak trades (0.24% vs 1.49% a trade kept) - a real filter, but it leaves 3-4 trades a year."
+    },
+    {
+     "strategy": "strategy:r7_two_index_noise",
+     "says": "supports",
+     "note": "Round 7: requiring the S&P to agree made the noise area worse in all 8 matched settings - it removed winners."
+    },
+    {
+     "strategy": "strategy:r7_noise_flows",
+     "says": "supports",
+     "note": "Round 7: the 60/40 flow-direction filter helped the noise area 2013-2024 and hurt in p3."
+    },
+    {
+     "strategy": "strategy:r7_dip_limit_day",
+     "says": "against",
+     "note": "Round 7: the VXN/VIX stretch gate removed weaker trades in every period (3.8 vs 39.3 points a trade kept)."
+    },
+    {
+     "strategy": "strategy:r7_dash_for_cash",
+     "says": "against",
+     "note": "Round 7: the '5 days fell' condition removed losing months in p1 and in 2021-2025."
     }
    ],
-   "degree": 17
+   "degree": 21
   },
   {
    "id": "lesson:drift_is_not_edge",
@@ -5676,9 +6817,19 @@
      "strategy": "strategy:r6_compass_irb",
      "says": "against",
      "note": "Beat random long entries (p 0.001), though it still fails the family-wise shuffle."
+    },
+    {
+     "strategy": "strategy:r7_dash_for_cash",
+     "says": "supports",
+     "note": "Round 7: moving the month calendar 20-60 trading days did about as well (p 0.17)."
+    },
+    {
+     "strategy": "strategy:r7_weekly_flush",
+     "says": "supports",
+     "note": "Round 7: day-shift placebo median 0.70 vs the real 1.12 (single p 0.12, family-wise 0.41)."
     }
    ],
-   "degree": 22
+   "degree": 24
   },
   {
    "id": "lesson:decay_after_publication",
@@ -5774,9 +6925,24 @@
      "strategy": "strategy:r6_noise_pullback",
      "says": "supports",
      "note": "2013-2017 near zero, 2022-2025 +$3,100-3,600 a year."
+    },
+    {
+     "strategy": "strategy:r7_monthend_lasthour",
+     "says": "supports",
+     "note": "Round 7: 0 of 8 versions positive in p1, 7 of 8 in p2 and p3."
+    },
+    {
+     "strategy": "strategy:r7_news_morning",
+     "says": "supports",
+     "note": "Round 7: the pre-release-range straddle was strong in 2021-2025 but about zero in 2013-2021."
+    },
+    {
+     "strategy": "strategy:r7_tod_expansion",
+     "says": "supports",
+     "note": "Round 7: p1 $2.45 a trade; 2022 / 2025 short days made it."
     }
    ],
-   "degree": 8
+   "degree": 11
   },
   {
    "id": "lesson:close_location",
@@ -5799,9 +6965,19 @@
      "strategy": "strategy:r6_vix_fix",
      "says": "supports",
      "note": "Round 6: IBS < 0.3 kept the better VIX Fix trades; trades outside plain IBS lost."
+    },
+    {
+     "strategy": "strategy:r7_weekly_flush",
+     "says": "supports",
+     "note": "Round 7: the same idea on the WEEK's bar works too (weekly IBS < 0.25), mostly on days the daily IBS does not trade."
+    },
+    {
+     "strategy": "strategy:r7_washout_thrust",
+     "says": "supports",
+     "note": "Round 7: buying a strong up day after a low died at the 1993-2012 gate; buying the weak close stays the better dip entry."
     }
    ],
-   "degree": 7
+   "degree": 9
   },
   {
    "id": "lesson:second_entry",
@@ -5913,9 +7089,19 @@
      "strategy": "strategy:r6_vote3",
      "says": "against",
      "note": "Round 6 daily dip: MES whole span 0.94, $1,496 a year."
+    },
+    {
+     "strategy": "strategy:r7_weak_close_night",
+     "says": "supports",
+     "note": "Round 7: the overnight weak-close bounce made money on the Nasdaq 1993-2012 but lost on the S&P (2007-2011 opens) and died at the gate."
+    },
+    {
+     "strategy": "strategy:r7_open_drive",
+     "says": "supports",
+     "note": "Round 7: the opening drive lost on MES (-0.49 / -0.49 / 1.53) while passing on MNQ."
     }
    ],
-   "degree": 15
+   "degree": 17
   },
   {
    "id": "lesson:fixed_costs_old_years",
@@ -6028,9 +7214,154 @@
      "strategy": "strategy:r6_noise_pullback",
      "says": "supports",
      "note": "The pullback entry was worse than the plain immediate entry."
+    },
+    {
+     "strategy": "strategy:r7_ibs_pension",
+     "says": "supports",
+     "note": "Round 7: pooled 1.42 / 1.18 / 1.98 vs plain IBS 1.59 / 1.11 / 2.62 - the 2nd contract adds dollars, not quality."
+    },
+    {
+     "strategy": "strategy:r7_weekly_flush",
+     "says": "supports",
+     "note": "Round 7: the most new idea, but plain IBS is still the better rule on its own (MNQ 1.82 / 1.03 / 1.92)."
+    },
+    {
+     "strategy": "strategy:r7_dip_limit_day",
+     "says": "supports",
+     "note": "Round 7: as a 2-hour day trade it keeps about 18% of the multi-day dip's points on the same days."
     }
    ],
-   "degree": 22
+   "degree": 25
+  },
+  {
+   "id": "lesson:r7_dip_day_trade",
+   "name": "The dip edge as a day trade keeps only a slice",
+   "plain": "Round 7 tried to squeeze the weak-close (IBS) edge into less than a day. A buy limit a little under a weak close on VXN-stretched days, out by the next 16:00, worked in every period (Nasdaq 1.22 / 1.25 / 1.24, 82% winners, ~2 hours) but trades only ~8 times a year and keeps about 18% of the multi-day dip's points; the limit misses the best bounces. The first night alone (buy the weak close, sell the next open) died on the S&P at the 1993-2012 gate. Most of the dip edge needs the days after.",
+   "key": "r7_dip_day_trade",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r7_dip_limit_day",
+     "says": "supports",
+     "note": "The day-trade version of IBS + VIX stretch; the only round-7 T1 idea to pass its family-wise luck test (p 0.011)."
+    },
+    {
+     "strategy": "strategy:r7_weak_close_night",
+     "says": "supports",
+     "note": "Overnight weak-close bounce: Nasdaq fine, S&P lost - dead at the gate."
+    },
+    {
+     "strategy": "strategy:r7_last_hour_fade",
+     "says": "supports",
+     "note": "A one-night cousin of IBS (74% of trades are IBS < 0.2 days): positive in every period but thin and below holding."
+    },
+    {
+     "strategy": "strategy:r6_stretch_limit",
+     "says": "supports",
+     "note": "Round 6: the deeper limit also missed the best bounces."
+    }
+   ],
+   "degree": 8
+  },
+  {
+   "id": "lesson:r7_intraday_dead_ends",
+   "name": "Round 7 intraday dead ends",
+   "plain": "Four intraday ideas lost at the first screen. Switching between breaking and fading the first hour by its width added nothing (0 of 24 positive in p1); fading the VXN-implied move sold exactly the trend days (the claim that VXN overstates the move is true, but the days that reach the band keep going); the Nasdaq-vs-S&P relative gap continues rather than reverses (lost before costs); the quiet Asian range is not a level New York respects (worst drop $23k). Fading intraday moves lost again; following them (noise area, opening drive) is where the intraday edge was.",
+   "key": "r7_intraday_dead_ends",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r7_open_drive",
+     "says": "against",
+     "note": "Following an unusually big first 5 minutes passed the lab bar (fragile)."
+    }
+   ],
+   "degree": 10
+  },
+  {
+   "id": "lesson:r7_news_days_not_special",
+   "name": "CPI / jobs mornings: no better than random days",
+   "plain": "On CPI and jobs-report days, the 09:45 follow, the 08:25 bedtime bracket, the release-candle straddle and the noise area did no better than the same rules on random non-news days (placebo p 0.79); the bracket and the straddle lost in every period. The FOMC press-conference reversal is the exception that showed a real day effect over 13 years (p 0.015), but on too few trades.",
+   "key": "r7_news_days_not_special",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r7_news_morning",
+     "says": "supports",
+     "note": "Placebo-date p 0.79; lost in p2."
+    },
+    {
+     "strategy": "strategy:r7_fomc_reversal",
+     "says": "against",
+     "note": "Real FOMC press-conference days beat the best of 28 versions on random days over 2013-2025 (p 0.015); 0.32 on the declared 2021-2025 test."
+    }
+   ],
+   "degree": 5
+  },
+  {
+   "id": "lesson:r7_flows_real_but_rare",
+   "name": "Flow and event edges are real but too rare to pass",
+   "plain": "The fund-flow front-runs (60/40 rebalancing drift, month-end dash for cash, FOMC press-conference reversal) earn real money per trade ($90-$190 on 1 MNQ, costs hardly matter) and the effects show up in the data, but each has only 2-12 trades a year, so one bad stretch (Aug 2024 - Dec 2025 went against three of them) sinks a period and the luck tests cannot tell them from the market's drift. Use them, if at all, as small add-ons.",
+   "key": "r7_flows_real_but_rare",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r7_threshold_rebal",
+     "says": "supports",
+     "note": "The drift predicts the next day a little in every period, but the p1 pick traded 2 times in p3."
+    },
+    {
+     "strategy": "strategy:r7_dash_for_cash",
+     "says": "supports",
+     "note": "Worked 2013-2024 ($188 a trade on MNQ), lost in the T+1 era."
+    },
+    {
+     "strategy": "strategy:r7_fomc_reversal",
+     "says": "supports",
+     "note": "$88 a trade, 4-8 trades a year, 2024 lost."
+    },
+    {
+     "strategy": "strategy:r7_monthend_lasthour",
+     "says": "supports",
+     "note": "Month-end last hour: $2-4 a trade, about the cost; dead in p1."
+    }
+   ],
+   "degree": 9
+  },
+  {
+   "id": "lesson:r7_first_minute_fragile",
+   "name": "An edge in the first minute after entry is fragile",
+   "plain": "The opening drive (go with an unusually big first 5 minutes at 09:35) passed the lab bar, but in 2013-2021 more than half its gain came from 09:35-09:36 and entering at 09:36 removed the 2013-2021 edge; at 2x costs p1 was near zero. An independent rebuild found no look-ahead or timestamp error, so the effect is in the data - but whether real MNQ futures fill like the CFD feed can only be checked on real 1-minute data (the user's 2026 TradingView test) with automated entries.",
+   "key": "r7_first_minute_fragile",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r7_open_drive",
+     "says": "supports",
+     "note": "Sharpe 0.68 / 0.70 / 2.10; 09:36 entry -0.00 / 0.24 / 1.52; $3.57 a trade in p1."
+    }
+   ],
+   "degree": 4
+  },
+  {
+   "id": "lesson:r7_flow_sizing",
+   "name": "Pension-flow signal: size with it, do not filter",
+   "plain": "On the Nasdaq, IBS dips on days the 60/40 rebalancers must buy stocks paid about double per trade ($148 vs $74 in p1; $193 vs $123 after 2021). But the other dips still made money, so skipping them lowered dollars and Sharpe; trading a 2nd contract on flow days raised dollars ($4,973 vs $3,410 a year) with deeper drops. On the S&P it was mixed. A signal that ranks trades is better used for sizing than as a filter.",
+   "key": "r7_flow_sizing",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r7_ibs_pension",
+     "says": "supports",
+     "note": "SIZE2 pick: passed all but the luck test; FILTER mode 1.32 / 1.03 / 1.33 pooled vs plain IBS 1.59 / 1.11 / 2.62."
+    },
+    {
+     "strategy": "strategy:r6_dip_addon",
+     "says": "supports",
+     "note": "Round 6: an add-on contract also added money, not Sharpe."
+    }
+   ],
+   "degree": 5
   },
   {
    "id": "rule:day_trading_loses",
@@ -7153,6 +8484,230 @@
    "degree": 1
   },
   {
+   "id": "script:results/research_bots/round7/t1/close_pressure_fade/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t1/close_pressure_fade/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t1/close_pressure_fade/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t1/dip_limit_day/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t1/dip_limit_day/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t1/dip_limit_day/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t1/fear_night/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t1/fear_night/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t1/fear_night/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t1/last_hour_fade/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t1/last_hour_fade/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t1/last_hour_fade/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t1/pre_holiday/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t1/pre_holiday/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t1/pre_holiday/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t1/weak_mornings/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t1/weak_mornings/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t1/weak_mornings/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t2/i11_open_drive/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t2/i11_open_drive/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t2/i11_open_drive/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t2/i9_two_index_noise/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t2/i9_two_index_noise/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t2/i9_two_index_noise/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t3/i15_threshold_rebal/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t3/i15_threshold_rebal/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t3/i15_threshold_rebal/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t3/i16_dash_for_cash/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t3/i16_dash_for_cash/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t3/i16_dash_for_cash/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t3/i17_fomc_afternoon/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t3/i17_fomc_afternoon/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t3/i17_fomc_afternoon/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t3/i18_news_morning/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t3/i18_news_morning/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t3/i18_news_morning/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t4/ibs_pension/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t4/ibs_pension/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t4/ibs_pension/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round7/t4/weekly_flush/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round7/t4/weekly_flush/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round7/t4/weekly_flush/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
    "id": "script:results/strategy_search/palab_down_days_TEST.pine",
    "name": "palab_down_days_TEST.pine",
    "on_pa_lab": false,
@@ -7349,6 +8904,31 @@
    "source": "source:connors_vix_rsi",
    "type": "made_by",
    "target": "creator:connors"
+  },
+  {
+   "source": "source:r7_scout_designs",
+   "type": "made_by",
+   "target": "creator:lab_scouts"
+  },
+  {
+   "source": "source:r7_scout_papers",
+   "type": "made_by",
+   "target": "creator:lab_scouts"
+  },
+  {
+   "source": "source:r7_scout_social",
+   "type": "made_by",
+   "target": "creator:lab_scouts"
+  },
+  {
+   "source": "source:fomc_press_2019",
+   "type": "made_by",
+   "target": "creator:boguth_gm"
+  },
+  {
+   "source": "source:dash_for_cash_2020",
+   "type": "made_by",
+   "target": "creator:etula_rsv"
   },
   {
    "source": "source:holy_grail_src",
@@ -15641,6 +17221,2271 @@
    "target": "strategy:r4_vwap_macd"
   },
   {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "passed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "near_miss_of",
+   "target": "strategy:vix_dip"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "near_miss_of",
+   "target": "strategy:r6_stretch_limit"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "passed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "near_miss_of",
+   "target": "strategy:r5_last30"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "near_miss_of",
+   "target": "strategy:turn_of_month"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "failed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "near_miss_of",
+   "target": "strategy:overnight_drift"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "near_miss_of",
+   "target": "strategy:overnight_only"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "near_miss_of",
+   "target": "strategy:r5_last30"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "near_miss_of",
+   "target": "strategy:mac_reversal"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "failed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "near_miss_of",
+   "target": "strategy:overnight_only"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "tested_on",
+   "target": "market:dax"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "tested_on",
+   "target": "market:nikkei"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "tested_on",
+   "target": "market:russell"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "uses",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:confirm_markets"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "near_miss_of",
+   "target": "strategy:r5_orb5"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "near_miss_of",
+   "target": "strategy:first_candle"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "came_from",
+   "target": "source:beat_the_market_2024"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "uses",
+   "target": "ingredient:breadth_vote"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "near_miss_of",
+   "target": "strategy:r5_noise_area"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "uses",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "near_miss_of",
+   "target": "strategy:ib_range"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "near_miss_of",
+   "target": "strategy:r6_orb15_nr4"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "uses",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "came_from",
+   "target": "source:fomc_press_2019"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "passed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "near_miss_of",
+   "target": "strategy:pre_fomc"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "near_miss_of",
+   "target": "strategy:fomc_cycle"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "came_from",
+   "target": "source:dash_for_cash_2020"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "uses",
+   "target": "ingredient:wide_stop"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "passed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "near_miss_of",
+   "target": "strategy:turn_of_month"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "near_miss_of",
+   "target": "strategy:r4_turn_of_month"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "near_miss_of",
+   "target": "strategy:r6_month_flow"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "came_from",
+   "target": "source:r7_scout_social"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "near_miss_of",
+   "target": "strategy:r5_noise_area"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "came_from",
+   "target": "source:pension_2025"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "near_miss_of",
+   "target": "strategy:pension_rebalance"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "came_from",
+   "target": "source:pension_2025"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "near_miss_of",
+   "target": "strategy:pension_rebalance"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "came_from",
+   "target": "source:pension_2025"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "came_from",
+   "target": "source:beat_the_market_2024"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "uses_timeframe",
+   "target": "timeframe:m30"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "near_miss_of",
+   "target": "strategy:r5_noise_area"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "came_from",
+   "target": "source:r7_scout_papers"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "came_from",
+   "target": "source:pension_2025"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "came_from",
+   "target": "source:ibs_2013"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses",
+   "target": "ingredient:exit_strength"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses",
+   "target": "ingredient:wide_stop"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "passed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "near_miss_of",
+   "target": "strategy:pension_rebalance"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "came_from",
+   "target": "source:ibs_2013"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses_timeframe",
+   "target": "timeframe:wk"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses",
+   "target": "ingredient:exit_strength"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "passed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "uses",
+   "target": "ingredient:exit_strength"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_bear_rally_fade",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "uses_timeframe",
+   "target": "timeframe:wk"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "failed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "near_miss_of",
+   "target": "strategy:r6_compass_irb"
+  },
+  {
+   "source": "strategy:r7_weekly_or",
+   "type": "near_miss_of",
+   "target": "strategy:pdhl_break"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "part_of",
+   "target": "study:r7"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "came_from",
+   "target": "source:r7_scout_designs"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "uses",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
+   "type": "failed",
+   "target": "check:gate_1993"
+  },
+  {
    "source": "lesson:wide_stops",
    "type": "came_from",
    "target": "source:kaminski_lo_2014"
@@ -15906,6 +19751,26 @@
    "target": "lesson:filters_must_keep_working"
   },
   {
+   "source": "strategy:r7_two_index_noise",
+   "type": "evidence_for",
+   "target": "lesson:filters_must_keep_working"
+  },
+  {
+   "source": "strategy:r7_noise_flows",
+   "type": "evidence_for",
+   "target": "lesson:filters_must_keep_working"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "evidence_against",
+   "target": "lesson:filters_must_keep_working"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "evidence_against",
+   "target": "lesson:filters_must_keep_working"
+  },
+  {
    "source": "lesson:drift_is_not_edge",
    "type": "came_from",
    "target": "source:tsb_tests"
@@ -16013,6 +19878,16 @@
   {
    "source": "strategy:r6_compass_irb",
    "type": "evidence_against",
+   "target": "lesson:drift_is_not_edge"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "evidence_for",
+   "target": "lesson:drift_is_not_edge"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "evidence_for",
    "target": "lesson:drift_is_not_edge"
   },
   {
@@ -16241,6 +20116,21 @@
    "target": "lesson:old_years_matter"
   },
   {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "evidence_for",
+   "target": "lesson:old_years_matter"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "evidence_for",
+   "target": "lesson:old_years_matter"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "evidence_for",
+   "target": "lesson:old_years_matter"
+  },
+  {
    "source": "lesson:close_location",
    "type": "came_from",
    "target": "source:ibs_2013"
@@ -16272,6 +20162,16 @@
   },
   {
    "source": "strategy:r6_vix_fix",
+   "type": "evidence_for",
+   "target": "lesson:close_location"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "evidence_for",
+   "target": "lesson:close_location"
+  },
+  {
+   "source": "strategy:r7_washout_thrust",
    "type": "evidence_for",
    "target": "lesson:close_location"
   },
@@ -16458,6 +20358,16 @@
   {
    "source": "strategy:r6_vote3",
    "type": "evidence_against",
+   "target": "lesson:one_market_is_not_enough"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "evidence_for",
+   "target": "lesson:one_market_is_not_enough"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "evidence_for",
    "target": "lesson:one_market_is_not_enough"
   },
   {
@@ -16679,6 +20589,226 @@
    "source": "strategy:r6_noise_pullback",
    "type": "evidence_for",
    "target": "lesson:originals_still_best"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "evidence_for",
+   "target": "lesson:originals_still_best"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "evidence_for",
+   "target": "lesson:originals_still_best"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "evidence_for",
+   "target": "lesson:originals_still_best"
+  },
+  {
+   "source": "lesson:r7_dip_day_trade",
+   "type": "about",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "lesson:r7_dip_day_trade",
+   "type": "about",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "lesson:r7_dip_day_trade",
+   "type": "about",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "lesson:r7_dip_day_trade",
+   "type": "about",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "evidence_for",
+   "target": "lesson:r7_dip_day_trade"
+  },
+  {
+   "source": "strategy:r7_weak_close_night",
+   "type": "evidence_for",
+   "target": "lesson:r7_dip_day_trade"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "evidence_for",
+   "target": "lesson:r7_dip_day_trade"
+  },
+  {
+   "source": "strategy:r6_stretch_limit",
+   "type": "evidence_for",
+   "target": "lesson:r7_dip_day_trade"
+  },
+  {
+   "source": "lesson:r7_intraday_dead_ends",
+   "type": "about",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "lesson:r7_intraday_dead_ends",
+   "type": "about",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "lesson:r7_intraday_dead_ends",
+   "type": "about",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "lesson:r7_intraday_dead_ends",
+   "type": "about",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r7_fh_width",
+   "type": "evidence_for",
+   "target": "lesson:r7_intraday_dead_ends"
+  },
+  {
+   "source": "strategy:r7_em_fade",
+   "type": "evidence_for",
+   "target": "lesson:r7_intraday_dead_ends"
+  },
+  {
+   "source": "strategy:r7_gap_pair",
+   "type": "evidence_for",
+   "target": "lesson:r7_intraday_dead_ends"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "evidence_for",
+   "target": "lesson:r7_intraday_dead_ends"
+  },
+  {
+   "source": "strategy:r7_tod_expansion",
+   "type": "evidence_for",
+   "target": "lesson:r7_intraday_dead_ends"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "evidence_against",
+   "target": "lesson:r7_intraday_dead_ends"
+  },
+  {
+   "source": "lesson:r7_news_days_not_special",
+   "type": "about",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "lesson:r7_news_days_not_special",
+   "type": "about",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "lesson:r7_news_days_not_special",
+   "type": "about",
+   "target": "ingredient:news_filter"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "evidence_for",
+   "target": "lesson:r7_news_days_not_special"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "evidence_against",
+   "target": "lesson:r7_news_days_not_special"
+  },
+  {
+   "source": "lesson:r7_flows_real_but_rare",
+   "type": "came_from",
+   "target": "source:pension_2025"
+  },
+  {
+   "source": "lesson:r7_flows_real_but_rare",
+   "type": "came_from",
+   "target": "source:dash_for_cash_2020"
+  },
+  {
+   "source": "lesson:r7_flows_real_but_rare",
+   "type": "came_from",
+   "target": "source:fomc_press_2019"
+  },
+  {
+   "source": "lesson:r7_flows_real_but_rare",
+   "type": "about",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "lesson:r7_flows_real_but_rare",
+   "type": "about",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "evidence_for",
+   "target": "lesson:r7_flows_real_but_rare"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "evidence_for",
+   "target": "lesson:r7_flows_real_but_rare"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "evidence_for",
+   "target": "lesson:r7_flows_real_but_rare"
+  },
+  {
+   "source": "strategy:r7_monthend_lasthour",
+   "type": "evidence_for",
+   "target": "lesson:r7_flows_real_but_rare"
+  },
+  {
+   "source": "lesson:r7_first_minute_fragile",
+   "type": "about",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "lesson:r7_first_minute_fragile",
+   "type": "about",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "lesson:r7_first_minute_fragile",
+   "type": "about",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "evidence_for",
+   "target": "lesson:r7_first_minute_fragile"
+  },
+  {
+   "source": "lesson:r7_flow_sizing",
+   "type": "came_from",
+   "target": "source:pension_2025"
+  },
+  {
+   "source": "lesson:r7_flow_sizing",
+   "type": "about",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "lesson:r7_flow_sizing",
+   "type": "about",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "evidence_for",
+   "target": "lesson:r7_flow_sizing"
+  },
+  {
+   "source": "strategy:r6_dip_addon",
+   "type": "evidence_for",
+   "target": "lesson:r7_flow_sizing"
   },
   {
    "source": "rule:day_trading_loses",
@@ -17144,10 +21274,80 @@
    "source": "strategy:r6_ribbon_3455",
    "type": "has_script",
    "target": "script:results/research_bots/round6/t3/ribbon_3455/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_dip_limit_day",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t1/dip_limit_day/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_last_hour_fade",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t1/last_hour_fade/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_weak_mornings",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t1/weak_mornings/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_pre_holiday",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t1/pre_holiday/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_fear_night",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t1/fear_night/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_close_pressure_fade",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t1/close_pressure_fade/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_open_drive",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t2/i11_open_drive/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_two_index_noise",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t2/i9_two_index_noise/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_fomc_reversal",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t3/i17_fomc_afternoon/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_dash_for_cash",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t3/i16_dash_for_cash/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_news_morning",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t3/i18_news_morning/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_threshold_rebal",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t3/i15_threshold_rebal/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_ibs_pension",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t4/ibs_pension/candidate.pine"
+  },
+  {
+   "source": "strategy:r7_weekly_flush",
+   "type": "has_script",
+   "target": "script:results/research_bots/round7/t4/weekly_flush/candidate.pine"
   }
  ],
  "meta": {
-  "built": "2026-12-21 04:44",
+  "built": "2026-12-22 10:38",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -17186,7 +21386,7 @@
   },
   "title": "PA Lab project map",
   "repo_blob": "https://github.com/sportsswap/for-claude/blob/claude/bold-clarke-1ww74v/pa_lab/",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "memory_notes": [
    "The user trades MNQ from Sydney (GMT+11), is not a programmer, and wants plain words.",
    "Do NOT treat 'small bars (1-5 minute) fail' as a rule. The user disagrees (2026-12-16). Judge every idea on its own test with real costs, whatever the bar size; CE50 (1-3 minute) and the noise band (1-5 minute) are near-misses.",
@@ -17242,7 +21442,12 @@
    "R6-T2": 716,
    "R6-T1b": 1850,
    "R6-T1a": 1476,
-   "R6-T3": 386
+   "R6-T3": 386,
+   "R7-T4": 224,
+   "R7-T3": 304,
+   "R7-T1": 1128,
+   "R7-T2": 247,
+   "r7verify": 9
   }
  }
 }

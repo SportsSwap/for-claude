@@ -248,6 +248,53 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Sharpe 0.42 / 1.10 / -0.78, about $206 a year on 1 MNQ.",
          failed="Lost 2024-25, lost on MES, and the calm filter was no better than random.",
          settings="Gap of 0.25 ATR+ in the 50-day trend's direction on calm days; enter at 09:45 if still going; stop the 09:30-09:45 range, target 3R."),
+    dict(id="r7ibsflow", name="IBS dip + pension-flow 2nd contract", status="keep", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         info="Same per contract as plain IBS (#1) - it just trades 2 contracts on pension-flow buy days. On NNQ (only trades since Aug 2026) the 2-contract days need a few months to settle - test it on MNQ1!.",
+         file=RB / "round7/t4/ibs_pension/candidate.pine",
+         chart="MNQ1!, MES1!, QQQ or SPY (NNQ1!/NES1! too) on any intraday chart (1-30 min best) or daily. Builds the 09:30-16:00 day and trades at the 16:00 close (about 8 am Sydney). Hold about 2-3 days (max 12).",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 1.69 / 1.11 / 1.26 (Nasdaq + S&P pooled 1.42 / 1.18 / 1.98). About $4,973 a year on MNQ (1 or 2 contracts), $168 a position = $127 a contract; S&P about $1,933 a year (1-2 MES). About 30 trades a year, all buys. Worst drop $7,103.",
+         failed="Only the luck tests: day-shift placebo (family-wise p 0.12) and deflated Sharpe. The t-test passed (p 0.002). Plain IBS (#1) is still the better rule on quality (pooled 1.59 / 1.11 / 2.62).",
+         settings="Your IBS dip (#1): buy at the close when IBS < 0.20, sell above the 5-day average or after 15 days, 6 ATR stop - but buy 2 contracts when the 60/40 pension-flow signal (SPY/IEF) is at or below 0."),
+    dict(id="r7diplimit", name="Dip-day limit day trade", status="near", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         good="A real day trade (about 2 hours); buy limit can be set before bed.",
+         file=RB / "round7/t1/dip_limit_day/candidate.pine",
+         chart="1-15 minute MNQ1! chart (MES1!, NNQ1! work too). Signal at the 16:00 close; the buy limit and target rest for the next New York session; flat by 16:00 (needs a timed close or alert Apr-Sep). Hold about 2 hours (median 48 minutes).",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 1.22 / 1.25 / 1.24. About $612 a year on 1 MNQ, $79 a trade, 82% winners, worst drop $1,292; S&P about $181 a year on 1 MES. About 8 trades a year. Passed the day-shift luck test (family-wise p 0.011).",
+         failed="Too few trades (29 in 2021-24, 8 in 2024-25; 30 needed), S&P lost in 2013-21 (-0.03), deflated Sharpe. The limit misses the best bounces (unfilled signal days rose +1.6%).",
+         settings="Day closes with IBS < 0.25 and yesterday's VXN/VIX 5%+ above its 10-day average: buy limit at the close - 0.25 x ATR(14) for the next session; target = the signal day's close; else out at 16:00. No stop."),
+    dict(id="r7wflush", name="Weekly Flush (weekly IBS dip)", status="near", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         info="Trades only at Friday's close (Saturday morning in Sydney); 73% of its trades are on days IBS does not trade.",
+         file=RB / "round7/t4/weekly_flush/candidate.pine",
+         chart="MNQ1! or MES1! on any intraday chart (1-30 min best) or daily. Buys at Friday's 16:00 close (Saturday about 8 am Sydney). Hold about 3 days (max 10).",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 0.96 / 0.97 / 1.65. About $1,711 a year on 1 MNQ, $162 a trade, worst drop $2,542; S&P about $1,035 a year on 1 MES. About 10 trades a year, all buys. Lost only in 2018.",
+         failed="The luck tests (day-shift family-wise p 0.41, deflated Sharpe, t-test after allowance p 0.24) and 29 trades in 2024-25 (30 needed).",
+         settings="At the week's last close, buy when the week's IBS (where it closed in its 09:30-16:00 high-low range) is below 0.25; sell at the first close above the 5-day average or after 10 days; no stop."),
+    dict(id="r7opendrive", name="Opening drive after a big first 5 minutes", status="keep", label="Passed the lab tests (fragile)", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         note="Fragile: needs an automatic entry at exactly 09:35 New York - one minute late and it stops working. Check the fill against the 09:35 open.",
+         info="An independent re-check found no backtest error.",
+         file=RB / "round7/t2/i11_open_drive/candidate.pine",
+         chart="1-minute MNQ1! chart (5-minute works). Entry at 09:35 New York (01:35 Sydney Nov-Mar) - must be automated (alert to a broker bridge). About 23 minutes (median 10), flat by 16:00.",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 0.68 / 0.70 / 2.10. About $495 a year on 1 MNQ, $8.59 a trade (only $3.57 in 2013-21), worst drop $979; about 58 trades a year, buys and shorts both made money. Does NOT work on the S&P (about -$12 a year on 1 MES). NNQ about $0.6 a trade.",
+         failed="Passed the lab bar including the shuffled-market luck test (family-wise p 0.018). But: fails on the S&P, the t-test over all 245 versions (p 0.12) and deflated Sharpe; at 2x costs 2013-21 is near zero (0.13); entering at 09:36 removes the 2013-21 edge.",
+         settings="If the 09:30-09:35 move is at least 1.5 x its 20-day average, at 09:35 go with it (buy or short); stop 0.10 x ATR(14), target 3 x the stop, else out at 16:00. One trade a day."),
+    dict(id="r7lasthour", name="Last-hour fade (buy a weak last hour)", status="near", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         file=RB / "round7/t1/last_hour_fade/candidate.pine",
+         chart="1-15 minute MNQ1! chart (MES1!, NNQ1! work too). Buy at the 16:00 close (8 am Sydney Nov-Mar), sell at the next 16:00 close; stop rests. Hold 1 night (about 24 hours).",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 0.53 / 0.62 / 0.85. About $709 a year on 1 MNQ, $80 a trade, worst drop $1,875; S&P about $331 a year on 1 MES. About 9 trades a year, all buys. 74% of trades are also IBS < 0.2 days.",
+         failed="Too few trades (25 in 2021-24, 11 in 2024-25), below simply holding the index, and the luck tests (family-wise p 0.92).",
+         settings="If the last hour (15:00-16:00) fell by 1.5+ x its 60-day standard deviation, buy the close; sell at the next 16:00 close; stop 1 x ATR(14). Buys only."),
+    dict(id="r7dash", name="Dash-for-cash month-end dip buy", status="near", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         file=RB / "round7/t3/i16_dash_for_cash/candidate.pine",
+         chart="MES1! or MNQ1! (NNQ1!/NES1!, SPY, QQQ too) on any intraday chart (1-30 min best) or daily. Trades at the 16:00 close (about 8 am Sydney), 2 orders a month at most. Hold about 8 calendar days (max 12).",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 0.70 / 1.35 / -1.15. About $791 a year on 1 MNQ, $188 a trade, worst drop $4,362; S&P about $690 a year on 1 MES ($146 a trade). About 4-5 trades a year, all buys. Lost in 2024 and 2025.",
+         failed="Lost money Aug 2024 - Dec 2025 (only 11 trades) and the luck test (moving the calendar 20-60 days did about as well, p 0.17). No better than holding the index.",
+         settings="If the market fell over the 5 days before the month-end 'dash day' (1 trading day before month-end since May 2024), buy the close the day before it; sell at the close of the 3rd trading day of the new month; 3 ATR emergency stop."),
+    dict(id="r7fomc", name="FOMC press-conference reversal, 1 night", status="near", added="22 Dec 2026", round="Round 7", section="Round 7 - new, ranked best to worst",
+         file=RB / "round7/t3/i17_fomc_afternoon/candidate.pine",
+         chart="1, 2, 5 or 10-minute MNQ1! or MES1! chart. Fed press-conference days only (about 8 a year). Entry 14:30 New York (06:30 Sydney Nov-Mar), out at 10:00 next day - needs an alarm or automation. Hold one night (about 19.5 hours).",
+         result="Real costs, data to 31 Dec 2025 (2026 unseen): Nasdaq Sharpe 0.57 / 1.19 / -0.51. About $365 a year on 1 MNQ, $88 a trade, worst drop $1,429; S&P about $246 a year on 1 MES. About 4 trades a year; buys and shorts both made money.",
+         failed="Lost money Aug 2024 - Dec 2025 (9 trades) and the declared luck test (random days p 0.32 on 2021-25; 0.015 over 2013-25).",
+         settings="On Fed press-conference days, if the 14:10-14:30 move is 0.10% or more, trade against it at 14:30; stop beyond the 14:00-14:30 extreme plus half that range; out at 10:00 the next day. No target."),
 ]
 
 R3_END = "6 Nov 2026 - the lab already saw most of 2026; only 7 Nov 2026 onwards is unseen"
@@ -267,7 +314,7 @@ def build():
     cards = []
     for s in SCRIPTS:
         code = s["file"].read_text()
-        cards.append({k: (str(v) if k != "file" else str(s["file"].relative_to(LAB))) for k, v in s.items()} | {"code": code, "label": LABEL[s["status"]], "tested": tested(s)})
+        cards.append({k: (str(v) if k != "file" else str(s["file"].relative_to(LAB))) for k, v in s.items()} | {"code": code, "label": s.get("label", LABEL[s["status"]]), "tested": tested(s)})
     data = json.dumps(cards).replace("</", "<\\/")
     page = TEMPLATE.replace("__DATA__", data)
     OUT.parent.mkdir(parents=True, exist_ok=True)
