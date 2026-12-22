@@ -1,0 +1,156 @@
+// NEAR-MISS - failed 30 trades per period (25 in Oct 2021-Jul 2024, 11 in Aug 2024-Dec 2025), beats holding the index, the luck tests.
+// UNTESTED in TradingView - PA Lab round 7 (R7-T1, 2026-12-22). Paper trade / 1 contract only, not proven.
+// Lab result, real costs, Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025:
+//   Nasdaq (MNQ) 0.53 / 0.62 / 0.85 on 79 / 25 / 11 trades; S&P (MES) 0.30 / 0.75 / 0.72.
+//   1 MNQ: about $709 a year, $80 a trade; 1 MES about $331 a year. Held 32.5 hours on average.
+//   Luck tests: day-shift placebo family-wise p 0.919 (single 0.049); deflated Sharpe 0.00.
+//   74% of its trades are also IBS < 0.2 days (the user's IBS dip); the other 26% made money too.
+// Rules: at the 16:00 NY close, if the LAST HOUR (15:00-16:00) fell by at least 1.5 x the standard
+//   deviation of the last hour over the previous 60 days, buy at the close (buys only by default).
+//   Sell at the next session's 16:00 close. Resting stop 1.0 x ATR(14).
+//   The 60-day last-hour spread comes from the History symbol's 1-hour candles (no long warm-up).
+// SYDNEY: entry and exit are both at the 16:00 NY close = 08:00 Sydney Nov-Mar (fully by hand); Apr-Oct the
+//   close is 06:00 Sydney (asleep): Trade-at-Settlement / a timed order / an alert. The stop rests.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side).
+// Limit orders must trade 1 tick THROUGH the price to fill (as in the lab).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too; they only trade since 24 Aug 2026, so long lookbacks come
+//   from the "History symbol" (Auto = CME_MINI:MNQ1! on NNQ, CME_MINI:MES1! on NES). NNQ's 0.5-point tick doubles the
+//   slippage in points: set its commission and 1 tick (0.5 point) slippage under Settings > Properties.
+// CHART: an INTRADAY chart, 1-15 minutes best (30 minutes works if the times below fall on bar ends). The script builds
+//   each 09:30-16:00 New York day from the chart's candles and acts at the close of the candle ending at each time.
+//   Daily charts are not supported (the rule needs times of day). QQQ/SPY: only regular-hours candles exist, so any
+//   overnight part of the rule happens at the next regular-hours candle.
+// Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
+//@version=6
+strategy("NEAR-MISS (few trades) - PA Lab last-hour fade, buy a weak last hour (MNQ/MES/NNQ) - UNTESTED - needs to be backtested",
+     shorttitle = "Last-hour fade", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, backtest_fill_limits_assumption = 1, pyramiding = 0)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- History symbol (long lookbacks only; orders and fills stay on this chart) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (1-15 minutes best): this rule acts at set times of day.")
+
+sessTz = "America/New_York"
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+mo = minOf(time)
+mc = minOf(time_close)
+// true on the candle that ends at clock minute m (or first passes it; a candle over midnight counts too)
+endsAt(m) => mc == m or (mo < m and mc > m) or (mc < mo and (m > mo or m < mc))
+// exits: the candle ending at m, or the first candle starting at/after m (charts without that candle, e.g. QQQ)
+atOrAfter(m) => endsAt(m) or (mo >= m and mo < m + 30)
+tickRound(x, up) => up ? math.ceil(x / syminfo.mintick) * syminfo.mintick : math.floor(x / syminfo.mintick) * syminfo.mintick
+
+kSd     = input.float(1.5, "Weak last hour = fall of at least this x its 60-day st. dev.", step = 0.5)
+sides   = input.string("Buys only", "Sides", options = ["Buys only", "Both"])
+exitSel = input.string("16:00", "Exit next session at", options = ["10:00", "12:00", "16:00"])
+stopK   = input.float(1.0, "Stop (x ATR 14)", step = 0.5)
+
+// ---------- the day's regular-hours open / high / low / close, decided at the candle ending 960
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+var float curO = na
+var float curH = na
+var float curL = na
+var int   curKey = na
+if mo >= 570 and mo < 960
+    k = dayKey(time)
+    if na(curKey) or k != curKey
+        curKey := k
+        curO := open
+        curH := high
+        curL := low
+    else
+        curH := math.max(curH, high)
+        curL := math.min(curL, low)
+    if endsAt(960)
+        dO := curO
+        dH := curH
+        dL := curL
+        dC := close
+        decide := true
+
+// ---------- day history (closes, true ranges, close-to-close returns)
+var closes = array.new_float()
+var trs    = array.new_float()
+var rets   = array.new_float()
+float prevC = na
+float atr14 = na
+float sig20 = na
+float ibs = na
+float r1 = na
+if decide
+    prevC := array.size(closes) > 0 ? array.last(closes) : na
+    sig20 := array.size(rets) >= 20 ? array.stdev(rets, false) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(trs, tr)
+    if array.size(trs) > 14
+        array.shift(trs)
+    atr14 := array.size(trs) == 14 ? array.avg(trs) : na
+    r1 := na(prevC) ? na : dC / prevC - 1
+    if not na(r1)
+        array.push(rets, r1)
+        if array.size(rets) > 20
+            array.shift(rets)
+    array.push(closes, dC)
+    if array.size(closes) > 30
+        array.shift(closes)
+    ibs := dH != dL ? (dC - dL) / (dH - dL) : 0.5
+
+var float c1500 = na
+if endsAt(900)
+    c1500 := close
+// 60-day st. dev. of the 15:00-16:00 move, from the History symbol's 1-hour candles (days before today only)
+lhStd() =>
+    var a = array.new_float()
+    float out = na
+    if hour(time, "America/New_York") == 15 and minute(time, "America/New_York") == 0
+        out := array.size(a) >= 60 ? array.stdev(a, false) : na
+        array.push(a, close / open - 1)
+        if array.size(a) > 60
+            array.shift(a)
+    out
+sdH = request.security(histTk, "60", lhStd(), lookahead = barmerge.lookahead_off)
+var float sdKeep = na
+if not na(sdH)
+    sdKeep := sdH
+var int entryT = na
+if strategy.position_size != 0
+    if exitSel == "16:00"
+        if decide and time - entryT > 4 * 3600 * 1000
+            strategy.close_all(comment = "next close")
+    else if atOrAfter(exitSel == "10:00" ? 600 : 720) and time - entryT > 4 * 3600 * 1000
+        strategy.close_all(comment = "next session")
+if decide and strategy.position_size == 0 and not na(c1500) and not na(sdKeep) and not na(atr14)
+    lh = dC / c1500 - 1
+    if lh <= -kSd * sdKeep
+        strategy.entry("LH", strategy.long, qty = orderQty())
+        strategy.exit("LHX", "LH", stop = tickRound(dC - stopK * atr14, false))
+        entryT := time
+    else if sides == "Both" and lh >= kSd * sdKeep
+        strategy.entry("LH", strategy.short, qty = orderQty())
+        strategy.exit("LHX", "LH", stop = tickRound(dC + stopK * atr14, true))
+        entryT := time

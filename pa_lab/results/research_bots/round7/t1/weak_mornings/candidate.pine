@@ -1,0 +1,143 @@
+// NEAR-MISS - failed Sharpe 0.5 in Oct 2021-Jul 2024 (lost money there), beats holding the index, the luck tests.
+// UNTESTED in TradingView - PA Lab round 7 (R7-T1, 2026-12-22). Paper trade / 1 contract only, not proven.
+// Lab result, real costs, Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025:
+//   Nasdaq (MNQ) 0.55 / -0.45 / 0.84 on 188 / 76 / 40 trades; S&P (MES) 0.18 / 0.54 / 0.86.
+//   1 MNQ: about $347 a year, $15 a trade; 1 MES about $386 a year. Held 35.3 hours on average.
+//   Luck tests: day-shift placebo family-wise p 1.000 (single 0.410); deflated Sharpe 0.00.
+// Rules: at the 16:00 NY close, if the first half hour (09:30-10:00) fell on each of the last 2 days
+//   (today included) AND today closed in the bottom half of its range (IBS < 0.5), buy at the
+//   close. Sell at the next session's 16:00 close. No stop.
+//   Price-only stand-in for Quantpedia's morning order-flow signal (the CFD data has no volume).
+// SYDNEY: entry and exit at the 16:00 NY close = 08:00 Sydney Nov-Mar (by hand); Apr-Oct 06:00 Sydney needs
+//   Trade-at-Settlement / a timed order / an alert.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side).
+// Limit orders must trade 1 tick THROUGH the price to fill (as in the lab).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too; they only trade since 24 Aug 2026, so long lookbacks come
+//   from the "History symbol" (Auto = CME_MINI:MNQ1! on NNQ, CME_MINI:MES1! on NES). NNQ's 0.5-point tick doubles the
+//   slippage in points: set its commission and 1 tick (0.5 point) slippage under Settings > Properties.
+// CHART: an INTRADAY chart, 1-15 minutes best (30 minutes works if the times below fall on bar ends). The script builds
+//   each 09:30-16:00 New York day from the chart's candles and acts at the close of the candle ending at each time.
+//   Daily charts are not supported (the rule needs times of day). QQQ/SPY: only regular-hours candles exist, so any
+//   overnight part of the rule happens at the next regular-hours candle.
+// Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
+//@version=6
+strategy("NEAR-MISS (lost Oct 2021-Jul 2024) - PA Lab two weak mornings, buy the close - UNTESTED - needs to be backtested",
+     shorttitle = "Weak mornings", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, backtest_fill_limits_assumption = 1, pyramiding = 0)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- History symbol (long lookbacks only; orders and fills stay on this chart) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (1-15 minutes best): this rule acts at set times of day.")
+
+sessTz = "America/New_York"
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+mo = minOf(time)
+mc = minOf(time_close)
+// true on the candle that ends at clock minute m (or first passes it; a candle over midnight counts too)
+endsAt(m) => mc == m or (mo < m and mc > m) or (mc < mo and (m > mo or m < mc))
+// exits: the candle ending at m, or the first candle starting at/after m (charts without that candle, e.g. QQQ)
+atOrAfter(m) => endsAt(m) or (mo >= m and mo < m + 30)
+tickRound(x, up) => up ? math.ceil(x / syminfo.mintick) * syminfo.mintick : math.floor(x / syminfo.mintick) * syminfo.mintick
+
+nDays   = input.int(2, "Weak first half hour on this many days in a row", minval = 1, maxval = 3)
+useIbs  = input.bool(true, "Only if today closed in the bottom half of its range (IBS < 0.5)")
+exitSel = input.string("16:00", "Exit next session at", options = ["08:25", "09:30", "16:00"])
+
+// ---------- the day's regular-hours open / high / low / close, decided at the candle ending 960
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+var float curO = na
+var float curH = na
+var float curL = na
+var int   curKey = na
+if mo >= 570 and mo < 960
+    k = dayKey(time)
+    if na(curKey) or k != curKey
+        curKey := k
+        curO := open
+        curH := high
+        curL := low
+    else
+        curH := math.max(curH, high)
+        curL := math.min(curL, low)
+    if endsAt(960)
+        dO := curO
+        dH := curH
+        dL := curL
+        dC := close
+        decide := true
+
+// ---------- day history (closes, true ranges, close-to-close returns)
+var closes = array.new_float()
+var trs    = array.new_float()
+var rets   = array.new_float()
+float prevC = na
+float atr14 = na
+float sig20 = na
+float ibs = na
+float r1 = na
+if decide
+    prevC := array.size(closes) > 0 ? array.last(closes) : na
+    sig20 := array.size(rets) >= 20 ? array.stdev(rets, false) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(trs, tr)
+    if array.size(trs) > 14
+        array.shift(trs)
+    atr14 := array.size(trs) == 14 ? array.avg(trs) : na
+    r1 := na(prevC) ? na : dC / prevC - 1
+    if not na(r1)
+        array.push(rets, r1)
+        if array.size(rets) > 20
+            array.shift(rets)
+    array.push(closes, dC)
+    if array.size(closes) > 30
+        array.shift(closes)
+    ibs := dH != dL ? (dC - dL) / (dH - dL) : 0.5
+
+var float c1000 = na
+if endsAt(600)
+    c1000 := close
+var weak = array.new_bool()
+var int entryT = na
+if strategy.position_size != 0
+    if exitSel == "16:00"
+        if decide and time - entryT > 4 * 3600 * 1000
+            strategy.close_all(comment = "next close")
+    else if atOrAfter(exitSel == "08:25" ? 505 : 570) and time - entryT > 4 * 3600 * 1000
+        strategy.close_all(comment = "morning")
+if decide
+    array.push(weak, not na(c1000) and c1000 < dO)
+    if array.size(weak) > 3
+        array.shift(weak)
+    bool allWeak = array.size(weak) >= nDays
+    if allWeak
+        for j = array.size(weak) - nDays to array.size(weak) - 1
+            allWeak := allWeak and array.get(weak, j)
+    c1000 := na
+    if strategy.position_size == 0 and allWeak and (not useIbs or ibs < 0.5)
+        strategy.entry("WM", strategy.long, qty = orderQty())
+        entryT := time

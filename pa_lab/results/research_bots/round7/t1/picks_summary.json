@@ -1,0 +1,667 @@
+[
+ {
+  "idea": "dip_limit_day",
+  "unit": "long",
+  "pick": "side=long|T=L2|G=G1|k=0.25|W=W1|X=X2|S=S0",
+  "status": "NEAR-MISS - failed 30 trades per period, works on the S&P",
+  "sharpe": {
+   "p1": 1.2177776010434236,
+   "p2": 1.2488903963273092,
+   "p3": 1.2368979271619436,
+   "all": 1.1759785067296573
+  },
+  "trades": {
+   "p1": 64,
+   "p2": 29,
+   "p3": 8,
+   "all": 101
+  },
+  "es_sharpe": {
+   "p1": -0.03140522581965637,
+   "p2": 1.2267142291978097,
+   "p3": 0.38972214205272815,
+   "all": 0.3257827706876036
+  },
+  "mnq_per_year": 611.5709613761081,
+  "mnq_avg_trade": 78.54712871287128,
+  "mes_per_year": 180.9240050804403,
+  "mes_avg_trade": 20.707964601769913,
+  "nnq_per_year": 59.397451456310684,
+  "hold_hours": {
+   "mean": 2.049174917491749,
+   "median": 0.8,
+   "max": 6.483333333333333
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": true,
+   "Sharpe >= 0.5 p2": true,
+   "Sharpe >= 0.5 p3": true,
+   "profitable p2 and p3": true,
+   "30 trades per period": false,
+   "profitable at 0.02%": true,
+   "works on the S&P": false,
+   "beats holding the index": true,
+   "day-shift family-wise p <= 0.05": true,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 1.1759785067296573,
+   "placebo_median": 0.04378438589609429,
+   "placebo_p95": 0.4984916342562852,
+   "p_single": 0.0016260162601626016,
+   "p_familywise": 0.011382113821138212,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 101,
+   "t": 4.349886913263153,
+   "p": 3.2870327394528116e-05,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 101,
+   "t": 4.349886913263153,
+   "p": 3.2870327394528116e-05,
+   "p_bonf": 0.02235182262827912
+  },
+  "dsr": {
+   "dsr": 0.2500671922445006,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 1.1759785067296573,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 101,
+   "final_R": 19.614167962793807,
+   "dd_real": 2.216628006014627,
+   "dd_median": 2.0055590311821545,
+   "dd_p5": 1.4689914781435842,
+   "dd_p95": 3.182007075346154,
+   "dd_worst": 5.757698843289001
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0
+ },
+ {
+  "idea": "dip_limit_day",
+  "unit": "short",
+  "pick": "side=short|T=H2|G=G0|k=0.0|W=W1|X=X1|S=S1",
+  "status": "NEAR-MISS - failed Sharpe >= 0.5 p1, Sharpe >= 0.5 p2, Sharpe >= 0.5 p3, profitable p2 and p3, 30 trades per period, works on the S&P, beats holding the index",
+  "sharpe": {
+   "p1": 0.3513419533308904,
+   "p2": -0.1881000502736761,
+   "p3": -0.7864692882775893,
+   "all": 0.06213324213135203
+  },
+  "trades": {
+   "p1": 69,
+   "p2": 73,
+   "p3": 10,
+   "all": 152
+  },
+  "es_sharpe": {
+   "p1": -0.1649757592658764,
+   "p2": -0.34040247794175554,
+   "p3": -0.337599960657434,
+   "all": -0.22527689320319969
+  },
+  "mnq_per_year": -34.316099470666174,
+  "mnq_avg_trade": -2.8025000000000078,
+  "mes_per_year": -129.39629741949713,
+  "mes_avg_trade": -10.498366013071895,
+  "nnq_per_year": -6.198938575209525,
+  "hold_hours": {
+   "mean": 5.933552631578948,
+   "median": 6.483333333333333,
+   "max": 6.483333333333333
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": false,
+   "Sharpe >= 0.5 p2": false,
+   "Sharpe >= 0.5 p3": false,
+   "profitable p2 and p3": false,
+   "30 trades per period": false,
+   "profitable at 0.02%": true,
+   "works on the S&P": false,
+   "beats holding the index": false,
+   "day-shift family-wise p <= 0.05": false,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 0.06213324213135203,
+   "placebo_median": -0.1629365556793066,
+   "placebo_p95": 0.23541238635513798,
+   "p_single": 0.17235772357723578,
+   "p_familywise": 1.0,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 152,
+   "t": 0.30541769981101285,
+   "p": 0.7604686570842829,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 152,
+   "t": 0.30541769981101285,
+   "p": 0.7604686570842829,
+   "p_bonf": 1.0
+  },
+  "dsr": {
+   "dsr": 3.312785884410521e-06,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 0.06213324213135203,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 152,
+   "final_R": 2.1453435616130543,
+   "dd_real": 3.916409042259656,
+   "dd_median": 6.2704412575278266,
+   "dd_p5": 4.124954349156745,
+   "dd_p95": 9.800666103995422,
+   "dd_worst": 15.107220221533948
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0
+ },
+ {
+  "idea": "close_pressure_fade",
+  "unit": "-",
+  "pick": "z=2.0|F=on|X=X3|sides=both",
+  "status": "NEAR-MISS - failed Sharpe >= 0.5 p2, Sharpe >= 0.5 p3, profitable p2 and p3, 30 trades per period, works on the S&P, beats holding the index",
+  "sharpe": {
+   "p1": 0.5371047018217807,
+   "p2": 0.11596261051094052,
+   "p3": -0.3671377331076608,
+   "all": 0.35290823086540934
+  },
+  "trades": {
+   "p1": 96,
+   "p2": 28,
+   "p3": 14,
+   "all": 138
+  },
+  "es_sharpe": {
+   "p1": 0.5895826194670953,
+   "p2": -0.13984407797785,
+   "p3": 0.1319595599509078,
+   "all": 0.438516788059194
+  },
+  "mnq_per_year": 303.4978819148936,
+  "mnq_avg_trade": 28.299855072463764,
+  "mes_per_year": 319.922073286802,
+  "mes_avg_trade": 28.171768707482993,
+  "nnq_per_year": 27.92608244680852,
+  "hold_hours": {
+   "mean": 27.818478260869565,
+   "median": 18.0,
+   "max": 90.0
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": true,
+   "Sharpe >= 0.5 p2": false,
+   "Sharpe >= 0.5 p3": false,
+   "profitable p2 and p3": false,
+   "30 trades per period": false,
+   "profitable at 0.02%": true,
+   "works on the S&P": false,
+   "beats holding the index": false,
+   "day-shift family-wise p <= 0.05": false,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 0.35290823086540934,
+   "placebo_median": -0.041636942915603437,
+   "placebo_p95": 0.462819869538507,
+   "p_single": 0.0943089430894309,
+   "p_familywise": 1.0,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 138,
+   "t": 1.4075162644569201,
+   "p": 0.1615392133497675,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 138,
+   "t": 1.4075162644569201,
+   "p": 0.1615392133497675,
+   "p_bonf": 1.0
+  },
+  "dsr": {
+   "dsr": 4.4356402128145175e-05,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 0.35290823086540934,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 138,
+   "final_R": 7.646740871940129,
+   "dd_real": 2.8985865756009974,
+   "dd_median": 3.6319682570921468,
+   "dd_p5": 2.3933890627699705,
+   "dd_p95": 5.808369139563745,
+   "dd_worst": 8.985540161895662
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0
+ },
+ {
+  "idea": "last_hour_fade",
+  "unit": "-",
+  "pick": "k=1.5|X=X3|sides=long",
+  "status": "NEAR-MISS - failed 30 trades per period, beats holding the index",
+  "sharpe": {
+   "p1": 0.5309414374958908,
+   "p2": 0.6163789521575178,
+   "p3": 0.8504924904478927,
+   "all": 0.5832191491526137
+  },
+  "trades": {
+   "p1": 79,
+   "p2": 25,
+   "p3": 11,
+   "all": 115
+  },
+  "es_sharpe": {
+   "p1": 0.30104475315874313,
+   "p2": 0.7547009677519667,
+   "p3": 0.7164420941391396,
+   "all": 0.4433520694612785
+  },
+  "mnq_per_year": 708.5356939464249,
+  "mnq_avg_trade": 79.97304347826088,
+  "mes_per_year": 331.2750474583421,
+  "mes_avg_trade": 35.833333333333336,
+  "nnq_per_year": 68.8512813752373,
+  "hold_hours": {
+   "mean": 32.45246376811594,
+   "median": 24.0,
+   "max": 96.0
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": true,
+   "Sharpe >= 0.5 p2": true,
+   "Sharpe >= 0.5 p3": true,
+   "profitable p2 and p3": true,
+   "30 trades per period": false,
+   "profitable at 0.02%": true,
+   "works on the S&P": true,
+   "beats holding the index": false,
+   "day-shift family-wise p <= 0.05": false,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 0.5832191491526137,
+   "placebo_median": 0.1771545078406691,
+   "placebo_p95": 0.5767543611743865,
+   "p_single": 0.04878048780487805,
+   "p_familywise": 0.9186991869918699,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 115,
+   "t": 2.10265287275916,
+   "p": 0.03769680980495639,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 115,
+   "t": 2.10265287275916,
+   "p": 0.03769680980495639,
+   "p_bonf": 1.0
+  },
+  "dsr": {
+   "dsr": 0.0006036402217342347,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 0.5832191491526137,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 115,
+   "final_R": 20.173997427883332,
+   "dd_real": 4.169663277111853,
+   "dd_median": 5.170764209069675,
+   "dd_p5": 3.4225825833778463,
+   "dd_p95": 8.352975166142805,
+   "dd_worst": 14.781559017282323
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0
+ },
+ {
+  "idea": "weak_mornings",
+  "unit": "-",
+  "pick": "n=2|C=on|X=X3",
+  "status": "NEAR-MISS - failed Sharpe >= 0.5 p2, profitable p2 and p3, beats holding the index",
+  "sharpe": {
+   "p1": 0.549446470075796,
+   "p2": -0.44948979368456676,
+   "p3": 0.843511597237849,
+   "all": 0.28680269639448597
+  },
+  "trades": {
+   "p1": 188,
+   "p2": 76,
+   "p3": 40,
+   "all": 304
+  },
+  "es_sharpe": {
+   "p1": 0.1843516801089197,
+   "p2": 0.5360337761066015,
+   "p3": 0.8598424106511086,
+   "all": 0.3056363668169815
+  },
+  "mnq_per_year": 347.01355644146025,
+  "mnq_avg_trade": 14.894868421052628,
+  "mes_per_year": 386.4917069074113,
+  "mes_avg_trade": 16.363636363636363,
+  "nnq_per_year": 29.4361151909358,
+  "hold_hours": {
+   "mean": 35.28695175438597,
+   "median": 24.0,
+   "max": 120.0
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": true,
+   "Sharpe >= 0.5 p2": false,
+   "Sharpe >= 0.5 p3": true,
+   "profitable p2 and p3": false,
+   "30 trades per period": true,
+   "profitable at 0.02%": true,
+   "works on the S&P": true,
+   "beats holding the index": false,
+   "day-shift family-wise p <= 0.05": false,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 0.28680269639448597,
+   "placebo_median": 0.2140629296977692,
+   "placebo_p95": 0.638454828063858,
+   "p_single": 0.4097560975609756,
+   "p_familywise": 1.0,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 304,
+   "t": 0.2635275876868559,
+   "p": 0.7923230865846799,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 304,
+   "t": 0.2635275876868559,
+   "p": 0.7923230865846799,
+   "p_bonf": 1.0
+  },
+  "dsr": {
+   "dsr": 8.216504607264171e-05,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 0.28680269639448597,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 304,
+   "final_R": 3.8581966240483476,
+   "dd_real": 13.919018458519336,
+   "dd_median": 13.940614577626476,
+   "dd_p5": 9.28329256879191,
+   "dd_p95": 21.51970784557789,
+   "dd_worst": 30.962360823283625
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0
+ },
+ {
+  "idea": "pre_holiday",
+  "unit": "-",
+  "pick": "X=X3|C=C1",
+  "status": "NEAR-MISS - failed Sharpe >= 0.5 p2, profitable p2 and p3, 30 trades per period, works on the S&P, beats holding the index",
+  "sharpe": {
+   "p1": 0.5917777117048987,
+   "p2": -1.05034840961055,
+   "p3": 1.0392972706626642,
+   "all": 0.20567274915553216
+  },
+  "trades": {
+   "p1": 145,
+   "p2": 56,
+   "p3": 26,
+   "all": 227
+  },
+  "es_sharpe": {
+   "p1": 0.33559047663911507,
+   "p2": -1.156917143760504,
+   "p3": 0.835485714962596,
+   "all": -0.032784150615860055
+  },
+  "mnq_per_year": 202.91615650534254,
+  "mnq_avg_trade": 22.859137931034482,
+  "mes_per_year": -79.58516656191075,
+  "mes_avg_trade": -9.36936936936937,
+  "nnq_per_year": 18.285457259585172,
+  "hold_hours": {
+   "mean": 113.21767241379311,
+   "median": 120.0,
+   "max": 144.0
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": true,
+   "Sharpe >= 0.5 p2": false,
+   "Sharpe >= 0.5 p3": true,
+   "profitable p2 and p3": false,
+   "30 trades per period": false,
+   "profitable at 0.02%": true,
+   "works on the S&P": false,
+   "beats holding the index": false,
+   "day-shift family-wise p <= 0.05": false,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 0.20567274915553216,
+   "placebo_median": 0.2542454984944754,
+   "placebo_p95": 0.7096261465249837,
+   "p_single": 0.5609756097560976,
+   "p_familywise": 1.0,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 116,
+   "t": 1.4925199879933455,
+   "p": 0.13830124639074037,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 116,
+   "t": 1.4925199879933455,
+   "p": 0.13830124639074037,
+   "p_bonf": 1.0
+  },
+  "dsr": {
+   "dsr": 3.409735147765759e-05,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 0.20567274915553216,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 116,
+   "final_R": 8.033176313071277,
+   "dd_real": 5.6803146097536965,
+   "dd_median": 3.3692028355016195,
+   "dd_p5": 2.2408491337955407,
+   "dd_p95": 5.4720314025340455,
+   "dd_worst": 8.832194000723472
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0,
+  "pooled": {
+   "pool_p1_sh": 0.5917777117048987,
+   "pool_p1_tr": 145,
+   "pool_p2_sh": -1.05034840961055,
+   "pool_p2_tr": 56,
+   "pool_p3_sh": 1.0392972706626642,
+   "pool_p3_tr": 26,
+   "pool_all_sh": 0.20567274915553216,
+   "pool_all_tr": 227,
+   "pool_p1_sh_0.02%": 0.6039818722767684,
+   "pool_p2_sh_0.02%": -1.065086568315966,
+   "pool_p3_sh_0.02%": 1.0144756428211585,
+   "pool_all_sh_0.02%": 0.20644942880057415
+  }
+ },
+ {
+  "idea": "fear_night",
+  "unit": "-",
+  "pick": "p=70|D=off|W=W1",
+  "status": "NEAR-MISS - failed Sharpe >= 0.5 p2, Sharpe >= 0.5 p3, profitable p2 and p3, works on the S&P, beats holding the index",
+  "sharpe": {
+   "p1": 0.7527762161533104,
+   "p2": -0.2544228576784156,
+   "p3": 0.1366924009565202,
+   "all": 0.4926688710637328
+  },
+  "trades": {
+   "p1": 329,
+   "p2": 173,
+   "p3": 159,
+   "all": 661
+  },
+  "es_sharpe": {
+   "p1": 0.6943004724912429,
+   "p2": -0.6825706197664683,
+   "p3": -0.12768277400228556,
+   "all": 0.3653377241758665
+  },
+  "mnq_per_year": 317.1759521299028,
+  "mnq_avg_trade": 6.229742813918301,
+  "mes_per_year": 119.48419706874736,
+  "mes_avg_trade": 2.401315789473684,
+  "nnq_per_year": 20.21121889498102,
+  "hold_hours": {
+   "mean": 3.577433182047403,
+   "median": 4.0,
+   "max": 4.133333333333334
+  },
+  "checks": {
+   "Sharpe >= 0.5 p1": true,
+   "Sharpe >= 0.5 p2": false,
+   "Sharpe >= 0.5 p3": false,
+   "profitable p2 and p3": false,
+   "30 trades per period": true,
+   "profitable at 0.02%": true,
+   "works on the S&P": false,
+   "beats holding the index": false,
+   "day-shift family-wise p <= 0.05": false,
+   "Bonferroni p <= 0.05": false,
+   "deflated Sharpe >= 0.95": false
+  },
+  "dayshift": {
+   "real": 0.4926688710637328,
+   "placebo_median": -0.09601996085833267,
+   "placebo_p95": 0.41664284662005896,
+   "p_single": 0.02113821138211382,
+   "p_familywise": 0.9821138211382113,
+   "shifts": 614,
+   "family_versions": 680,
+   "family_max_median": 0.7775764436322004,
+   "sd_versions": 0.28618569912949404
+  },
+  "ttest_all": {
+   "n": 661,
+   "t": 0.969833407369251,
+   "p": 0.3324848084581536,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 661,
+   "t": 0.969833407369251,
+   "p": 0.3324848084581536,
+   "p_bonf": 1.0
+  },
+  "dsr": {
+   "dsr": 0.00018290476312681603,
+   "sr0_ann": 1.3206819349566878,
+   "sharpe_ann": 0.4926688710637328,
+   "n_trials": 286807
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 661,
+   "final_R": 26.787447087349662,
+   "dd_real": 24.230797234760665,
+   "dd_median": 20.59952833930901,
+   "dd_p5": 13.83437149072231,
+   "dd_p95": 32.61896817427698,
+   "dd_worst": 55.40494914435811
+  },
+  "hold_index_sharpe": {
+   "p1": 1.1254464925409953,
+   "p2": 0.5282605617331212,
+   "p3": 0.9561607820938582,
+   "all": 0.9501179741750252
+  },
+  "gap_exits": 0
+ }
+]

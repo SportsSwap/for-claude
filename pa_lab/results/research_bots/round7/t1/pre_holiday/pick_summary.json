@@ -1,0 +1,107 @@
+{
+ "idea": "pre_holiday",
+ "unit": "-",
+ "pick": "X=X3|C=C1",
+ "status": "NEAR-MISS - failed Sharpe >= 0.5 p2, profitable p2 and p3, 30 trades per period, works on the S&P, beats holding the index",
+ "sharpe": {
+  "p1": 0.5917777117048987,
+  "p2": -1.05034840961055,
+  "p3": 1.0392972706626642,
+  "all": 0.20567274915553216
+ },
+ "trades": {
+  "p1": 145,
+  "p2": 56,
+  "p3": 26,
+  "all": 227
+ },
+ "es_sharpe": {
+  "p1": 0.33559047663911507,
+  "p2": -1.156917143760504,
+  "p3": 0.835485714962596,
+  "all": -0.032784150615860055
+ },
+ "mnq_per_year": 202.91615650534254,
+ "mnq_avg_trade": 22.859137931034482,
+ "mes_per_year": -79.58516656191075,
+ "mes_avg_trade": -9.36936936936937,
+ "nnq_per_year": 18.285457259585172,
+ "hold_hours": {
+  "mean": 113.21767241379311,
+  "median": 120.0,
+  "max": 144.0
+ },
+ "checks": {
+  "Sharpe >= 0.5 p1": true,
+  "Sharpe >= 0.5 p2": false,
+  "Sharpe >= 0.5 p3": true,
+  "profitable p2 and p3": false,
+  "30 trades per period": false,
+  "profitable at 0.02%": true,
+  "works on the S&P": false,
+  "beats holding the index": false,
+  "day-shift family-wise p <= 0.05": false,
+  "Bonferroni p <= 0.05": false,
+  "deflated Sharpe >= 0.95": false
+ },
+ "dayshift": {
+  "real": 0.20567274915553216,
+  "placebo_median": 0.2542454984944754,
+  "placebo_p95": 0.7096261465249837,
+  "p_single": 0.5609756097560976,
+  "p_familywise": 1.0,
+  "shifts": 614,
+  "family_versions": 680,
+  "family_max_median": 0.7775764436322004,
+  "sd_versions": 0.28618569912949404
+ },
+ "ttest_all": {
+  "n": 116,
+  "t": 1.4925199879933455,
+  "p": 0.13830124639074037,
+  "p_bonf": 1.0
+ },
+ "ttest_family": {
+  "n": 116,
+  "t": 1.4925199879933455,
+  "p": 0.13830124639074037,
+  "p_bonf": 1.0
+ },
+ "dsr": {
+  "dsr": 3.409735147765759e-05,
+  "sr0_ann": 1.3206819349566878,
+  "sharpe_ann": 0.20567274915553216,
+  "n_trials": 286807
+ },
+ "mc": {
+  "n": 10000,
+  "trades": 116,
+  "final_R": 8.033176313071277,
+  "dd_real": 5.6803146097536965,
+  "dd_median": 3.3692028355016195,
+  "dd_p5": 2.2408491337955407,
+  "dd_p95": 5.4720314025340455,
+  "dd_worst": 8.832194000723472
+ },
+ "hold_index_sharpe": {
+  "p1": 1.1254464925409953,
+  "p2": 0.5282605617331212,
+  "p3": 0.9561607820938582,
+  "all": 0.9501179741750252
+ },
+ "gap_exits": 0,
+ "pooled": {
+  "pool_p1_sh": 0.5917777117048987,
+  "pool_p1_tr": 145,
+  "pool_p2_sh": -1.05034840961055,
+  "pool_p2_tr": 56,
+  "pool_p3_sh": 1.0392972706626642,
+  "pool_p3_tr": 26,
+  "pool_all_sh": 0.20567274915553216,
+  "pool_all_tr": 227,
+  "pool_p1_sh_0.02%": 0.6039818722767684,
+  "pool_p2_sh_0.02%": -1.065086568315966,
+  "pool_p3_sh_0.02%": 1.0144756428211585,
+  "pool_all_sh_0.02%": 0.20644942880057415
+ }
+}

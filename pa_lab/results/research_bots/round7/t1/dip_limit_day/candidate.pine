@@ -1,0 +1,208 @@
+// NEAR-MISS - failed 30 trades per period (29 in Oct 2021-Jul 2024, 8 in Aug 2024-Dec 2025) and the S&P Dec 2012-Sep 2021 (-0.03).
+// UNTESTED in TradingView - PA Lab round 7 (R7-T1, 2026-12-22). Paper trade / 1 contract only, not proven.
+// Lab result, real costs, Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025:
+//   Nasdaq (MNQ) 1.22 / 1.25 / 1.24 on 64 / 29 / 8 trades; S&P (MES) -0.03 / 1.23 / 0.39.
+//   1 MNQ: about $612 a year, $79 a trade; 1 MES about $181 a year. Held 2.0 hours on average.
+//   Luck tests: day-shift placebo family-wise p 0.011 (single 0.002); deflated Sharpe 0.25.
+//   Without the VIX/VXN gate (input): about 3x the trades but Sharpe 0.81 / 0.91 / 0.36.
+//   Shorts (input, OFF; same limit/exit/stop settings): IBS > 0.75 below the 200-day average - lost in
+//   2021-2025 in the lab (0.35 / -0.19 / -0.79); only for testing.
+// Rules: at the 16:00 New York close, if the day closed in the bottom 25% of its 09:30-16:00 range
+//   (IBS < 0.25) AND yesterday's VXN (Nasdaq) / VIX close is >= 5% above its 10-day average,
+//   place a BUY LIMIT at the close - 0.25 x ATR(14) for the next session (09:30-15:55 NY).
+//   If filled: resting sell limit (target) at that signal day's close; else sell at the 16:00 close.
+//   No stop by default (wide stops / none were best on this dip family).
+// SYDNEY: the signal is known at the 16:00 NY close (08:00 Sydney Nov-Mar, 06:00 Apr-Oct). Place the limit +
+//   target before bed: they only work 09:30-15:55 NY (01:30-07:55 Sydney summer / 23:30-05:55 winter).
+//   The 16:00 'flat by the close' exit is 08:00 Sydney Nov-Mar (by hand); Apr-Sep it needs a timed order /
+//   Trade-at-Settlement / an alert to a broker (the user is asleep at 06:00).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ/MES: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side).
+// Limit orders must trade 1 tick THROUGH the price to fill (as in the lab).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too; they only trade since 24 Aug 2026, so long lookbacks come
+//   from the "History symbol" (Auto = CME_MINI:MNQ1! on NNQ, CME_MINI:MES1! on NES). NNQ's 0.5-point tick doubles the
+//   slippage in points: set its commission and 1 tick (0.5 point) slippage under Settings > Properties.
+// CHART: an INTRADAY chart, 1-15 minutes best (30 minutes works if the times below fall on bar ends). The script builds
+//   each 09:30-16:00 New York day from the chart's candles and acts at the close of the candle ending at each time.
+//   Daily charts are not supported (the rule needs times of day). QQQ/SPY: only regular-hours candles exist, so any
+//   overnight part of the rule happens at the next regular-hours candle.
+// Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
+//@version=6
+strategy("NEAR-MISS (few trades) - PA Lab dip-day limit day trade (MNQ/MES/NNQ 1-15m) - UNTESTED - needs to be backtested",
+     shorttitle = "Dip limit day", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, backtest_fill_limits_assumption = 1, pyramiding = 0)
+
+// ---- Position size: works on any symbol ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- History symbol (long lookbacks only; orders and fills stay on this chart) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (1-15 minutes best): this rule acts at set times of day.")
+
+sessTz = "America/New_York"
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+mo = minOf(time)
+mc = minOf(time_close)
+// true on the candle that ends at clock minute m (or first passes it; a candle over midnight counts too)
+endsAt(m) => mc == m or (mo < m and mc > m) or (mc < mo and (m > mo or m < mc))
+// exits: the candle ending at m, or the first candle starting at/after m (charts without that candle, e.g. QQQ)
+atOrAfter(m) => endsAt(m) or (mo >= m and mo < m + 30)
+tickRound(x, up) => up ? math.ceil(x / syminfo.mintick) * syminfo.mintick : math.floor(x / syminfo.mintick) * syminfo.mintick
+
+ibsMax  = input.float(0.25, "Signal: IBS below (0.25 = close in the bottom 25% of the day)", step = 0.05)
+useVix  = input.bool(true, "Only when yesterday's VXN/VIX is stretched above its 10-day average")
+sMin    = input.float(0.05, "Stretch at least (0.05 = 5% above the 10-day average)", step = 0.01)
+kAtr    = input.float(0.25, "Buy limit = close minus this x ATR(14)", step = 0.25, minval = 0)
+winSel  = input.string("09:30-15:55 only", "Limit works", options = ["09:30-15:55 only", "From 18:00 (overnight) to 15:55"])
+exitSel = input.string("Target at the signal day's close, else 16:00", "Exit", options = ["Target at the signal day's close, else 16:00", "16:00 close only", "Target fill + 0.5 x ATR, else 16:00", "Target fill + 1 x ATR, else 16:00"])
+stopSel = input.string("None", "Stop", options = ["None", "1 x ATR(14)", "1.5 x ATR(14)"])
+doShort = input.bool(false, "Also shorts (lab: lost in 2021-2025)")
+volSel  = input.string("Auto", "Volatility index", options = ["Auto", "VXN", "VIX"], group = "Volatility")
+vxnSym  = input.symbol("CBOE:VXN", "VXN symbol", group = "Volatility")
+vixSym  = input.symbol("CBOE:VIX", "VIX symbol", group = "Volatility")
+
+// ---------- the day's regular-hours open / high / low / close, decided at the candle ending 960
+float dO = na
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+var float curO = na
+var float curH = na
+var float curL = na
+var int   curKey = na
+if mo >= 570 and mo < 960
+    k = dayKey(time)
+    if na(curKey) or k != curKey
+        curKey := k
+        curO := open
+        curH := high
+        curL := low
+    else
+        curH := math.max(curH, high)
+        curL := math.min(curL, low)
+    if endsAt(960)
+        dO := curO
+        dH := curH
+        dL := curL
+        dC := close
+        decide := true
+
+// ---------- day history (closes, true ranges, close-to-close returns)
+var closes = array.new_float()
+var trs    = array.new_float()
+var rets   = array.new_float()
+float prevC = na
+float atr14 = na
+float sig20 = na
+float ibs = na
+float r1 = na
+if decide
+    prevC := array.size(closes) > 0 ? array.last(closes) : na
+    sig20 := array.size(rets) >= 20 ? array.stdev(rets, false) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(trs, tr)
+    if array.size(trs) > 14
+        array.shift(trs)
+    atr14 := array.size(trs) == 14 ? array.avg(trs) : na
+    r1 := na(prevC) ? na : dC / prevC - 1
+    if not na(r1)
+        array.push(rets, r1)
+        if array.size(rets) > 20
+            array.shift(rets)
+    array.push(closes, dC)
+    if array.size(closes) > 30
+        array.shift(closes)
+    ibs := dH != dL ? (dC - dL) / (dH - dL) : 0.5
+
+// yesterday's VXN/VIX close vs the 10-day average of the closes up to yesterday (never today's close)
+chartKey = dayKey(time)
+volVals(sym) =>
+    [vt, c0, c1, s0, s1] = request.security(sym, "D", [time_tradingday, close, close[1], ta.sma(close, 10), ta.sma(close, 10)[1]], lookahead = barmerge.lookahead_on)
+    same = year(vt, "UTC") * 10000 + month(vt, "UTC") * 100 + dayofmonth(vt, "UTC") == chartKey
+    [same ? c1 : c0, same ? s1 : s0]
+isNas = str.contains(syminfo.root, "NQ") or str.contains(syminfo.ticker, "QQQ") or str.contains(syminfo.ticker, "NDX")
+[xC1, xS1] = volVals(vxnSym)
+[vC1, vS1] = volVals(vixSym)
+useVxn = volSel == "VXN" or (volSel == "Auto" and isNas)
+ivp = useVxn ? xC1 : vC1
+ivs = useVxn ? xS1 : vS1
+stretched = not na(ivs) and ivp >= (1 + sMin) * ivs
+sma200 = request.security(histTk, "D", ta.sma(close, 200)[1], lookahead = barmerge.lookahead_on)
+
+var float pendL = na
+var int   pendDir = 0
+var float sigC = na
+var float sigAtr = na
+var bool  armed = false
+// flat by the 16:00 close; unfilled orders are cancelled
+if decide
+    if strategy.position_size != 0
+        strategy.close_all(comment = "16:00")
+    strategy.cancel("Dip")
+    strategy.cancel("Pop")
+    pendDir := 0
+    armed := false
+    if not na(atr14)
+        if ibs < ibsMax and (not useVix or stretched)
+            pendDir := 1
+            pendL := tickRound(dC - kAtr * atr14, false)
+        else if doShort and ibs > 1 - ibsMax and not na(sma200) and dC < sma200
+            pendDir := -1
+            pendL := tickRound(dC + kAtr * atr14, true)
+        sigC := dC
+        sigAtr := atr14
+rthOnly = syminfo.type != "futures"
+placeNow = rthOnly ? decide : winSel == "09:30-15:55 only" ? endsAt(570) : (mo >= 1080 and not decide)
+if pendDir != 0 and not armed and placeNow
+    if pendDir > 0
+        strategy.entry("Dip", strategy.long, qty = orderQty(), limit = pendL)
+    else
+        strategy.entry("Pop", strategy.short, qty = orderQty(), limit = pendL)
+    armed := true
+if armed and endsAt(955) and strategy.position_size == 0
+    strategy.cancel("Dip")
+    strategy.cancel("Pop")
+    pendDir := 0
+    armed := false
+// exits while in the trade: target and stop rest from the fill
+if strategy.position_size != 0
+    fillPx = strategy.position_avg_price
+    dir = strategy.position_size > 0 ? 1 : -1
+    float tg = na
+    if exitSel == "Target at the signal day's close, else 16:00"
+        tg := sigC
+    else if exitSel == "Target fill + 0.5 x ATR, else 16:00"
+        tg := fillPx + dir * 0.5 * sigAtr
+    else if exitSel == "Target fill + 1 x ATR, else 16:00"
+        tg := fillPx + dir * 1.0 * sigAtr
+    if not na(tg) and dir * (tg - fillPx) <= 0
+        tg := fillPx + dir * syminfo.mintick
+    float st = na
+    if stopSel == "1 x ATR(14)"
+        st := fillPx - dir * sigAtr
+    else if stopSel == "1.5 x ATR(14)"
+        st := fillPx - dir * 1.5 * sigAtr
+    tgR = na(tg) ? na : tickRound(tg, dir > 0)
+    stR = na(st) ? na : tickRound(st, dir < 0)
+    if not na(tgR) or not na(stR)
+        strategy.exit("DipX", "Dip", limit = tgR, stop = stR)
+        strategy.exit("PopX", "Pop", limit = tgR, stop = stR)
+plot(pendDir != 0 ? pendL : na, "Next-day limit", color.new(color.green, 0), style = plot.style_linebr)

@@ -1,0 +1,93 @@
+{
+ "idea": "dip_limit_day",
+ "unit": "short",
+ "pick": "side=short|T=H2|G=G0|k=0.0|W=W1|X=X1|S=S1",
+ "status": "NEAR-MISS - failed Sharpe >= 0.5 p1, Sharpe >= 0.5 p2, Sharpe >= 0.5 p3, profitable p2 and p3, 30 trades per period, works on the S&P, beats holding the index",
+ "sharpe": {
+  "p1": 0.3513419533308904,
+  "p2": -0.1881000502736761,
+  "p3": -0.7864692882775893,
+  "all": 0.06213324213135203
+ },
+ "trades": {
+  "p1": 69,
+  "p2": 73,
+  "p3": 10,
+  "all": 152
+ },
+ "es_sharpe": {
+  "p1": -0.1649757592658764,
+  "p2": -0.34040247794175554,
+  "p3": -0.337599960657434,
+  "all": -0.22527689320319969
+ },
+ "mnq_per_year": -34.316099470666174,
+ "mnq_avg_trade": -2.8025000000000078,
+ "mes_per_year": -129.39629741949713,
+ "mes_avg_trade": -10.498366013071895,
+ "nnq_per_year": -6.198938575209525,
+ "hold_hours": {
+  "mean": 5.933552631578948,
+  "median": 6.483333333333333,
+  "max": 6.483333333333333
+ },
+ "checks": {
+  "Sharpe >= 0.5 p1": false,
+  "Sharpe >= 0.5 p2": false,
+  "Sharpe >= 0.5 p3": false,
+  "profitable p2 and p3": false,
+  "30 trades per period": false,
+  "profitable at 0.02%": true,
+  "works on the S&P": false,
+  "beats holding the index": false,
+  "day-shift family-wise p <= 0.05": false,
+  "Bonferroni p <= 0.05": false,
+  "deflated Sharpe >= 0.95": false
+ },
+ "dayshift": {
+  "real": 0.06213324213135203,
+  "placebo_median": -0.1629365556793066,
+  "placebo_p95": 0.23541238635513798,
+  "p_single": 0.17235772357723578,
+  "p_familywise": 1.0,
+  "shifts": 614,
+  "family_versions": 680,
+  "family_max_median": 0.7775764436322004,
+  "sd_versions": 0.28618569912949404
+ },
+ "ttest_all": {
+  "n": 152,
+  "t": 0.30541769981101285,
+  "p": 0.7604686570842829,
+  "p_bonf": 1.0
+ },
+ "ttest_family": {
+  "n": 152,
+  "t": 0.30541769981101285,
+  "p": 0.7604686570842829,
+  "p_bonf": 1.0
+ },
+ "dsr": {
+  "dsr": 3.312785884410521e-06,
+  "sr0_ann": 1.3206819349566878,
+  "sharpe_ann": 0.06213324213135203,
+  "n_trials": 286807
+ },
+ "mc": {
+  "n": 10000,
+  "trades": 152,
+  "final_R": 2.1453435616130543,
+  "dd_real": 3.916409042259656,
+  "dd_median": 6.2704412575278266,
+  "dd_p5": 4.124954349156745,
+  "dd_p95": 9.800666103995422,
+  "dd_worst": 15.107220221533948
+ },
+ "hold_index_sharpe": {
+  "p1": 1.1254464925409953,
+  "p2": 0.5282605617331212,
+  "p3": 0.9561607820938582,
+  "all": 0.9501179741750252
+ },
+ "gap_exits": 0
+}
