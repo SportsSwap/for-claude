@@ -11,6 +11,8 @@
 //   (fractions only on coins). On futures (MNQ1!, MES1!, NQ1!, ES1!) each unit is at least 1 contract and the
 //   "max exposure" cap is not used (it is for spot coins; futures use margin). Costs preset to 0.1% a side (Binance, as tested): for stocks/ETFs set ~0.02%, for MNQ
 //   $0.62 per contract per side + 1 tick, under Settings > Properties.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("Turtle S1/S2 - UNTESTED - needs to be backtested (lab: passed all but luck test)", overlay = true,
          pyramiding = 4, initial_capital = 10000, margin_long = 0, margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.1,
          default_qty_type = strategy.fixed)

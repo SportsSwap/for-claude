@@ -23,6 +23,10 @@
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("NEAR-MISS (failed p2/p3) - Momentum Pinball, first-hour break (MNQ/MES) - UNTESTED in TradingView",
      shorttitle = "Pinball", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
@@ -38,6 +42,12 @@ lbrLag  = input.int(2, "LBR/RSI change length (days)", minval = 1)
 loT     = input.float(30, "Buy day below")
 hiT     = input.float(70, "Sell day above")
 useTrend = input.bool(true, "200-day average trend filter")
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
 maxR    = input.float(0.8, "Skip if first range > this x ATR(14) (0 = off)", minval = 0)
 
 // ---- Position size: works on any symbol ----
@@ -58,6 +68,9 @@ if not timeframe.isintraday or timeframe.in_seconds() > 1800
 rthId = ticker.modify(syminfo.tickerid, session.regular)
 [lbrP, smaP, cP, atrP] = request.security(rthId, "D", [ta.rsi(close - close[lbrLag], 3)[1], ta.sma(close, 200)[1],
      close[1], ta.atr(14)[1]], lookahead = barmerge.lookahead_on)
+// NNQ / NES: the 200-day average from the History symbol's regular-hours days (same prices, long history)
+smaPH = request.security(ticker.modify(histTk, session.regular), "D", ta.sma(close, 200)[1], lookahead = barmerge.lookahead_on)
+smaU = useHist and na(smaP) ? smaPH : smaP
 
 oMin = hour(time, TZ) * 60 + minute(time, TZ)
 cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
@@ -76,9 +89,9 @@ if isFirst
     rL := low
     setup := 0
     if not carry and not na(lbrP)
-        if lbrP < loT and (not useTrend or cP > smaP)
+        if lbrP < loT and (not useTrend or cP > smaU)
             setup := 1
-        else if lbrP > hiT and (not useTrend or cP < smaP)
+        else if lbrP > hiT and (not useTrend or cP < smaU)
             setup := -1
 else if inRth and oMin < openM + rangeN
     rH := math.max(rH, high)

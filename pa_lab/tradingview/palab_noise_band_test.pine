@@ -19,6 +19,8 @@
 // 100% of equity is less than one NQ contract and TradingView would round the order to zero.
 // For futures also set Properties > Commission to about $2 per contract (NQ) or $0.50 (MNQ):
 // the default 0.01% of trade value is right for stocks but far too high for futures.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PA Lab Noise Band TEST", shorttitle="Noise Band TEST", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01,

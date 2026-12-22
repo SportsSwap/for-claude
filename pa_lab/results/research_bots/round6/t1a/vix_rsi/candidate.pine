@@ -29,6 +29,10 @@
 //   and margin under Settings > Properties if you want TradingView to check it.
 // Lab data: Dukascopy Nasdaq-100 / S&P 500 minutes Dec 2012 - 31 Dec 2025. 2026 was never seen - test it there.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("NEAR-MISS (few trades) - PA Lab VIX reversal dip (any timeframe) - UNTESTED - needs to be backtested",
      shorttitle = "VIX reversal dip", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
@@ -230,8 +234,15 @@ if decide
         for j = sz - 5 to sz - 1
             downs += array.get(closes, j) < array.get(closes, j - 1) ? 1 : 0
         mdd := downs >= 4 and not na(sma5) and dC < sma5
-// 200-day average from the symbol's daily data when the chart has fewer than 200 days (long warm-up never blocks)
-sma200D = request.security(syminfo.tickerid, "D", ta.sma(close, 200)[1], lookahead = barmerge.lookahead_on)
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
+// 200-day average from the symbol's daily data when the chart has fewer than 200 days (long warm-up never blocks);
+//   on NNQ / NES from the History symbol's daily data (same prices, long history)
+sma200D = request.security(histTk, "D", ta.sma(close, 200)[1], lookahead = barmerge.lookahead_on)
 trendOk = na(sma200) ? (not na(sma200D) and dC > sma200D) : dC > sma200
 
 // ---------- 4) trade bookkeeping (held = closes after the fill day)

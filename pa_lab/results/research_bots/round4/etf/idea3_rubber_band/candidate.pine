@@ -21,6 +21,8 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // Small difference: in the lab a new entry may happen at the same close as an exit; here it waits a day.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("FAILED (below buy-and-hold) - Rubber band (any timeframe) - for a look - UNTESTED in TradingView",
      shorttitle = "Rubber band", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0, process_orders_on_close = true,
      pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)

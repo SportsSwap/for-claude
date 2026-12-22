@@ -25,6 +25,8 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account; set your real margin
 //   under Settings > Properties if you want TradingView to check it.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PASSED all but luck test - PA Lab Month-end flow dip (any timeframe) - UNTESTED - needs to be backtested", shorttitle="Month-end dip", overlay=true, initial_capital=10000, margin_long=0, margin_short=0,
      max_bars_back=500, commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
      process_orders_on_close=true)

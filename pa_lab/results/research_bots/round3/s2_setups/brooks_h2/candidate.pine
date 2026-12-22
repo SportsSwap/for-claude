@@ -12,6 +12,8 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
 //   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("NEAR-MISS - failed out-of-sample & luck tests: Brooks H2/L2 2h (UNTESTED in TradingView - lab candidate)",
      shorttitle="H2L2 near-miss", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type=strategy.commission.percent, commission_value=0.003, slippage=1)

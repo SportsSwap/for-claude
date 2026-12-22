@@ -12,6 +12,8 @@
 // Costs: 0.15% a side (Binance 0.1% fee + 0.05% slippage, as tested). On other symbols set exact costs under
 //   Settings > Properties (MNQ: commission $0.62 per contract per side + slippage 1 tick; stocks/ETFs about 0.02%).
 // Position size: "Auto" = 1 contract on futures, 12.5% of equity (the lab's 1/8 per coin) on coins, stocks, ETFs.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("R4 Vortex+MACD 4h - PASSED all but luck test - UNTESTED in TradingView", overlay = true,
      process_orders_on_close = true, pyramiding = 0, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.15)   // 0.1% fee + 0.05% slippage per side

@@ -13,6 +13,10 @@
 // Default is 1x (never borrow). Above 1x means borrowing (margin); the margin setting (25%, a broker's usual
 // maintenance level) stops TradingView from margin-calling a 2x position on small dips. TradingView pays no interest
 // on the cash part; the lab did.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("PA Lab Volatility-managed QQQ", shorttitle="VolMgd QQQ", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed,
      commission_type=strategy.commission.percent, commission_value=0.05,
@@ -21,6 +25,12 @@ strategy("PA Lab Volatility-managed QQQ", shorttitle="VolMgd QQQ", overlay=true,
 cap      = input.float(1.0, "Most exposure (1 = never borrow, e.g. an IBKR cash account; 2 = up to 2x with margin)", minval = 0.1, maxval = 3.0, step = 0.5)
 minMonths = input.int(12, "Months of history before it starts", minval = 2)
 minTrade = input.float(0.05, "Skip rebalances smaller than this share of the account", minval = 0.0, step = 0.01)
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
 
 // ---------------------------------------------------------------- this month's daily-return variance
 float r = close / close[1] - 1
@@ -51,23 +61,57 @@ if not na(r)
     s2 += r * r
     nd += 1
 
-// ---------------------------------------------------------------- rebalance once a month
-if newMonth and not na(expo) and timeframe.isdaily
-    float target = strategy.equity * expo / close
-    float delta = target - strategy.position_size
-    if math.abs(delta) * close > minTrade * strategy.equity
-        if delta > 0
-            strategy.order("Rebalance up", strategy.long, qty = delta, comment = "to " + str.tostring(expo, "#.##") + "x")
-        else
-            strategy.order("Rebalance down", strategy.short, qty = -delta, comment = "to " + str.tostring(expo, "#.##") + "x")
-        alert(syminfo.ticker + " Vol-managed: set exposure to " + str.tostring(expo, "#.##") + "x of the account", alert.freq_once_per_bar_close)
+// ---------------------------------------------------------------- NNQ / NES: the same exposure from the History symbol
+// The monthly variances need a year of days, so on NNQ/NES they are worked out on the History symbol's daily bars
+// (the same rule as above; each month's exposure uses only months that have ended). Elsewhere: this chart, as before.
+volExpo() =>
+    float hr = close / close[1] - 1
+    var float h1 = 0.0
+    var float h2 = 0.0
+    var int hn = 0
+    var array<float> hPast = array.new_float()
+    var float hExpo = na
+    bool hNew = month(time) != month(time[1])
+    if hNew and hn >= 10
+        float hv = (h2 - h1 * h1 / hn) / (hn - 1)
+        if array.size(hPast) >= minMonths - 1
+            hExpo := math.min(cap, array.median(hPast) / hv)
+        array.push(hPast, hv)
+        h1 := 0.0
+        h2 := 0.0
+        hn := 0
+    else if hNew
+        h1 := 0.0
+        h2 := 0.0
+        hn := 0
+    if not na(hr)
+        h1 += hr
+        h2 += hr * hr
+        hn += 1
+    hExpo
+float expoH = request.security(histTk, "D", volExpo(), lookahead = barmerge.lookahead_off)
+float expoU = useHist ? expoH : expo
 
-plot(expo, "Exposure (x account)", color.new(color.blue, 0), display = display.data_window)
+// ---------------------------------------------------------------- rebalance once a month
+// size in shares (QQQ, SPY) or whole contracts on futures (NNQ, MNQ...): account x exposure / (price x point value)
+if newMonth and not na(expoU) and timeframe.isdaily
+    float target = strategy.equity * expoU / (close * syminfo.pointvalue)
+    if syminfo.type == "futures"
+        target := math.round(target)
+    float delta = target - strategy.position_size
+    if math.abs(delta) * close * syminfo.pointvalue > minTrade * strategy.equity
+        if delta > 0
+            strategy.order("Rebalance up", strategy.long, qty = delta, comment = "to " + str.tostring(expoU, "#.##") + "x")
+        else
+            strategy.order("Rebalance down", strategy.short, qty = -delta, comment = "to " + str.tostring(expoU, "#.##") + "x")
+        alert(syminfo.ticker + " Vol-managed: set exposure to " + str.tostring(expoU, "#.##") + "x of the account", alert.freq_once_per_bar_close)
+
+plot(expoU, "Exposure (x account)", color.new(color.blue, 0), display = display.data_window)
 
 var label status = na
 if barstate.islast
     label.delete(status)
     string tfw = timeframe.isdaily ? "" : "\nUSE A DAILY CHART"
-    status := label.new(bar_index, high, "Exposure now: " + (na(expo) ? "starting (needs " + str.tostring(minMonths) + " months)" : str.tostring(expo, "#.##") + "x") +
+    status := label.new(bar_index, high, "Exposure now: " + (na(expoU) ? "starting (needs " + str.tostring(minMonths) + " months)" : str.tostring(expoU, "#.##") + "x") +
          "\nSet once a month from last month's volatility" + tfw, style = label.style_label_down,
          color = color.new(color.blue, 20), textcolor = color.white, size = size.small)

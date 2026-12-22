@@ -21,6 +21,8 @@
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("NEAR-MISS (failed p3 + placebo) - Noise area on NR4/triangle + low-RSI days (MNQ/MES) - UNTESTED in TradingView",
      shorttitle = "Noise area D7", overlay = true, process_orders_on_close = true, initial_capital = 10000,
      margin_long = 0, margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)

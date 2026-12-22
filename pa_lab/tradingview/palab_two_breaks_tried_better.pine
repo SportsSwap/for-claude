@@ -14,6 +14,8 @@
 //   Stop below the area / the dip's low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
 // The video's +224R is counted "at the highest target each trade reached" (the best point price reached, not a real
 // exit). This script uses real exits: stop, target, or the end-of-day close.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PA Lab 2 Breaks 1 Tap: tested, tried to make better (failed luck test)", shorttitle="2B1T tried better", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,

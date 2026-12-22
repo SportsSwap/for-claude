@@ -20,6 +20,8 @@
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("NEAR-MISS - failed luck test: Hoffman IRB 30m (UNTESTED in TradingView - lab candidate)", overlay = true,
      pyramiding = 0, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)

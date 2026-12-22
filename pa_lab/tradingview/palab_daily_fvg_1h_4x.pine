@@ -9,6 +9,8 @@
 // bar that hits both stop and target it may not assume the stop first (the lab does).
 // Margin is not modelled (one contract, as in the lab).
 // Paper trade before risking money.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PA Lab Daily Fair Value Gap, 1h, 4x target", shorttitle="PALab Daily FVG 4x", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.cash_per_contract, commission_value=2.0, slippage=1,

@@ -5,6 +5,8 @@
 // NQ prices (limit, stop, target) are converted to ETF prices with the ETF's leverage.
 // NOT TESTED BY THE LAB: the lab tested NQ itself. Paper trade before risking money.
 // ETFs trade 9:30-16:00 New York, so a gap seen after NQ's 17:00 close is acted on next morning.
+// NNQ1! (E-nano, $0.20 a point): this script trades ETFs only (TQQQ/SQQQ/QQQ chart). CME_MINI:NNQ1! can be the
+//   signal market (same prices as NQ), but NQ1!/MNQ1! have the long history (NNQ only trades since 24 Aug 2026).
 strategy("PA Lab Daily FVG on ETF", shorttitle="PALab FVG ETF", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.cash, default_qty_value=10000,
      commission_type=strategy.commission.percent, commission_value=0.0, slippage=1,

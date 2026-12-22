@@ -27,6 +27,8 @@
 //   - On a 3-minute or bigger chart the time exit is the close of the chart bar that holds the exit minute.
 //   - On 30-minute and 1-hour charts the 15-minute trailing stop can miss swings (it sees 15-minute bars late).
 //   - If the exit-time bar is missing, the trade closes on the next bar (the Python test uses the last bar before).
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PA Lab CE50 Opening Range (TESTED: Nasdaq)", shorttitle="CE50 TESTED", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,

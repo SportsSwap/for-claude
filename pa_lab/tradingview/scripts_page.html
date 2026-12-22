@@ -71,6 +71,8 @@ code { font-family: var(--mono); font-size: 0.8rem; color: var(--code-fg); white
 // bar that hits both stop and target it may not assume the stop first (the lab does).
 // Margin is not modelled (one contract, as in the lab).
 // Paper trade before risking money.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab 15m Level Breakout&quot;, shorttitle=&quot;PALab Breakout&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.cash_per_contract, commission_value=2.0, slippage=1,
@@ -243,6 +245,8 @@ if barstate.islast
 // bar that hits both stop and target it may not assume the stop first (the lab does).
 // Margin is not modelled (one contract, as in the lab).
 // Paper trade before risking money.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Daily Fair Value Gap, 1h&quot;, shorttitle=&quot;PALab Daily FVG&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.cash_per_contract, commission_value=2.0, slippage=1,
@@ -354,6 +358,8 @@ plotshape(placedShort, &quot;Gap: sell limit placed&quot;, shape.triangledown, l
 // 100% of equity is less than one NQ contract and TradingView would round the order to zero.
 // For futures also set Properties &gt; Commission to about $2 per contract (NQ) or $0.50 (MNQ):
 // the default 0.01% of trade value is right for stocks but far too high for futures.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Noise Band&quot;, shorttitle=&quot;Noise Band&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01,
@@ -577,6 +583,8 @@ if barstate.islast
 // 100% of equity is less than one NQ contract and TradingView would round the order to zero.
 // For futures also set Properties &gt; Commission to about $2 per contract (NQ) or $0.50 (MNQ):
 // the default 0.01% of trade value is right for stocks but far too high for futures.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Noise Band TEST&quot;, shorttitle=&quot;Noise Band TEST&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01,
@@ -816,6 +824,8 @@ if barstate.islast
 // LAB RESULT (Nasdaq-100 minutes 2013-2026, one NQ contract after costs): -$25,327 (2013-Sep 2021),
 // +$8,033 (2022-Jul 2024), -$4,385 (Aug 2024-Nov 2026); win rate 19-26%; direction no better than
 // random. On the S&amp;P 500 it lost in all three periods. For testing only.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab First Candle Rule TEST&quot;, shorttitle=&quot;First Candle TEST&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01,
@@ -964,6 +974,8 @@ plotshape(retestNow, &quot;Retest of the gap&quot;, shape.circle, location.above
 // are the ones that look like &quot;missed&quot; winners. &quot;At the candle&#x27;s close&quot; enters straight away instead;
 // in the lab it was no better overall (1 of 16 picks held up, on only 2-6 trades a period).
 // Futures: trades a fixed number of contracts; set Properties &gt; Commission to Cash per contract.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Wickless Candles 1:1 ratio&quot;, shorttitle=&quot;Wickless 1:1&quot;, overlay=true,
      process_orders_on_close=false, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -1158,6 +1170,8 @@ if barstate.islast
 // lost after costs. No version picked on the early years kept making money in the later years.
 // Stops smaller than about 1 x ATR did worse, not better: normal wiggles hit them. For testing only.
 // Futures: trades a fixed number of contracts; set Properties &gt; Commission to Cash per contract.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Wickless Candles 3:1 ratio&quot;, shorttitle=&quot;Wickless 3:1&quot;, overlay=true,
      process_orders_on_close=false, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -1354,6 +1368,8 @@ if barstate.islast
 //   Sharpe 1.12 (2013-21), 1.49 (2021-24), 1.24 (2024-26); about 79 trades a year, 36% winners,
 //   average win +0.77%, average loss -0.28%, max drawdown about 9%. Made money in 11 of 14 years.
 //   It was the ONLY day-trading rule that beat randomly reshuffled days after paying for testing 48 of them.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Supertrend Day Trade&quot;, shorttitle=&quot;ST Day&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -1491,6 +1507,8 @@ if barstate.islast
 //      like the volatility sizing in Zarattini, Aziz &amp; Barbon&#x27;s SPY paper.
 // The lab will test these filters properly once its minute data is back; until then compare them in the Strategy
 // Tester. Chart: QQQ, or NQ1!/MNQ1! on regular trading hours; 15-minute is the base rule&#x27;s tested chart.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab Supertrend Day Trade with filters (needs to be tested)&quot;, shorttitle=&quot;ST Day Filt (test)&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -1670,6 +1688,10 @@ if barstate.islast
 // Default is 1x (never borrow). Above 1x means borrowing (margin); the margin setting (25%, a broker&#x27;s usual
 // maintenance level) stops TradingView from margin-calling a 2x position on small dips. TradingView pays no interest
 // on the cash part; the lab did.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
+//   On NNQ (and NES, the E-nano S&amp;P) the long daily lookbacks come from MNQ1! / MES1! (setting &quot;History symbol&quot;,
+//   completed days only); orders and fills stay on the chart.
 strategy(&quot;PA Lab Volatility-managed QQQ&quot;, shorttitle=&quot;VolMgd QQQ&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.fixed,
      commission_type=strategy.commission.percent, commission_value=0.05,
@@ -1678,6 +1700,12 @@ strategy(&quot;PA Lab Volatility-managed QQQ&quot;, shorttitle=&quot;VolMgd QQQ&
 cap      = input.float(1.0, &quot;Most exposure (1 = never borrow, e.g. an IBKR cash account; 2 = up to 2x with margin)&quot;, minval = 0.1, maxval = 3.0, step = 0.5)
 minMonths = input.int(12, &quot;Months of history before it starts&quot;, minval = 2)
 minTrade = input.float(0.05, &quot;Skip rebalances smaller than this share of the account&quot;, minval = 0.0, step = 0.01)
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&amp;P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string(&quot;Auto&quot;, &quot;History symbol (for long lookbacks)&quot;, group = &quot;History&quot;,
+     tooltip = &quot;Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&amp;P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.&quot;)
+string histTk = histIn != &quot;Auto&quot; and str.length(histIn) &gt; 0 ? histIn : syminfo.root == &quot;NNQ&quot; ? &quot;CME_MINI:MNQ1!&quot; : syminfo.root == &quot;NES&quot; ? &quot;CME_MINI:MES1!&quot; : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
 
 // ---------------------------------------------------------------- this month&#x27;s daily-return variance
 float r = close / close[1] - 1
@@ -1708,24 +1736,58 @@ if not na(r)
     s2 += r * r
     nd += 1
 
-// ---------------------------------------------------------------- rebalance once a month
-if newMonth and not na(expo) and timeframe.isdaily
-    float target = strategy.equity * expo / close
-    float delta = target - strategy.position_size
-    if math.abs(delta) * close &gt; minTrade * strategy.equity
-        if delta &gt; 0
-            strategy.order(&quot;Rebalance up&quot;, strategy.long, qty = delta, comment = &quot;to &quot; + str.tostring(expo, &quot;#.##&quot;) + &quot;x&quot;)
-        else
-            strategy.order(&quot;Rebalance down&quot;, strategy.short, qty = -delta, comment = &quot;to &quot; + str.tostring(expo, &quot;#.##&quot;) + &quot;x&quot;)
-        alert(syminfo.ticker + &quot; Vol-managed: set exposure to &quot; + str.tostring(expo, &quot;#.##&quot;) + &quot;x of the account&quot;, alert.freq_once_per_bar_close)
+// ---------------------------------------------------------------- NNQ / NES: the same exposure from the History symbol
+// The monthly variances need a year of days, so on NNQ/NES they are worked out on the History symbol&#x27;s daily bars
+// (the same rule as above; each month&#x27;s exposure uses only months that have ended). Elsewhere: this chart, as before.
+volExpo() =&gt;
+    float hr = close / close[1] - 1
+    var float h1 = 0.0
+    var float h2 = 0.0
+    var int hn = 0
+    var array&lt;float&gt; hPast = array.new_float()
+    var float hExpo = na
+    bool hNew = month(time) != month(time[1])
+    if hNew and hn &gt;= 10
+        float hv = (h2 - h1 * h1 / hn) / (hn - 1)
+        if array.size(hPast) &gt;= minMonths - 1
+            hExpo := math.min(cap, array.median(hPast) / hv)
+        array.push(hPast, hv)
+        h1 := 0.0
+        h2 := 0.0
+        hn := 0
+    else if hNew
+        h1 := 0.0
+        h2 := 0.0
+        hn := 0
+    if not na(hr)
+        h1 += hr
+        h2 += hr * hr
+        hn += 1
+    hExpo
+float expoH = request.security(histTk, &quot;D&quot;, volExpo(), lookahead = barmerge.lookahead_off)
+float expoU = useHist ? expoH : expo
 
-plot(expo, &quot;Exposure (x account)&quot;, color.new(color.blue, 0), display = display.data_window)
+// ---------------------------------------------------------------- rebalance once a month
+// size in shares (QQQ, SPY) or whole contracts on futures (NNQ, MNQ...): account x exposure / (price x point value)
+if newMonth and not na(expoU) and timeframe.isdaily
+    float target = strategy.equity * expoU / (close * syminfo.pointvalue)
+    if syminfo.type == &quot;futures&quot;
+        target := math.round(target)
+    float delta = target - strategy.position_size
+    if math.abs(delta) * close * syminfo.pointvalue &gt; minTrade * strategy.equity
+        if delta &gt; 0
+            strategy.order(&quot;Rebalance up&quot;, strategy.long, qty = delta, comment = &quot;to &quot; + str.tostring(expoU, &quot;#.##&quot;) + &quot;x&quot;)
+        else
+            strategy.order(&quot;Rebalance down&quot;, strategy.short, qty = -delta, comment = &quot;to &quot; + str.tostring(expoU, &quot;#.##&quot;) + &quot;x&quot;)
+        alert(syminfo.ticker + &quot; Vol-managed: set exposure to &quot; + str.tostring(expoU, &quot;#.##&quot;) + &quot;x of the account&quot;, alert.freq_once_per_bar_close)
+
+plot(expoU, &quot;Exposure (x account)&quot;, color.new(color.blue, 0), display = display.data_window)
 
 var label status = na
 if barstate.islast
     label.delete(status)
     string tfw = timeframe.isdaily ? &quot;&quot; : &quot;\nUSE A DAILY CHART&quot;
-    status := label.new(bar_index, high, &quot;Exposure now: &quot; + (na(expo) ? &quot;starting (needs &quot; + str.tostring(minMonths) + &quot; months)&quot; : str.tostring(expo, &quot;#.##&quot;) + &quot;x&quot;) +
+    status := label.new(bar_index, high, &quot;Exposure now: &quot; + (na(expoU) ? &quot;starting (needs &quot; + str.tostring(minMonths) + &quot; months)&quot; : str.tostring(expoU, &quot;#.##&quot;) + &quot;x&quot;) +
          &quot;\nSet once a month from last month&#x27;s volatility&quot; + tfw, style = label.style_label_down,
          color = color.new(color.blue, 20), textcolor = color.white, size = size.small)
 </code></pre></div>
@@ -1753,6 +1815,8 @@ if barstate.islast
 //   Stop below the area / the dip&#x27;s low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
 // The video&#x27;s +224R is counted &quot;at the highest target each trade reached&quot; (the best point price reached, not a real
 // exit). This script uses real exits: stop, target, or the end-of-day close.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab 2 Breaks 1 Tap (UNTESTED - needs to be backtested)&quot;, shorttitle=&quot;2 Breaks 1 Tap UNTESTED&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -1960,6 +2024,8 @@ if barstate.islast
 //   Stop below the area / the dip&#x27;s low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
 // The video&#x27;s +224R is counted &quot;at the highest target each trade reached&quot; (the best point price reached, not a real
 // exit). This script uses real exits: stop, target, or the end-of-day close.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab 2 Breaks 1 Tap (lab settings: MES 30m, not proven)&quot;, shorttitle=&quot;2 Breaks 1 Tap LAB&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -2185,6 +2251,8 @@ if barstate.islast
 //   Stop below the area / the dip&#x27;s low (minus 0.1 ATR); target = R x the risk. Sells are the mirror image.
 // The video&#x27;s +224R is counted &quot;at the highest target each trade reached&quot; (the best point price reached, not a real
 // exit). This script uses real exits: stop, target, or the end-of-day close.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab 2 Breaks 1 Tap: tested, tried to make better (failed luck test)&quot;, shorttitle=&quot;2B1T tried better&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
@@ -2431,6 +2499,8 @@ if barstate.islast
 //   - On a 3-minute or bigger chart the time exit is the close of the chart bar that holds the exit minute.
 //   - On 30-minute and 1-hour charts the 15-minute trailing stop can miss swings (it sees 15-minute bars late).
 //   - If the exit-time bar is missing, the trade closes on the next bar (the Python test uses the last bar before).
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ&#x27;s commission from your broker under Settings &gt; Properties.
 strategy(&quot;PA Lab CE50 Opening Range (TESTED: Nasdaq)&quot;, shorttitle=&quot;CE50 TESTED&quot;, overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,

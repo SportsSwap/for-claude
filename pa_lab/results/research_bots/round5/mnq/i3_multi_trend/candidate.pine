@@ -14,6 +14,10 @@
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: the lab used $1.50 per contract per side + 1 tick here; $0.62 is the usual IBKR MNQ commission).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("Multi-horizon trend 1/3/12m (any timeframe) - UNTESTED - needs to be backtested (lab: passed all but luck test)",
      overlay = true, process_orders_on_close = true, initial_capital = 100000, max_bars_back = 500, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
@@ -27,6 +31,21 @@ capLev   = input.float(2.0, "Max exposure (x account)", minval = 0.1)
 l1 = input.int(21, "Short lookback (days)")
 l2 = input.int(63, "Medium lookback (days)")
 l3 = input.int(252, "Long lookback (days)")
+
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
+// the history symbol's daily closes l1 / l2 / l3 days back and its 20-day volatility up to YESTERDAY
+// (offsets of 1 or more with lookahead_on = completed daily bars only, no look-ahead)
+histVals() =>
+    float hr = close / close[1] - 1
+    float hm = ta.sma(hr, volN)
+    float hv = math.sqrt(math.max(0.0, ta.sma(hr * hr, volN) - hm * hm)) * math.sqrt(252)
+    [close[l1], close[l2], close[l3], hv[1]]
+[hC1, hC2, hC3, hVol] = request.security(histTk, "D", histVals(), lookahead = barmerge.lookahead_on)
 
 // ---- Position size: works on any symbol ----
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
@@ -86,6 +105,10 @@ if decide
             sq += r * r
         mean = sm / volN
         vol := math.sqrt(math.max(0.0, sq / volN - mean * mean)) * math.sqrt(252)
+    // NNQ/NES (short history): today's close against the history symbol's closes l1/l2/l3 days back
+    if useHist and na(S) and not na(hC3) and not na(hVol)
+        S := (sgn(close / hC1 - 1) + sgn(close / hC2 - 1) + sgn(close / hC3 - 1)) / 3
+        vol := hVol
     // last trading day of the week / month (judged on the trading day's date)
     // time_tradingday is midnight UTC of the trading day, so daily charts read the date in UTC (New York time would
     //   show the evening before and Friday would never come); intraday charts read the candle's own New York date

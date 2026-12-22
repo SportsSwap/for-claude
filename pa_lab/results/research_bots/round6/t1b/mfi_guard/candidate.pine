@@ -25,12 +25,22 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account; set your real margin
 //   under Settings > Properties if you want TradingView to check it.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("NEAR-MISS (lost p3, luck) - PA Lab MFI-2 guarded (any timeframe) - UNTESTED - needs to be backtested", shorttitle="MFI-2 guarded", overlay=true, initial_capital=10000, margin_long=0, margin_short=0,
      max_bars_back=500, commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
      process_orders_on_close=true)
 
 mfiMax = input.float(10, "Buy when the ETF's 2-day MFI is below", step=1)
 useReg = input.bool(true, "Skip when below the 200-day average AND 20-day volatility is in its top 20% of the year")
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
 stopK   = input.float(0.0, "Emergency stop (x ATR 14 of the days; 0 = no stop)", minval=0)
 maxDays = input.int(10, "Sell at the 16:00 close of this day at the latest", minval=1)
 
@@ -195,6 +205,10 @@ if decide
     sma5   := lastMean(closes, 5)
     sma200 := lastMean(closes, 200)
 
+// NNQ / NES (short history): the regime guard's 200-day average (last 199 completed daily closes + today's close) and
+//   the 80th percentile of the past year's 20-day volatility (up to yesterday) from the History symbol's days
+[h199, hQ80] = request.security(histTk, "D", [ta.sma(close, 199)[1],
+     ta.percentile_linear_interpolation(ta.stdev(math.log(close / close[1]), 20, false), 252, 80)[1]], lookahead = barmerge.lookahead_on)
 var rets = array.new_float()
 var rvH  = array.new_float()
 bool skip = false
@@ -203,6 +217,10 @@ if decide
         pushCap(rets, math.log(dC / prevC), 30)
     rv20 = lastStd(rets, 20, false)
     q80 = array.size(rvH) >= 252 ? array.percentile_linear_interpolation(rvH, 80) : na
+    if useHist and na(q80)
+        q80 := hQ80
+    if useHist and na(sma200) and not na(h199)
+        sma200 := (h199 * 199 + dC) / 200
     skip := useReg and not na(sma200) and dC < sma200 and not na(rv20) and not na(q80) and rv20 > q80
     if not na(rv20)
         pushCap(rvH, rv20, 252)

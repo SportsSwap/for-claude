@@ -14,6 +14,8 @@
 //   Sharpe 1.12 (2013-21), 1.49 (2021-24), 1.24 (2024-26); about 79 trades a year, 36% winners,
 //   average win +0.77%, average loss -0.28%, max drawdown about 9%. Made money in 11 of 14 years.
 //   It was the ONLY day-trading rule that beat randomly reshuffled days after paying for testing 48 of them.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PA Lab Supertrend Day Trade", shorttitle="ST Day", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,

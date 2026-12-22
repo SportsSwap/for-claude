@@ -20,6 +20,10 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
 //   account size and margin under Settings > Properties if you want TradingView to check it.
 //@version=6
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("PASSED all but luck test - PA Lab IBS dip buy (MNQ, MES, QQQ, SPY; any timeframe) - UNTESTED in TradingView",
      shorttitle="IBS dip", overlay=true, initial_capital = 10000, margin_long = 0, margin_short = 0, max_bars_back=500,
      commission_type=strategy.commission.percent, commission_value=0.003, slippage=1,
@@ -27,6 +31,12 @@ strategy("PASSED all but luck test - PA Lab IBS dip buy (MNQ, MES, QQQ, SPY; any
 
 ibsMax    = input.float(0.20, "Buy when IBS is below", step=0.05)
 useTrend  = input.bool(false, "Only buy above the 200-day average")
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
 exitMaLen = input.int(5, "Sell at first close above this many days' average", minval=1)
 maxDays   = input.int(15, "Sell at the close of this day at the latest", minval=1)
 stopK     = input.float(6.0, "Emergency stop (x ATR 14 of the days)")
@@ -138,6 +148,11 @@ if decide
 // ---------- 3) trades, only at the day's decision point (the 16:00 close)
 var float stopPx = na
 var int   daysHeld = 0
+// NNQ / NES (short history): 200-day average = the History symbol's last 199 completed daily closes + today's close
+h199 = request.security(histTk, "D", ta.sma(close, 199)[1], lookahead = barmerge.lookahead_on)
+if decide and useHist and na(sma200) and not na(h199)
+    sma200 := (h199 * 199 + dC) / 200
+
 longSig = decide and not na(ibs) and ibs < ibsMax and (not useTrend or (not na(sma200) and dC > sma200)) and not na(atr14)
 
 inTrade = strategy.position_size > 0

@@ -21,11 +21,21 @@
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick; ETFs about 0.02% a side as in the lab).
 // Position size: "Auto" = 1 contract on futures, 100% of equity on stocks, ETFs, indices and coins (input).
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
+//   On NNQ (and NES, the E-nano S&P) the long daily lookbacks come from MNQ1! / MES1! (setting "History symbol",
+//   completed days only); orders and fills stay on the chart.
 strategy("NEAR-MISS - failed p3 + luck test: 60/40 month-end rebalancing (MES) - UNTESTED in TradingView - lab candidate",
      overlay = true, process_orders_on_close = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1)
 
 bondSym = input.symbol("NASDAQ:IEF", "Bond ETF")
+// ---- History symbol: NNQ (E-nano Nasdaq) and NES (E-nano S&P) only trade since 24 Aug 2026, so long daily lookbacks
+//   are read from a symbol with the same prices and a long history (completed days only; never used for fills) ----
+histIn = input.string("Auto", "History symbol (for long lookbacks)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only long daily lookbacks are read from it (completed days); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+bool useHist = histTk != syminfo.tickerid
 W       = input.int(5, "Enter this many trading days before month-end", minval = 1, maxval = 10)
 useRev  = input.bool(true, "Reversal day (opposite position on the 1st trading day of the month)")
 useMag  = input.bool(true, "Only big months (gap above its 12-month median)")
@@ -177,7 +187,8 @@ monthHist() =>
         rB := bD
     float med = array.size(g) >= 12 ? array.median(g) : na
     [med[1], rE[1], rB[1]]          // the previous completed day's values
-[dMed, dRefE, dRefB] = request.security(syminfo.tickerid, "D", monthHist(), lookahead = barmerge.lookahead_on)
+// (on NNQ / NES the 12-month history comes from the History symbol, which has the same prices)
+[dMed, dRefE, dRefB] = request.security(histTk, "D", monthHist(), lookahead = barmerge.lookahead_on)
 
 var float refEq = na
 var float refBond = na

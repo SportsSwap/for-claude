@@ -12,6 +12,8 @@
 //      like the volatility sizing in Zarattini, Aziz & Barbon's SPY paper.
 // The lab will test these filters properly once its minute data is back; until then compare them in the Strategy
 // Tester. Chart: QQQ, or NQ1!/MNQ1! on regular trading hours; 15-minute is the base rule's tested chart.
+// NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
+//   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
 strategy("PA Lab Supertrend Day Trade with filters (needs to be tested)", shorttitle="ST Day Filt (test)", overlay=true,
      process_orders_on_close=true, pyramiding=0, default_qty_type=strategy.percent_of_equity,
      default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.0025,
