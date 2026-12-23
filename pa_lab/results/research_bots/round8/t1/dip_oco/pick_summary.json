@@ -1,0 +1,227 @@
+{
+ "idea": "dip_oco",
+ "pick": "k=0.5|s=0.25|E=E0|P=P0|G=G0",
+ "robust": 0.7373769156348432,
+ "status": "NEAR-MISS - failed beats holding the index",
+ "pooled_sharpe": {
+  "p1": 0.7273444646930204,
+  "p2": 0.5793642896028782,
+  "p3": 1.1853231323896212,
+  "all": 0.7467505176089799
+ },
+ "pooled_trades": {
+  "p1": 824,
+  "p2": 354,
+  "p3": 129,
+  "all": 1307
+ },
+ "nq_sharpe": {
+  "p1": 1.1179646528222518,
+  "p2": 0.6650316031336377,
+  "p3": 1.1826849685965175,
+  "all": 0.9839043962111536
+ },
+ "es_sharpe": {
+  "p1": 0.1146514758786685,
+  "p2": 0.3778909712865958,
+  "p3": 1.15292516107259,
+  "all": 0.341597056747575
+ },
+ "dollars": [
+  {
+   "contract": "1 MNQ (real cost)",
+   "trades": 664,
+   "$/year": 1504.583849937212,
+   "avg $/trade": 29.641777108433732,
+   "worst month": -2417.6800000000003,
+   "worst drop": 3895.019999999995,
+   "losing streak": 6,
+   "without best 1%": 11173.320000000007,
+   "total": 19682.14,
+   "win": "59%"
+  },
+  {
+   "contract": "1 MNQ (2x cost)",
+   "trades": 664,
+   "$/year": 1390.8839252825444,
+   "avg $/trade": 27.401777108433723,
+   "worst month": -2433.36,
+   "worst drop": 3946.53999999999,
+   "losing streak": 6,
+   "without best 1%": 9701.64,
+   "total": 18194.77999999999,
+   "win": "59%"
+  },
+  {
+   "contract": "1 MNQ (bad fills)",
+   "trades": 664,
+   "$/year": 1427.4517339891167,
+   "avg $/trade": 28.122198795180722,
+   "worst month": -2428.6800000000003,
+   "worst drop": 3931.019999999995,
+   "losing streak": 6,
+   "without best 1%": 10170.320000000007,
+   "total": 18673.14,
+   "win": "59%"
+  },
+  {
+   "contract": "1 NNQ (2.25 pts)",
+   "trades": 664,
+   "$/year": 138.98687473838427,
+   "avg $/trade": 2.738177710843374,
+   "worst month": -243.35000000000002,
+   "worst drop": 394.70000000000005,
+   "losing streak": 6,
+   "without best 1%": 968.8500000000004,
+   "total": 1818.15,
+   "win": "59%"
+  },
+  {
+   "contract": "1 MES (real cost)",
+   "trades": 643,
+   "$/year": 434.29815037672665,
+   "avg $/trade": 8.835536547433904,
+   "worst month": -1047.5,
+   "worst drop": 1512.5,
+   "losing streak": 7,
+   "without best 1%": 522.5,
+   "total": 5681.25,
+   "win": "53%"
+  },
+  {
+   "contract": "1 MES (bad fills)",
+   "trades": 643,
+   "$/year": 243.76118407283383,
+   "avg $/trade": 4.959175738724728,
+   "worst month": -1070.0,
+   "worst drop": 1885.0,
+   "losing streak": 11,
+   "without best 1%": -1950.0,
+   "total": 3188.75,
+   "win": "52%"
+  }
+ ],
+ "extras_nq": {
+  "signals": 690,
+  "limit_fills": 283,
+  "unfilled": 407,
+  "unfilled_rth_avg_pct": 0.5175141384588916,
+  "unfilled_close_to_close_avg_pct": 0.9954718072524169,
+  "oco_fills": 664,
+  "stop_leg_gap_open_fills": 220,
+  "stop_leg_gap_open_avg_pts": 14.387954545454544,
+  "ambiguous_bars": 0,
+  "nonsignal_trades": 2260,
+  "nonsignal_avg_pts": -5.494557522123896,
+  "nonsignal_sharpe": {
+   "p1": -0.47267850474128414,
+   "p2": -0.519517516637128,
+   "p3": -1.5151021978691812,
+   "all": -0.6060829022721158
+  },
+  "nonsignal_avg_by_period": {
+   "p1": -1.7187229862475462,
+   "p2": -7.892775423728817,
+   "p3": -23.248352490421453,
+   "all": -5.494557522123896
+  },
+  "rth_every_day_avg_pct": 0.03811161035261208,
+  "rth_every_day_sharpe": 0.5787872655074564
+ },
+ "extras_es": {
+  "signals": 677,
+  "limit_fills": 276,
+  "unfilled": 401,
+  "unfilled_rth_avg_pct": 0.34053274393844746,
+  "unfilled_close_to_close_avg_pct": 0.7174271230106788,
+  "oco_fills": 643,
+  "stop_leg_gap_open_fills": 227,
+  "stop_leg_gap_open_avg_pts": 2.682819383259912,
+  "ambiguous_bars": 0,
+  "nonsignal_trades": 2179,
+  "nonsignal_avg_pts": -1.2586048646167967,
+  "nonsignal_sharpe": {
+   "p1": -0.584552665924223,
+   "p2": -0.46677320759856356,
+   "p3": -1.248186630916033,
+   "all": -0.6309004054373832
+  },
+  "nonsignal_avg_by_period": {
+   "p1": -0.6739655172413793,
+   "p2": -1.433991683991684,
+   "p3": -4.336693548387097,
+   "all": -1.2586048646167967
+  },
+  "rth_every_day_avg_pct": 0.022015196814608107,
+  "rth_every_day_sharpe": 0.4279635107246904
+ },
+ "ttest_all": {
+  "n": 1307,
+  "t": 2.5558333080059112,
+  "p": 0.010705806758023732,
+  "p_bonf": 1.0
+ },
+ "ttest_family": {
+  "n": 1307,
+  "t": 2.5558333080059112,
+  "p": 0.010705806758023732,
+  "p_bonf": 0.6851716325135189
+ },
+ "mc": {
+  "n": 10000,
+  "trades": 664,
+  "final_R": 49.22160483224738,
+  "dd_real": 6.638251934496413,
+  "dd_median": 7.769190644020023,
+  "dd_p5": 5.440591012134714,
+  "dd_p95": 12.209022287529333,
+  "dd_worst": 22.006914941531356
+ },
+ "dayshift": {
+  "real": 0.7467505176089799,
+  "placebo_median": -0.07349185676332404,
+  "placebo_p95": 0.3378502213244629,
+  "p_single": 0.0016260162601626016,
+  "p_familywise": 0.01788617886178862,
+  "shifts": 614,
+  "family_versions": 64,
+  "family_max_median": 0.28802420959909636,
+  "sd_versions": 0.14665198342777305
+ },
+ "dsr": {
+  "dsr": 0.6053628101442278,
+  "sr0_ann": 0.676812589435791,
+  "sharpe_ann": 0.7467505176089799,
+  "n_trials": 287250
+ },
+ "checks": {
+  "Sharpe >= 0.5 p1": true,
+  "Sharpe >= 0.5 p2": true,
+  "Sharpe >= 0.5 p3": true,
+  "profitable p2 and p3": true,
+  "30 trades per period": true,
+  "profitable at 0.02%": 1.0,
+  "works on the S&P": true,
+  "beats holding the index": false,
+  "day-shift family-wise p <= 0.05": true,
+  "Bonferroni p <= 0.05": false,
+  "deflated Sharpe >= 0.95": false
+ },
+ "hold_hours": {
+  "mean": 5.432881526104418,
+  "median": 6.466666666666667,
+  "max": 6.483333333333333
+ },
+ "hold_index": {
+  "p1": 1.1254464925409953,
+  "p2": 0.5282605617331212,
+  "p3": 0.9561607820938582,
+  "all": 0.9501179741750252
+ },
+ "versions_positive": {
+  "p1": 48,
+  "p2": 48,
+  "p3": 48
+ },
+ "trials": 287250
+}

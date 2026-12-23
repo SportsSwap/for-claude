@@ -1,0 +1,102 @@
+{
+ "data": {
+  "NQ": {
+   "rows_in_gate": 5017,
+   "first": "1993-01-04",
+   "share_high_eq_low": 0.0,
+   "stretch_days": 1102,
+   "years_left_out": []
+  },
+  "ES": {
+   "rows_in_gate": 5017,
+   "first": "1993-01-04",
+   "share_high_eq_low": 0.0,
+   "stretch_days": 1160,
+   "years_left_out": []
+  },
+  "GOLD": {
+   "rows_in_gate": 1238,
+   "first": "2008-01-02",
+   "share_high_eq_low": 0.0420032310177706,
+   "stretch_days": 237,
+   "years_left_out": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007
+   ]
+  },
+  "ASX": {
+   "rows_in_gate": 3012,
+   "first": "2001-01-02",
+   "share_high_eq_low": 0.00033200531208499334,
+   "stretch_days": 307,
+   "years_left_out": [
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000
+   ]
+  }
+ },
+ "dip_book": {
+  "main_positive": false,
+  "versions": 24,
+  "positive": 8,
+  "survives": false
+ },
+ "weekly_flush4": {
+  "main_positive": true,
+  "versions": 12,
+  "positive": 12,
+  "survives": true,
+  "per_market_1993_2012": {
+   "NQ": {
+    "trades": 214,
+    "sum": 145.32337951344073,
+    "sh": 0.7593418064033551
+   },
+   "ES": {
+    "trades": 219,
+    "sum": 77.83119342354999,
+    "sh": 0.5455597271705453
+   },
+   "ASX": {
+    "trades": 138,
+    "sum": 11.572909533669467,
+    "sh": 0.1109475726106979
+   },
+   "GOLD": {
+    "trades": 57,
+    "sum": 17.99489111808454,
+    "sh": 0.4622817090329023
+   }
+  }
+ },
+ "gold_dip_S1": {
+  "main_positive": true,
+  "versions": 48,
+  "positive": 47,
+  "survives": true
+ },
+ "gold_dip_H2": {
+  "main_positive": true,
+  "versions": 16,
+  "positive": 16,
+  "survives": true
+ },
+ "asx_super": {
+  "main_positive": true,
+  "versions": 24,
+  "positive": 24,
+  "survives": true
+ }
+}
