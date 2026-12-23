@@ -3,6 +3,7 @@
     python scripts/fetch_dukascopy.py --out vendor_input/dukascopy [--start 2021-09-26 --end 2026-11-06]
 
 NQ <- USATECHIDXUSD (Nasdaq 100 CFD), ES <- USA500IDXUSD (S&P 500 CFD).
+Round 8: --markets GOLD,ASX for XAUUSD (spot gold) and AUSIDXAUD (ASX 200 CFD), never past 31 Dec 2025.
 Each UTC day is one LZMA file of 24-byte big-endian records: seconds from
 00:00 UTC, open, close, low, high (int32, price x 1000) and volume (float32,
 tick volume). Bid candles by default; --mid averages bid and ask. Minutes with
@@ -31,7 +32,30 @@ import numpy as np
 import pandas as pd
 
 INSTR = {"NQ": "USATECHIDXUSD", "ES": "USA500IDXUSD"}
-EXTRA = {"GOLD": "XAUUSD", "DAX": "DEUIDXEUR", "NIKKEI": "JPNIDXJPY", "RUSSELL": "USSC2000IDXUSD", "ESTX50": "EUSIDXEUR"}          # not part of the lab's ingest; downloaded only with --markets GOLD
+US = dict(INSTR)
+EXTRA = {"GOLD": "XAUUSD", "ASX": "AUSIDXAUD", "DAX": "DEUIDXEUR", "NIKKEI": "JPNIDXJPY",
+         "RUSSELL": "USSC2000IDXUSD", "ESTX50": "EUSIDXEUR"}   # not part of the lab's ingest; only with --markets
+# Round 8 (2026-12-23): gold and ASX 200 (AUSIDXAUD = Dukascopy's Australia 200 index CFD) are lab data only to
+# 31 Dec 2025, so 2026 stays unseen for the user's own TradingView tests. The download refuses to go past it.
+NO_2026 = {"GOLD", "ASX"}
+LAST_DAY_NO_2026 = "2025-12-31"
+
+
+def resolve_markets(spec: str) -> dict:
+    """'GOLD,ASX' -> {'GOLD': 'XAUUSD', 'ASX': 'AUSIDXAUD'}; unknown names stop the run."""
+    allm = {**US, **EXTRA}
+    names = [m.strip().upper() for m in spec.split(",") if m.strip()]
+    bad = [m for m in names if m not in allm]
+    if bad or not names:
+        raise SystemExit(f"unknown market(s) {bad or spec!r}; choose from {', '.join(allm)}")
+    return {m: allm[m] for m in names}
+
+
+def check_end(markets: dict, end: str) -> None:
+    """Gold and ASX downloads must stop by 31 Dec 2025 (2026 is the user's unseen data)."""
+    hit = sorted(NO_2026 & set(markets))
+    if hit and pd.Timestamp(end) > pd.Timestamp(LAST_DAY_NO_2026):
+        raise SystemExit(f"{','.join(hit)}: --end {end} is after {LAST_DAY_NO_2026}; 2026 stays unseen")
 URL = "https://datafeed.dukascopy.com/datafeed/{sym}/{y}/{m:02d}/{d:02d}/{side}_candles_min_1.bi5"
 AGENT = "pa-lab/0.1 (research backtest)"
 SCALE = 1000.0
@@ -49,6 +73,8 @@ def _session() -> requests.Session:
 
 MIN_INTERVAL = 1.0      # seconds between requests (set by --min-interval)
 COOL_DOWN = 300         # seconds to wait after the server starts refusing
+STREAK = 5              # this many refused files in a row inside a pass -> wait COOL_DOWN before the next one
+RETRY_WAIT = 10.0       # seconds after one refused request inside a pass (set by --retry-wait)
 _last = [0.0]
 
 
@@ -71,7 +97,7 @@ def try_fetch(sym: str, day: dt.date, side: str, cache: Path, tries: int = 2) ->
                 return True
         except requests.RequestException:
             _local.__dict__.pop("s", None)
-        time.sleep(10)
+        time.sleep(RETRY_WAIT)
     return False
 
 
@@ -134,6 +160,7 @@ def one_day(sym, day, cache):
 
 
 def main(argv=None) -> int:
+    global INSTR, RETRY_WAIT, STREAK, COOL_DOWN
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--cache", type=Path, default=Path("vendor_cache/dukascopy"))
@@ -141,26 +168,35 @@ def main(argv=None) -> int:
     ap.add_argument("--end", default="2026-11-06")
     ap.add_argument("--min-interval", type=float, default=1.0, help="seconds between requests")
     ap.add_argument("--mid", action="store_true", help="average bid and ask (twice the requests)")
-    ap.add_argument("--markets", default="NQ,ES", help="comma list from NQ, ES, GOLD")
+    ap.add_argument("--markets", default="NQ,ES", help="comma list from NQ, ES, GOLD, ASX (and DAX, ...)")
+    ap.add_argument("--retry-wait", type=float, default=RETRY_WAIT, help="seconds after a refused request")
+    ap.add_argument("--streak", type=int, default=STREAK, help="refused files in a row before a cool-down")
+    ap.add_argument("--cool-down", type=float, default=COOL_DOWN, help="seconds of cool-down after a streak")
     a = ap.parse_args(argv)
-    global INSTR
-    allm = {**INSTR, **EXTRA}
-    INSTR = {m: allm[m] for m in a.markets.split(",")}
+    RETRY_WAIT, STREAK, COOL_DOWN = a.retry_wait, a.streak, a.cool_down
+    INSTR = resolve_markets(a.markets)
+    check_end(INSTR, a.end)
     global MIN_INTERVAL, SIDES
     MIN_INTERVAL = a.min_interval
     SIDES = ("BID", "ASK") if a.mid else ("BID",)
     days = [d.date() for d in pd.date_range(a.start, a.end, freq="D") if d.weekday() != 5]  # no Saturday trading
     a.out.mkdir(parents=True, exist_ok=True)
-    todo = [(sym, d, side) for sym in INSTR.values() for d in days for side in SIDES]
+    todo = [(sym, d, side) for d in days for sym in INSTR.values() for side in SIDES]   # markets fill evenly
     t0, n_pass = time.time(), 0
     while True:
         missing = [x for x in todo if not (a.cache / x[0] / f"{x[1].isoformat()}_{x[2]}.bi5").exists()]
         if not missing:
             break
         n_pass += 1
-        got = 0
+        got = streak = 0
         for i, (sym, d, side) in enumerate(missing):
-            got += try_fetch(sym, d, side, a.cache)
+            ok = try_fetch(sym, d, side, a.cache)
+            got += ok
+            streak = 0 if ok else streak + 1
+            if streak >= STREAK:       # e.g. 503 "no server available": back off instead of walking the list
+                print(f"  {streak} refusals in a row; waiting {COOL_DOWN}s", flush=True)
+                time.sleep(COOL_DOWN)
+                streak = 0
             if i % 100 == 99:
                 print(f"  pass {n_pass}: {i + 1}/{len(missing)} tried, {got} new ({time.time() - t0:.0f}s)", flush=True)
         print(f"pass {n_pass} done: {got} of {len(missing)} fetched ({time.time() - t0:.0f}s)", flush=True)
