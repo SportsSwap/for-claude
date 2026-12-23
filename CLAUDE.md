@@ -10,6 +10,14 @@ pa_lab/scripts/make_scripts_page.py). Plain words in replies; they are not a pro
 2. **Real exits, honest fills.** Stops fill on a touch (or at the open if price gaps through); targets/limits only
    if price trades THROUGH the level, with a touch-only variant reported ("price stopped on the line"). Entries on
    a bar's close happen at that close, never earlier. No look-ahead (higher-timeframe values from completed bars).
+   CHANGED (the user, 2026-12-23) for tests declared from now on: the MAIN result counts fills the way the script does
+   on TradingView, and the stricter result above (trade-through targets, stop first) is always shown beside it.
+   - Targets/limits fill on a touch, unless the script sets backtest_fill_limits_assumption = N (then N ticks past).
+   - One bar hits both stop and target: TradingView's order. Open nearer the high: open-high-low-close; open nearer
+     the low: open-low-high-close. (With bar magnifier on, use the smaller bars instead.)
+   - Stops still fill on a touch, or at the open if price gaps through. "Close above/below" rules use the close only.
+   - Say so plainly if a strategy passes only on the TradingView way and fails the stricter one.
+   Older results were made the stricter way; do not mix the two in one ranking without saying so.
 3. **Costs, and dollars.** 0.005% a round trip and a 0.02% stress test, AND real MNQ/MES costs (about $1.24
    commission + 1 tick slippage each side, ~1.12 Nasdaq points a round trip) with results in dollars per 1 contract:
    per year, worst month, worst drop, longest losing streak. Also: results without the best 1% of trades, and
