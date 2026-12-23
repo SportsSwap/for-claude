@@ -287062,3 +287062,457 @@ r7verify,i11,"entry 09:36 open [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run
 r7verify,i11,"entry 09:37 open [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
 r7verify,i11,"random days same count, 09:35 in m5 direction x200 [NQ+ES] (null)",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
 r7verify,i11,"feed checks: lag-1 autocorr, 5-min->next-min at other times, jobs-Friday 08:31 continuation, timestamp/DST [NQ+ES]",Dec2012-Dec2025 (no 2026); verify re-run,2026-12-22
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=5,short=off,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=5,short=off,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=5,short=on,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=5,short=on,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=10,short=off,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=10,short=off,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=10,short=on,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=10,short=on,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=15,short=off,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=15,short=off,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=15,short=on,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.0,H=15,short=on,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=5,short=off,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=5,short=off,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=5,short=on,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=5,short=on,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=10,short=off,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=10,short=off,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=10,short=on,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=10,short=on,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=15,short=off,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=15,short=off,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=15,short=on,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"A:T=0.5,H=15,short=on,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"B:H=5,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"B:H=5,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"B:H=10,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"B:H=10,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"B:H=15,stop=None",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,16 post-FOMC 2y drift GATE ^GSPC,"B:H=15,stop=3.0",gate 1994-2012 Yahoo daily,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=5,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=5,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=5,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=5,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=10,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=10,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=10,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=10,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=15,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=15,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=15,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.0,H=15,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=5,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=5,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=5,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=5,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=10,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=10,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=10,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=10,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=15,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=15,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=15,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:A:A:T=0.5,H=15,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:B:B:H=5,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:B:B:H=5,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:B:B:H=10,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:B:B:H=10,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:B:B:H=15,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","ES:B:B:H=15,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=5,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=5,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=5,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=5,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=10,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=10,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=10,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=10,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=15,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=15,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=15,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.0,H=15,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=5,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=5,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=5,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=5,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=10,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=10,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=10,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=10,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=15,short=off,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=15,short=off,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=15,short=on,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:A:A:T=0.5,H=15,short=on,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:B:B:H=5,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:B:B:H=5,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:B:B:H=10,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:B:B:H=10,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:B:B:H=15,stop=None",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"16 post-FOMC 2y drift (MES pick, MNQ)","NQ:B:B:H=15,stop=3.0",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E0|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E0|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E0|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E0|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E1|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E1|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E1|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E1|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E2|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E2|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E2|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.1|E=E2|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E0|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E0|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E0|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E0|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E1|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E1|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E1|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E1|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E2|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E2|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E2|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.25|s=0.25|E=E2|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E0|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E0|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E0|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E0|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E1|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E1|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E1|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E1|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E2|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E2|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E2|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.1|E=E2|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E0|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E0|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E0|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E0|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E1|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E1|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E1|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E1|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E2|P=P0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E2|P=P0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E2|P=P1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,k=0.5|s=0.25|E=E2|P=P1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=limit|k=0.25|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=limit|k=0.25|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=limit|k=0.5|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=limit|k=0.5|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.1|E=E0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.1|E=E0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.1|E=E1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.1|E=E1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.1|E=E2|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.1|E=E2|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.25|E=E0|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.25|E=E0|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.25|E=E1|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.25|E=E1|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.25|E=E2|G=G0,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T1,dip_oco,leg=stop|s=0.25|E=E2|G=G1,Dukascopy NQ+ES Dec2012-Dec2025 (p1 pick; p2/p3 reported),2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=open5,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=open5,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=open5,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=open5,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=overnight,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=overnight,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=overnight,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=quarterly,sig=overnight,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=open5,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=open5,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=open5,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=open5,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=overnight,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=overnight,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=overnight,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"ES:Q:days=monthly,sig=overnight,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=open5,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=open5,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=open5,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=open5,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=overnight,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=overnight,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=overnight,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=quarterly,sig=overnight,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=open5,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=open5,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=open5,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=open5,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=overnight,entry=935,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=overnight,entry=935,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=overnight,entry=1000,stop=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,18 quad-witching settlement-open fade,"NQ:Q:days=monthly,sig=overnight,entry=1000,stop=atr1",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T4,"17 CB overshoot - US leg (round-7 pick, fixed, re-run)","US leg R:E=30,X=next10:00,T=none",p1-p3 Dec2012-Dec2025,2026-12-23
+R8-T1,dip_oco,"baseline: buy next 09:30 open after IBS<0.25, sell 16:00 (report)",Dukascopy NQ+ES Dec2012-Dec2025,2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X1|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X1|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X2|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X2|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X1|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X1|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X2|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X2|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X1|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X1|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X2|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X2|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X1|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X1|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X2|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X2|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X1|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X1|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X2|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X2|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X1|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X1|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X2|book=K1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X2|book=K2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=off,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=on,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=off,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=on,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=off,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=on,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=off,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=on,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=off,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=on,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=off,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=on,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H5|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H5|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H10|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H10|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H5|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H5|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H10|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H10|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H5|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H5|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H10|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H10|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H5|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H5|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H10|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H10|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H5|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H5|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H10|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H10|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H5|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H5|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H10|S=S0,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H10|S=S1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S0|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S0|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q1,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q2,Yahoo gate run 1 (all years) 1993/2000-2012,2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X1|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X1|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X2|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.25|X=X2|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X1|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X1|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X2|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=A|k=0.5|X=X2|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X1|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X1|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X2|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.25|X=X2|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X1|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X1|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X2|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=B|k=0.5|X=X2|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X1|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X1|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X2|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.25|X=X2|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X1|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X1|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X2|book=K1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,dip_book,mode=C|k=0.5|X=X2|book=K2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=off,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=on,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=off,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=on,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=off,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=on,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=off,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=on,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=off,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=on,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=off,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=on,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H5|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H5|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H10|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H10|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H5|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H5|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H10|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H10|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H5|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H5|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H10|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H10|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H5|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H5|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H10|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H10|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H5|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H5|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H10|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H10|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H5|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H5|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H10|S=S0,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H10|S=S1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Epdh|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W1|E=Esma|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Epdh|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W2|E=Esma|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Epdh|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S0|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S0|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
+R8-T1,weekly_flush4,per-market rule unchanged (round-7 pick) NQ leg,Dukascopy Dec2012-Dec2025 (code check vs round 7),2026-12-23
+R8-T1,weekly_flush4,per-market rule unchanged (round-7 pick) ES leg,Dukascopy Dec2012-Dec2025 (code check vs round 7),2026-12-23

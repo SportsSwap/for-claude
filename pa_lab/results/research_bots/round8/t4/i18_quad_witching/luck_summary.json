@@ -1,0 +1,12 @@
+{
+ "kind": "placebo dates (ordinary non-event Fridays, same count a year)",
+ "draws": 1000,
+ "pick": "Q:days=quarterly,sig=overnight,entry=1000,stop=atr1",
+ "pick_real_p23": 0.574,
+ "p_single_p23": 0.04995004995004995,
+ "p_family_p23": 0.3956043956043956,
+ "pick_real_all": 0.511,
+ "p_single_all": 0.002997002997002997,
+ "p_family_all": 0.03696303696303696,
+ "null_max_median_p23": 0.492
+}

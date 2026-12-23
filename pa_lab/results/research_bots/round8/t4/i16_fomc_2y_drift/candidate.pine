@@ -1,0 +1,186 @@
+// NEAR-MISS - failed the p3 test (only 2 trades Aug 2024-Dec 2025, Sharpe -0.03) and the luck test (placebo dates).
+// UNTESTED in TradingView - PA Lab round 8, tester R8-T4, idea 16 (2026-12-23). Paper trade / 1 contract only.
+// Lab result (Dukascopy minute data Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test;
+//   real costs; Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025):
+//   MES 0.67 / 0.91 / -0.03, about $732 a year on 1 MES (49 trades in 13 years, avg $195 a trade, worst drop $1,611).
+//   MNQ 0.81 / 0.89 / -0.01, about $1,285 a year on 1 MNQ (avg $343 a trade, worst drop $3,182). 67% winners.
+//   Luck: random NON-Fed days with the same rule did about as well (placebo-date p 0.11 over 2013-2025, family-wise
+//   0.39; needs 0.05). It is mostly "long the index for 3 weeks"; bigger yield drops did NOT give bigger gains.
+//   Holding MES itself had Sharpe 0.85 / 0.59 / 0.96. Old years 1994-2012 (S&P daily): small profit (Sharpe 0.06).
+// Source: Neuhierl & Weber "Monetary Momentum" (NBER 2018); Ma & Zhang "Post-FOMC drift" (2023).
+// Rules: on each scheduled FOMC statement day, if the 2-year Treasury yield FELL that day (TVC:US02Y), buy at the
+//   16:00 New York close and sell at the close 15 trading days later (about 3 weeks). No stop (lab pick).
+//   Inputs let you try the lab's other versions: hold 5 or 10 days, a 3 x ATR14 stop, a minimum surprise (z), shorts
+//   when the yield ROSE (all weaker in the lab, see RESULTS.md).
+// CHART: MNQ1!, MES1!, NQ1!, ES1!, NNQ1!, NES1!, QQQ or SPY; any intraday chart (1m-1h) or daily. On intraday charts
+//   the yield change is read at the 16:00 New York candle (as the lab, ~15:30 yield); on daily charts and on gold /
+//   ASX charts the script uses the COMPLETED daily US02Y bar, so it enters one session later (lab report-only row
+//   "next day's close": MES 0.93 / 0.94 / -0.19). No long look-back on prices, so NNQ/NES need no History symbol.
+// Placing it from Sydney: by hand. FOMC days are Wednesdays; the 16:00 NY close is 08:00 Sydney (Nov-Mar) / 06:00
+//   (Apr-Oct) on Thursday. Check whether US02Y fell on the day, buy at the close (or at the open of the next session),
+//   sell 15 trading days later at the close. About 4 trades a year (yield falls on roughly half the meetings).
+// FOMC dates: hard-coded from the Federal Reserve calendar (data/news in the lab) through Dec 2026. Add 2027+ dates.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ/MES set commission $0.62 per contract
+//   per side + slippage 1 tick under Settings > Properties.
+// Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   The signal is always the US Fed day and the US 2-year yield (a US signal on every market). On gold the trade
+//   direction is the same (buy gold when the yield fell); entries and exits use that market's session close.
+//@version=6
+strategy("NEAR-MISS (failed p3 + luck test) - Fed day 2-year yield drift, 3-week hold - PA Lab - UNTESTED in TradingView",
+     shorttitle = "FOMC 2y drift", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, max_bars_back = 500)
+
+holdN   = input.int(15, "Hold this many trading days", options = [5, 10, 15])
+zMin    = input.float(0.0, "Minimum yield move, in daily standard deviations (lab pick 0 = any fall)", options = [0.0, 0.5])
+useShort = input.bool(false, "Also SHORT when the 2-year yield rose (lab pick: off)")
+stopK   = input.float(0.0, "Stop, x ATR14 of the days (0 = no stop; lab pick 0, lab also tried 3)", minval = 0.0, step = 0.5)
+ySym    = input.symbol("TVC:US02Y", "2-year yield symbol")
+nyTz    = "America/New_York"
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30); everything else -> New York 09:30-16:00 (the lab's hours).")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+mTz    = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mOpen  = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+mktUS  = mktName == "New York 09:30-16:00"
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if timeframe.isweekly or timeframe.ismonthly
+    runtime.error("Use an intraday or a daily chart.")
+
+// scheduled FOMC statement days 2013-2026 (yyyymmdd, New York dates)
+var fomc = array.from(
+     20130130, 20130320, 20130501, 20130619, 20130731, 20130918, 20131030, 20131218, 20140129, 20140319, 20140430, 20140618,
+     20140730, 20140917, 20141029, 20141217, 20150128, 20150318, 20150429, 20150617, 20150729, 20150917, 20151028, 20151216,
+     20160127, 20160316, 20160427, 20160615, 20160727, 20160921, 20161102, 20161214, 20170201, 20170315, 20170503, 20170614,
+     20170726, 20170920, 20171101, 20171213, 20180131, 20180321, 20180502, 20180613, 20180801, 20180926, 20181108, 20181219,
+     20190130, 20190320, 20190501, 20190619, 20190731, 20190918, 20191030, 20191211, 20200129, 20200429, 20200610, 20200729,
+     20200916, 20201105, 20201216, 20210127, 20210317, 20210428, 20210616, 20210728, 20210922, 20211103, 20211215, 20220126,
+     20220316, 20220504, 20220615, 20220727, 20220921, 20221102, 20221214, 20230201, 20230322, 20230503, 20230614, 20230726,
+     20230920, 20231101, 20231213, 20240131, 20240320, 20240501, 20240612, 20240731, 20240918, 20241107, 20241218, 20250129,
+     20250319, 20250507, 20250618, 20250730, 20250917, 20251029, 20251210, 20260128, 20260318, 20260429, 20260617, 20260729,
+     20260916, 20261028, 20261209)
+
+isIntra = timeframe.isintraday
+mmo = hour(time, mTz) * 60 + minute(time, mTz)
+mmc = hour(time_close, mTz) * 60 + minute(time_close, mTz)
+nyKey(t) => year(t, nyTz) * 10000 + month(t, nyTz) * 100 + dayofmonth(t, nyTz)
+
+// ---- the day: a session close of the chosen Market hours (intraday) or every daily bar ----
+var float curH = na
+var float curL = na
+var int   curKey = na
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+if isIntra
+    if mmo >= mOpen and mmo < mClose
+        k = year(time, mTz) * 10000 + month(time, mTz) * 100 + dayofmonth(time, mTz)
+        if na(curKey) or k != curKey
+            curKey := k
+            curH := high
+            curL := low
+        else
+            curH := math.max(curH, high)
+            curL := math.min(curL, low)
+        if mmc == mClose or (mmc > mClose and mmo < mClose)
+            dH := curH
+            dL := curL
+            dC := close
+            decide := true
+else
+    dH := high
+    dL := low
+    dC := close
+    decide := true
+
+// ATR14 of the days
+var trs = array.new_float()
+var float prevDC = na
+float atr14 = na
+if decide
+    tr = na(prevDC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevDC), math.abs(dL - prevDC))
+    array.push(trs, tr)
+    if array.size(trs) > 14
+        array.shift(trs)
+    prevDC := dC
+    atr14 := array.size(trs) == 14 ? array.avg(trs) : na
+
+// ---- the 2-year yield signal ----
+// (1) same-day path (US intraday charts): the yield at the 16:00 New York candle vs the previous day's 16:00 candle
+yNow = request.security(ySym, timeframe.isintraday ? timeframe.period : "D", close)
+var yHist = array.new_float()          // last 251 daily 16:00 samples
+float sNow = na
+float zNow = na
+if isIntra and mktUS and decide and not na(yNow)
+    if array.size(yHist) > 0
+        sNow := yNow - array.get(yHist, array.size(yHist) - 1)
+    if array.size(yHist) >= 251
+        chg = array.new_float()
+        for i = 1 to array.size(yHist) - 1
+            array.push(chg, array.get(yHist, i) - array.get(yHist, i - 1))
+        sd = array.stdev(chg, false)
+        zNow := sd > 0 ? sNow / sd : na
+    array.push(yHist, yNow)
+    if array.size(yHist) > 251
+        array.shift(yHist)
+// (2) completed-day path (daily charts, gold, ASX): the last COMPLETED daily US02Y bar
+[yD1, yD2, tD1, sdD] = request.security(ySym, "D", [close[1], close[2], time[1], ta.stdev(ta.change(close), 250)[2]], lookahead = barmerge.lookahead_on)
+var int usedKey = na
+int sigSide = 0
+if decide
+    if isIntra and mktUS
+        k = nyKey(time)
+        if array.includes(fomc, k) and not na(sNow) and (na(usedKey) or usedKey != k)
+            usedKey := k
+            zz = na(zNow) ? (zMin > 0 ? na : sNow) : zNow
+            if not na(zz)
+                sigSide := sNow < 0 and zz <= -zMin ? 1 : useShort and sNow > 0 and zz >= zMin ? -1 : 0
+    else
+        k = nyKey(tD1)
+        if array.includes(fomc, k) and not na(yD1) and not na(yD2) and (na(usedKey) or usedKey != k)
+            usedKey := k
+            s = yD1 - yD2
+            zz = sdD > 0 ? s / sdD : na
+            if not na(zz)
+                sigSide := s < 0 and zz <= -zMin ? 1 : useShort and s > 0 and zz >= zMin ? -1 : 0
+
+// ---- trades ----
+var int   held = 0
+var float stopPx = na
+inPos = strategy.position_size != 0
+if inPos and decide
+    held += 1
+    if held >= holdN
+        strategy.close("FOMC", comment = "time exit")
+if inPos and stopK > 0 and not na(stopPx)
+    strategy.exit("Stop", "FOMC", stop = stopPx)
+if not inPos and sigSide != 0
+    held := 0
+    stopPx := stopK > 0 and not na(atr14) ? close - sigSide * stopK * atr14 : na
+    strategy.entry("FOMC", sigSide > 0 ? strategy.long : strategy.short, qty = orderQty())
+    if not na(stopPx)
+        strategy.exit("Stop", "FOMC", stop = stopPx)
+
+plotshape(sigSide > 0, "Buy (yield fell on Fed day)", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plotshape(sigSide < 0, "Sell (yield rose on Fed day)", shape.triangledown, location.abovebar, color.new(color.red, 0), size = size.small)
+plot(strategy.position_size != 0 and not na(stopPx) ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)

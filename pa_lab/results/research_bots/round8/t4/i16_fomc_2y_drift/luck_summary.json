@@ -1,0 +1,26 @@
+{
+ "signs": {
+  "kind": "placebo signs on the true FOMC dates",
+  "draws": 1000,
+  "pick": "A:T=0.0,H=15,short=off,stop=None",
+  "pick_real_p23": 0.515,
+  "p_single_p23": 0.0979020979020979,
+  "p_family_p23": 0.7512487512487512,
+  "pick_real_all": 0.601,
+  "p_single_all": 0.004995004995004995,
+  "p_family_all": 0.13786213786213786,
+  "null_max_median_p23": 0.751
+ },
+ "dates": {
+  "kind": "placebo dates (random non-event days, same count a year)",
+  "draws": 1000,
+  "pick": "A:T=0.0,H=15,short=off,stop=None",
+  "pick_real_p23": 0.515,
+  "p_single_p23": 0.2897102897102897,
+  "p_family_p23": 0.8191808191808192,
+  "pick_real_all": 0.601,
+  "p_single_all": 0.11388611388611389,
+  "p_family_all": 0.3936063936063936,
+  "null_max_median_p23": 0.812
+ }
+}

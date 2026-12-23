@@ -1,0 +1,141 @@
+// NEAR-MISS - failed the declared luck test (2021-2025 placebo p 0.40) and has too few trades (4 a year).
+// UNTESTED in TradingView - PA Lab round 8, tester R8-T4, idea 18 (2026-12-23). Paper trade / 1 contract only.
+// Lab result (Dukascopy minute data Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test;
+//   real costs; Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025):
+//   MNQ 0.53 / 0.20 / 1.32, about $241 a year on 1 MNQ (51 trades in 13 years, avg $62 a trade, worst drop $644).
+//   MES 0.45 / 0.14 / 1.15, about $129 a year on 1 MES (50 trades, avg $34 a trade, worst drop $288).
+//   Luck: over the whole 2013-2025 the real witching days beat the best of all 16 versions on random ordinary
+//   Fridays (family-wise p 0.037), but the declared 2021-2025 test gave p 0.40. The same rule on ordinary Fridays
+//   LOSES (about -0.1% a trade), so the edge belongs to the expiry days - but there are only 4 a year.
+// Source: Stoll & Whaley (1987) and later expiry-day studies: index futures and options settle on the Friday OPENING
+//   prices, hedges are unwound into the open and the push is released during the day.
+// Rules (quarterly "quad witching": 3rd Friday of March, June, September, December; Thursday if Friday is a holiday,
+//   e.g. 18 Jun 2026): overnight move = today's 09:30 open / yesterday's 16:00 close - 1. At the 10:00 New York
+//   candle close go AGAINST it (gap up -> short, gap down -> long). Stop 1 x ATR14 of the days (resting). Exit at the
+//   15:55 candle close. Holds about 6 hours.
+// CHART: an INTRADAY chart (1, 2, 5 or 15-minute candles) of MNQ1!, MES1!, NQ1!, ES1!, NNQ1!, NES1!, QQQ or SPY.
+//   No long look-back, so NNQ/NES need no History symbol.
+// Placing it from Sydney: 10:00 NY = 02:00 Sydney (Nov-Mar, asleep: TradingView alert to the broker / automation)
+//   or 00:00 Sydney (Apr-Sep: by hand before bed). The stop is a resting order; the 15:55 exit (07:55 / 05:55 Sydney)
+//   needs a timed close or alert. 4 days a year: Mar, Jun, Sep, Dec.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ/MES set commission $0.62 per contract
+//   per side + slippage 1 tick under Settings > Properties.
+// Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   Times move with Market hours: entry = 30 minutes after that market's open, exit = 5 minutes before its close,
+//   overnight move = open vs the previous session close. "Expiry day: Auto" = the US 3rd Friday on US and gold
+//   charts (gold has no index settlement - expect nothing there) and the SPI expiry (3rd THURSDAY of Mar/Jun/Sep/Dec,
+//   settles on the opening prices) on ASX charts.
+//@version=6
+strategy("NEAR-MISS (failed luck test, 4 trades a year) - Quad-witching open fade, NQ/ES - PA Lab - UNTESTED in TradingView",
+     shorttitle = "Witching fade", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+daysIn  = input.string("Quarterly (lab pick)", "Expiry days", options = ["Quarterly (lab pick)", "Every month (lab: weaker)"])
+sigIn   = input.string("Overnight move (lab pick)", "Move to fade", options = ["Overnight move (lab pick)", "First 5 minutes (lab: no edge)"])
+entOff  = input.int(30, "Enter this many minutes after the open (lab pick 30 = 10:00 NY; also tried 5)", options = [5, 30])
+useStop = input.bool(true, "Stop 1 x ATR14 of the days (lab pick: on)")
+exitOff = input.int(5, "Exit this many minutes before the close", minval = 1)
+expIn   = input.string("Auto", "Expiry day", options = ["Auto", "US 3rd Friday", "ASX SPI 3rd Thursday"])
+extraDays = input.string("20260618", "Extra expiry dates (holiday moves), yyyymmdd, comma separated")
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (exactly as the lab); gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York; everything else -> New York 09:30-16:00 (the lab's hours).")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+mTz    = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mOpen  = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+asxExp = expIn == "ASX SPI 3rd Thursday" or (expIn == "Auto" and isAsx)
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 900
+    runtime.error("Use an intraday chart with 1, 2, 5 or 15-minute candles.")
+
+var extra = array.new_int()
+if barstate.isfirst
+    for p in str.split(extraDays, ",")
+        v = str.tonumber(str.trim(p))
+        if not na(v)
+            array.push(extra, int(v))
+
+mmo = hour(time, mTz) * 60 + minute(time, mTz)
+mmc = hour(time_close, mTz) * 60 + minute(time_close, mTz)
+dKey = year(time, mTz) * 10000 + month(time, mTz) * 100 + dayofmonth(time, mTz)
+mon = month(time, mTz)
+dom = dayofmonth(time, mTz)
+dow = dayofweek(time, mTz)
+quarterMonth = mon == 3 or mon == 6 or mon == 9 or mon == 12
+monthOk = daysIn == "Every month (lab: weaker)" or quarterMonth
+isExpiry = (monthOk and dom >= 15 and dom <= 21 and dow == (asxExp ? dayofweek.thursday : dayofweek.friday)) or array.includes(extra, dKey)
+inSess = mmo >= mOpen and mmo < mClose
+
+// session day table: open, close, high, low, ATR14 of completed days
+var float sOpen = na
+var float sHi = na
+var float sLo = na
+var float lastClose = na
+var float prevClose = na
+var int   sKey = na
+var trs = array.new_float()
+var float atrPrev = na
+var float p5 = na
+if inSess
+    if na(sKey) or dKey != sKey
+        if not na(sKey) and not na(sHi)
+            tr = na(prevClose) ? sHi - sLo : math.max(sHi - sLo, math.abs(sHi - prevClose), math.abs(sLo - prevClose))
+            array.push(trs, tr)
+            if array.size(trs) > 14
+                array.shift(trs)
+            atrPrev := array.size(trs) == 14 ? array.avg(trs) : na
+            prevClose := lastClose
+        sKey := dKey
+        sOpen := open
+        sHi := high
+        sLo := low
+        p5 := na
+    else
+        sHi := math.max(sHi, high)
+        sLo := math.min(sLo, low)
+    lastClose := close
+    if mmc == mOpen + 5
+        p5 := close
+
+inPos = strategy.position_size != 0
+var float stopPx = na
+if inSess and isExpiry and not inPos and mmc == mOpen + entOff and not na(sOpen)
+    float sig = na
+    if sigIn == "Overnight move (lab pick)"
+        sig := na(prevClose) ? na : sOpen / prevClose - 1
+    else
+        sig := na(p5) ? na : p5 / sOpen - 1
+    if not na(sig) and sig != 0 and (not useStop or not na(atrPrev))
+        side = sig > 0 ? -1 : 1
+        stopPx := useStop ? close - side * atrPrev : na
+        strategy.entry("Fade", side > 0 ? strategy.long : strategy.short, qty = orderQty())
+        if useStop
+            strategy.exit("Stop", "Fade", stop = stopPx)
+if inPos and useStop and not na(stopPx)
+    strategy.exit("Stop", "Fade", stop = stopPx)
+if inPos and mmc == mClose - exitOff
+    strategy.close("Fade", comment = "time exit")
+if inPos and not inSess
+    strategy.close("Fade", comment = "session ended")
+
+bgcolor(isExpiry and inSess ? color.new(color.orange, 92) : na)
+plot(strategy.position_size != 0 and not na(stopPx) ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
