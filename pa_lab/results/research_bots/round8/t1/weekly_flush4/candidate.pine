@@ -21,7 +21,8 @@
 //   Gold: the lab pick leaves gold OUT (its weekly flush was ~flat: Sharpe -0.12 / 0.58 / 0.56); input below.
 // The other markets' weeks come from index daily bars: NASDAQ:NDX, SP:SPX (regular hours), ASX:XJO (cash 10:00-16:00,
 //   close to the SPI day), COMEX:GC1! - used only once that day has closed (no look-ahead). These are close to, not
-//   the same as, the lab's Dukascopy sessions, so a rare week can differ.
+//   the same as, the lab's Dukascopy sessions, so a rare week can differ. US half days (Thanksgiving Friday, 24 Dec,
+//   3 Jul) end the week for the relay as in the lab, but this chart's own US leg ends such a week at the last FULL day.
 // SYDNEY: ASX leg: Friday 16:25-16:29 Sydney by hand (market order before 16:30). Relay: Monday 10:10 Sydney by hand.
 //   US legs: the Friday 16:00 New York close is Saturday 08:00 Sydney (Nov-Mar) / 06:00 (Apr-Oct): a market-on-close
 //   order or a TradingView alert to a broker; exits at later 16:00 NY closes the same way.
@@ -113,7 +114,7 @@ easter(int y) =>
     dd = (h + l - 7 * m + 114) % 31 + 1
     timestamp("UTC", y, mon, dd, 12, 0)
 
-fullSession(int t) =>
+fullSession(int t, bool inclHalf = false) =>
     y = year(t, "UTC")
     mo_ = month(t, "UTC")
     dd = dayofmonth(t, "UTC")
@@ -132,7 +133,7 @@ fullSession(int t) =>
     xmas = mo_ == 12 and (dd == 25 or (dd == 26 and dow == dayofweek.monday) or (dd == 24 and dow == dayofweek.friday))
     monThu = dow >= dayofweek.monday and dow <= dayofweek.thursday
     half = (mo_ == 11 and dow == dayofweek.friday and dd >= 23 and dd <= 29) or (((mo_ == 12 and dd == 24) or (mo_ == 7 and dd == 3)) and monThu)
-    wkday and not (goodFri or newYear or mlk or pres or memorial or june or july or labor or thanks or xmas or half)
+    wkday and not (goodFri or newYear or mlk or pres or memorial or june or july or labor or thanks or xmas) and (inclHalf or not half)
 
 fullSessionAsx(int t) =>
     y = year(t, "UTC")
@@ -154,13 +155,13 @@ fullSessionAsx(int t) =>
     wkday and not (goodFri or eastMon or newYear or ausDay or anzac or king or xmas or early)
 
 // true when no full session is left in this calendar week after day t (t = midnight UTC of the day)
-lastOfWeek(int t, bool asxCal) =>
+lastOfWeek(int t, bool asxCal, bool inclHalf = false) =>
     bool later = false
     for k = 1 to 4
         nt = t + k * 86400000 + 12 * 3600000
         if dayofweek(nt, "UTC") == dayofweek.saturday
             break
-        if asxCal ? fullSessionAsx(nt) : fullSession(nt)
+        if asxCal ? fullSessionAsx(nt) : fullSession(nt, inclHalf)
             later := true
     not later
 mondayOf(int t) => t - (dayofweek(t + 12 * 3600000, "UTC") - dayofweek.monday) * 86400000
@@ -179,21 +180,29 @@ refInfo() =>
     else
         wh := math.max(wh, high)
         wl := math.min(wl, low)
-    [time_close, t, wh, wl, close, time_close[1], t[1], wh[1], wl[1], close[1]]
+    [time_close, t, wh, wl, close, time_close[1], t[1], wh[1], wl[1], close[1], t[2], wh[2], wl[2], close[2]]
 refFlush(string sym, bool asxCal) =>
-    [tc0, t0, h0, l0, c0, tc1, t1, h1, l1, c1] = request.security(sym, "D", refInfo(), lookahead = barmerge.lookahead_on)
+    [tc0, t0, h0, l0, c0, tc1, t1, h1, l1, c1, t2, h2, l2, c2] = request.security(sym, "D", refInfo(), lookahead = barmerge.lookahead_on)
     ok0 = not na(tc0) and tc0 <= time_close
     rt = ok0 ? t0 : t1
     rh = ok0 ? h0 : h1
     rl = ok0 ? l0 : l1
     rc = ok0 ? c0 : c1
     wIbs = not na(rh) and rh != rl ? (rc - rl) / (rh - rl) : na
-    // [day of that bar, its week, is it the last session of its week, did that week flush]
-    [rt, na(rt) ? na : mondayOf(rt), not na(rt) and lastOfWeek(rt, asxCal), not na(wIbs) and wIbs < wibsMax]
-[ndT, ndW, ndLast, ndFl] = refFlush(ndxSym, false)
-[spT, spW, spLast, spFl] = refFlush(spxSym, false)
-[xjT, xjW, xjLast, xjFl] = refFlush(xjoSym, true)
-[gdT, gdW, gdLast, gdFl] = refFlush(gldSym, false)
+    // the closed day before that one (for the relay after an ASX Monday holiday)
+    pt = ok0 ? t1 : t2
+    ph = ok0 ? h1 : h2
+    pl = ok0 ? l1 : l2
+    pc = ok0 ? c1 : c2
+    pIbs = not na(ph) and ph != pl ? (pc - pl) / (ph - pl) : na
+    // [day of that bar, its week, is it the last session of its week, did that week flush,
+    //  relay view (US half days count as sessions, as in the lab): latest day last of week, prior day's week / last / flush]
+    [rt, na(rt) ? na : mondayOf(rt), not na(rt) and lastOfWeek(rt, asxCal), not na(wIbs) and wIbs < wibsMax,
+     not na(rt) and lastOfWeek(rt, asxCal, true), na(pt) ? na : mondayOf(pt), not na(pt) and lastOfWeek(pt, asxCal, true), not na(pIbs) and pIbs < wibsMax]
+[ndT, ndW, ndLast, ndFl, ndLastR, ndPW, ndPLastR, ndPFl] = refFlush(ndxSym, false)
+[spT, spW, spLast, spFl, spLastR, spPW, spPLastR, spPFl] = refFlush(spxSym, false)
+[xjT, xjW, xjLast, xjFl, xjLastR, xjPW, xjPLastR, xjPFl] = refFlush(xjoSym, true)
+[gdT, gdW, gdLast, gdFl, gdLastR, gdPW, gdPLastR, gdPFl] = refFlush(gldSym, false)
 
 // ---------- 1) this chart's day: high / low / close at the candle ending at the day's close
 float dH = na
@@ -285,10 +294,14 @@ var bool rlOpen = false
 var int  rlDays = 0
 relayTime = onAsxHours and useRelay and endsAt(610) and inSess(mo)
 bool relaySig = false
-if relayTime and spLast and not na(spW)
-    if na(usSeen) or spW != usSeen
-        usSeen := spW
-        relaySig := spFl
+// the latest S&P week that has fully closed: the latest closed day if it ended its week, else the day before it
+// (after an ASX Monday holiday the latest closed S&P day at Tuesday 10:10 Sydney is the US Monday)
+int  rlW  = spLastR ? spW : (not na(spPW) and spPW != spW and spPLastR ? spPW : na)
+bool rlFl = spLastR ? spFl : spPFl
+if relayTime and not na(rlW)
+    if na(usSeen) or rlW != usSeen
+        usSeen := rlW
+        relaySig := rlFl
 if relaySig and not rlOpen
     strategy.entry("RL", strategy.long, qty = orderQty(), comment = "relay (S&P flush week)")
     rlOpen := true
