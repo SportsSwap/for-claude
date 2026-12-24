@@ -1,0 +1,4 @@
+rows,trades,n_p1/p2/p3,avg_usd,win%,sh_p1,sh_p2,sh_p3
+signal nights (the pick),127,87/28/12,29.21,63.0,0.64,0.48,1.66
+nights the filter removes,1091,750/211/130,2.68,55.0,0.04,-0.4,1.38
+every night,1218,837/239/142,5.44,56.0,0.35,-0.2,2.04

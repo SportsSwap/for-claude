@@ -1,0 +1,136 @@
+// LAB SURVIVOR - passed every lab test except the deflated Sharpe (as all lab strategies). Thin vs bad fills.
+// UNTESTED in TradingView - PA Lab round 8, tester r8t2, idea 8 "Gold Asian-range -> London breakout" (2026-12-24).
+// Lab result (Dukascopy XAUUSD spot-gold minutes, Dec 2012 - 31 Dec 2025 only; 2026 is left for your own test).
+//   Real MGC cost 0.324 points a round trip ($0.62/side + 1 tick/side), 1 MGC ($10/pt), strict fills.
+//   Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025: 1.20 / 0.68 / 0.91 (all 1.05);
+//   TradingView way (touch fills, O-H-L-C order): 1.21 / 0.68 / 0.91. 0.02% cost: 1.29 / 0.61 / 0.71.
+//   3,668 trades in 13 years (~280 a year: 2,458 / 819 / 391), 50% winners, about $2,240 a year and $8 a trade on
+//   1 MGC (gross 1.12 points a trade against the 0.324 cost); GC about $25,000 a year. Worst month -$1,272, worst
+//   drop -$4,592, longest losing run 10 trades (MGC). Buys +$17,152, sells +$12,120 (both sides make money).
+//   CAREFUL: the best 1% of trades (37 big trend days) make most of the profit - without them +$6,213 in 13 years.
+//   Costs matter: 2x cost $1,330 a year, "bad fills" (+2 ticks a side on every stop/market fill) $1,117 a year and
+//   Sharpe 0.50 / 0.18 / 0.64. Losing years: 2019 (-$1,756), 2023 (-$398).
+//   Luck tests: t 3.8 (Bonferroni p 0.005 over the 40 versions), slot-shuffle market null family-wise p 0.050 (p2+p3)
+//   and 0.005 (all years); trade-order reshuffle worst drop 5-95% $2,767-$5,990. Deflated Sharpe over all ~288,000
+//   lab trials fails (as for every lab strategy). 22 of the 40 versions were positive in all three periods; all 8
+//   Asian-range "A" versions were. A random-side control (same fills, random direction) loses ~$4 a trade.
+//   Days the 1% range rule skips (117): $19 a trade but Sharpe 0.41 / -0.25 / 0.47 - the skip is not what makes it.
+// Rules (London clock, Europe/London, daylight saving handled by TradingView):
+//   1. Asian range = high and low of the candles from 01:05 to 04:05 London (36 five-minute candles).
+//   2. Skip the day if the range is wider than 1% of the price at 04:05.
+//   3. At 04:05 London put a BUY STOP at the range high and a SELL STOP at the range low. At most one buy and one
+//      sell a day, one position at a time (when one side is open the other order waits; it comes back if the first
+//      trade is stopped out before the exit time).
+//   4. Protective stop 1% of the entry price from the entry. No target.
+//   5. Everything is closed at 19:00 London (= 14:00 New York most of the year) and unfilled orders are cancelled.
+// CHART: COMEX:MGC1! (or GC1!, 1OZ1!, OANDA:XAUUSD) on 1 to 5-minute candles with extended hours ON (the range is in
+//   the Asian session). 04:05 and 19:00 London must be candle closes (1, 5-minute charts are fine).
+// Placing it from Sydney: the range ends 04:05 London = 15:05 Sydney (Nov-Mar) / 13:05 (Jun-Aug) - set the two stop
+//   orders by hand in the afternoon with their 1% protective stops (a bracket). The 19:00 London exit falls at 06:00
+//   Sydney (summer) / 04:00 (winter): you are asleep, so use a broker time exit / alert-to-broker, or accept a
+//   later exit by hand at ~07:00 Sydney (NOT what the lab tested; the lab exit is 19:00 London).
+// Costs: preset 0.003% a side + 1 tick. Set real costs in Properties: MGC about $0.62 per contract per side + 1 tick.
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise. Margin check off (margin 0%).
+// Gold and ASX: built for and tested ONLY on gold (lab spot-gold CFD; futures move the same intraday but sit above
+//   spot by the carry, so levels differ - compare moves, not prices). The Market block below only checks the chart;
+//   the rule itself always runs on the London clock. On ASX or US index charts it is NOT tested in the lab.
+//   No volatility index is used. History symbol: not needed (no lookback beyond one day).
+// Pine v6 note: `x != na` is never true; this script uses na(x).
+//@version=6
+strategy("LAB SURVIVOR (not deflated-Sharpe) - Gold Asian-range London breakout, out 19:00 London - PA Lab R8 - UNTESTED in TV",
+     shorttitle = "Gold Asian-range breakout", overlay = true, initial_capital = 10000, margin_long = 0,
+     margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     pyramiding = 0, process_orders_on_close = true)
+
+rangeSess = input.session("0105-0405", "Asian range (London time)", tooltip = "Lab pick: 01:05-04:05 London.")
+exitSel   = input.string("19:00", "Exit time (London)", options = ["19:00", "16:55"], tooltip = "Lab pick 19:00; 16:55 is the TSB version (also tested, similar).")
+maxRange  = input.float(1.0, "Skip if the range is wider than (% of price)", minval = 0.1, step = 0.1)
+stopPct   = input.float(1.0, "Protective stop (% of entry price)", minval = 0.1, step = 0.1)
+
+// ---- Market hours (MARKETS_GOLD_ASX.md block; here only used to label the chart) ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold; ASX / ASX24 -> ASX hours; else New York. This rule trades on the London clock whatever is chosen here.")
+mktCust = input.session("0820-1330", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 300
+    runtime.error("Use a 1 to 5-minute chart (extended hours on).")
+
+LT = "Europe/London"
+rEndMin = int(str.tonumber(str.substring(rangeSess, 5, 7))) * 60 + int(str.tonumber(str.substring(rangeSess, 7, 9)))
+exMin   = exitSel == "19:00" ? 19 * 60 : 16 * 60 + 55
+closeMin = hour(time_close, LT) * 60 + minute(time_close, LT)
+openMin  = hour(time, LT) * 60 + minute(time, LT)
+
+inR = not na(time(timeframe.period, rangeSess, LT))
+var float rh = na
+var float rl = na
+var bool armed = false
+var bool longDone = false
+var bool shortDone = false
+if inR and not inR[1]
+    rh := high
+    rl := low
+    armed := false
+    longDone := false
+    shortDone := false
+else if inR
+    rh := math.max(rh, high)
+    rl := math.min(rl, low)
+
+endNow  = inR and closeMin == rEndMin
+if endNow
+    armed := not na(rh) and rh > rl and (rh - rl) / close * 100 <= maxRange
+
+// one buy and one sell a day: remember sides already traded
+nc = strategy.closedtrades
+if nc > nz(nc[1])
+    for i = nz(nc[1]) to nc - 1
+        eid = strategy.closedtrades.entry_id(i)
+        longDone := longDone or eid == "Long"
+        shortDone := shortDone or eid == "Short"
+if strategy.position_size > 0
+    longDone := true
+if strategy.position_size < 0
+    shortDone := true
+
+exitNow  = closeMin == exMin or (openMin < exMin and closeMin > exMin)
+inTrade  = openMin >= rEndMin and openMin < exMin           // between the range end and the exit time
+tradeWin = armed and not exitNow and (endNow or inTrade)
+
+if tradeWin
+    if strategy.position_size == 0
+        if not longDone
+            strategy.entry("Long", strategy.long, qty = orderQty(), stop = rh)
+            strategy.exit("Long stop", from_entry = "Long", stop = rh * (1 - stopPct / 100))
+        if not shortDone
+            strategy.entry("Short", strategy.short, qty = orderQty(), stop = rl)
+            strategy.exit("Short stop", from_entry = "Short", stop = rl * (1 + stopPct / 100))
+    else if strategy.position_size > 0
+        strategy.cancel("Short")
+        strategy.exit("Long stop", from_entry = "Long", stop = strategy.position_avg_price * (1 - stopPct / 100))
+    else
+        strategy.cancel("Long")
+        strategy.exit("Short stop", from_entry = "Short", stop = strategy.position_avg_price * (1 + stopPct / 100))
+
+if exitNow or (strategy.position_size != 0 and not inTrade and not endNow)
+    strategy.cancel_all()
+    strategy.close_all(comment = "19:00 London exit")
+    armed := false
+
+plot(armed ? rh : na, "Range high", color = color.green, style = plot.style_linebr)
+plot(armed ? rl : na, "Range low", color = color.red, style = plot.style_linebr)
+bgcolor(inR ? color.new(color.gray, 90) : na, title = "Asian range window")

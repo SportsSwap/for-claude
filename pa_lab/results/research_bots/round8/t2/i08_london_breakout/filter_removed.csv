@@ -1,0 +1,3 @@
+rows,trades,n_p1/p2/p3,avg_usd,win%,sh_p1,sh_p2,sh_p3
+"kept (range <= 1%, the pick)",3668,2458/819/391,7.98,50.0,1.2,0.68,0.91
+skipped (range > 1%),117,72/9/36,19.17,47.0,0.41,-0.25,0.47

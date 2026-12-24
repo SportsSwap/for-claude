@@ -1,0 +1,119 @@
+// NEAR-MISS - failed: Sharpe 0.48 in p2 (< 0.5), too few trades in p2/p3 (28 / 12), luck test (placebo p 0.15).
+// UNTESTED in TradingView - PA Lab round 8, tester r8t2, idea 6 "Gold night hold", conditional pick (C-D5 Asian relay).
+// Lab result (Dukascopy XAUUSD spot-gold minutes, Dec 2012 - 31 Dec 2025 only; 2026 is left for your own test).
+//   Real MGC cost 0.324 points a round trip ($0.62/side + 1 tick/side), 1 MGC ($10/pt), strict fills (the limit
+//   had to trade one tick through). Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025:
+//   0.64 / 0.48 / 1.66 (all 0.78). TradingView way (touch fills): 0.68 / 0.48 / 1.66.
+//   127 trades in 13 years (87 / 28 / 12, ~10 a year), 63% winners, about $284 a year and $29 a trade on 1 MGC
+//   (GC: ~$2,900 a year). Worst month -$182, worst drop -$285 (MGC). 2x cost and bad fills: still positive.
+//   Luck: t 2.9 (Bonferroni p 0.62 over 150 versions), day-shift placebo of the signal p 0.15 on p2+p3 (0.025 all
+//   years), deflated Sharpe fails. The same limit order on nights WITHOUT the signal makes ~$2.70 a trade and
+//   Sharpe 0.04 / -0.40 / 1.38: the weak-COMEX-day filter is what picks the good nights.
+// Rules (New York clock, America/New_York):
+//   1. COMEX day session 08:20-13:30. r = (13:30 settle - 08:20 open) / 08:20 open. sd = standard deviation of the
+//      20 previous days' r. Signal if r / sd <= -1.0 AND the settle is in the bottom quarter of the session's range
+//      (IBS = (settle - low) / (high - low) < 0.25).
+//   2. That evening (Friday signal: Sunday evening) from the 18:00 reopen to 02:55, a BUY LIMIT at settle - 0.25 x
+//      ATR14 (simple average true range of the last 14 completed daily gold candles, 18:00-17:00).
+//   3. If filled: sell LIMIT (target) at the COMEX session midpoint (high + low) / 2, if that is above the entry.
+//      Otherwise / still open: sell at 03:00 New York (London open). No stop.
+//   (Lab only: nights with no London session - holidays - were skipped; this script does not know holidays.)
+// CHART: COMEX:MGC1! (or GC1!, 1OZ1!, OANDA:XAUUSD) on 1 to 5-minute candles, extended hours ON (the trade is in the
+//   Asian session). Needs ~20 trading days of history on the chart (fine on 1-5 minute charts).
+// Placing it from Sydney (fully by hand): check the signal after the COMEX settle (05:30 Sydney Nov-Mar / 03:30
+//   Jun-Aug - or any time before the reopen), place the buy limit and its target at the reopen (10:00 Sydney summer /
+//   08:00 winter), and sell what is left at 03:00 New York = 19:00 Sydney (summer) / 17:00 (winter).
+// Costs: preset 0.003% a side + 1 tick. Set real costs in Properties: MGC about $0.62 per contract per side + 1 tick.
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise. Margin check off (margin 0%).
+// Gold and ASX: built for and tested ONLY on gold. The Market block only labels the chart; the rule always uses the
+//   New York clock (COMEX 08:20-13:30, reopen 18:00, exit 03:00). NOT tested on ASX or US index charts.
+//   No volatility index is used. History symbol: not needed (the chart's own 20-day history).
+// Pine v6 note: `x != na` is never true; this script uses na(x).
+//@version=6
+strategy("NEAR-MISS p2 Sharpe/too few trades - Gold Asian relay: buy limit after a weak COMEX day - PA Lab R8 - UNTESTED in TV",
+     shorttitle = "Gold Asian relay (near-miss)", overlay = true, initial_capital = 10000, margin_long = 0,
+     margin_short = 0, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     pyramiding = 0, process_orders_on_close = true)
+
+zMin    = input.float(1.0, "Weak COMEX day: r / sd at or below minus", minval = 0.1, step = 0.1, tooltip = "Lab pick 1.0 (1.5 also tested).")
+useIbs  = input.bool(true, "Also need the settle in the bottom quarter of the range (IBS < 0.25)")
+limAtr  = input.float(0.25, "Buy limit: settle minus x ATR14", minval = 0.0, step = 0.05)
+useMid  = input.bool(true, "Target at the COMEX session midpoint")
+
+// ---- Market hours (MARKETS_GOLD_ASX.md block; here only used to label the chart) ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold; ASX / ASX24 -> ASX hours; else New York. This rule always uses the COMEX 08:20-13:30 New York session.")
+mktCust = input.session("0820-1330", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 300
+    runtime.error("Use a 1 to 5-minute chart (extended hours on).")
+
+NY = "America/New_York"
+atrD = request.security(syminfo.tickerid, "D", ta.sma(ta.tr(true), 14)[1], lookahead = barmerge.lookahead_off)
+cm = hour(time_close, NY) * 60 + minute(time_close, NY)
+om = hour(time, NY) * 60 + minute(time, NY)
+
+inC = not na(time(timeframe.period, "0820-1330", NY))
+var float cO = na
+var float cH = na
+var float cL = na
+if inC and not inC[1]
+    cO := open
+    cH := high
+    cL := low
+else if inC
+    cH := math.max(cH, high)
+    cL := math.min(cL, low)
+
+var array<float> rets = array.new_float()
+var bool armed = false
+var float S = na
+var float mid = na
+var float lim = na
+if inC and cm == 13 * 60 + 30 and not na(cO)
+    S := close
+    r = (S - cO) / cO
+    float sd = array.size(rets) >= 20 ? array.stdev(rets, false) : na
+    ibs = cH > cL ? (S - cL) / (cH - cL) : 0.5
+    armed := not na(sd) and sd > 0 and r / sd <= -zMin and (not useIbs or ibs < 0.25)
+    mid := (cH + cL) / 2
+    lim := na
+    array.push(rets, r)
+    if array.size(rets) > 20
+        array.shift(rets)
+
+inE = not na(time(timeframe.period, "1800-0255", NY))
+if armed and inE and na(lim)
+    lim := S - limAtr * atrD
+if armed and inE and not na(lim) and strategy.position_size == 0
+    strategy.entry("Buy", strategy.long, qty = orderQty(), limit = lim)
+if strategy.position_size > 0 and useMid and mid > strategy.position_avg_price
+    strategy.exit("Midpoint", from_entry = "Buy", limit = mid)
+if armed and not inE and not na(lim) and strategy.position_size == 0
+    strategy.cancel("Buy")
+exitNow = cm == 3 * 60 or (om < 3 * 60 and cm > 3 * 60)
+if exitNow and not na(lim)
+    strategy.cancel_all()
+    strategy.close_all(comment = "03:00 New York exit")
+    armed := false
+    lim := na
+if strategy.position_size > 0 and om >= 3 * 60 and om < 18 * 60 and not exitNow
+    strategy.close_all(comment = "late exit")
+
+plot(armed and not na(lim) ? lim : na, "Buy limit", color = color.green, style = plot.style_linebr)
+plot(armed and not na(lim) ? mid : na, "Target (COMEX midpoint)", color = color.orange, style = plot.style_linebr)
+bgcolor(inC ? color.new(color.gray, 92) : na, title = "COMEX day session")
