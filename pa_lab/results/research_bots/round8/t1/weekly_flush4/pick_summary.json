@@ -1,0 +1,647 @@
+{
+ "idea": "weekly_flush4",
+ "pick": "Z=Z2|gold=out|relay=on",
+ "robust": 1.1546203079841129,
+ "status": "PASSED all but luck test",
+ "sharpe": {
+  "p1": 1.0739069852319367,
+  "p2": 0.7811672842977092,
+  "p3": 1.9453954790273957,
+  "all": 1.1325683095555505
+ },
+ "sharpe_0.02": {
+  "p1": 1.093085141952768,
+  "p2": 0.7786427362678929,
+  "p3": 1.9408199295834219,
+  "all": 1.144103636949553
+ },
+ "unit": [
+  {
+   "period": "p1",
+   "trades": 325,
+   "Sharpe real": 1.0739069852319367,
+   "TradingView way": 1.0739069852319367,
+   "0.005%": 1.119175142989904,
+   "0.02%": 1.093085141952768,
+   "2x cost": 1.0193997892121351,
+   "bad fills": 0.9957790790784782,
+   "avg net pts": 41.47344615384617,
+   "win": 0.76
+  },
+  {
+   "period": "p2",
+   "trades": 130,
+   "Sharpe real": 0.7811672842977092,
+   "TradingView way": 0.7811672842977092,
+   "0.005%": 0.8170473825899259,
+   "0.02%": 0.7786427362678929,
+   "2x cost": 0.7323246565501997,
+   "bad fills": 0.7064987280797579,
+   "avg net pts": 46.25403076923076,
+   "win": 0.6538461538461539
+  },
+  {
+   "period": "p3",
+   "trades": 55,
+   "Sharpe real": 1.9453954790273957,
+   "TradingView way": 1.9453954790273957,
+   "0.005%": 1.9582979287062037,
+   "0.02%": 1.9408199295834219,
+   "2x cost": 1.9265689215565427,
+   "bad fills": 1.9153243635487396,
+   "avg net pts": 219.80679999999995,
+   "win": 0.7818181818181819
+  },
+  {
+   "period": "all",
+   "trades": 510,
+   "Sharpe real": 1.1325683095555505,
+   "TradingView way": 1.1325683095555505,
+   "0.005%": 1.171308783168148,
+   "0.02%": 1.144103636949553,
+   "2x cost": 1.0843558642952449,
+   "bad fills": 1.0621560367482477,
+   "avg net pts": 61.92405490196079,
+   "win": 0.7352941176470589
+  }
+ ],
+ "legs": [
+  {
+   "leg": "NQ",
+   "contract": "MNQ",
+   "p1 trades": 85,
+   "p1 Sharpe": 0.9952185805413906,
+   "p2 trades": 39,
+   "p2 Sharpe": 0.8797654122490808,
+   "p3 trades": 16,
+   "p3 Sharpe": 1.5766880794288949,
+   "all trades": 140,
+   "all Sharpe": 1.050615765160269,
+   "avg net pts": 154.28571428571425,
+   "win": 0.7142857142857143
+  },
+  {
+   "leg": "ES",
+   "contract": "MES",
+   "p1 trades": 82,
+   "p1 Sharpe": 0.8387666259911961,
+   "p2 trades": 28,
+   "p2 Sharpe": 0.38267908805473927,
+   "p3 trades": 13,
+   "p3 Sharpe": 1.9294056913674857,
+   "all trades": 123,
+   "all Sharpe": 0.8883608997215781,
+   "avg net pts": 39.71747967479675,
+   "win": 0.7967479674796748
+  },
+  {
+   "leg": "ASX",
+   "contract": "SPI AP (A$)",
+   "p1 trades": 88,
+   "p1 Sharpe": 0.2855163643614393,
+   "p2 trades": 33,
+   "p2 Sharpe": 0.09984031808621603,
+   "p3 trades": 14,
+   "p3 Sharpe": -0.0232433618170441,
+   "all trades": 135,
+   "all Sharpe": 0.226835765514282,
+   "avg net pts": 9.137696296296275,
+   "win": 0.674074074074074
+  },
+  {
+   "leg": "ASX relay",
+   "contract": "SPI AP (A$)",
+   "p1 trades": 70,
+   "p1 Sharpe": 0.8922308184527477,
+   "p2 trades": 30,
+   "p2 Sharpe": 0.6240904032812896,
+   "p3 trades": 12,
+   "p3 Sharpe": 1.532274213135802,
+   "all trades": 112,
+   "all Sharpe": 0.9022052147734629,
+   "avg net pts": 34.48597321428573,
+   "win": 0.7678571428571429
+  }
+ ],
+ "dollars": [
+  {
+   "leg": "NQ",
+   "contract": "1 MNQ (real cost)",
+   "cur": "$",
+   "trades": 140,
+   "per year": 3311.3955928646374,
+   "avg a trade": 308.5714285714285,
+   "worst month": -3990.48,
+   "worst drop": 5396.639999999999,
+   "losing streak": 4,
+   "without best 1%": 33584.95999999999,
+   "total": 43199.99999999999,
+   "win": "71%"
+  },
+  {
+   "leg": "NQ",
+   "contract": "1 MNQ (2x cost)",
+   "cur": "$",
+   "trades": 140,
+   "per year": 3268.470094438615,
+   "avg a trade": 304.57142857142856,
+   "worst month": -3994.96,
+   "worst drop": 5421.279999999995,
+   "losing streak": 4,
+   "without best 1%": 33033.92,
+   "total": 42640.0,
+   "win": "71%"
+  },
+  {
+   "leg": "NQ",
+   "contract": "1 MNQ (bad fills)",
+   "cur": "$",
+   "trades": 140,
+   "per year": 3273.0692549842597,
+   "avg a trade": 304.99999999999994,
+   "worst month": -3994.48,
+   "worst drop": 5418.639999999999,
+   "losing streak": 4,
+   "without best 1%": 33092.95999999999,
+   "total": 42699.99999999999,
+   "win": "71%"
+  },
+  {
+   "leg": "NQ",
+   "contract": "1 NNQ (NNQ 2.25 pts)",
+   "cur": "$",
+   "trades": 140,
+   "per year": 326.8086831059811,
+   "avg a trade": 30.45357142857143,
+   "worst month": -399.5,
+   "worst drop": 542.1499999999996,
+   "losing streak": 4,
+   "without best 1%": 3302.9000000000005,
+   "total": 4263.5,
+   "win": "71%"
+  },
+  {
+   "leg": "ES",
+   "contract": "1 MES (real cost)",
+   "cur": "$",
+   "trades": 123,
+   "per year": 1897.827656349713,
+   "avg a trade": 198.58739837398375,
+   "worst month": -2327.5,
+   "worst drop": 3960.0,
+   "losing streak": 4,
+   "without best 1%": 19038.75,
+   "total": 24426.25,
+   "win": "80%"
+  },
+  {
+   "leg": "ES",
+   "contract": "1 MES (2x cost)",
+   "cur": "$",
+   "trades": 123,
+   "per year": 1829.9405711550735,
+   "avg a trade": 191.48373983739836,
+   "worst month": -2342.5,
+   "worst drop": 4016.25,
+   "losing streak": 4,
+   "without best 1%": 18180.0,
+   "total": 23552.5,
+   "win": "79%"
+  },
+  {
+   "leg": "ES",
+   "contract": "1 MES (bad fills)",
+   "cur": "$",
+   "trades": 123,
+   "per year": 1807.3115427568603,
+   "avg a trade": 189.1158536585366,
+   "worst month": -2347.5,
+   "worst drop": 4061.25,
+   "losing streak": 4,
+   "without best 1%": 17893.75,
+   "total": 23261.25,
+   "win": "79%"
+  },
+  {
+   "leg": "ASX",
+   "contract": "1 SPI AP (A$) (real cost)",
+   "cur": "A$",
+   "trades": 135,
+   "per year": 2375.9142704598153,
+   "avg a trade": 228.44240740740707,
+   "worst month": -28513.249999999985,
+   "worst drop": 34766.5,
+   "losing streak": 5,
+   "without best 1%": 15737.52499999995,
+   "total": 30839.724999999955,
+   "win": "67%"
+  },
+  {
+   "leg": "ASX",
+   "contract": "1 SPI AP (A$) (2x cost)",
+   "cur": "A$",
+   "trades": 135,
+   "per year": 1793.4865126028228,
+   "avg a trade": 172.44240740740707,
+   "worst month": -28681.249999999985,
+   "worst drop": 34822.5,
+   "losing streak": 5,
+   "without best 1%": 8289.524999999965,
+   "total": 23279.724999999955,
+   "win": "67%"
+  },
+  {
+   "leg": "ASX",
+   "contract": "1 SPI AP (A$) (bad fills)",
+   "cur": "A$",
+   "trades": 135,
+   "per year": 1335.8647028580433,
+   "avg a trade": 128.44240740740707,
+   "worst month": -28813.249999999985,
+   "worst drop": 34896.25,
+   "losing streak": 5,
+   "without best 1%": 2437.524999999965,
+   "total": 17339.724999999955,
+   "win": "67%"
+  },
+  {
+   "leg": "ASX",
+   "contract": "1 mini SPI (A$) (mini SPI 3.2 pts)",
+   "cur": "A$",
+   "trades": 135,
+   "per year": 425.2604748470779,
+   "avg a trade": 40.888481481481406,
+   "worst month": -5717.049999999997,
+   "worst drop": 6958.1,
+   "losing streak": 5,
+   "without best 1%": 2509.1049999999886,
+   "total": 5519.94499999999,
+   "win": "67%"
+  },
+  {
+   "leg": "ASX relay",
+   "contract": "1 SPI AP (A$) (real cost)",
+   "cur": "A$",
+   "trades": 112,
+   "per year": 7502.404766273137,
+   "avg a trade": 862.1493303571433,
+   "worst month": -4581.025000000005,
+   "worst drop": 15566.674999999992,
+   "losing streak": 3,
+   "without best 1%": 68022.67500000005,
+   "total": 96560.72500000005,
+   "win": "77%"
+  },
+  {
+   "leg": "ASX relay",
+   "contract": "1 SPI AP (A$) (2x cost)",
+   "cur": "A$",
+   "trades": 112,
+   "per year": 7015.093981333763,
+   "avg a trade": 806.1493303571433,
+   "worst month": -4637.025000000005,
+   "worst drop": 15902.674999999992,
+   "losing streak": 3,
+   "without best 1%": 61862.67500000003,
+   "total": 90288.72500000005,
+   "win": "74%"
+  },
+  {
+   "leg": "ASX relay",
+   "contract": "1 SPI AP (A$) (bad fills)",
+   "cur": "A$",
+   "trades": 112,
+   "per year": 6632.206936024254,
+   "avg a trade": 762.1493303571433,
+   "worst month": -4681.025000000005,
+   "worst drop": 16166.674999999992,
+   "losing streak": 3,
+   "without best 1%": 57022.67500000004,
+   "total": 85360.72500000005,
+   "win": "73%"
+  },
+  {
+   "leg": "ASX relay",
+   "contract": "1 mini SPI (A$) (mini SPI 3.2 pts)",
+   "cur": "A$",
+   "trades": 112,
+   "per year": 1458.711457402681,
+   "avg a trade": 167.62986607142867,
+   "worst month": -921.005000000001,
+   "worst drop": 3142.1349999999993,
+   "losing streak": 3,
+   "without best 1%": 13076.535000000007,
+   "total": 18774.54500000001,
+   "win": "76%"
+  }
+ ],
+ "book_usd": {
+  "trades": 510,
+  "total": 156806.565,
+  "per_year_avg": 12019.642784102834,
+  "avg_trade": 307.46385294117647,
+  "worst_month": -20463.159999999985,
+  "max_drop": 39778.05499999999,
+  "longest_losing_streak": 4,
+  "without_top1pct": 115330.07,
+  "win": 0.7352941176470589,
+  "per_year": {
+   "2012": 254,
+   "2013": -2619,
+   "2014": 13705,
+   "2015": -7870,
+   "2016": 7279,
+   "2017": 14864,
+   "2018": 7629,
+   "2019": 4776,
+   "2020": 23017,
+   "2021": 36613,
+   "2022": 4398,
+   "2023": 3159,
+   "2024": 12369,
+   "2025": 39233
+  }
+ },
+ "book_usd_mini": {
+  "trades": 510,
+  "total": 84632.39300000001,
+  "per_year_avg": 6487.299379485835,
+  "avg_trade": 165.945868627451,
+  "worst_month": -4976.720499999999,
+  "max_drop": 11756.074999999999,
+  "longest_losing_streak": 4,
+  "without_top1pct": 64700.11800000001,
+  "win": 0.7333333333333333,
+  "per_year": {
+   "2012": 254,
+   "2013": -57,
+   "2014": 3941,
+   "2015": 85,
+   "2016": 3160,
+   "2017": 4137,
+   "2018": -2285,
+   "2019": 2766,
+   "2020": 15400,
+   "2021": 15496,
+   "2022": 4847,
+   "2023": 3129,
+   "2024": 6852,
+   "2025": 26907
+  }
+ },
+ "per_market": [
+  {
+   "market": "NQ",
+   "contract": "MNQ",
+   "trades": 140,
+   "p1 Sharpe": 0.9225608958288833,
+   "p2 Sharpe": 1.0619067362893255,
+   "p3 Sharpe": 1.634003950704609,
+   "all Sharpe": 1.054039167385604,
+   "0.02% all": 1.0484401845396758,
+   "p3 trades": 16,
+   "per year": 1768.4462172088138,
+   "avg a trade": 164.7921428571428,
+   "worst drop": 2541.9399999999987,
+   "also daily IBS<0.2": "51%",
+   "hold index all": 0.9501179741750252
+  },
+  {
+   "market": "ES",
+   "contract": "MES",
+   "trades": 123,
+   "p1 Sharpe": 0.9616177759313901,
+   "p2 Sharpe": 0.3884688786730802,
+   "p3 Sharpe": 1.9294056913674857,
+   "all Sharpe": 0.9694622645842704,
+   "0.02% all": 0.9790688824596058,
+   "p3 trades": 13,
+   "per year": 1029.2808710912573,
+   "avg a trade": 107.70325203252033,
+   "worst drop": 1980.0,
+   "also daily IBS<0.2": "50%",
+   "hold index all": 0.8147996368882563
+  },
+  {
+   "market": "GOLD",
+   "contract": "MGC",
+   "trades": 143,
+   "p1 Sharpe": -0.12165165808802915,
+   "p2 Sharpe": 0.5791659697295555,
+   "p3 Sharpe": 0.5566154907443625,
+   "all Sharpe": 0.0671777318346324,
+   "0.02% all": 0.07041399459250967,
+   "p3 trades": 11,
+   "per year": 178.5156426264799,
+   "avg a trade": 15.875804195804179,
+   "worst drop": 2610.9800000000037,
+   "also daily IBS<0.2": "46%",
+   "hold index all": 0.5359607688625566
+  },
+  {
+   "market": "ASX",
+   "contract": "SPI AP (A$)",
+   "trades": 135,
+   "p1 Sharpe": 0.2855163643614393,
+   "p2 Sharpe": 0.09984031808621603,
+   "p3 Sharpe": -0.0232433618170441,
+   "all Sharpe": 0.226835765514282,
+   "0.02% all": 0.2468278102820458,
+   "p3 trades": 14,
+   "per year": 2375.9142704598153,
+   "avg a trade": 228.44240740740707,
+   "worst drop": 34766.5,
+   "also daily IBS<0.2": "44%",
+   "hold index all": 0.4183576906837737
+  }
+ ],
+ "relay_alone": {
+  "periods": {
+   "p1": {
+    "trades": 70,
+    "sharpe": 0.8922308184527477,
+    "sum_pts": 2386.5540000000046,
+    "avg_pts": 34.09362857142864,
+    "win": 0.7857142857142857
+   },
+   "p2": {
+    "trades": 30,
+    "sharpe": 0.6240904032812896,
+    "sum_pts": 444.42899999999975,
+    "avg_pts": 14.814299999999992,
+    "win": 0.6666666666666666
+   },
+   "p3": {
+    "trades": 12,
+    "sharpe": 1.532274213135802,
+    "sum_pts": 1031.445999999998,
+    "avg_pts": 85.95383333333318,
+    "win": 0.9166666666666666
+   },
+   "all": {
+    "trades": 112,
+    "sharpe": 0.9022052147734629,
+    "sum_pts": 3862.4290000000015,
+    "avg_pts": 34.48597321428573,
+    "win": 0.7678571428571429
+   }
+  },
+  "dollars": {
+   "trades": 112,
+   "total": 96560.72500000005,
+   "per_year_avg": 7502.404766273137,
+   "avg_trade": 862.1493303571433,
+   "worst_month": -4581.025000000005,
+   "max_drop": 15566.674999999992,
+   "longest_losing_streak": 3,
+   "without_top1pct": 68022.67500000005,
+   "win": 0.7678571428571429,
+   "per_year": {
+    "2013": 695,
+    "2014": 4970,
+    "2015": 3019,
+    "2016": 9523,
+    "2017": 1376,
+    "2018": 4401,
+    "2019": -1061,
+    "2020": 21559,
+    "2021": 17720,
+    "2022": 7029,
+    "2023": -906,
+    "2024": 6710,
+    "2025": 21527
+   }
+  }
+ },
+ "breadth": [
+  {
+   "leg": "NQ",
+   "breadth at entry": "B >= 3",
+   "trades": 42,
+   "avg net pts": 142.8859523809524,
+   "avg $ 1 contract": 285.7719047619048
+  },
+  {
+   "leg": "NQ",
+   "breadth at entry": "B = 2",
+   "trades": 68,
+   "avg net pts": 59.755,
+   "avg $ 1 contract": 119.51
+  },
+  {
+   "leg": "NQ",
+   "breadth at entry": "B <= 1",
+   "trades": 30,
+   "avg net pts": 49.03,
+   "avg $ 1 contract": 98.06
+  },
+  {
+   "leg": "ES",
+   "breadth at entry": "B >= 3",
+   "trades": 44,
+   "avg net pts": 30.363636363636363,
+   "avg $ 1 contract": 151.8181818181818
+  },
+  {
+   "leg": "ES",
+   "breadth at entry": "B = 2",
+   "trades": 66,
+   "avg net pts": 13.632575757575758,
+   "avg $ 1 contract": 68.16287878787878
+  },
+  {
+   "leg": "ES",
+   "breadth at entry": "B <= 1",
+   "trades": 13,
+   "avg net pts": 31.826923076923077,
+   "avg $ 1 contract": 159.1346153846154
+  },
+  {
+   "leg": "ASX",
+   "breadth at entry": "B >= 3",
+   "trades": 0,
+   "avg net pts": NaN,
+   "avg $ 1 contract": NaN
+  },
+  {
+   "leg": "ASX",
+   "breadth at entry": "B = 2",
+   "trades": 0,
+   "avg net pts": NaN,
+   "avg $ 1 contract": NaN
+  },
+  {
+   "leg": "ASX",
+   "breadth at entry": "B <= 1",
+   "trades": 135,
+   "avg net pts": 9.137696296296275,
+   "avg $ 1 contract": 228.44240740740688
+  }
+ ],
+ "hold_markets_sharpe": {
+  "p1": 1.0010870331845532,
+  "p2": 0.6066530250772463,
+  "p3": 1.0452694426708504,
+  "all": 0.914468768463627
+ },
+ "checks": {
+  "Sharpe >= 0.5 p1": true,
+  "Sharpe >= 0.5 p2": true,
+  "Sharpe >= 0.5 p3": true,
+  "profitable p2 and p3": true,
+  "30 trades per period": true,
+  "profitable at 0.02%": true,
+  "works on the S&P (ES leg positive p1-p3)": true,
+  "beats holding the same markets": true,
+  "day-shift family-wise p <= 0.05": false,
+  "Bonferroni p <= 0.05": false,
+  "deflated Sharpe >= 0.95": false
+ },
+ "luck": {
+  "ttest_all": {
+   "n": 510,
+   "t": 4.4497107386947095,
+   "p": 1.0570144072381253e-05,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 510,
+   "t": 4.4497107386947095,
+   "p": 1.0570144072381253e-05,
+   "p_bonf": 0.0012684172886857504
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 510,
+   "final_R": 155.41959300433635,
+   "dd_real": 33.611248540069994,
+   "dd_median": 17.91673526975855,
+   "dd_p5": 12.833561405271766,
+   "dd_p95": 28.372630704431224,
+   "dd_worst": 46.52158784492716
+  },
+  "dayshift": {
+   "real": 1.1325683095555505,
+   "placebo_median": 0.6973915725045439,
+   "placebo_p95": 1.2099591582898592,
+   "p_single": 0.10242085661080075,
+   "p_familywise": 0.17690875232774675,
+   "shifts": 536,
+   "family_versions": 120,
+   "family_max_median": 0.8828861693663579,
+   "sd_versions": 0.3674263539441285
+  },
+  "dsr": {
+   "dsr": 0.01461501064239879,
+   "sr0_ann": 1.6958465691632603,
+   "sharpe_ann": 1.1325683095555505,
+   "n_trials": 287776
+  },
+  "trials": 287776
+ },
+ "versions_positive": {
+  "p1": 12,
+  "p2": 12,
+  "p3": 12
+ }
+}

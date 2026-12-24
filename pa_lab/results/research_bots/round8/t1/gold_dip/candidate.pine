@@ -1,0 +1,180 @@
+// NEAR-MISS - failed Aug 2024 - Dec 2025 (Sharpe -0.32 on 27 trades; 30 needed) and the luck tests (day-shift
+//   family-wise p 0.97, Bonferroni, deflated Sharpe). Not better than simply holding gold.
+// UNTESTED in TradingView - PA Lab round 8 (R8-T1, 2026-12-24). Paper trade / 1 contract only, not proven.
+// Lab result (Dukascopy XAUUSD spot-gold minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test),
+//   real MGC cost (0.324 pts = $3.24 a round trip), Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025:
+//   0.56 / 1.08 / -0.32 (all 0.54; buy-and-hold gold 0.54). 230 trades (~18 a year), all buys, held ~3 days (max 10).
+//   1 MGC: about $559 a year, $32 a trade, worst month -$2,225, worst drop $4,182, longest losing streak 5.
+//   Losing years: 2013, 2014, 2017, 2021, 2025. The 2nd contract on US margin-call days (15 trades) made most of it.
+//   Unchanged on the Nasdaq (MNQ, the US hours) the same rule was 1.17 / 1.17 / 0.47 - that is the known IBS dip.
+// Rules (gold "24h day" = 18:00 New York the evening before .. 17:00 New York; close = the 16:59 candle's close):
+//   at the 17:00 New York close, if close > 100-day average (uptrend) AND the day closed in the bottom 20% of its range
+//   (IBS < 0.2): buy 1 contract at that close (2 on a US "margin-call day": the S&P 500's regular-hours return that
+//   New York day <= -1.5 x its 20-day volatility AND gold's day was down). Resting stop 2.5 x ATR(14) below the entry.
+//   Sell at the first later 17:00 close above the 5-day average, or at the 10th close.
+// SYDNEY: the 17:00 New York close is 09:00 Sydney (Nov-Mar) / 07:00 Sydney (Apr-Oct): a morning check by hand a few
+//   minutes before; buy with a market order and place the stop. Exits at the same time each morning.
+// CHART: an INTRADAY chart, 1-30 minutes (COMEX:MGC1!, GC1!, 1OZ1!, OANDA:XAUUSD). The script builds the day from the
+//   chart's candles and acts at the close of the candle ending 17:00 New York. Daily charts are not supported: a
+//   futures daily bar on TradingView closes at the 13:30 settlement price, not 17:00.
+//   The 100-day average comes from the day closes the chart has; if it has fewer than 100 days, the History symbol's
+//   daily closes fill the older days (settlement closes - a tiny difference for a 100-day average).
+// The S&P check uses SP:SPX daily bars (the cash index = regular hours), only once that day is closed (16:00 NY).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MGC: commission $0.62 per contract per side + slippage 1 tick = $1; GC $100/pt, 1OZ $1/pt).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, CFDs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work on US hours too; long lookbacks then come from the "History
+//   symbol" (Auto = CME_MINI:MNQ1! on NNQ, CME_MINI:MES1! on NES). Set NNQ's 0.5-point tick slippage in Properties.
+// Gold and ASX: built for gold. Market hours Auto = "Gold 24h day 18:00-17:00 New York" on gold charts (this script's
+//   lab day; NOT the COMEX 08:20-13:30 pit session the other PA Lab scripts use - pick that in Market hours to try it);
+//   ASX24:AP1!/AM1!, ASX:XJO and ASX shares use their own hours (Auto) and New York 09:30-16:00 is used elsewhere.
+//   NOT tested in the lab on the ASX - that is your own first test (the S&P check then uses the last CLOSED US day,
+//   i.e. the US session before the ASX day). Set real costs in Properties.
+//@version=6
+strategy("NEAR-MISS failed 2024-25 + luck - PA Lab Gold Dip Book (uptrend IBS dip, MGC 1-30m) - UNTESTED - needs to be backtested",
+     shorttitle = "Gold dip book", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 0)
+
+ibsMax   = input.float(0.2, "Buy when the day's IBS is below (0.2 = bottom 20% of the range)", step = 0.05)
+trendLen = input.int(100, "Uptrend: close above this many days' average (0 = off)", minval = 0)
+exitLen  = input.int(5, "Sell at the first close above this many days' average", minval = 1)
+maxDays  = input.int(10, "Sell at this close at the latest", minval = 1)
+stopK    = input.float(2.5, "Stop = entry minus this x ATR(14) (0 = off)", minval = 0, step = 0.5)
+useMc    = input.bool(true, "2 contracts on a US margin-call day (lab pick: on)")
+mcK      = input.float(1.5, "Margin-call day: S&P day return at or below minus this x its 20-day volatility", step = 0.25)
+spSym    = input.symbol("SP:SPX", "S&P reference (regular-hours daily bars)")
+
+// ---- Position size ----
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, CFDs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- History symbol (the 100-day average only; orders and fills stay on this chart) ----
+histIn = input.string("Auto", "History symbol (for the 100-day average)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself (gold and ASX use the chart).")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (1-30 minutes): this rule acts at the 17:00 New York close of the gold day.")
+
+// ---- Market hours: Auto = gold 24h day on gold charts (this script's lab day), own hours on ASX, else New York ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "Gold 24h day 18:00-17:00 New York", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: gold (GC, MGC, 1OZ, XAU..., GLD) -> Gold 24h day 18:00-17:00 New York (the lab's day for this script); ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; everything else -> New York 09:30-16:00. Custom: hours may run over midnight (e.g. 1800-1700).")
+mktCust = input.session("1800-1700", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isGold ? (syminfo.ticker == "GLD" ? "New York 09:30-16:00" : "Gold 24h day 18:00-17:00 New York") : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "24h") ? 1080 : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd   = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "24h") ? 1020 : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+overNight = sStart > sEnd
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+// a day that runs over midnight is dated by the day it ENDS on (18:00 Monday .. 17:00 Tuesday = Tuesday)
+sessKey(t) => overNight ? dayKey(t + (1440 - sStart) * 60000) : dayKey(t)
+inSess(m) => overNight ? (m >= sStart or m < sEnd) : (m >= sStart and m < sEnd)
+mo = minOf(time)
+mc = minOf(time_close)
+endsAt(m) => mc == m or (mo < m and mc > m) or (mc < mo and (m > mo or m < mc))
+
+// ---------- 1) the day's high / low / close, decided at the candle that ends at the session end
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+var float curH = na
+var float curL = na
+var int   curKey = na
+if inSess(mo)
+    k = sessKey(time)
+    if na(curKey) or k != curKey
+        curKey := k
+        curH := high
+        curL := low
+    else
+        curH := math.max(curH, high)
+        curL := math.min(curL, low)
+    if endsAt(sEnd)
+        dH := curH
+        dL := curL
+        dC := close
+        decide := true
+
+// ---------- 2) day history
+var closes = array.new_float()
+var trs    = array.new_float()
+lastN(a, n) =>
+    sz = array.size(a)
+    float s = na
+    if sz >= n and n > 0
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+// older day closes from the History symbol (sum of the 99 completed daily closes before today)
+hSum99 = request.security(histTk, "D", math.sum(close, 99)[1], lookahead = barmerge.lookahead_on)
+// S&P reference: that New York day's regular-hours return and its 20-day volatility before it, once it has closed
+spRet() =>
+    r = close / close[1] - 1
+    [time_tradingday, time_close, r, ta.stdev(r, 20, false)[1]]
+[spT, spTc, spR, spS] = request.security(spSym, "D", spRet(), lookahead = barmerge.lookahead_on)
+
+float prevC = na
+float smaT = na
+float smaX = na
+float atr14 = na
+float ibs = na
+bool  mcDay = false
+if decide
+    prevC := array.size(closes) > 0 ? array.last(closes) : na
+    tr = na(prevC) ? dH - dL : math.max(dH - dL, math.abs(dH - prevC), math.abs(dL - prevC))
+    array.push(closes, dC)
+    array.push(trs, tr)
+    if array.size(closes) > 120
+        array.shift(closes)
+    if array.size(trs) > 14
+        array.shift(trs)
+    atr14 := array.size(trs) == 14 ? array.avg(trs) : na
+    smaX := lastN(closes, exitLen)
+    smaT := trendLen <= 0 ? na : array.size(closes) >= trendLen ? lastN(closes, trendLen) : (trendLen == 100 and not na(hSum99) ? (hSum99 + dC) / 100 : na)
+    ibs := dH != dL ? (dC - dL) / (dH - dL) : 0.5
+    // same New York date as this gold day, and already closed (16:00 NY is before the 17:00 gold close)
+    spDay = year(spT, "UTC") * 10000 + month(spT, "UTC") * 100 + dayofmonth(spT, "UTC")
+    spOk = not na(spTc) and spTc <= time_close and (sessTz != "America/New_York" or spDay == curKey)
+    mcDay := useMc and spOk and not na(spS) and spR <= -mcK * spS and not na(prevC) and dC < prevC
+
+// ---------- 3) trades, only at the day's decision point
+var int   daysHeld = 0
+var float stopPx = na
+inTrade = strategy.position_size > 0
+trendOk = trendLen <= 0 or (not na(smaT) and dC > smaT)
+longSig = decide and not na(atr14) and ibs < ibsMax and trendOk
+
+if inTrade and decide
+    daysHeld += 1
+    strength = not na(smaX) and dC > smaX
+    if strength or daysHeld >= maxDays
+        strategy.close("GD", comment = strength ? "strength" : "time")
+if not inTrade and longSig
+    daysHeld := 0
+    stopPx := stopK > 0 ? math.floor((dC - stopK * atr14) / syminfo.mintick) * syminfo.mintick : na
+    strategy.entry("GD", strategy.long, qty = orderQty() * (mcDay ? 2 : 1), comment = mcDay ? "dip x2 (margin-call day)" : "dip")
+    if not na(stopPx)
+        strategy.exit("Stop", "GD", stop = stopPx)       // resting from the next candle, as in the lab
+else if strategy.position_size > 0 and not na(stopPx)
+    strategy.exit("Stop", "GD", stop = stopPx)
+
+plotshape(longSig and not inTrade, "Buy signal (17:00 New York close)", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plot(strategy.position_size > 0 ? stopPx : na, "Stop", color.new(color.red, 40), style = plot.style_linebr)

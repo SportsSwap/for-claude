@@ -142,3 +142,12 @@ Holding the Nasdaq (close to close) Sharpe: p1 1.13, p2 0.53, p3 0.96, all 0.95.
 
 ## How the user places it from Sydney
 Fully resting: after the 16:00 New York close (08:00 Sydney in summer, 06:00 in winter) check IBS; if < 0.25 place the OCO pair (buy limit + buy stop, one cancels other) with the limit's attached target at the prior close, all good for the next day session. Exit at 16:00 New York: by hand at 08:00 Sydney (Oct-Mar) or a timed / market-on-close order (Apr-Sep, 06:00 Sydney). Broker note: many brokers support OCO entry pairs for futures; otherwise a TradingView alert to a broker bridge.
+
+## Addendum 2026-12-24: the pick unchanged on gold and the ASX (report only)
+
+PROGRESS item 6 (optional). Same rule and settings (k 0.5, s 0.25, E0, P0, G0), the day = that market's own hours; orders live from the open to 5 minutes before the close; exit at the close. Gold tick 0.10, cost 0.324 pts (MGC $10/pt); ASX tick 1, cost 2.24 pts (SPI AP A$25/pt; thin ASX days skipped). Not picked on, not part of the near-miss verdict; logged in TRIALS.csv.
+
+| market | trades | p1 Sharpe | p2 Sharpe | p3 Sharpe | all Sharpe | TV-way all | 0.02% all | bad fills all | avg net pts | per year | avg a trade | worst drop |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gold COMEX day 08:20-13:30 NY (MGC) | 732 | -0.39 | -0.18 | -0.92 | -0.40 | -0.40 | -0.38 | -0.63 | -0.66 | -367.47 | -6.57 | 5,015.04 |
+| ASX SPI day 09:50-16:30 (AP, A$) | 648 | -0.14 | -0.89 | 0.95 | -0.20 | -0.18 | -0.04 | -0.70 | -1.27 | -1,574.59 | -31.73 | 43,896.80 |

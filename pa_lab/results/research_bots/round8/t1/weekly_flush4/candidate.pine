@@ -1,0 +1,304 @@
+// PASSED all but luck test (day-shift placebo family-wise p 0.18, single p 0.10; Bonferroni and deflated Sharpe fail).
+// UNTESTED in TradingView - PA Lab round 8 (R8-T1, 2026-12-24). Paper trade / 1 contract only, not proven.
+// Lab result (Dukascopy minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test), real costs,
+//   Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025, the BOOK of Nasdaq + S&P + ASX legs + relay:
+//   1.07 / 0.78 / 1.95 (510 trades, ~39 a year, 30+ in every period; holding the same three markets: 1.00 / 0.61 / 1.05).
+//   Each leg on its own chart (x 2 contracts on breadth weeks):
+//     MNQ  1.00 / 0.88 / 1.58  about $3,311 a year, $309 a trade, worst drop $5,397 (140 trades)
+//     MES  0.84 / 0.38 / 1.93  about $1,898 a year, $199 a trade, worst drop $3,960 (123 trades)
+//     SPI own weekly flush 0.29 / 0.10 / -0.02 (weak: A$228 a trade on AP, A$41 on the mini, worst drop A$34,766 AP)
+//     SPI Monday relay     0.89 / 0.62 / 1.53  A$862 a trade on AP (A$168 on the mini), worst drop A$15,567 AP
+//   Book with the MINI SPI, in US$ (A$ x 0.70): about $6,487 a year, $166 a trade, worst drop $11,756.
+//   All buys; held ~3 sessions (at most 10). The relay is the best part on the ASX; the ASX's own weekly leg is weak.
+// Rules: the day = the market's own hours (US 09:30-16:00 New York; ASX SPI 09:50-16:30 Sydney); the week = its days
+//   Mon-Fri. At the close of the LAST session of the week: weekly IBS = (week close - week low) / (week high - low).
+//   Below 0.25 -> buy at that close. Sell at the first later close above the 5-day average, or the 10th close. No stop.
+//   Breadth: 2 contracts when at least 2 of the four markets (Nasdaq, S&P, ASX, gold) flushed that week AND their week
+//   had already closed at this chart's entry (US charts: Nasdaq, S&P, ASX count; ASX charts: only the ASX itself, so
+//   the ASX leg is always 1 contract; gold's Friday 17:00 close is after both).
+//   Relay (ASX charts only): after a S&P flush week, buy 1 more contract at 10:10 Sydney on the next ASX day (Monday),
+//   its own position; sell at the first ASX close above the 5-day average (that Monday's close counts) or the 10th.
+//   Gold: the lab pick leaves gold OUT (its weekly flush was ~flat: Sharpe -0.12 / 0.58 / 0.56); input below.
+// The other markets' weeks come from index daily bars: NASDAQ:NDX, SP:SPX (regular hours), ASX:XJO (cash 10:00-16:00,
+//   close to the SPI day), COMEX:GC1! - used only once that day has closed (no look-ahead). These are close to, not
+//   the same as, the lab's Dukascopy sessions, so a rare week can differ.
+// SYDNEY: ASX leg: Friday 16:25-16:29 Sydney by hand (market order before 16:30). Relay: Monday 10:10 Sydney by hand.
+//   US legs: the Friday 16:00 New York close is Saturday 08:00 Sydney (Nov-Mar) / 06:00 (Apr-Oct): a market-on-close
+//   order or a TradingView alert to a broker; exits at later 16:00 NY closes the same way.
+// CHART: an INTRADAY chart, 1-30 minutes (MNQ1!, MES1!, NQ1!, ES1!, NNQ1!, NES1!, QQQ, SPY, ASX24:AP1!, ASX24:AM1!,
+//   ASX:XJO). It builds each day from the chart's candles and trades at the candle ending at the day's close
+//   (and 10:10 Sydney for the relay). Daily charts are not supported (the relay and the breadth timing need times).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ/MES: $0.62 per contract per side + 1 tick; SPI AP: A$3 per side + 1 point; mini SPI the same rule).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too; only short lookbacks are used (5-day average, weeks), so no
+//   History symbol is needed. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto: ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney; gold = the gold 24h day 18:00-17:00 New York,
+//   the lab's gold day for this idea). The ASX legs WERE tested in the lab (above); gold only as the left-out leg.
+//   Weeks on the ASX hours use an ASX calendar; US hours and gold use the US calendar.
+//@version=6
+strategy("PASSED all but luck test - PA Lab Weekly Flush 4 + ASX relay (MNQ/MES/SPI 1-30m) - UNTESTED - needs to be backtested",
+     shorttitle = "Weekly flush 4", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 2)
+
+wibsMax   = input.float(0.25, "Buy when the WEEK's IBS is below", step = 0.05)
+exitMaLen = input.int(5, "Sell at the first close above this many days' average", minval = 1)
+maxDays   = input.int(10, "Sell at this close at the latest", minval = 1)
+brMin     = input.int(2, "Breadth: 2 contracts when at least this many markets flushed (0 = always 1 contract)", minval = 0, maxval = 4,
+     tooltip = "Lab pick 2 (Z2). 3 = the Z3 version. 0 = off (Z0).")
+useRelay  = input.bool(true, "ASX charts: Monday relay after a S&P flush week (lab pick: on)")
+goldOn    = input.bool(false, "Trade the weekly flush on gold charts (the lab pick leaves gold out)")
+ndxSym    = input.symbol("NASDAQ:NDX", "Nasdaq reference", group = "Breadth references")
+spxSym    = input.symbol("SP:SPX", "S&P reference (also the relay signal)", group = "Breadth references")
+xjoSym    = input.symbol("ASX:XJO", "ASX reference", group = "Breadth references")
+gldSym    = input.symbol("COMEX:GC1!", "Gold reference", group = "Breadth references")
+
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (as the lab); ASX and gold use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "Gold 24h day 18:00-17:00 New York", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU...) -> Gold 24h day 18:00-17:00 New York (this idea's lab day; GLD -> New York hours); everything else -> New York 09:30-16:00 (the lab's hours). Custom: hours may run over midnight.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+isNas   = str.contains(syminfo.root, "NQ") or str.contains(syminfo.ticker, "QQQ") or str.contains(syminfo.ticker, "NDX")
+isSp    = not isNas and (str.contains(syminfo.root, "ES") or str.contains(syminfo.ticker, "SPY") or str.contains(syminfo.ticker, "SPX"))
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? (syminfo.ticker == "GLD" ? "New York 09:30-16:00" : "Gold 24h day 18:00-17:00 New York") : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+sessTz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+sStart = mktName == "Custom" ? hhmmOf(mktCust, 0) : str.contains(mktName, "24h") ? 1080 : str.contains(mktName, "COMEX") ? 500 : str.contains(mktName, "SPI") ? 590 : str.contains(mktName, "ASX shares") ? 600 : 570
+sEnd   = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "24h") ? 1020 : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+overNight = sStart > sEnd
+onAsxHours = sessTz == "Australia/Sydney"
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday
+    runtime.error("Use an intraday chart (1-30 minutes): the breadth timing and the 10:10 Sydney relay need times of day.")
+
+minOf(t) => hour(t, sessTz) * 60 + minute(t, sessTz)
+dayKey(t) => year(t, sessTz) * 10000 + month(t, sessTz) * 100 + dayofmonth(t, sessTz)
+sessKey(t) => overNight ? dayKey(t + (1440 - sStart) * 60000) : dayKey(t)
+inSess(m) => overNight ? (m >= sStart or m < sEnd) : (m >= sStart and m < sEnd)
+mo = minOf(time)
+mc = minOf(time_close)
+endsAt(m) => mc == m or (mo < m and mc > m) or (mc < mo and (m > mo or m < mc))
+
+// ---------- calendars (full sessions only), as the round-7 weekly flush script
+easter(int y) =>
+    a = y % 19
+    b = int(y / 100)
+    c = y % 100
+    d = int(b / 4)
+    e = b % 4
+    f = int((b + 8) / 25)
+    g = int((b - f + 1) / 3)
+    h = (19 * a + b - d - g + 15) % 30
+    i = int(c / 4)
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = int((a + 11 * h + 22 * l) / 451)
+    mon = int((h + l - 7 * m + 114) / 31)
+    dd = (h + l - 7 * m + 114) % 31 + 1
+    timestamp("UTC", y, mon, dd, 12, 0)
+
+fullSession(int t) =>
+    y = year(t, "UTC")
+    mo_ = month(t, "UTC")
+    dd = dayofmonth(t, "UTC")
+    dow = dayofweek(t, "UTC")
+    wkday = dow >= dayofweek.monday and dow <= dayofweek.friday
+    gf = easter(y) - 2 * 86400000
+    goodFri = year(gf, "UTC") == y and month(gf, "UTC") == mo_ and dayofmonth(gf, "UTC") == dd
+    newYear = mo_ == 1 and (dd == 1 or (dd == 2 and dow == dayofweek.monday))
+    mlk = mo_ == 1 and dow == dayofweek.monday and dd >= 15 and dd <= 21
+    pres = mo_ == 2 and dow == dayofweek.monday and dd >= 15 and dd <= 21
+    memorial = mo_ == 5 and dow == dayofweek.monday and dd >= 25
+    june = y >= 2022 and mo_ == 6 and (dd == 19 or (dd == 20 and dow == dayofweek.monday) or (dd == 18 and dow == dayofweek.friday))
+    july = mo_ == 7 and (dd == 4 or (dd == 5 and dow == dayofweek.monday) or (dd == 3 and dow == dayofweek.friday))
+    labor = mo_ == 9 and dow == dayofweek.monday and dd <= 7
+    thanks = mo_ == 11 and dow == dayofweek.thursday and dd >= 22 and dd <= 28
+    xmas = mo_ == 12 and (dd == 25 or (dd == 26 and dow == dayofweek.monday) or (dd == 24 and dow == dayofweek.friday))
+    monThu = dow >= dayofweek.monday and dow <= dayofweek.thursday
+    half = (mo_ == 11 and dow == dayofweek.friday and dd >= 23 and dd <= 29) or (((mo_ == 12 and dd == 24) or (mo_ == 7 and dd == 3)) and monThu)
+    wkday and not (goodFri or newYear or mlk or pres or memorial or june or july or labor or thanks or xmas or half)
+
+fullSessionAsx(int t) =>
+    y = year(t, "UTC")
+    mo_ = month(t, "UTC")
+    dd = dayofmonth(t, "UTC")
+    dow = dayofweek(t, "UTC")
+    wkday = dow >= dayofweek.monday and dow <= dayofweek.friday
+    ea = easter(y)
+    gf = ea - 2 * 86400000
+    em = ea + 86400000
+    goodFri = month(gf, "UTC") == mo_ and dayofmonth(gf, "UTC") == dd
+    eastMon = month(em, "UTC") == mo_ and dayofmonth(em, "UTC") == dd
+    newYear = mo_ == 1 and (dd == 1 or ((dd == 2 or dd == 3) and dow == dayofweek.monday))
+    ausDay = mo_ == 1 and (dd == 26 or ((dd == 27 or dd == 28) and dow == dayofweek.monday))
+    anzac = mo_ == 4 and dd == 25
+    king = mo_ == 6 and dow == dayofweek.monday and dd >= 8 and dd <= 14
+    xmas = mo_ == 12 and (dd == 25 or dd == 26 or ((dd == 27 or dd == 28) and (dow == dayofweek.monday or dow == dayofweek.tuesday)))
+    early = mo_ == 12 and (dd == 24 or dd == 31)
+    wkday and not (goodFri or eastMon or newYear or ausDay or anzac or king or xmas or early)
+
+// true when no full session is left in this calendar week after day t (t = midnight UTC of the day)
+lastOfWeek(int t, bool asxCal) =>
+    bool later = false
+    for k = 1 to 4
+        nt = t + k * 86400000 + 12 * 3600000
+        if dayofweek(nt, "UTC") == dayofweek.saturday
+            break
+        if asxCal ? fullSessionAsx(nt) : fullSession(nt)
+            later := true
+    not later
+mondayOf(int t) => t - (dayofweek(t + 12 * 3600000, "UTC") - dayofweek.monday) * 86400000
+
+// ---------- other markets: latest CLOSED daily bar (no look-ahead): its day, week, week-to-date high / low, close
+refInfo() =>
+    t = time_tradingday
+    wk = mondayOf(t)
+    var int   rk = na
+    var float wh = na
+    var float wl = na
+    if na(rk) or wk != rk
+        rk := wk
+        wh := high
+        wl := low
+    else
+        wh := math.max(wh, high)
+        wl := math.min(wl, low)
+    [time_close, t, wh, wl, close, time_close[1], t[1], wh[1], wl[1], close[1]]
+refFlush(string sym, bool asxCal) =>
+    [tc0, t0, h0, l0, c0, tc1, t1, h1, l1, c1] = request.security(sym, "D", refInfo(), lookahead = barmerge.lookahead_on)
+    ok0 = not na(tc0) and tc0 <= time_close
+    rt = ok0 ? t0 : t1
+    rh = ok0 ? h0 : h1
+    rl = ok0 ? l0 : l1
+    rc = ok0 ? c0 : c1
+    wIbs = not na(rh) and rh != rl ? (rc - rl) / (rh - rl) : na
+    // [day of that bar, its week, is it the last session of its week, did that week flush]
+    [rt, na(rt) ? na : mondayOf(rt), not na(rt) and lastOfWeek(rt, asxCal), not na(wIbs) and wIbs < wibsMax]
+[ndT, ndW, ndLast, ndFl] = refFlush(ndxSym, false)
+[spT, spW, spLast, spFl] = refFlush(spxSym, false)
+[xjT, xjW, xjLast, xjFl] = refFlush(xjoSym, true)
+[gdT, gdW, gdLast, gdFl] = refFlush(gldSym, false)
+
+// ---------- 1) this chart's day: high / low / close at the candle ending at the day's close
+float dH = na
+float dL = na
+float dC = na
+bool decide = false
+int dTime = na
+var float curH = na
+var float curL = na
+var int   curKey = na
+if inSess(mo)
+    k = sessKey(time)
+    if na(curKey) or k != curKey
+        curKey := k
+        curH := high
+        curL := low
+    else
+        curH := math.max(curH, high)
+        curL := math.min(curL, low)
+    if endsAt(sEnd)
+        dH := curH
+        dL := curL
+        dC := close
+        decide := true
+        dTime := timestamp("UTC", int(curKey / 10000), int(curKey / 100) % 100, curKey % 100, 0, 0)
+
+// ---------- 2) day and week history
+var closes = array.new_float()
+lastN(a, n) =>
+    sz = array.size(a)
+    float s = na
+    if sz >= n
+        s := 0.0
+        for j = sz - n to sz - 1
+            s += array.get(a, j)
+        s := s / n
+    s
+var int   wkKey = na
+var float wkH = na
+var float wkL = na
+float smaX = na
+float wIbs = na
+bool weekEnd = false
+if decide
+    array.push(closes, dC)
+    if array.size(closes) > 30
+        array.shift(closes)
+    smaX := lastN(closes, exitMaLen)
+    monday = mondayOf(dTime)
+    if na(wkKey) or monday != wkKey
+        wkKey := monday
+        wkH := dH
+        wkL := dL
+    else
+        wkH := math.max(wkH, dH)
+        wkL := math.min(wkL, dL)
+    wIbs := wkH != wkL ? (dC - wkL) / (wkH - wkL) : na
+    weekEnd := lastOfWeek(dTime, onAsxHours)
+
+// ---------- 3) breadth at this entry: this market + other markets whose same week has ALREADY closed and flushed
+countRef(bool skip, int w, bool lst, bool fl) => skip ? 0 : (not na(w) and w == wkKey and lst and fl ? 1 : 0)
+ownNas = isNas and not onAsxHours
+ownSp  = isSp and not onAsxHours
+ownAsx = onAsxHours
+ownGld = isGold and str.contains(mktName, "24h")
+longSig = decide and weekEnd and not na(wIbs) and wIbs < wibsMax and (not isGold or goldOn)
+int breadth = 0
+if longSig
+    breadth := 1 + countRef(ownNas, ndW, ndLast, ndFl) + countRef(ownSp, spW, spLast, spFl) + countRef(ownAsx, xjW, xjLast, xjFl) + countRef(ownGld, gdW, gdLast, gdFl)
+qtyN = brMin > 0 and breadth >= brMin ? 2 : 1
+
+// ---------- 4) the chart's own weekly-flush trade
+var bool  wfOpen = false
+var int   wfDays = 0
+if wfOpen and decide
+    wfDays += 1
+    strength = not na(smaX) and dC > smaX
+    if strength or wfDays >= maxDays
+        strategy.close("WF", comment = strength ? "strength" : "time")
+        wfOpen := false
+else if not wfOpen and longSig
+    strategy.entry("WF", strategy.long, qty = orderQty() * qtyN, comment = qtyN == 2 ? "flush x2 (breadth " + str.tostring(breadth) + ")" : "flush")
+    wfOpen := true
+    wfDays := 0
+
+// ---------- 5) relay on ASX charts: first ASX day after a S&P flush week, buy at 10:10 Sydney
+var int  usSeen = na
+var bool rlOpen = false
+var int  rlDays = 0
+relayTime = onAsxHours and useRelay and endsAt(610) and inSess(mo)
+bool relaySig = false
+if relayTime and spLast and not na(spW)
+    if na(usSeen) or spW != usSeen
+        usSeen := spW
+        relaySig := spFl
+if relaySig and not rlOpen
+    strategy.entry("RL", strategy.long, qty = orderQty(), comment = "relay (S&P flush week)")
+    rlOpen := true
+    rlDays := 0
+else if rlOpen and decide
+    rlDays += 1
+    strengthR = not na(smaX) and dC > smaX
+    if strengthR or rlDays >= maxDays
+        strategy.close("RL", comment = strengthR ? "relay strength" : "relay time")
+        rlOpen := false
+
+plotshape(longSig and not wfOpen[1], "Weekly flush buy (week's last close)", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.small)
+plotshape(relaySig, "Relay buy (10:10 Sydney)", shape.diamond, location.belowbar, color.new(color.blue, 0), size = size.small)

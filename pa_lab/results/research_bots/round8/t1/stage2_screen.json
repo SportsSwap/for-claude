@@ -1,0 +1,38 @@
+{
+ "weekly_flush4": {
+  "pick": "Z=Z2|gold=out|relay=on",
+  "robust_p1": 1.1546203079841129,
+  "screen": "pass",
+  "positive": {
+   "p1": 12,
+   "p2": 12,
+   "p3": 12
+  },
+  "versions": 12,
+  "secs": 2
+ },
+ "gold_dip": {
+  "pick": "src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q2",
+  "robust_p1": 0.48335014791454567,
+  "screen": "pass",
+  "positive": {
+   "p1": 30,
+   "p2": 49,
+   "p3": 56
+  },
+  "versions": 72,
+  "secs": 2
+ },
+ "asx_super": {
+  "pick": "W=W3|E=Esma|S=S0|Q=Q2",
+  "robust_p1": 0.2876718286239183,
+  "screen": "DEAD at the first screen",
+  "positive": {
+   "p1": 24,
+   "p2": 24,
+   "p3": 23
+  },
+  "versions": 24,
+  "secs": 1
+ }
+}

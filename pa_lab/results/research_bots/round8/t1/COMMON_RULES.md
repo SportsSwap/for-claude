@@ -98,3 +98,24 @@ days 1992-1999 and 25% in 2000; GC=F 52% (2000) .. 26% (2007), 3% (2008), 14% (2
 as round 7's stale-open rule): for each Yahoo market, calendar years in which more than 20% of bars have high == low
 are left out of that market's gate (their days give no entries; indicators still warm up on them). Result: ^AXJO gate
 years 2001-2012, GC=F 2008-2012 (2010 kept at 14%). The first run (all years) stays in gate_run1/ for the record.
+
+## Addendum 2026-12-24 (before any gold / ASX minute result was computed; data-handling and reporting only)
+Written after reading round8/DATA.md "Final coverage (2026-12-24)" and the round-8 tester note, before running any
+idea on the gold / ASX minutes.
+- ASX data quality (DATA.md): an ASX SPI day counts as a session only if its window holds >= 80% of the full minute
+  count (09:50-16:30: 320 of 400; the idea-5 decision window 09:50-16:25: 316 of 395) AND its last bar is within 5
+  minutes of the window end (so the "16:29" or "16:24" price exists; early closes 14:29 drop out). Thinner days are
+  skipped (no signal, no exit there; a position simply exits at the next kept session's close; resting stops still
+  act on every minute). Skipped days are reported per year. Gold keeps the declared 70% rule (gold is clean).
+- ASX gaps > 120 h are holes (the engine's > 5-day rule: positions close at the last close before them).
+- Idea 5 inflow windows W are counted on every ASX weekday that has any day-session minutes (so a thin day still
+  counts as a session of the window), then looked up for the kept signal days.
+- Idea 4 H1 exit: the close of the 02:59 New York bar on the morning of the NEXT gold day (a Friday entry exits on
+  Monday 02:59, the next gold day's morning).
+- Idea 3 relay entry: the close of the 10:09 Sydney bar (the last bar starting before 10:10) of the first kept ASX
+  session dated after the US flush Friday; skipped if that bar is missing.
+- Fills, TradingView way (round-8 tester note): ideas 3-5 use only market orders at closes and (optionally) resting
+  protective stops, which fill the same way in the lab's strict rule and the TradingView way (touch / gap open). Both
+  are still run and reported side by side; they can only differ if a rule had a limit or target (none here).
+- ASX volatility index: the ^AXVI coverage check (>= 90% of the lab's ASX sessions) is run mechanically and reported;
+  no idea 3-5 version uses a volatility index for ASX, so it only matters for the report rows.

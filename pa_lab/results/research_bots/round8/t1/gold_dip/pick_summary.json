@@ -1,0 +1,288 @@
+{
+ "idea": "gold_dip",
+ "pick": "src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q2",
+ "robust": 0.48335014791454567,
+ "status": "NEAR-MISS - failed Sharpe >= 0.5 p3, profitable p2 and p3, 30 trades per period (+ luck: day-shift family-wise p <= 0.05, Bonferroni p <= 0.05, deflated Sharpe >= 0.95)",
+ "sharpe": {
+  "p1": 0.5645335455144048,
+  "p2": 1.081658856405535,
+  "p3": -0.31850556229243215,
+  "all": 0.5389576138285004
+ },
+ "unit": [
+  {
+   "period": "p1",
+   "trades": 141,
+   "Sharpe real": 0.5645335455144048,
+   "TradingView way": 0.5645335455144048,
+   "0.005%": 0.6125891571929497,
+   "0.02%": 0.5734429591370385,
+   "2x cost": 0.5030025796387336,
+   "bad fills": 0.48850491754385444,
+   "avg net pts": 3.4353900709219904,
+   "win": 0.6453900709219859
+  },
+  {
+   "period": "p2",
+   "trades": 62,
+   "Sharpe real": 1.081658856405535,
+   "TradingView way": 1.081658856405535,
+   "0.005%": 1.1165462456195878,
+   "0.02%": 1.0704641925347842,
+   "2x cost": 1.0309774215992746,
+   "bad fills": 1.019012938156009,
+   "avg net pts": 6.993112903225805,
+   "win": 0.7096774193548387
+  },
+  {
+   "period": "p3",
+   "trades": 27,
+   "Sharpe real": -0.31850556229243215,
+   "TradingView way": -0.31850556229243215,
+   "0.005%": -0.3059939193603317,
+   "0.02%": -0.33900130319251875,
+   "2x cost": -0.3420244474645724,
+   "bad fills": -0.34754147333141217,
+   "avg net pts": -6.9232962962962405,
+   "win": 0.6296296296296297
+  },
+  {
+   "period": "all",
+   "trades": 230,
+   "Sharpe real": 0.5389576138285004,
+   "TradingView way": 0.5389576138285004,
+   "0.005%": 0.578499417037469,
+   "0.02%": 0.5386886335837585,
+   "2x cost": 0.48583367328941734,
+   "bad fills": 0.4733230543849795,
+   "avg net pts": 3.178408695652183,
+   "win": 0.6608695652173913
+  }
+ ],
+ "dollars": [
+  {
+   "leg": "GOLD",
+   "contract": "1 MGC (real cost)",
+   "cur": "$",
+   "trades": 230,
+   "per year": 558.8325000000015,
+   "avg a trade": 31.784086956521822,
+   "worst month": -2224.9899999999975,
+   "worst drop": 4182.219999999986,
+   "losing streak": 5,
+   "without best 1%": 4762.100000000035,
+   "total": 7310.340000000019,
+   "win": "66%"
+  },
+  {
+   "leg": "GOLD",
+   "contract": "1 MGC (2x cost)",
+   "cur": "$",
+   "trades": 230,
+   "per year": 498.1511584344929,
+   "avg a trade": 28.332782608695737,
+   "worst month": -2228.2299999999973,
+   "worst drop": 4240.5399999999845,
+   "losing streak": 5,
+   "without best 1%": 3984.500000000029,
+   "total": 6516.54000000002,
+   "win": "66%"
+  },
+  {
+   "leg": "GOLD",
+   "contract": "1 MGC (bad fills)",
+   "cur": "$",
+   "trades": 230,
+   "per year": 483.91726349937363,
+   "avg a trade": 27.523217391304435,
+   "worst month": -2228.9899999999975,
+   "worst drop": 4254.219999999984,
+   "losing streak": 5,
+   "without best 1%": 3802.1000000000386,
+   "total": 6330.34000000002,
+   "win": "66%"
+  }
+ ],
+ "baselines": [
+  {
+   "baseline": "buy EVERY 16:59 close, hold H1",
+   "trades": 3373,
+   "p1 Sharpe": 1.070508313083388,
+   "p2 Sharpe": 1.026614187048881,
+   "p3 Sharpe": 2.5799479601695894,
+   "all Sharpe": 1.2716474510630975,
+   "avg net pts": 0.7150240142306562
+  },
+  {
+   "baseline": "buy EVERY 16:59 close, hold H5",
+   "trades": 675,
+   "p1 Sharpe": 0.0005179943972363855,
+   "p2 Sharpe": 0.8386466613615946,
+   "p3 Sharpe": 2.354115104323376,
+   "all Sharpe": 0.4626354014136432,
+   "avg net pts": 3.5320977777777776
+  },
+  {
+   "baseline": "buy EVERY 16:59 close, hold H10",
+   "trades": 338,
+   "p1 Sharpe": 0.056482053372105274,
+   "p2 Sharpe": 0.8292739402612669,
+   "p3 Sharpe": 2.158600822098008,
+   "all Sharpe": 0.4963166601992026,
+   "avg net pts": 7.376786982248519
+  },
+  {
+   "baseline": "plain gold IBS < 0.2 (T0|D1|X1|S0|Q1)",
+   "trades": 338,
+   "p1 Sharpe": 0.035882998766586724,
+   "p2 Sharpe": 0.5441512707434311,
+   "p3 Sharpe": 0.20233626579797007,
+   "all Sharpe": 0.15891406057164806,
+   "avg net pts": 1.099905325443792
+  },
+  {
+   "baseline": "buy and hold gold",
+   "trades": 1,
+   "p1 Sharpe": 0.093829167199294,
+   "p2 Sharpe": 0.8886813296986757,
+   "p3 Sharpe": 2.2641507041457998,
+   "all Sharpe": 0.5359607688625566,
+   "avg net pts": NaN
+  }
+ ],
+ "extra": [
+  {
+   "group": "margin-call-day dips (ES <= -1.5 sigma, gold down)",
+   "trades": 15,
+   "avg net pts per contract": 22.31979999999999,
+   "p1 trades": 7,
+   "p2 trades": 5,
+   "p3 trades": 3
+  },
+  {
+   "group": "other dips",
+   "trades": 215,
+   "avg net pts per contract": 0.28576744186047615,
+   "p1 trades": 134,
+   "p2 trades": 57,
+   "p3 trades": 24
+  }
+ ],
+ "report": {
+  "trend_removed": {
+   "p1": {
+    "trades": 160,
+    "avg_pts": -1.0081999999999884,
+    "sharpe": -0.09755595284984753
+   },
+   "p2": {
+    "trades": 39,
+    "avg_pts": -1.6445384615384655,
+    "sharpe": -0.14900345861615236
+   },
+   "p3": {
+    "trades": 1,
+    "avg_pts": 75.07399999999976,
+    "sharpe": 0.8297738186782792
+   },
+   "all": {
+    "trades": 200,
+    "avg_pts": -0.7518749999999929,
+    "sharpe": -0.07591417522886405
+   }
+  },
+  "gvz_size": {
+   "p1": 0.39523590814133336,
+   "p2": 0.5506513207250961,
+   "p3": -0.8151791229563788,
+   "all": 0.18668660109804386
+  },
+  "gvz_days_in_trades": 53
+ },
+ "unchanged": [
+  {
+   "market": "NQ",
+   "trades": 304,
+   "p1 Sharpe": 1.1735585471712444,
+   "p2 Sharpe": 1.1695401754614227,
+   "p3 Sharpe": 0.4744968517005457,
+   "all Sharpe": 1.093366099758592,
+   "per year $": 2398.2217151527843,
+   "avg $ a trade": 103.19809210526319
+  },
+  {
+   "market": "ES",
+   "trades": 289,
+   "p1 Sharpe": 0.23722642354367585,
+   "p2 Sharpe": 1.1451351100928933,
+   "p3 Sharpe": 0.921901637263245,
+   "all Sharpe": 0.4980320135827979,
+   "per year $": 855.7433513428451,
+   "avg $ a trade": 38.63754325259516
+  }
+ ],
+ "checks": {
+  "Sharpe >= 0.5 p1": true,
+  "Sharpe >= 0.5 p2": true,
+  "Sharpe >= 0.5 p3": false,
+  "profitable p2 and p3": false,
+  "30 trades per period": false,
+  "profitable at 0.02%": true,
+  "beats holding gold": true,
+  "day-shift family-wise p <= 0.05": false,
+  "Bonferroni p <= 0.05": false,
+  "deflated Sharpe >= 0.95": false
+ },
+ "luck": {
+  "ttest_all": {
+   "n": 230,
+   "t": 1.4409693114997317,
+   "p": 0.1509592810093651,
+   "p_bonf": 1.0
+  },
+  "ttest_family": {
+   "n": 230,
+   "t": 1.4409693114997317,
+   "p": 0.1509592810093651,
+   "p_bonf": 1.0
+  },
+  "mc": {
+   "n": 10000,
+   "trades": 230,
+   "final_R": 23.01364358470672,
+   "dd_real": 9.016018601421656,
+   "dd_median": 11.26647497801719,
+   "dd_p5": 7.5477408599779015,
+   "dd_p95": 18.02570109108619,
+   "dd_worst": 28.501039127897545
+  },
+  "dayshift": {
+   "real": 0.5389576138285004,
+   "placebo_median": 0.19167289123743697,
+   "placebo_p95": 0.5680128920133368,
+   "p_single": 0.0670391061452514,
+   "p_familywise": 0.9739292364990689,
+   "shifts": 536,
+   "family_versions": 120,
+   "family_max_median": 0.8828861693663579,
+   "sd_versions": 0.3674263539441285
+  },
+  "dsr": {
+   "dsr": 2.6711121752892804e-05,
+   "sr0_ann": 1.6958465691632603,
+   "sharpe_ann": 0.5389576138285004,
+   "n_trials": 287776
+  },
+  "trials": 287776
+ },
+ "versions_positive": {
+  "p1": 30,
+  "p2": 49,
+  "p3": 56
+ },
+ "S1_positive": {
+  "p1": 26,
+  "p2": 43,
+  "p3": 32
+ }
+}

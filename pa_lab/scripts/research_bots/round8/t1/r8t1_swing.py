@@ -18,15 +18,23 @@ import r8t1_core as co  # noqa: E402
 rd, en, lc = co.rd, co.en, co.lc
 NAN = np.nan
 # session windows in local wall minutes after a shift: (shift minutes, start, end, full minutes, tz market)
-SESS = {"comex": (0, 500, 810, 310, "GOLD"), "gold24": (360, 0, 1380, 1380, "GOLD"), "asx": (0, 590, 990, 400, "ASX")}
-YWARM = {"comex": "GC=F", "gold24": "GC=F", "asx": "^AXJO"}
-TICK = {"comex": 0.10, "gold24": 0.10, "asx": 1.0, "NQ": 0.25, "ES": 0.25}
+SESS = {"comex": (0, 500, 810, 310, "GOLD"), "gold24": (360, 0, 1380, 1380, "GOLD"), "asx": (0, 590, 990, 400, "ASX"),
+        "asx1625": (0, 590, 985, 395, "ASX")}
+# (min share of the full minute count, last bar within this many minutes of the window end or None) - COMMON_RULES
+# addendum 2026-12-24: ASX 80% + last-bar rule; gold keeps the declared 70%
+RULE = {"comex": (0.7, None), "gold24": (0.7, None), "asx": (0.8, 5), "asx1625": (0.8, 5)}
+YWARM = {"comex": "GC=F", "gold24": "GC=F", "asx": "^AXJO", "asx1625": "^AXJO"}
+TICK = {"comex": 0.10, "gold24": 0.10, "asx": 1.0, "asx1625": 1.0, "NQ": 0.25, "ES": 0.25}
+LAST_DROP = pd.Series(dtype=int)
 
 
 def sessions_local(P, kind, holidays=()):
     """Sessions from a minute path whose P['loc'] is local wall minutes: key day = floor((loc + shift) / 1440),
-    bars with (loc + shift) mod 1440 in [start, end); weekdays only; >= 70% of the full minute count."""
+    bars with (loc + shift) mod 1440 in [start, end); weekdays only; >= RULE share of the full minute count (70%;
+    ASX 80% and the last bar within 5 minutes of the window end). LAST_DROP = weekday days dropped, per year."""
+    global LAST_DROP
     shift, a, b, full, _ = SESS[kind]
+    share, slack = RULE[kind]
     x = P["loc"] + shift
     day = x // 1440
     mod = x - day * 1440
@@ -35,7 +43,13 @@ def sessions_local(P, kind, holidays=()):
     g = pd.DataFrame({"day": day[idx], "i": idx, "h": P["ph"][idx], "l": P["pl"][idx]}).groupby("day")
     s = g.agg(n=("i", "size"), first=("i", "min"), last=("i", "max"), high=("h", "max"), low=("l", "min"))
     dates = pd.to_datetime(s.index.to_numpy() * 86400, unit="s")
-    ok = (s.n.to_numpy() >= 0.7 * full) & (dates.day_of_week < 5) & ~dates.isin(pd.DatetimeIndex(list(holidays)))
+    wkday = (dates.day_of_week < 5) & ~dates.isin(pd.DatetimeIndex(list(holidays)))
+    ok = (s.n.to_numpy() >= share * full) & wkday
+    if slack is not None:
+        lm = mod[s["last"].to_numpy()]
+        ok &= lm >= b - 1 - slack
+    LAST_DROP = pd.Series(1, index=dates[wkday & ~ok]).groupby(dates[wkday & ~ok].year).sum() if (wkday & ~ok).any() \
+        else pd.Series(dtype=int)
     s = s[ok]; dates = dates[ok]
     first, last = s["first"].to_numpy(), s["last"].to_numpy()
     return pd.DataFrame({"date": dates, "open": P["po"][first], "high": s.high.to_numpy(), "low": s.low.to_numpy(),
@@ -62,6 +76,7 @@ def local_market(kind, m=None, P=None, warm=True, mk=None):
     M = rd.Market(P, S, mk or "NQ")
     M.kind = kind
     M.dropped = dropped
+    M.drop_by_year = LAST_DROP.copy()
     return M
 
 

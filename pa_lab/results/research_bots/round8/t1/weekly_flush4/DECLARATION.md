@@ -31,3 +31,19 @@ Per-market weekly flush on ^NDX, ^GSPC (1993-2012), GC=F (2000-08 .. 2012-11), ^
 Per-market weekly flush unchanged (gold and ASX legs = "run passing US ideas on gold/ASX"); trades per period (the
 30-trade check); overlap with each market's daily IBS < 0.2 closes; relay trades alone; B >= 2 / 3 weeks alone.
 Hold: days.
+
+## Addendum 2026-12-24 (look-ahead fix, found AFTER the first stage-2 run had been computed and seen)
+The declared breadth B ("number of the 4 markets whose week flushed in the same calendar week") used each market's
+week close regardless of WHEN it happens. On Friday the ASX week closes first (16:29 Sydney = about 00:30-01:30 New
+York), the US weeks at 16:00 New York, gold's at 16:59 New York. So the first run sized the ASX leg with US and gold
+closes that come ~15 hours AFTER its entry, and the US legs with gold's close 59 minutes after theirs: look-ahead
+(CLAUDE.md item 2). Fix (a correctness fix, not a tuning): a leg's B counts only the markets whose week's last close
+(UTC time of that session's close bar) is at or before that leg's entry (its own close counts; NQ and ES closing at
+the same 16:00 bar count for each other). In practice: ASX leg B = ASX alone (so Z3 / Z2 never size it up), US legs
+B = NQ + ES + ASX, gold leg B = all four. The relay is unchanged (it enters on the Sydney Monday, after all closes).
+All 12 versions are re-run and the pick is re-made on the corrected run; the first run is kept for the record only
+(stage2_versions_LOOKAHEAD_not_used.csv) and is NOT used for any pick, report or luck test. Both runs count in TRIALS.
+The Yahoo gate had the same flaw (daily bars); it was only a survival screen and the Z0 versions (no breadth) passed it.
+Implementation details fixed before the first stage-2 run (written down here 2026-12-24): the relay trade is 1
+contract in every Z version (as the gate ran it); its entry session's own close counts as close no. 1 of 10 (as the
+gate ran it); the relay keeps its own slot next to the ASX's weekly trade.

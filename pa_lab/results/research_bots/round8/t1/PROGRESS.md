@@ -1,38 +1,32 @@
-# R8-T1 progress (2026-12-23) - PARTIAL: waiting for gold (XAUUSD) and ASX (AUSIDXAUD) Dukascopy minutes
+# R8-T1 progress (2026-12-24) - COMPLETE
 
 ## Done
-- Declarations for all 5 ideas (COMMON_RULES.md + <idea>/DECLARATION.md, written before any data; addenda dated).
-- Code (scripts/research_bots/round8/t1/): r8t1_core (OCO engine, swing helpers, picks, TRIALS), r8t1_grids (all
-  declared grids, neighbours, MAIN versions), r8t1_gate (Yahoo gates), r8t1_oco + r8t1_oco_report (idea 2 full),
-  r8t1_swing (gold COMEX / gold 24h / ASX SPI session builders with Yahoo warm-up, swing requests for the R7-T1
-  engine, weekly flush). Tests: tests/test_r8_t1_engine.py, test_r8_t1_ideas.py (random walk), test_r8_t1_swing.py.
-- Yahoo data fetched into data/yahoo: GC=F (2000-), ^AXJO (1992-), ^GVZ (2008-), ^AXVI (2008-).
-- Gate (GATE.md): idea 1 dip_book DEAD; ideas 3, 4 (both sources), 5 survive; idea 2 not gateable.
-- Idea 2 dip_oco: stage 2, pick, luck tests, report, candidate.pine (NEAR-MISS - not better than holding + luck).
-- Idea 3: NQ/ES per-market weekly flush re-run with this code (matches round 7: weekly_flush4/us_legs_check.json).
+- 2026-12-23: declarations (COMMON_RULES.md + <idea>/DECLARATION.md, before any data); code r8t1_core / grids / gate /
+  oco / oco_report / swing; Yahoo gate (GATE.md: idea 1 dead, 3-5 survive); idea 2 dip_oco full (NEAR-MISS).
+- 2026-12-24 (gold + ASX minutes complete, round8/DATA.md "Final coverage"):
+  - COMMON_RULES addendum 2026-12-24 (before any gold/ASX result): ASX day counts only if >= 80% full and its last bar
+    is within 5 minutes of the window end; H1 / relay bar definitions; TradingView-way reporting; ^AXVI check.
+  - Markets built (r8t1_stage2.py markets -> markets_info.json): gold 24h day 3,374 sessions (2 dropped); ASX SPI day
+    2,802 kept / 452 skipped (2015: 103 kept, 124 skipped); ASX 16:25 window 2,803; ^AXVI covers 99.96%.
+  - Stage 2 (r8t1_stage2.py grid -> <idea>/stage2_versions.csv, stage2_screen.json):
+    idea 4 gold_dip 72 + 12 C2 report rows -> pick S1|T1|D1|X2|S1|Q2 (robust 0.48) passes the screen;
+    idea 5 asx_super 24 rows -> robust best 0.29: DEAD at the first screen;
+    idea 3 weekly_flush4 12 rows -> pick Z2|gold out|relay on (robust 1.15).
+  - Idea 3 look-ahead found after the first run (breadth used week closes after the leg's entry): DECLARATION
+    addendum, fixed (breadth_at_entry), re-run; first run kept as stage2_versions_LOOKAHEAD_not_used.csv.
+  - Luck (r8t1_stage2.py luck): day-shift over all 120 SWING versions, 536 shifts (scratch swing_dayshift.npy; the
+    unshifted row equals every grid Sharpe exactly).
+  - Reports (r8t1_stage2_report.py): RESULTS.md + pick_summary.json + pick_trades.csv for ideas 3, 4, 5.
+    Idea 3: PASSED all but luck test. Idea 4: NEAR-MISS (failed p3 + luck). Idea 5: dead.
+  - candidate.pine: weekly_flush4/ (PASSED all but luck test) and gold_dip/ (NEAR-MISS). Read back by hand (no
+    Pine compiler here); titles <= 120 characters; no `!= na`.
+  - Optional item 6: idea 2's pick unchanged on COMEX gold and the ASX (report only): both lose (dip_oco/RESULTS.md
+    addendum, unchanged_gold_asx.json).
+  - TRIALS.csv: one append of 147 rows (R8-T1, 2026-12-24).
+  - Tests: tests/test_r8_t1_stage2.py (sessions 80% rule, 16:25 window, exit index, H1 bar, relay bar, pooling,
+    breadth timing, UTC close times, random walk). SYNTHETIC.md updated. Whole tests/ folder in one process: 813 passed, 1 skipped (2026-12-24).
 
-## Left to do when round8/DATA.md exists and gold + ASX minutes cover Dec 2012 - Dec 2025
-Check first: round8/DATA.md (hours, holes > 5 days, any CFD quirks); `ls vendor_input/dukascopy_r8` has
-GOLD_1m_backadjusted.parquet and ASX_1m_backadjusted.parquet (or the cache is complete). At 2026-12-23 the cache had
-XAUUSD to 2023-07 with holes (982 day files) and AUSIDXAUD only to 2013-01; the fetch was being rate-limited.
-1. Build markets (under LAB_UNLOCK=final_test, unlock("final_test")): m = r8_markets.load_minutes("GOLD"/"ASX");
-   r8t1_swing.local_market("gold24", m) for ideas 3-4, local_market("comex", m) not needed (idea 1 dead);
-   local_market("asx", m) for ideas 3 and 5. Costs: co.COST["GOLD"], ["ASX"], ["ASXmini"]; ticks 0.10 / 1.
-   Vol index for ASX: check ^AXVI coverage >= 90% of lab ASX sessions (COMMON_RULES), else prior ^VIX.
-   ES RTH return for idea 4 (H2 shock, Q2 margin-call day): rd.market("ES") sessions, aligned by New York date to
-   the gold 24h day (ES 16:00 close is before the 16:59 gold close).
-2. Idea 4 gold_dip: 48 S1 + 36 H2 rows (gr.gold_dip_versions(); C2 rows report-only) on the gold 24h day.
-   S1: sig = trend & dip; ok = X1 c > pdh / X2 c > sma5; cap 10; stop 2.5 x ATR14 (sd); size Q2 on margin-call days.
-   H2 H5/H10: ok all False, cap H; H1: exit at the close of the 02:59 NY bar next morning (custom x bar).
-   Pick: p1 robust over the 72 (S1 neighbours = S and Q flips; H2 neighbours k, H ordered + S flip; >= 30 p1
-   trades). Report baselines (buy-hold gold, plain IBS T0|D1|X1|S0|Q1, H2 unconditional same-hold entries).
-3. Idea 5 asx_super: decision at "price at 16:25 Sydney" (close of the 16:24 bar; high/low 09:50-16:24) - needs a
-   session variant ending 16:25 (sessions_local with end 985) - 24 rows; inside vs outside W per period; mini SPI $.
-4. Idea 3 weekly_flush4: per-market legs on gold24 and ASX; breadth B per calendar week from all four markets;
-   12 book versions (gr.weekly_flush4_versions()); relay = buy SPI at the close of the 10:09 Sydney bar of the first
-   ASX session after a US (ES) flush week, same exit rule; book Sharpe = equal-weight mean of traded markets' daily %.
-5. For each idea passing the first screen: luck tests (day-shift family-wise over the SWING family's stage-2
-   versions, Bonferroni, MC, deflated Sharpe), dollars (A$ for ASX), Sydney placing, candidate.pine (MARKETS_GOLD_ASX
-   Market block; gold 24h day = 18:00-17:00 NY day; ASX SPI 09:50-16:30), SCOREBOARD update, TRIALS rows.
-6. Optional (brief: "survivors on US markets run unchanged on gold/ASX"): idea 2 is a near-miss, not a survivor, so
-   this is report-only if time allows (comex session, tick 0.10; ASX session, tick 1).
+## Not done / notes for the lab assistant
+- The Pine scripts are untested on TradingView (no compiler here). weekly_flush4 uses index daily bars (NDX, SPX,
+  XJO, GC1!) for the other markets' weeks, only once those days have closed; a rare holiday week can differ.
+- Nothing was written to pa_lab/tradingview/, the scripts/testing pages or the ontology.
