@@ -83,3 +83,18 @@ rm.MARKETS["ASX"]["rt_pts"]          # round-trip cost in points (below)
   It was not built. (From a check on gold, 14-15 Jan 2013: same minutes as the data feed, but 10-20% of prices
   differed by about a tick and volume is 0.) Legitimate faster routes: Dukascopy's own Historical Data Export
   web page or JForex, used by the user, with CSVs dropped into vendor_input; or waiting for the data feed.
+
+## Final coverage (2026-12-24, download complete)
+- Built: `vendor_input/dukascopy_r8/GOLD_1m_backadjusted.parquet` (4,628,793 minutes, 2 Dec 2012 - 31 Dec 2025) and
+  `ASX_1m_backadjusted.parquet` (3,496,187 minutes, 2 Jan 2013 - 31 Dec 2025). Every weekday file is cached; the 27 empty
+  files are real 404s (holidays). Full report: DATA_COVERAGE.md.
+- **Gold is clean**: ~310 days a year, ~258 full COMEX sessions a year, no gap over 5 days (Easter/Christmas ~73 h).
+- **ASX has 3 gaps over 5 days** (Easter 2013 105 h is under 5 days; see the table in DATA_COVERAGE.md and treat any gap
+  > 120 h as a hole: close positions before it). Christmas/Easter breaks run 90-131 h.
+- **ASX quality is uneven - testers must handle it:** 379 short day sessions (< 80% of the median 382 minutes).
+  2015 is the worst year (only 104 of ~307 day sessions are >= 80% full; most day half hours are "quiet" that year),
+  2016-2017 have ~180 full sessions, 2013-2014 ~210, 2018-2025 ~250. Rules: skip a signal day whose session (or the
+  window the rule needs) is < 80% full, report how many days were skipped per year, and show per-year results so a
+  thin year cannot carry or sink a result. Christmas Eve / New Year's Eve sessions end 14:29 (early close).
+- Some ASX sessions start at 10:00, 10:05 or 12:00 instead of 09:50 (e.g. 168 days at 10:05): use the first bar at or
+  after the rule's time, and skip the day if the rule's bar is missing.
