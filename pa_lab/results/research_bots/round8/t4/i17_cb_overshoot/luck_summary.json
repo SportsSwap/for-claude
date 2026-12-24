@@ -1,0 +1,44 @@
+{
+ "gold": {
+  "kind": "placebo dates (random non-event days, same count a year)",
+  "draws": 1000,
+  "pick": "G:E=30,c=0.5,X=next03:00",
+  "pick_real_p23": 0.401,
+  "p_single_p23": 0.14685314685314685,
+  "p_family_p23": 0.35064935064935066,
+  "pick_real_all": -0.073,
+  "p_single_all": 0.37162837162837165,
+  "p_family_all": 0.8111888111888111,
+  "null_max_median_p23": 0.262
+ },
+ "rba": {
+  "kind": "placebo dates (random non-event days, same count a year)",
+  "draws": 1000,
+  "pick": "R:E=15,c=0.5,X=16:25",
+  "pick_real_p23": 0.141,
+  "p_single_p23": 0.2087912087912088,
+  "p_family_p23": 0.6103896103896104,
+  "pick_real_all": -0.156,
+  "p_single_all": 0.15584415584415584,
+  "p_family_all": 0.8631368631368631,
+  "null_max_median_p23": 0.228
+ },
+ "book": {
+  "kind": "placebo dates, all legs re-drawn together; family-wise over 8 x 10 books",
+  "draws": 1000,
+  "pick": "G:E=30,c=0.5,X=next03:00 + R:E=15,c=0.5,X=16:25",
+  "pick_real_p23": 0.798,
+  "p_single_p23": 0.006993006993006993,
+  "p_family_p23": 0.026973026973026972,
+  "pick_real_all": 0.553,
+  "p_single_all": 0.000999000999000999,
+  "p_family_all": 0.002997002997002997,
+  "null_max_median_p23": 0.054
+ },
+ "draws_note": {
+  "gold_events": 79,
+  "rba_events": 124,
+  "press_conf_rba": 16,
+  "us_events": 78
+ }
+}

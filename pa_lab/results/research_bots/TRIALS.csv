@@ -287516,3 +287516,789 @@ R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q1,Yahoo gate run 2 (years with >20% flat bar
 R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q2,Yahoo gate run 2 (years with >20% flat bars left out),2026-12-23
 R8-T1,weekly_flush4,per-market rule unchanged (round-7 pick) NQ leg,Dukascopy Dec2012-Dec2025 (code check vs round 7),2026-12-23
 R8-T1,weekly_flush4,per-market rule unchanged (round-7 pick) ES leg,Dukascopy Dec2012-Dec2025 (code check vs round 7),2026-12-23
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=5,short=off,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=5,short=off,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=5,short=on,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=5,short=on,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=10,short=off,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=10,short=off,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=10,short=on,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=10,short=on,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=15,short=off,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=15,short=off,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=15,short=on,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.0,H=15,short=on,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=5,short=off,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=5,short=off,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=5,short=on,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=5,short=on,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=10,short=off,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=10,short=off,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=10,short=on,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=10,short=on,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=15,short=off,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=15,short=off,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=15,short=on,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:A:T=0.5,H=15,short=on,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:B:H=5,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:B:H=5,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:B:H=10,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:B:H=10,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:B:H=15,stop=None",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift GOLD leg (report only),"GOLD:B:H=15,stop=3.0",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=5,short=off,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=5,short=off,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=5,short=on,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=5,short=on,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=10,short=off,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=10,short=off,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=10,short=on,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=10,short=on,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=15,short=off,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=15,short=off,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=15,short=on,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.0,H=15,short=on,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=5,short=off,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=5,short=off,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=5,short=on,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=5,short=on,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=10,short=off,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=10,short=off,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=10,short=on,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=10,short=on,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=15,short=off,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=15,short=off,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=15,short=on,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:A:T=0.5,H=15,short=on,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:B:H=5,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:B:H=5,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:B:H=10,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:B:H=10,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:B:H=15,stop=None",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,16 post-FOMC 2y drift ASX leg (report only),"ASX:B:H=15,stop=3.0",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=30,c=0.0,X=17:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=30,c=0.0,X=next03:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=30,c=0.5,X=17:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=30,c=0.5,X=next03:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=60,c=0.0,X=17:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=60,c=0.0,X=next03:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=60,c=0.5,X=17:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - gold leg,"G:E=60,c=0.5,X=next03:00",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=15,c=0.0,X=16:25",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=15,c=0.0,X=next10:15",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=15,c=0.5,X=16:25",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=15,c=0.5,X=next10:15",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=30,c=0.0,X=16:25",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=30,c=0.0,X=next10:15",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=30,c=0.5,X=16:25",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,"R:E=30,c=0.5,X=next10:15",ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,P:X=16:25,ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - rba leg,P:X=next10:15,ASX AUSIDXAUD Jan2013-Dec2025,2026-12-24
+R8-T4,17 CB overshoot - pooled book,book US+gold pick+RBA pick,NQ/ES+GOLD+ASX Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19a:hold=last2,clock=close",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19a:hold=last2,clock=settle",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19a:hold=last3,clock=close",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19a:hold=last3,clock=settle",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19a:hold=last2+first1,clock=close",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19a:hold=last2+first1,clock=settle",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19b:start=-2,fest=all",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19b:start=-2,fest=asian",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19b:start=-1,fest=all",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,"19b:start=-1,fest=asian",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,19c:months=all,GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar sweep,19c:months=active,GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19a:hold=last2,clock=close",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19a:hold=last2,clock=settle",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19a:hold=last3,clock=close",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19a:hold=last3,clock=settle",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19a:hold=last2+first1,clock=close",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19a:hold=last2+first1,clock=settle",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19b:start=-2,fest=all",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19b:start=-2,fest=asian",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19b:start=-1,fest=all",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,"19b:start=-1,fest=asian",gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,19c:months=all,gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,19 gold calendar GATE GLD,19c:months=active,gate GLD daily Nov2004-Nov2012,2026-12-24
+R8-T4,20 gold settle momentum,20:c=0.0,GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,20 gold settle momentum,20:c=1.0,GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,20 gold settle momentum,20:c=1.5,GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,21 gold London-fix short,"21:win=AM,exit=start",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,21 gold London-fix short,"21:win=AM,exit=+5",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,21 gold London-fix short,"21:win=both,exit=start",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,21 gold London-fix short,"21:win=both,exit=+5",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,21 gold London-fix short,"21:win=PM,exit=start",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T4,21 gold London-fix short,"21:win=PM,exit=+5",GOLD XAUUSD Dec2012-Dec2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=off,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=on,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=off,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=on,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=off,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=on,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=off,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=on,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=off,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=on,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=off,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=on,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=off|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=in|relay=on|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=off|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z0|gold=out|relay=on|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=off|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=in|relay=on|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=off|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z3|gold=out|relay=on|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=off|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=in|relay=on|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=off|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,Z=Z2|gold=out|relay=on|run1_lookahead,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,report:leg=NQ,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,report:leg=ES,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,report:leg=GOLD,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,report:leg=ASX,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,weekly_flush4,report:relay_alone,Duka NQ/ES/gold/ASX 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X1|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D1|X=X2|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X1|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T0|D=D2|X=X2|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X1|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D1|X=X2|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X1|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T1|D=D2|X=X2|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X1|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D1|X=X2|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X1|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S0|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S0|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S1|Q=Q1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=S1|T=T2|D=D2|X=X2|S=S1|Q=Q2,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H1|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H1|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H5|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H5|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H10|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C0|H=H10|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H1|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H1|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H5|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H5|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H10|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C1|H=H10|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H1|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H1|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H5|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H5|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H10|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.0|C=C2|H=H10|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H1|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H1|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H5|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H5|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H10|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C0|H=H10|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H1|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H1|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H5|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H5|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H10|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C1|H=H10|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H1|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H1|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H5|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H5|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H10|S=S0,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,src=H2|k=2.5|C=C2|H=H10|S=S1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:every_close_H1,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:every_close_H5,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:every_close_H10,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:buy_hold,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:trend_removed,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:gvz_size,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:pick_on_NQ,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,gold_dip,report:pick_on_ES,Duka gold24+ES 2012-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Epdh|S=S0|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Epdh|S=S0|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Epdh|S=S1|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Epdh|S=S1|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Esma|S=S0|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Esma|S=S0|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Esma|S=S1|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W1|E=Esma|S=S1|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Epdh|S=S0|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Epdh|S=S0|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Epdh|S=S1|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Epdh|S=S1|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Esma|S=S0|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Esma|S=S0|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Esma|S=S1|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W2|E=Esma|S=S1|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Epdh|S=S0|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Epdh|S=S0|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Epdh|S=S1|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Epdh|S=S1|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Esma|S=S0|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Esma|S=S0|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q1,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,asx_super,W=W3|E=Esma|S=S1|Q=Q2,Duka ASX 16:25 2013-2025,2026-12-24
+R8-T1,dip_oco,report:pick_on_comex_gold,Duka gold 2012-2025,2026-12-24
+R8-T1,dip_oco,report:pick_on_asx,Duka ASX 2013-2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X0=02:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X0=02:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X0=02:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X0=02:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X0=02:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X0=02:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X1=03:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X1=03:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X1=03:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X1=03:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X1=03:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X1=03:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X2=05:30|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X2=05:30|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X2=05:30|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X2=05:30|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X2=05:30|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X2=05:30|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X3=08:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X3=08:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X3=08:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X3=08:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X3=08:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X3=08:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X4=08:20|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X4=08:20|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X4=08:20|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X4=08:20|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E0|X4=08:20|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E0|X4=08:20|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X0=02:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X0=02:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X0=02:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X0=02:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X0=02:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X0=02:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X1=03:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X1=03:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X1=03:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X1=03:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X1=03:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X1=03:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X2=05:30|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X2=05:30|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X2=05:30|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X2=05:30|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X2=05:30|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X2=05:30|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X3=08:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X3=08:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X3=08:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X3=08:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X3=08:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X3=08:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X4=08:20|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X4=08:20|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X4=08:20|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X4=08:20|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E1|X4=08:20|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E1|X4=08:20|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X0=02:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X0=02:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X0=02:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X0=02:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X0=02:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X0=02:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X1=03:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X1=03:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X1=03:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X1=03:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X1=03:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X1=03:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X2=05:30|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X2=05:30|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X2=05:30|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X2=05:30|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X2=05:30|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X2=05:30|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X3=08:00|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X3=08:00|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X3=08:00|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X3=08:00|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X3=08:00|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X3=08:00|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X4=08:20|MonThu|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X4=08:20|MonThu|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X4=08:20|MonThu|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X4=08:20|all|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,R|E2|X4=08:20|all|S=1.0ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,B|E2|X4=08:20|all|S=1.5ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS0|C2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.0|IBS1|C2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS0|C2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,C|Z1.5|IBS1|C2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i06_night_hold,Cmirror|Z1.0|C2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E1|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E1|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E1|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E1|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E1|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E1|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E2|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E2|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E2|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E2|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E2|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.25|E2|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E1|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E1|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E1|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E1|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E1|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E1|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E2|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E2|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E2|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E2|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E2|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U0|G0.5|E2|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E1|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E1|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E1|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E1|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E1|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E1|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E2|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E2|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E2|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E2|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E2|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.25|E2|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E1|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E1|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E1|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E1|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E1|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E1|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E2|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E2|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E2|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E2|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E2|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U1|G0.5|E2|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E1|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E1|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E1|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E1|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E1|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E1|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E2|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E2|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E2|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E2|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E2|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.25|E2|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E1|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E1|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E1|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E1|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E1|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E1|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E2|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E2|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E2|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E2|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E2|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3 U2|G0.5|E2|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.0|X12:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.0|X12:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.0|X14:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.0|X14:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.0|X16:05|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.0|X16:05|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.5|X12:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.5|X12:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.5|X14:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.5|X14:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.5|X16:05|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z1.5|X16:05|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z2.0|X12:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z2.0|X12:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z2.0|X14:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z2.0|X14:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z2.0|X16:05|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 N|Z2.0|X16:05|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.0|X12:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.0|X12:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.0|X14:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.0|X14:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.0|X16:05|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.0|X16:05|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.5|X12:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.5|X12:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.5|X14:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.5|X14:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.5|X16:05|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z1.5|X16:05|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z2.0|X12:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z2.0|X12:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z2.0|X14:00|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z2.0|X14:00|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z2.0|X16:05|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3 NUS|Z2.0|X16:05|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|both|X16:10|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|both|X16:10|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|both|X16:30|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|both|X16:30|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|downs|X16:10|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|downs|X16:10|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|downs|X16:30|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.25|downs|X16:30|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|both|X16:10|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|both|X16:10|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|both|X16:30|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|both|X16:30|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|downs|X16:10|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|downs|X16:10|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|downs|X16:30|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k0.5|downs|X16:30|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|both|X16:10|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|both|X16:10|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|both|X16:30|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|both|X16:30|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|downs|X16:10|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|downs|X16:10|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|downs|X16:30|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,S4 k1.0|downs|X16:30|S1ATR20,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.25|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.25|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.25|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.25|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.25|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.25|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.5|X1|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.5|X1|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.5|X2|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.5|X2|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.5|X3|Snone,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3m short-continue G0.5|X3|S1ATR,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U0|G0.25|X1,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U0|G0.25|X2,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U0|G0.25|X3,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U0|G0.5|X1,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U0|G0.5|X2,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U0|G0.5|X3,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U1up|G0.25|X1,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U1up|G0.25|X2,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U1up|G0.25|X3,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U1up|G0.5|X1,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U1up|G0.5|X2,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,D3u fade-gap-up U1up|G0.5|X3,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z1.0|X12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z1.0|X14:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z1.0|X16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z1.5|X12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z1.5|X14:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z1.5|X16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z2.0|X12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z2.0|X14:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night N|Z2.0|X16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z1.0|X12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z1.0|X14:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z1.0|X16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z1.5|X12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z1.5|X14:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z1.5|X16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z2.0|X12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z2.0|X14:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,G3m short-up-night NUS|Z2.0|X16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i12_asx_after_us_night,night hold 16:30 -> 09:55 every day,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES/NQ minutes,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X10:15|hedge off|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X10:15|hedge off|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X10:15|hedge on|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X10:15|hedge on|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X12:00|hedge off|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X12:00|hedge off|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X12:00|hedge on|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X12:00|hedge on|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X16:25|hedge off|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X16:25|hedge off|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X16:25|hedge on|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.15|X16:25|hedge on|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X10:15|hedge off|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X10:15|hedge off|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X10:15|hedge on|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X10:15|hedge on|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X12:00|hedge off|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X12:00|hedge off|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X12:00|hedge on|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X12:00|hedge on|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X16:25|hedge off|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X16:25|hedge off|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X16:25|hedge on|gate off,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,D4 IBS<0.25|X16:25|hedge on|gate XVI,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,BASE every day 16:25 -> next 10:15,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,BASE every day 16:25 -> next 12:00,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i13_asx_close_flush,BASE every day 16:25 -> next 16:25,Dukascopy AUSIDXAUD Jan2013-Dec2025 + ES minutes + Yahoo AXVI/VIX,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N14|T16:05|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N14|T16:05|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N14|T16:25|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N14|T16:25|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N20|T16:05|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N20|T16:05|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N20|T16:25|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.0|N20|T16:25|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N14|T16:05|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N14|T16:05|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N14|T16:25|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N14|T16:25|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N20|T16:05|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N20|T16:05|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N20|T16:25|both,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,D7 m1.5|N20|T16:25|with gap,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,G5 buy 10:10 sell 15:30,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,G5 buy 10:10 sell 16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,G5 buy 10:10 sell 16:30,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,G5 buy 10:30 sell 15:30,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,G5 buy 10:30 sell 16:05,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i14_asx_noise_area,G5 buy 10:30 sell 16:30,Dukascopy AUSIDXAUD Jan2013-Dec2025,2026-12-24
+r8t3,i15_asx_calendar,15a short event day 15:10 -> 16:12,Dukascopy AUSIDXAUD Jan2013-Dec2025 + Yahoo AXJO 1993-2012 gate,2026-12-24
+r8t3,i15_asx_calendar,15a short event day 15:40 -> 16:12,Dukascopy AUSIDXAUD Jan2013-Dec2025 + Yahoo AXJO 1993-2012 gate,2026-12-24
+r8t3,i15_asx_calendar,15b buy close of 3rd-last June day; sell close of July day 5,Dukascopy AUSIDXAUD Jan2013-Dec2025 + Yahoo AXJO 1993-2012 gate,2026-12-24
+r8t3,i15_asx_calendar,15b buy close of 3rd-last June day; sell close of July day 10,Dukascopy AUSIDXAUD Jan2013-Dec2025 + Yahoo AXJO 1993-2012 gate,2026-12-24
+r8t3,i15_asx_calendar,15b buy close of last June day; sell close of July day 5,Dukascopy AUSIDXAUD Jan2013-Dec2025 + Yahoo AXJO 1993-2012 gate,2026-12-24
+r8t3,i15_asx_calendar,15b buy close of last June day; sell close of July day 10,Dukascopy AUSIDXAUD Jan2013-Dec2025 + Yahoo AXJO 1993-2012 gate,2026-12-24
+r8t2,i07_west_short,r0.0|E1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,mirror_long|r0.0|E1|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,mirror_long|r0.5|E1|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E1|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E1|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,mirror_long|r1.0|E1|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E1|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E1|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E1|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E1|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,mirror_long|r0.0|E2|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.0|E2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,mirror_long|r0.5|E2|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r0.5|E2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E2|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E2|X1|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,mirror_long|r1.0|E2|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E2|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E2|X2|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E2|X3|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i07_west_short,r1.0|E2|X3|S=1ATR,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopA|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopA|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopA|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopA|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopB|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopB|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopB|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|touch|stopB|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopA|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopA|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopA|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopA|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopB|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopB|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopB|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|A|close5|stopB|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopA|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopA|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopA|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopA|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopB|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopB|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopB|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|touch|stopB|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopA|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopA|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopA|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopA|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopB|none|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopB|none|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopB|2.5R+BE|16:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S1|B|close5|stopB|2.5R+BE|19:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|other|none|12:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|other|none|16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|other|2R|12:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|other|2R|16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|0.5ATR|none|12:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|0.5ATR|none|16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|0.5ATR|2R|12:55,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i08_london_breakout,S5|0.5ATR|2R|16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E1|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E1|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E1|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E1|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E2|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E2|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E2|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N14|E2|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E1|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E1|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E1|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E1|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E2|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E2|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E2|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.0|N20|E2|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E1|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E1|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E1|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E1|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E2|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E2|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E2|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N14|E2|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E1|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E1|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E1|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E1|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E2|T13:00L|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E2|T13:00L|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E2|T11:00NY|both,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i09_london_drive,N|m1.5|N20|E2|T11:00NY|long,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|05:00|T1trail,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|05:00|T2_16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|05:00|T3_2R,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|05:45|T1trail,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|05:45|T2_16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|05:45|T3_2R,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|06:30|T1trail,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|06:30|T2_16:00,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i10_late_london_candle,K|06:30|T3_2R,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c0.0|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c0.0|X1|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E5|c0.0|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c0.0|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c0.0|X2|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E5|c0.0|X2,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c1.0|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c1.0|X1|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E5|c1.0|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c1.0|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E5|c1.0|X2|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E5|c1.0|X2,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c0.0|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c0.0|X1|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E15|c0.0|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c0.0|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c0.0|X2|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E15|c0.0|X2,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c1.0|X1|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c1.0|X1|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E15|c1.0|X1,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c1.0|X2|S=none,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,E15|c1.0|X2|S=P0,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24
+r8t2,i11_nfp_cpi,fade|E15|c1.0|X2,Dukascopy XAUUSD 1m Dec2012-Dec2025,2026-12-24

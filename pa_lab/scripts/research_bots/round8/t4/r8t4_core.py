@@ -42,9 +42,10 @@ class Daily:
         return len(self.dates)
 
 
-def hold_trades(D, a, side, H, stop_mult, ep=None):
+def hold_trades(D, a, side, H, stop_mult, ep=None, ph=None, pl=None):
     """Enter at the close of day a (or at price ep), exit at the close of a + H, optional stop = ep -/+ stop_mult x
     ATR14(a). Entries while a trade is open, or whose exit day is past the data, are dropped.
+    ph/pl (with ep): high / low of day a AFTER the entry bar, so a stop can fill on the entry day.
     Returns (trades frame, gross daily % pnl marked at each close)."""
     a = np.asarray(a, np.int64); side = np.asarray(side, np.int64)
     n = len(D)
@@ -62,13 +63,15 @@ def hold_trades(D, a, side, H, stop_mult, ep=None):
     if len(keep) == 0:
         return I7.empty_trades(), np.zeros(n)
     a, side, ep_ = a[keep], side[keep], ep_all[keep]
+    ph_ = np.full(len(a), np.nan) if ph is None else np.asarray(ph, float)[order][keep]
+    pl_ = np.full(len(a), np.nan) if pl is None else np.asarray(pl, float)[order][keep]
     b = a + H
     if stop_mult is None or not np.isfinite(stop_mult):
         S = np.full(len(a), np.nan)
     else:
         S = ep_ - side * stop_mult * D.atr[a]
     nanv = np.full(len(a), np.nan)
-    xi, xp, how, pnl = E7.daily_walk(D.o, D.h, D.l, D.c, D.dn, a, b, side, S, ep_, nanv, nanv)
+    xi, xp, how, pnl = E7.daily_walk(D.o, D.h, D.l, D.c, D.dn, a, b, side, S, ep_, ph_, pl_)
     # exits that stop at a hole leave later trades valid; recompute one-position-at-a-time with real exits
     tr = pd.DataFrame({"dE": a, "dX": xi, "ep": ep_, "xp": xp, "side": side, "etype": np.zeros(len(a)),
                        "how": how, "hold": ((D.dn[xi] - D.dn[a]) * 1440).astype(float),

@@ -24,7 +24,9 @@
 //   per side + slippage 1 tick under Settings > Properties.
 // Position size: "Auto" = 1 contract on futures, % of equity on ETFs. Margin check off (margin 0%).
 // Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
-//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//   input, Auto). Lab report-only run on gold / ASX minutes (same rule, 2026-12-24): gold MGC 0.25 / -0.19 / 0.15,
+//   about $130 a year; SPI AP (buy 10:10 Sydney next morning) 0.66 / 0.54 / -0.62, about A$3,578 a year (2025 -A$12,632).
+//   Not better than holding either market. Set real costs in Properties.
 //   The signal is always the US Fed day and the US 2-year yield (a US signal on every market). On gold the trade
 //   direction is the same (buy gold when the yield fell); entries and exits use that market's session close.
 //@version=6

@@ -33,3 +33,13 @@ over that leg's versions; book placebo = all legs re-drawn together. Bonferroni 
 ## Hold, Sydney
 Gold: 14:30-15:00 NY entry = 06:30-07:00 Sydney (summer) / 04:30-05:00 (winter); exit 17:00 NY = 09:00/07:00 Sydney or
 next 03:00 NY = 19:00/17:00 Sydney. RBA: fully by hand 14:45-16:25 Sydney. US leg as round 7.
+
+## Addendum 2026-12-24 (before the gold / ASX data was read for this idea)
+- "Price at hh:mm" within 10 minutes; days missing a needed bar are skipped. RBA days need >= 80% of the minutes in
+  14:30-16:25 (>= 92 of 115; report-only rows: 15:30-16:25, >= 44 of 55); skipped RBA days are reported per year.
+- "Next ASX day 10:15": the close of the last bar before 10:15 (within 10 min); if that morning starts late (10:05 /
+  12:00 sessions), the first bar at/after 10:15.
+- sigma20 uses the 20 prior eligible days (non-event, with the window's bars; gold: not FOMC/CPI/NFP; ASX: not RBA).
+- Book = average daily % of 4 legs (MES, MNQ, gold pick, RBA pick) on the union of their days. Book luck test:
+  all legs re-drawn on random non-event days (same count a year) in each draw; family-wise max over every gold
+  version x every RBA version (8 x 10 = 80 books). US leg placebo pool: NY days not FOMC / CPI / NFP / half days.

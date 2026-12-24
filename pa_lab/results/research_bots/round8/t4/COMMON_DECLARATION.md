@@ -71,3 +71,19 @@ Every version run is logged in results/research_bots/TRIALS.csv (bot R8-T4), one
 candidate.pine for every idea whose pick passes the first screen, titled with its lab status (< 120 characters),
 following round 6/7 Pine rules and MARKETS_GOLD_ASX.md (Market hours Auto, Volatility index Auto, NNQ/NES history
 symbol, margin 0, Position size, UTC dates on daily charts). Event dates hard-coded through 2026 with a note to extend.
+
+## Addendum 2026-12-24 (before any gold / ASX result was looked at; implementation details only)
+- Gold day table (r8t4_mk.LMkt): New York time; a gold day = bars from 17:00 the evening before to 16:59, dated by
+  its 17:00 close; Mon-Fri days with >= 60 bars in the COMEX window 08:20-13:30 are kept (drops 25 Dec / Good Friday
+  style days, ~258 a year); bars on dropped dates join the next kept day. Close = the day's last bar before 17:00.
+  Prices rounded to 0.10. ATR14 of the 24 h days.
+- ASX day table: Sydney time; a day = bars after the previous 16:30 to 16:29 (the night session belongs to the next
+  day); days with >= 60 bars in 09:50-16:30 are kept. "Full" = day session >= 80% of the median (384) bars.
+  Prices not rounded (the SPI tick is 1 point; costs already include 1 point a side). Gaps > 120 h (before 28 Dec
+  2016, 28 Dec 2023, 3 Apr 2024) close any position at the last close before them.
+- Clock lookups ("price at hh:mm" = close of the last bar before hh:mm, within 10 minutes unless stated) convert the
+  local time in the rule's own zone (New York, London, Sydney) per date, with daylight saving.
+- TradingView-way fills (CLAUDE.md 2026-12-23 note, not yet confirmed): none of ideas 16, 17, 19, 20, 21 uses a
+  target or a limit, and a bar can never hit a stop and a target together, so the TradingView-way result equals
+  the strict result; it is reported as the same number.
+- TRIALS.csv bot name stays "R8-T4" (the name already used for this group's 123 rows).

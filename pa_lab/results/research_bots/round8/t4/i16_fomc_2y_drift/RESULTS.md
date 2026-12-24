@@ -2,7 +2,7 @@
 
 **Fate (MES/MNQ): NEAR-MISS - passes the first screen but fails p3 (only 2 trades Aug 2024 - Dec 2025, slightly
 negative) and the luck test (random non-Fed days with the same rule do about as well).** Gold and SPI legs (report
-only) are still waiting for the gold / ASX minute data (see ../PROGRESS.md).
+only, run 2026-12-24 with the unchanged MES pick) are at the end: they do not change the verdict.
 
 Rules: DECLARATION.md (written before any data was read) and ../COMMON_DECLARATION.md. Tables: full.md. All versions:
 all_versions.csv; old years: gate_all_versions.csv; trades: trades_pick_MES.csv / trades_pick_MNQ.csv. Script:
@@ -59,3 +59,20 @@ MES 0.38 / 0.78 / -0.14).
 Yes, fully by hand: Fed days are Wednesdays; the 16:00 NY close is 08:00 (Nov-Mar) / 06:00 (Apr-Oct) Sydney on
 Thursday. Check whether the 2-year yield (TVC:US02Y) fell that day, buy at the close, sell at the close 15 trading
 days later. About 4 trades a year.
+
+## Gold and SPI legs (report only, 2026-12-24; unchanged MES pick; tables in gold_spi_legs.md)
+Same rule on the other markets: when the US 2-year yield FELL on a Fed day, buy and hold 15 trading days. Gold: buy at
+the 17:00 New York close of the Fed day. SPI: buy at 10:10 Sydney the next morning (only full ASX sessions; 15 events
+skipped, 5 of them in thin 2015), sell at the 16:29 close of the 15th ASX day. All 30 versions were run and logged.
+TradingView-way fills: no targets or limits in this rule, so the numbers are the same.
+
+| market | trades p1/p2/p3 | Sharpe p1 / p2 / p3 | $ a year, 1 contract | avg a trade | holding the market (Sharpe) |
+|---|---|---|---|---|---|
+| Gold MGC | 34 / 14 / 2 | 0.25 / -0.19 / 0.15 | +$130 | +$34 | 0.09 / 0.89 / 2.26 |
+| SPI AP | 29 / 13 / 3 | 0.66 / 0.54 / -0.62 | +A$3,578 | +A$1,056 | 0.41 / 0.33 / 0.46 |
+
+- Gold: weak and not better than holding gold; without its best trade it loses (-$149). Worst drop $3,468.
+- SPI: looks like the US version (good p1/p2, bad p3: 2025 -A$12,632), worst drop A$13,595, mini SPI about A$706 a
+  year. Positive versions on SPI: p1 28 of 30, p2 24, p3 0. It is long-only on a rising index - the US placebo-date
+  test already showed ordinary 3-week longs do about as well.
+- Random walk: the SPI-style entry (next-morning price, entry-day stop) shows no edge (random_walk_gold_asx.csv).

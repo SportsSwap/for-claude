@@ -1,0 +1,124 @@
+{
+ "a": {
+  "kind": "placebo dates (random start days, same count a year, same hold), family-wise over 12",
+  "draws": 1000,
+  "pick": "19a:hold=last2+first1,clock=close",
+  "pick_real_p23": 1.359,
+  "p_single_p23": 0.014985014985014986,
+  "p_family_p23": 0.12187812187812187,
+  "pick_real_all": 0.255,
+  "p_single_all": 0.34965034965034963,
+  "p_family_all": 0.974025974025974,
+  "null_max_median_p23": 1.055
+ },
+ "b": {
+  "kind": "placebo dates (random start days, same count a year, same hold), family-wise over 12",
+  "draws": 1000,
+  "pick": "19b:start=-2,fest=all",
+  "pick_real_p23": -0.003,
+  "p_single_p23": 0.8021978021978022,
+  "p_family_p23": 1.0,
+  "pick_real_all": 0.132,
+  "p_single_all": 0.4755244755244755,
+  "p_family_all": 0.998001998001998,
+  "null_max_median_p23": 1.055
+ },
+ "c": {
+  "kind": "placebo dates (random start days, same count a year, same hold), family-wise over 12",
+  "draws": 1000,
+  "pick": "19c:months=all",
+  "pick_real_p23": -0.092,
+  "p_single_p23": 0.07192807192807193,
+  "p_family_p23": 1.0,
+  "pick_real_all": -0.199,
+  "p_single_all": 0.3706293706293706,
+  "p_family_all": 1.0,
+  "null_max_median_p23": 1.055
+ },
+ "random_baseline": [
+  {
+   "name": "19a:hold=last2,clock=close",
+   "real_all": -0.37,
+   "random_all_mean": 0.131,
+   "random_mean_net_pct_trade": 0.0518,
+   "real_mean_net_pct_trade": -0.1355
+  },
+  {
+   "name": "19a:hold=last2,clock=settle",
+   "real_all": -0.46,
+   "random_all_mean": 0.132,
+   "random_mean_net_pct_trade": 0.0527,
+   "real_mean_net_pct_trade": -0.1698
+  },
+  {
+   "name": "19a:hold=last3,clock=close",
+   "real_all": -0.485,
+   "random_all_mean": 0.17,
+   "random_mean_net_pct_trade": 0.0849,
+   "real_mean_net_pct_trade": -0.2113
+  },
+  {
+   "name": "19a:hold=last3,clock=settle",
+   "real_all": -0.533,
+   "random_all_mean": 0.188,
+   "random_mean_net_pct_trade": 0.0954,
+   "real_mean_net_pct_trade": -0.231
+  },
+  {
+   "name": "19a:hold=last2+first1,clock=close",
+   "real_all": 0.255,
+   "random_all_mean": 0.155,
+   "random_mean_net_pct_trade": 0.0769,
+   "real_mean_net_pct_trade": 0.1198
+  },
+  {
+   "name": "19a:hold=last2+first1,clock=settle",
+   "real_all": 0.14,
+   "random_all_mean": 0.14,
+   "random_mean_net_pct_trade": 0.0711,
+   "real_mean_net_pct_trade": 0.0661
+  },
+  {
+   "name": "19b:start=-2,fest=all",
+   "real_all": 0.132,
+   "random_all_mean": 0.115,
+   "random_mean_net_pct_trade": 0.1058,
+   "real_mean_net_pct_trade": 0.1217
+  },
+  {
+   "name": "19b:start=-2,fest=asian",
+   "real_all": -0.071,
+   "random_all_mean": 0.117,
+   "random_mean_net_pct_trade": 0.1258,
+   "real_mean_net_pct_trade": -0.074
+  },
+  {
+   "name": "19b:start=-1,fest=all",
+   "real_all": -0.023,
+   "random_all_mean": 0.086,
+   "random_mean_net_pct_trade": 0.0671,
+   "real_mean_net_pct_trade": -0.0202
+  },
+  {
+   "name": "19b:start=-1,fest=asian",
+   "real_all": -0.131,
+   "random_all_mean": 0.103,
+   "random_mean_net_pct_trade": 0.0936,
+   "real_mean_net_pct_trade": -0.127
+  },
+  {
+   "name": "19c:months=all",
+   "real_all": -0.199,
+   "random_all_mean": -0.277,
+   "random_mean_net_pct_trade": -0.1858,
+   "real_mean_net_pct_trade": -0.1256
+  },
+  {
+   "name": "19c:months=active",
+   "real_all": -0.236,
+   "random_all_mean": -0.207,
+   "random_mean_net_pct_trade": -0.1871,
+   "real_mean_net_pct_trade": -0.2064
+  }
+ ]
+}

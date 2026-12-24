@@ -1,0 +1,12 @@
+{
+ "kind": "placebo clock windows (136 ordered pairs of other half-hour starts), family-wise over 6",
+ "draws": 136,
+ "pick": "21:win=PM,exit=+5",
+ "pick_real_p23": -0.165,
+ "p_single_p23": 0.0072992700729927005,
+ "p_family_p23": 0.0072992700729927005,
+ "pick_real_all": -0.514,
+ "p_single_all": 0.0072992700729927005,
+ "p_family_all": 0.0072992700729927005,
+ "null_max_median_p23": -1.34
+}

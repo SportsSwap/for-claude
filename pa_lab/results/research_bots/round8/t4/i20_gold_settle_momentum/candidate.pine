@@ -1,0 +1,74 @@
+// NEAR-MISS - failed p2 and p3 (Sharpe -0.79 / -0.01) and the declared luck test (slot shuffle p 0.63, 2021-2025).
+// UNTESTED in TradingView - PA Lab round 8, tester R8-T4, idea 20 (2026-12-24). Paper trade / 1 contract only.
+// Lab result (Dukascopy XAUUSD minutes Dec 2012 - 31 Dec 2025 only; 2026 is left for your own TradingView test;
+//   real MGC cost 0.324 pts a round trip; Sharpe p1 Dec 2012-Sep 2021 / p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025):
+//   MGC 0.41 / -0.79 / -0.01, about $14 a year on 1 MGC (476 trades in 13 years, avg $0.40 a trade, worst drop $882).
+//   The momentum is real before costs (gross Sharpe 0.85; over 2013-2025 the real minutes beat 200 shuffled ones,
+//   p 0.01), but the average move (0.024%) is about the cost (0.021%): 2x cost -$104 a year, bad fills -$131 a year.
+//   It only pays at GC-style costs (GC view: +$483 a year, still negative in 2021-2025).
+// Source: Baltussen, Da, Lammers & Martens (JFE 2021): option and leveraged-product hedgers trade WITH the day's move
+//   into the settlement, so the last half hour follows the rest of the day.
+// Rules: s = price 30 minutes before the session close / the previous session's close - 1. If |s| >= 1.5 x the standard
+//   deviation of s over the previous 20 sessions, enter in the direction of s at that candle close; exit at the session
+//   close candle. No stop. Gold (COMEX hours): 13:00 -> 13:30 New York settle (the lab rule).
+// CHART: intraday 1, 5, 10 or 15-minute candles of COMEX:GC1!, MGC1!, 1OZ1!, OANDA:XAUUSD (the 13:00 and 13:30 New York
+//   candle closes are used). It needs ~1 month of history for the 20-session yardstick.
+// Placing it from Sydney: 13:00 NY = 05:00 Sydney (Nov-Mar) / 03:00 (Apr-Oct) - automation or an alert to your broker.
+// Costs: preset 0.003% a side + 1 tick. For MGC set commission $0.62 per contract per side + slippage 1 tick (0.10).
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise. Margin check off (margin 0%).
+// Other markets: on MNQ/MES/NQ/ES/NNQ/NES/QQQ/SPY (New York 09:30-16:00) it trades 15:30 -> 16:00; on ASX24:AP1!/AM1!
+//   16:00 -> 16:30 Sydney (SPI hours). NOT tested in the lab on those markets (the lab's NQ last-30-minute momentum
+//   was about zero even before costs). Set real costs in Properties.
+//@version=6
+strategy("NEAR-MISS (failed p2+p3) - Gold last-half-hour momentum into the 13:30 settle - PA Lab - UNTESTED in TradingView",
+     shorttitle = "Gold settle momentum", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+cMult = input.float(1.5, "Minimum move, x sd of the last 20 sessions (lab pick 1.5; lab also tried 1.0 and 0)", options = [0.0, 1.0, 1.5])
+lastMin = input.int(30, "Minutes before the session close", minval = 5, maxval = 120)
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts; gold and ASX use their own day ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York (main session, settles 13:30 - the lab's hours); everything else -> New York 09:30-16:00.")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmmOf(string s, int i) => int(str.tonumber(str.substring(s, i, i + 2))) * 60 + int(str.tonumber(str.substring(s, i + 2, i + 4)))
+mTz    = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+mClose = mktName == "Custom" ? hhmmOf(mktCust, 5) : str.contains(mktName, "COMEX") ? 810 : str.contains(mktName, "SPI") ? 990 : 960
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 900
+    runtime.error("Use an intraday chart with 1, 5, 10 or 15-minute candles.")
+
+mc = hour(time_close, mTz) * 60 + minute(time_close, mTz)
+var float prevClose = na      // the previous session's close (gold: the 13:30 settle candle)
+var hist = array.new_float()
+
+if mc == mClose - lastMin and not na(prevClose)
+    s = close / prevClose - 1
+    float sd = array.size(hist) >= 20 ? array.stdev(hist, false) : na
+    ok = s != 0 and (cMult == 0 or (not na(sd) and math.abs(s) >= cMult * sd))
+    if ok and strategy.position_size == 0
+        strategy.entry("Mom", s > 0 ? strategy.long : strategy.short, qty = orderQty())
+    array.push(hist, s)
+    if array.size(hist) > 20
+        array.shift(hist)
+
+if mc == mClose
+    if strategy.position_size != 0
+        strategy.close("Mom", comment = "settle")
+    prevClose := close
+
+bgcolor(strategy.position_size != 0 ? color.new(color.orange, 90) : na)

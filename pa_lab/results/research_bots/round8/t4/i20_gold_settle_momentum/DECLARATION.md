@@ -15,3 +15,9 @@ Slot shuffle of the gold 1-minute bars (lab_checks.slot_shuffle, slot = New York
 family-wise over the 3 versions; Bonferroni t; deflated Sharpe; MC; random walk.
 ## Hold, Sydney
 30 minutes at 05:00-05:30 Sydney (summer) / 03:00-03:30 (winter): automation only.
+
+## Addendum 2026-12-24 (before any gold data was read for this idea)
+- The c axis is ordered {0, 1.0, 1.5}; c = 0 is a grid neighbour in the robust score but not a pick candidate; a tie
+  between 1.0 and 1.5 is broken by the own p1 Sharpe. Previous settle = the previous gold day's 13:29 bar close.
+- Slot shuffle on all gold minutes (slot = New York minute of day), prices re-rounded to 0.10, the same bar
+  indices used for 12:59 / 13:29.

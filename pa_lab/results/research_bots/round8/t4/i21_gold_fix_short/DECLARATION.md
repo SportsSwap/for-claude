@@ -17,3 +17,10 @@ touching 10:00-10:35 or 14:30-15:05), every ordered pair (AM stand-in, PM stand-
 draw, family-wise max. Bonferroni t; deflated Sharpe; MC; random walk.
 ## Hold, Sydney
 30-35 minutes. AM window 21:00 Sydney (summer) / 19:00 (winter) by hand; PM 01:30 / 23:30 (automation in summer).
+
+## Addendum 2026-12-24 (before any gold data was read for this idea)
+- "Price at hh:mm" must come from a bar within 5 minutes before hh:mm (London time); otherwise that window is
+  skipped. UK bank holidays are not removed separately (gold trades; the rule simply runs when the bars exist).
+- Placebo clock windows: half-hour starts 07:00, 07:30, 08:00, 08:30, 09:00, 11:00, 11:30, 12:00, 12:30, 13:00,
+  13:30, 15:30, 16:00 London (their 35-minute windows do not touch the fix windows); ordered pairs (AM stand-in,
+  PM stand-in) with starts at least 60 minutes apart so the two windows never overlap = 136 draws.

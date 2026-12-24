@@ -30,3 +30,15 @@ t; deflated Sharpe; MC; random walk (d2lib.random_walk_daily through the same da
 ## Hold, Sydney
 2-4 days (19a/19b), 5 days (19c). By hand at the 17:00 NY close = 09:00 Sydney (summer) / 07:00 (winter); the 13:30
 settle clock = 05:30 / 03:30 Sydney (resting/timed orders).
+
+## Addendum 2026-12-24 (before any gold data was read for this idea)
+- The 13:30 settle clock uses the close of the last bar before 13:30 (within 10 min); days without it drop out of
+  the settle-clock day table (the month-end positions are counted on that table).
+- Gate (GLD daily 18 Nov 2004 - 30 Nov 2012, close-to-close for both clocks): cost per round trip = 0.324 / (10 x GLD
+  close) as % of price. Festival dates 2004-2012 for the gate (standard published calendars, +/-1 day possible):
+  Lunar New Year 2004-01-22, 2005-02-09, 2006-01-29, 2007-02-18, 2008-02-07, 2009-01-26, 2010-02-14, 2011-02-03,
+  2012-01-23; Diwali 2004-11-12, 2005-11-01, 2006-10-21, 2007-11-09, 2008-10-28, 2009-10-17, 2010-11-05, 2011-10-26,
+  2012-11-13; Eid al-Fitr 2004-11-14, 2005-11-03, 2006-10-23, 2007-10-13, 2008-10-01, 2009-09-20, 2010-09-10,
+  2011-08-30, 2012-08-19; Christmas 25 Dec.
+- Placebo / random baseline: random start days (any gold day except that version's real start days), same count a
+  year, same hold and side, 1,000 draws; the baseline is the average of the draws.

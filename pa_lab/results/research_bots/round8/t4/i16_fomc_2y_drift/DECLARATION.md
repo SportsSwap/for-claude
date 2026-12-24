@@ -42,3 +42,10 @@ Total 30 versions per market.
 ## Hold, Sydney
 5-15 US trading days (prefer 10). Signal and entry at the NY close = 07:00/08:00 Sydney, exit at another NY close:
 fully by hand.
+
+## Addendum 2026-12-24 (gold / SPI legs, before their data was read)
+- SPI entry day = the first ASX day whose Sydney date is after the FOMC (New York) date. It must be a full session
+  (>= 80%) with a bar within 10 minutes before 10:10; otherwise the event is skipped (counted and reported per year).
+- Stops (the 3 x ATR rows): gold ATR14 of the 24 h days; SPI ATR14 of the day sessions; the SPI stop is also live on
+  the entry day after 10:10 (high / low of the rest of that day).
+- All 30 versions are run and logged on gold and SPI; only the unchanged MES pick is reported as "the" result.
