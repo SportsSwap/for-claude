@@ -341,18 +341,47 @@
    "degree": 25
   },
   {
+   "id": "study:r8",
+   "name": "Round 8: 21 ideas, now also gold and the ASX",
+   "folder": "results/research_bots/round8",
+   "date": "23-24 Dec 2026",
+   "summary": "Brief: the round 7 request again, plus gold and ASX futures (the user tests those too). New data: Dukascopy gold and ASX 200 minutes Dec 2012 - Dec 2025 (a slow, rate-limited download). Four testers: T1 the dip edge on four markets, T2 gold sessions, T3 the ASX in the Sydney day, T4 events and calendar; 881 versions logged. One pass: the gold Asian-range London breakout (fragile: $8 a trade, thin against slippage; luck p 0.050 right at the bar; independent rebuild matched exactly). Passed all but the luck test: the 4-market Weekly Flush book with a Monday ASX relay (independent rebuild matched). Near-misses: dip-day OCO, gold Asian relay after a weak COMEX day, gold dip book, quad-witching fade, Fed 2-year drift, central-bank overshoot fade, gold settle momentum. All four ASX ideas failed: SPI costs (2-3 points) eat small ASX moves, and the ASX mostly follows the US futures.",
+   "files": [
+    "results/research_bots/round8/BRIEF.md",
+    "results/research_bots/round8/SHORTLIST.md",
+    "results/research_bots/round8/DATA.md",
+    "results/research_bots/round8/DATA_COVERAGE.md",
+    "results/research_bots/round8/t1/SCOREBOARD.md",
+    "results/research_bots/round8/t2/SCOREBOARD.md",
+    "results/research_bots/round8/t3/SCOREBOARD.md",
+    "results/research_bots/round8/t4/SCOREBOARD.md",
+    "results/research_bots/round8/t2/i08_london_breakout/VERIFY.md",
+    "results/research_bots/round8/t1/weekly_flush4/VERIFY.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t1",
+    "scripts/research_bots/round8/t2",
+    "scripts/research_bots/round8/t3",
+    "scripts/research_bots/round8/t4",
+    "scripts/research_bots/round8/verify"
+   ],
+   "key": "r8",
+   "type": "study",
+   "degree": 21
+  },
+  {
    "id": "market:nq",
    "name": "Nasdaq-100 (MNQ / NQ)",
    "key": "nq",
    "type": "market",
-   "degree": 109
+   "degree": 115
   },
   {
    "id": "market:es",
    "name": "S&P 500 (MES / ES)",
    "key": "es",
    "type": "market",
-   "degree": 85
+   "degree": 91
   },
   {
    "id": "market:qqq",
@@ -455,12 +484,28 @@
    "degree": 2
   },
   {
+   "id": "market:gold",
+   "name": "Gold (MGC / GC / 1OZ; lab data Dukascopy XAUUSD)",
+   "note": "Added round 8 (24 Dec 2026). Spot-gold CFD minutes Dec 2012 - Dec 2025; costs MGC 0.324 pts a round trip ($10/pt).",
+   "key": "gold",
+   "type": "market",
+   "degree": 13
+  },
+  {
+   "id": "market:asx",
+   "name": "ASX 200 (SPI 200 AP / mini AM; lab data Dukascopy AUSIDXAUD)",
+   "note": "Added round 8. Index CFD minutes Jan 2013 - Dec 2025, uneven early years (2015 thin); SPI AP 2.24 pts a round trip (A$25/pt), mini 3.2 pts (A$5/pt).",
+   "key": "asx",
+   "type": "market",
+   "degree": 9
+  },
+  {
    "id": "timeframe:m1",
    "name": "1 minute",
    "group": "day trade",
    "key": "m1",
    "type": "timeframe",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "timeframe:m3",
@@ -476,7 +521,7 @@
    "group": "day trade",
    "key": "m5",
    "type": "timeframe",
-   "degree": 27
+   "degree": 40
   },
   {
    "id": "timeframe:m10",
@@ -492,7 +537,7 @@
    "group": "day trade",
    "key": "m15",
    "type": "timeframe",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "timeframe:m20",
@@ -548,7 +593,7 @@
    "group": "swing",
    "key": "wk",
    "type": "timeframe",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "timeframe:d1",
@@ -556,7 +601,7 @@
    "group": "swing",
    "key": "d1",
    "type": "timeframe",
-   "degree": 60
+   "degree": 68
   },
   {
    "id": "timeframe:mo",
@@ -572,7 +617,7 @@
    "group": "swing",
    "key": "overnight",
    "type": "timeframe",
-   "degree": 9
+   "degree": 12
   },
   {
    "id": "creator:tradingnoir",
@@ -1017,7 +1062,7 @@
    "note": "Three scouts (combiner, papers, social) wrote the round-6 idea lists from the lab's notes and the web; no market data read.",
    "key": "lab_scouts",
    "type": "creator",
-   "degree": 6
+   "degree": 9
   },
   {
    "id": "creator:quantitativo",
@@ -1388,6 +1433,36 @@
    "key": "r7_scout_social",
    "type": "source",
    "degree": 8
+  },
+  {
+   "id": "source:r8_scout_designs",
+   "name": "Round-8 scout C: designs for the dip edge, gold sessions and Sydney hours",
+   "kind": "lab research notes",
+   "file": "results/research_bots/round8/scout_designs.md",
+   "note": "Written from the lab notes only (no market data).",
+   "key": "r8_scout_designs",
+   "type": "source",
+   "degree": 14
+  },
+  {
+   "id": "source:r8_scout_papers",
+   "name": "Round-8 scout P: papers on gold sessions, the ASX and event drifts",
+   "kind": "lab research notes",
+   "file": "results/research_bots/round8/scout_papers.md",
+   "note": "Figures quoted are the sources' claims.",
+   "key": "r8_scout_papers",
+   "type": "source",
+   "degree": 13
+  },
+  {
+   "id": "source:r8_scout_social",
+   "name": "Round-8 scout S: creators and independent testers (gold breakouts, Krueger, ASX)",
+   "kind": "lab research notes",
+   "file": "results/research_bots/round8/scout_social.md",
+   "note": "Creator ideas; numbers are not lab results.",
+   "key": "r8_scout_social",
+   "type": "source",
+   "degree": 10
   },
   {
    "id": "source:fomc_press_2019",
@@ -1808,7 +1883,7 @@
    "plain": "Must make money on years nobody mined (1993-2012) before minute data is touched.",
    "key": "gate_1993",
    "type": "check",
-   "degree": 35
+   "degree": 39
   },
   {
    "id": "check:first_screen",
@@ -1816,7 +1891,7 @@
    "plain": "The pick chosen on 2013-2021 needs a Sharpe of at least 0.3 at real MNQ cost, or it is dead.",
    "key": "first_screen",
    "type": "check",
-   "degree": 74
+   "degree": 94
   },
   {
    "id": "check:p2_sharpe",
@@ -1824,7 +1899,7 @@
    "plain": "Sharpe at least 0.5 in Oct 2021 - Jul 2024 (years the pick never saw).",
    "key": "p2_sharpe",
    "type": "check",
-   "degree": 66
+   "degree": 77
   },
   {
    "id": "check:p3_sharpe",
@@ -1832,7 +1907,7 @@
    "plain": "Sharpe at least 0.5 in Aug 2024 - Nov 2026.",
    "key": "p3_sharpe",
    "type": "check",
-   "degree": 63
+   "degree": 73
   },
   {
    "id": "check:p2p3_profit",
@@ -1840,7 +1915,7 @@
    "plain": "Must make money in both later periods.",
    "key": "p2p3_profit",
    "type": "check",
-   "degree": 73
+   "degree": 79
   },
   {
    "id": "check:real_cost",
@@ -1848,7 +1923,7 @@
    "plain": "About $1.24 commission + 1 tick slippage each side (1.12 Nasdaq points a round trip).",
    "key": "real_cost",
    "type": "check",
-   "degree": 57
+   "degree": 64
   },
   {
    "id": "check:stress_cost",
@@ -1856,7 +1931,7 @@
    "plain": "Still profitable at 4x the normal cost assumption.",
    "key": "stress_cost",
    "type": "check",
-   "degree": 41
+   "degree": 44
   },
   {
    "id": "check:luck_shuffle",
@@ -1864,7 +1939,7 @@
    "plain": "A reshuffled, patternless market must not do as well (p 0.05 or less, counting every version tried).",
    "key": "luck_shuffle",
    "type": "check",
-   "degree": 59
+   "degree": 61
   },
   {
    "id": "check:t_test",
@@ -1872,7 +1947,7 @@
    "plain": "Average result per trade must stand out from zero after allowing for every version tried (Bonferroni).",
    "key": "t_test",
    "type": "check",
-   "degree": 33
+   "degree": 40
   },
   {
    "id": "check:deflated_sharpe",
@@ -1880,7 +1955,7 @@
    "plain": "Sharpe adjusted for the number of trials must give at least 95% chance of a real edge.",
    "key": "deflated_sharpe",
    "type": "check",
-   "degree": 39
+   "degree": 47
   },
   {
    "id": "check:min_trades",
@@ -1888,7 +1963,7 @@
    "plain": "Too few trades cannot be judged.",
    "key": "min_trades",
    "type": "check",
-   "degree": 26
+   "degree": 34
   },
   {
    "id": "check:confirm_markets",
@@ -1904,7 +1979,7 @@
    "plain": "Must do better (risk-adjusted) than simply holding the index.",
    "key": "beats_hold",
    "type": "check",
-   "degree": 38
+   "degree": 41
   },
   {
    "id": "check:beats_macd",
@@ -1930,7 +2005,7 @@
    "plain": "The same rule should not fall apart on the second US index.",
    "key": "second_market",
    "type": "check",
-   "degree": 45
+   "degree": 46
   },
   {
    "id": "check:audit_match",
@@ -1938,7 +2013,7 @@
    "plain": "The auditor rebuilds it from the rule text alone and must get the same numbers.",
    "key": "audit_match",
    "type": "check",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "check:random_dirs",
@@ -1946,7 +2021,7 @@
    "plain": "Taking the same trades in random directions must do worse.",
    "key": "random_dirs",
    "type": "check",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "check:luck_dayshift",
@@ -1954,7 +2029,7 @@
    "plain": "Round 5, for long-only / trend rules: the same in/out pattern slid to random other dates (1,000 times) must do worse (p 0.05 or less, family-wise over all versions).",
    "key": "luck_dayshift",
    "type": "check",
-   "degree": 29
+   "degree": 36
   },
   {
    "id": "ingredient:atr_stop",
@@ -1963,7 +2038,7 @@
    "plain": "Stop a set number of ATRs from the entry.",
    "key": "atr_stop",
    "type": "ingredient",
-   "degree": 36
+   "degree": 40
   },
   {
    "id": "ingredient:wide_stop",
@@ -1981,7 +2056,7 @@
    "plain": "Stop just beyond the signal bar or a small fraction of ATR.",
    "key": "tight_stop",
    "type": "ingredient",
-   "degree": 13
+   "degree": 14
   },
   {
    "id": "ingredient:sweep_stop",
@@ -2008,7 +2083,7 @@
    "plain": "Exit only on a stop, signal or time.",
    "key": "no_target",
    "type": "ingredient",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "ingredient:exit_strength",
@@ -2017,7 +2092,7 @@
    "plain": "Out when the close is above the 5-day average / prior high / RSI recovers.",
    "key": "exit_strength",
    "type": "ingredient",
-   "degree": 29
+   "degree": 32
   },
   {
    "id": "ingredient:time_stop",
@@ -2026,7 +2101,7 @@
    "plain": "Out after N bars or days if nothing happened.",
    "key": "time_stop",
    "type": "ingredient",
-   "degree": 23
+   "degree": 30
   },
   {
    "id": "ingredient:session_exit",
@@ -2035,7 +2110,7 @@
    "plain": "Flat at 16:00 New York.",
    "key": "session_exit",
    "type": "ingredient",
-   "degree": 33
+   "degree": 44
   },
   {
    "id": "ingredient:break_even",
@@ -2071,7 +2146,7 @@
    "plain": "Only buy above (sell below) a long moving average.",
    "key": "trend_filter",
    "type": "ingredient",
-   "degree": 39
+   "degree": 40
   },
   {
    "id": "ingredient:htf_filter",
@@ -2089,7 +2164,7 @@
    "plain": "Trade only when volatility (VIX / range) is high or low.",
    "key": "vol_filter",
    "type": "ingredient",
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "ingredient:time_window",
@@ -2098,7 +2173,7 @@
    "plain": "Only take trades in set hours (e.g. 09:30-13:45 New York).",
    "key": "time_window",
    "type": "ingredient",
-   "degree": 27
+   "degree": 39
   },
   {
    "id": "ingredient:news_filter",
@@ -2116,7 +2191,7 @@
    "plain": "Where the bar closed inside its range.",
    "key": "close_location",
    "type": "ingredient",
-   "degree": 23
+   "degree": 31
   },
   {
    "id": "ingredient:sweep_first",
@@ -2134,7 +2209,7 @@
    "plain": "Enter on a buy/sell stop beyond the trigger bar.",
    "key": "stop_entry",
    "type": "ingredient",
-   "degree": 29
+   "degree": 33
   },
   {
    "id": "ingredient:limit_entry",
@@ -2143,7 +2218,7 @@
    "plain": "Resting limit order at a level (FVG edge, wickless open, yesterday's high).",
    "key": "limit_entry",
    "type": "ingredient",
-   "degree": 14
+   "degree": 17
   },
   {
    "id": "ingredient:close_entry",
@@ -2152,7 +2227,7 @@
    "plain": "Enter at the close of the signal bar.",
    "key": "close_entry",
    "type": "ingredient",
-   "degree": 53
+   "degree": 58
   },
   {
    "id": "ingredient:long_only",
@@ -2161,7 +2236,7 @@
    "plain": "Buys only, no sells.",
    "key": "long_only",
    "type": "ingredient",
-   "degree": 63
+   "degree": 73
   },
   {
    "id": "ingredient:vol_sizing",
@@ -2179,7 +2254,7 @@
    "plain": "Add a unit if the dip deepens.",
    "key": "scale_in",
    "type": "ingredient",
-   "degree": 8
+   "degree": 11
   },
   {
    "id": "ingredient:calendar_window",
@@ -2188,7 +2263,7 @@
    "plain": "Trade only on set calendar days (turn of the month, late June).",
    "key": "calendar_window",
    "type": "ingredient",
-   "degree": 10
+   "degree": 16
   },
   {
    "id": "ingredient:oversold_osc",
@@ -2233,7 +2308,7 @@
    "plain": "Count how many markets or oscillators agree (e.g. Nasdaq, S&P and Russell all closed near the low) and trade on enough votes.",
    "key": "breadth_vote",
    "type": "ingredient",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "strategy:breakout_15m",
@@ -3060,7 +3135,7 @@
     "versions + in p1/p2/p3": "576/615/572",
     "fate": "NEAR-MISS (best of the group): deflated Sharpe probability >= 0.95; day-shuffle family-wise p 0.77 > 0.05"
    },
-   "degree": 44
+   "degree": 48
   },
   {
    "id": "strategy:double7",
@@ -5640,7 +5715,7 @@
     "hold": "2.0 h avg (0.8 median), day trade",
     "script": "dip_limit_day/candidate.pine"
    },
-   "degree": 30
+   "degree": 32
   },
   {
    "id": "strategy:r7_last_hour_fade",
@@ -5889,7 +5964,7 @@
     "hold": "-",
     "script": "none"
    },
-   "degree": 16
+   "degree": 17
   },
   {
    "id": "strategy:r7_open_drive",
@@ -6062,7 +6137,7 @@
     "Fate": "DEAD (first screen; worst drop $23k)",
     "Script": "none"
    },
-   "degree": 13
+   "degree": 15
   },
   {
    "id": "strategy:r7_fh_width",
@@ -6227,7 +6302,7 @@
     "hold": "~19.5 h (one night), 4-8 a year",
     "verdict": "NEAR-MISS: p3 negative on 9 trades; placebo family-wise p 0.32 on 2021-25 (but 0.015 over 2013-25)"
    },
-   "degree": 28
+   "degree": 30
   },
   {
    "id": "strategy:r7_dash_for_cash",
@@ -6470,7 +6545,7 @@
     "hold (mean / max sessions)": "2.6 / 12",
     "script": "ibs_pension/candidate.pine"
    },
-   "degree": 30
+   "degree": 31
   },
   {
    "id": "strategy:r7_weekly_flush",
@@ -6512,7 +6587,7 @@
     "hold (mean / max sessions)": "3.2 / 10",
     "script": "weekly_flush/candidate.pine"
    },
-   "degree": 29
+   "degree": 30
   },
   {
    "id": "strategy:r7_bear_rally_fade",
@@ -6624,6 +6699,538 @@
     "script": "none"
    },
    "degree": 12
+  },
+  {
+   "id": "strategy:r8_gold_london_bo",
+   "name": "Gold Asian-range London breakout",
+   "verdict": "passed",
+   "caveat": "PASSED the lab bar (Sharpe >= 0.5 in p2 and p3, positive at 0.02% cost, t-test p 0.005, slot shuffle p 0.050 on p2+p3 - exactly at the bar) but FRAGILE: $8 a trade on 1 MGC; one extra tick of slippage a side puts p2 under 0.5; without the best 1% of trades $6,213 in 13 years; sells lost in p3. Independent rebuild matched every trade. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 1.2,
+    "p2": 0.68,
+    "p3": 0.91
+   },
+   "sharpe_note": "Real MGC cost; TradingView-way fills the same. +0.2 pts a round trip 0.85 / 0.43 / 0.77. 25 neighbouring range windows and exit times (check only) all positive in every period.",
+   "dollars_per_year": 2240,
+   "summary": "Range = high/low of 01:05-04:05 London (skip if wider than 1% of price); buy stop above and sell stop below, one cancels the other (the other side returns after a stop-out); 1% stop; out at 19:00 London. ~280 trades a year, $8 a trade, worst drop -$4,592, losing years 2019 and 2023. 22 of 40 versions positive in all periods. The London first-30-minute breakout family (S-5) was weak.",
+   "files": [
+    "results/research_bots/round8/t2/i08_london_breakout/RESULTS.md",
+    "results/research_bots/round8/t2/i08_london_breakout/DECLARATION.md",
+    "results/research_bots/round8/t2/i08_london_breakout/VERIFY.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t2"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t2/i08_london_breakout/candidate.pine"
+   ],
+   "key": "r8_gold_london_bo",
+   "type": "strategy",
+   "degree": 25
+  },
+  {
+   "id": "strategy:r8_weekly_flush4",
+   "name": "Weekly Flush book: Nasdaq + S&P + ASX + Monday ASX relay",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but the luck test (day-shift family-wise p 0.18; Bonferroni and deflated Sharpe). Only slightly better than holding the same three markets (1.00 / 0.61 / 1.05). Independent rebuild matched (1.09 / 0.78 / 1.95) with no look-ahead after the tester's own breadth-timing fix. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 1.07,
+    "p2": 0.78,
+    "p3": 1.95
+   },
+   "sharpe_note": "Book of the traded legs, real costs. MNQ leg 1.00 / 0.88 / 1.58; MES 0.84 / 0.38 / 1.93; ASX own leg 0.29 / 0.10 / -0.02; Monday relay 0.89 / 0.62 / 1.53.",
+   "dollars_per_year": 3311,
+   "summary": "At each market's last close of the week buy when weekly IBS < 0.25; 2 contracts when 2+ markets flushed and had already closed; after a S&P flush week also buy SPI at 10:10 Sydney on Monday; exit above the 5-day average or the 10th close. All 12 versions positive in every period. Relay A$862 a trade on SPI AP (77% winners, 11 of 13 years up) - it buys the ASX rebound after the Monday gap down, not the gap. Gold left out (its weekly flush was flat).",
+   "files": [
+    "results/research_bots/round8/t1/weekly_flush4/RESULTS.md",
+    "results/research_bots/round8/t1/weekly_flush4/DECLARATION.md",
+    "results/research_bots/round8/t1/weekly_flush4/VERIFY.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t1/weekly_flush4/candidate.pine"
+   ],
+   "key": "r8_weekly_flush4",
+   "type": "strategy",
+   "degree": 30
+  },
+  {
+   "id": "strategy:r8_dip_oco",
+   "name": "Dip-day OCO long (limit below + stop above)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: not better than holding the index (pooled 0.75 vs 0.91-0.95) and the Bonferroni / deflated-Sharpe tests; passed the day-shift placebo (p 0.018). Buying the next open after the same weak close did as well. Lost on gold and the ASX. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 1.12,
+    "p2": 0.67,
+    "p3": 1.18
+   },
+   "sharpe_note": "Nasdaq, real MNQ cost (pooled NQ+ES 0.73 / 0.58 / 1.19; S&P 0.11 / 0.38 / 1.15). TradingView-way Nasdaq 1.14 / 0.67 / 1.18.",
+   "dollars_per_year": 1505,
+   "summary": "After an IBS < 0.25 close, next session: buy limit at the close - 0.5 ATR and buy stop at the close + 0.25 ATR, one cancels the other; limit leg targets the signal close; out at 16:00. ~51 trades a year, $30 a trade on MNQ, held ~5 hours. All 48 versions positive.",
+   "files": [
+    "results/research_bots/round8/t1/dip_oco/RESULTS.md",
+    "results/research_bots/round8/t1/dip_oco/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t1/dip_oco/candidate.pine"
+   ],
+   "key": "r8_dip_oco",
+   "type": "strategy",
+   "degree": 24
+  },
+  {
+   "id": "strategy:r8_dip_book4",
+   "name": "Four-market dip-limit book",
+   "verdict": "failed",
+   "caveat": "DEAD at the old-years gate: the dip-limit day trade lost on gold and the ASX daily data. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "summary": "The round-7 dip-limit day trade pooled over Nasdaq, S&P, gold and the ASX; the gold and ASX legs lost before minute data was touched.",
+   "files": [
+    "results/research_bots/round8/t1/dip_book/RESULTS.md",
+    "results/research_bots/round8/t1/dip_book/DECLARATION.md",
+    "results/research_bots/round8/t1/GATE.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t1"
+   ],
+   "key": "r8_dip_book4",
+   "type": "strategy",
+   "degree": 13
+  },
+  {
+   "id": "strategy:r8_gold_dip",
+   "name": "Gold dip book (uptrend IBS dip, 2 contracts on US sell-off days)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: lost in p3 (27 trades) and the luck tests (family-wise p 0.97); no better than holding gold. The plain gold IBS dip is about zero (0.16). Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.56,
+    "p2": 1.08,
+    "p3": -0.32
+   },
+   "sharpe_note": "Real MGC cost; buy-and-hold gold 0.54 over all years.",
+   "dollars_per_year": 559,
+   "summary": "At the 17:00 New York close, above the 100-day average with IBS < 0.2: buy (2 contracts on US margin-call days); 2.5 ATR stop; exit above the 5-day average or the 10th close. ~18 trades a year, $32 a trade. Side finding: plain 17:00 -> 03:00 overnight gold longs did well (that is t2's night-hold card).",
+   "files": [
+    "results/research_bots/round8/t1/gold_dip/RESULTS.md",
+    "results/research_bots/round8/t1/gold_dip/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t1"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t1/gold_dip/candidate.pine"
+   ],
+   "key": "r8_gold_dip",
+   "type": "strategy",
+   "degree": 22
+  },
+  {
+   "id": "strategy:r8_asx_super",
+   "name": "ASX dip + super-inflow 2nd contract",
+   "verdict": "failed",
+   "caveat": "DEAD at the first screen (robust p1 0.29 < 0.30). The super-inflow window did rank the dips better (14.7 vs 1.8 points a trade), but the ASX IBS dip is weak at SPI costs. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.38,
+    "p2": 1.18,
+    "p3": 0.1
+   },
+   "sharpe_note": "Own Sharpe of the robust best; SPI AP cost.",
+   "summary": "ASX IBS dip with a 2nd contract in the superannuation inflow window; 24 versions.",
+   "files": [
+    "results/research_bots/round8/t1/asx_super/RESULTS.md",
+    "results/research_bots/round8/t1/asx_super/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t1"
+   ],
+   "key": "r8_asx_super",
+   "type": "strategy",
+   "degree": 12
+  },
+  {
+   "id": "strategy:r8_gold_night",
+   "name": "Gold Asian relay: buy limit after a weak COMEX day",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: p2 Sharpe 0.48 (< 0.5), too few trades (28 in p2, 12 in p3) and the luck test (placebo p 0.15). The weak-COMEX-day filter does the work: the same limit on other nights made ~$2.70 a trade. The every-night baseline was a 2024-25 rally effect (placebo clock windows p 0.69). Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.64,
+    "p2": 0.48,
+    "p3": 1.66
+   },
+   "sharpe_note": "Real MGC cost; TradingView-way 0.68 / 0.48 / 1.66. Every-night baseline 0.35 / 0.21 / 2.14.",
+   "dollars_per_year": 284,
+   "summary": "After a COMEX session down 1+ sd that settled in its bottom quarter: buy limit at settle - 0.25 ATR from the 18:00 reopen to 02:55; target the COMEX midpoint, else out at 03:00 New York. ~10 trades a year, $29 a trade, worst drop $285. 150 versions. The published 18:00-03:00 Mon-Thu hold (S-2) scored -0.05 in p1.",
+   "files": [
+    "results/research_bots/round8/t2/i06_night_hold/RESULTS.md",
+    "results/research_bots/round8/t2/i06_night_hold/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t2"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t2/i06_night_hold/candidate.pine"
+   ],
+   "key": "r8_gold_night",
+   "type": "strategy",
+   "degree": 24
+  },
+  {
+   "id": "strategy:r8_gold_western_short",
+   "name": "Short gold's Western session after an Asian run-up",
+   "verdict": "failed",
+   "caveat": "DEAD at the first screen (robust 0.20); no version positive in all periods - the gold bull market ran over the shorts. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.14,
+    "p2": -0.5,
+    "p3": -1.4
+   },
+   "sharpe_note": "Real MGC cost.",
+   "dollars_per_year": -274,
+   "summary": "Run-up >= 0.5 ATR in Asia: short at 03:00 New York, out 16:59, 1 ATR stop. 36 versions + 6 mirrors.",
+   "files": [
+    "results/research_bots/round8/t2/i07_west_short/RESULTS.md",
+    "results/research_bots/round8/t2/i07_west_short/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t2"
+   ],
+   "key": "r8_gold_western_short",
+   "type": "strategy",
+   "degree": 9
+  },
+  {
+   "id": "strategy:r8_gold_london_noise",
+   "name": "Gold London-morning drive (noise area)",
+   "verdict": "failed",
+   "caveat": "DEAD at the first screen (robust -0.02): gold's London moves do not keep going. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.43,
+    "p2": -0.62,
+    "p3": -0.01
+   },
+   "sharpe_note": "Real MGC cost.",
+   "dollars_per_year": 204,
+   "summary": "Noise-area band style on the London morning; 32 versions; out 11:00 New York.",
+   "files": [
+    "results/research_bots/round8/t2/i09_london_drive/RESULTS.md",
+    "results/research_bots/round8/t2/i09_london_drive/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t2"
+   ],
+   "key": "r8_gold_london_noise",
+   "type": "strategy",
+   "degree": 7
+  },
+  {
+   "id": "strategy:r8_gold_krueger",
+   "name": "Krueger late-London 15-minute candle, first break",
+   "verdict": "failed",
+   "caveat": "DEAD (robust -1.81): about 0 R before costs, the same as a random walk; tiny candles make cost about 0.26 R. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": -1.0,
+    "p2": -1.76,
+    "p3": -0.8
+   },
+   "sharpe_note": "Real MGC cost.",
+   "dollars_per_year": -1059,
+   "summary": "First break of the 06:30 New York 15-minute candle, out 16:00; 9 versions.",
+   "files": [
+    "results/research_bots/round8/t2/i10_late_london_candle/RESULTS.md",
+    "results/research_bots/round8/t2/i10_late_london_candle/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t2"
+   ],
+   "key": "r8_gold_krueger",
+   "type": "strategy",
+   "degree": 8
+  },
+  {
+   "id": "strategy:r8_gold_nfp_cpi",
+   "name": "Gold NFP/CPI reaction, follow to the settle",
+   "verdict": "failed",
+   "caveat": "DEAD (robust 0.24): no better than random days (family-wise p 0.58), as on the Nasdaq in round 7. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.42,
+    "p2": 0.47,
+    "p3": 0.07
+   },
+   "sharpe_note": "Real MGC cost.",
+   "dollars_per_year": 113,
+   "summary": "Big 5-minute reaction after 08:30 releases: follow it, stop at the 08:29 price, out 11:30; 16 versions + 8 fades.",
+   "files": [
+    "results/research_bots/round8/t2/i11_nfp_cpi/RESULTS.md",
+    "results/research_bots/round8/t2/i11_nfp_cpi/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t2"
+   ],
+   "key": "r8_gold_nfp_cpi",
+   "type": "strategy",
+   "degree": 8
+  },
+  {
+   "id": "strategy:r8_asx_us_night",
+   "name": "ASX after the US night (relay / rebound / gap fade)",
+   "verdict": "failed",
+   "caveat": "FAILED: passed the first screen, then lost every year 2021-2024; three 2020 trades made more than the whole profit; it mostly tracks ES during the Sydney day (R2 0.49); random-day placebo p 0.999. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.52,
+    "p2": -1.54,
+    "p3": 1.25
+   },
+   "sharpe_note": "SPI AP cost (A$25/pt), A$.",
+   "dollars_per_year": 1117,
+   "summary": "After a weak ES close and an ASX gap down >= 0.25 ATR, buy at 10:10 Sydney, 1 ATR stop, out 16:25; 175 versions (relay, rebound, gap fade, mirrors). The 1-ATR gap-fade baseline was positive in all periods but under 0.5.",
+   "files": [
+    "results/research_bots/round8/t3/i12_asx_after_us_night/RESULTS.md",
+    "results/research_bots/round8/t3/i12_asx_after_us_night/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t3"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t3/i12_asx_after_us_night/candidate.pine"
+   ],
+   "key": "r8_asx_us_night",
+   "type": "strategy",
+   "degree": 18
+  },
+  {
+   "id": "strategy:r8_asx_close_flush",
+   "name": "ASX closing-auction flush, one night (MES hedge)",
+   "verdict": "failed",
+   "caveat": "DEAD at the first screen: unhedged it is half the US night; hedged, ~6 bp a trade is left, less than the two legs' costs. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.09,
+    "p2": 0.06,
+    "p3": 0.27
+   },
+   "sharpe_note": "SPI AP cost (A$25/pt), A$.",
+   "dollars_per_year": 392,
+   "summary": "IBS < 0.25 down day, buy the 16:25 close, hedge with MES, out 16:25 next day; 24 versions.",
+   "files": [
+    "results/research_bots/round8/t3/i13_asx_close_flush/RESULTS.md",
+    "results/research_bots/round8/t3/i13_asx_close_flush/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t3"
+   ],
+   "key": "r8_asx_close_flush",
+   "type": "strategy",
+   "degree": 11
+  },
+  {
+   "id": "strategy:r8_asx_noise",
+   "name": "ASX day-session noise area + early bird",
+   "verdict": "failed",
+   "caveat": "DEAD: all 16 versions lost in every period - about 1 point a trade before costs against 2.24-3.2 points of SPI cost. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": -0.29,
+    "p2": -0.46,
+    "p3": -1.79
+   },
+   "sharpe_note": "SPI AP cost (A$25/pt), A$.",
+   "dollars_per_year": -2618,
+   "summary": "Noise-area band on the SPI day session; the early-bird baseline (buy 10:10, sell 16:30) had no edge even before costs.",
+   "files": [
+    "results/research_bots/round8/t3/i14_asx_noise_area/RESULTS.md",
+    "results/research_bots/round8/t3/i14_asx_noise_area/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t3"
+   ],
+   "key": "r8_asx_noise",
+   "type": "strategy",
+   "degree": 10
+  },
+  {
+   "id": "strategy:r8_asx_calendar",
+   "name": "ASX calendar: index-rebalance close short, end of financial year",
+   "verdict": "failed",
+   "caveat": "FAILED: the rebalance short lost in p3 with ~7 trades a year (event days did beat other Fridays, placebo p 0.002, but Bonferroni p 0.22); the end-of-financial-year buy died at the 1993-2012 gate. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.55,
+    "p2": 0.38,
+    "p3": -0.16
+   },
+   "sharpe_note": "SPI AP cost (A$25/pt), A$.",
+   "dollars_per_year": 634,
+   "summary": "Sell 15:10, buy back 16:12 on index event days (A$86 a trade); EOFY: buy the last June day, sell the 5th July day (12 trades).",
+   "files": [
+    "results/research_bots/round8/t3/i15_asx_calendar/RESULTS.md",
+    "results/research_bots/round8/t3/i15_asx_calendar/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t3"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t3/i15_asx_calendar/candidate.pine"
+   ],
+   "key": "r8_asx_calendar",
+   "type": "strategy",
+   "degree": 16
+  },
+  {
+   "id": "strategy:r8_fed_2y_drift",
+   "name": "Fed day 2-year yield drift (3-week hold)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: only 2 trades in p3 (Sharpe -0.03) and the luck test - random non-Fed days did about as well (family-wise 0.39). Mostly 'long the index for 3 weeks'. Gold and SPI legs (report only) were not better than holding. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.81,
+    "p2": 0.89,
+    "p3": -0.01
+   },
+   "sharpe_note": "MNQ, real cost; MES 0.67 / 0.91 / -0.03; gold 0.25 / -0.19 / 0.15; SPI 0.66 / 0.54 / -0.62.",
+   "dollars_per_year": 1285,
+   "summary": "On Fed statement days, if the 2-year yield fell, buy the 16:00 close, sell 15 trading days later. ~4 trades a year, $343 a trade on MNQ.",
+   "files": [
+    "results/research_bots/round8/t4/i16_fomc_2y_drift/RESULTS.md",
+    "results/research_bots/round8/t4/i16_fomc_2y_drift/DECLARATION.md",
+    "results/research_bots/round8/t4/i16_fomc_2y_drift/gold_spi_legs.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t4"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t4/i16_fomc_2y_drift/candidate.pine"
+   ],
+   "key": "r8_fed_2y_drift",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:r8_cb_overshoot",
+   "name": "Central-bank overshoot fade (Fed US + gold, RBA)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: the book passes the first screen only because of the round-7 US leg; the gold and RBA legs had 0 of 8 versions positive in p1; failed p3. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.38,
+    "p2": 1.14,
+    "p3": -0.36
+   },
+   "sharpe_note": "4-leg book; gold leg -0.38 / 0.80 / -0.22; RBA leg -0.29 / -0.33 / 1.19.",
+   "summary": "Fade the 14:10-14:30 Fed move (gold: out 03:00 NY next day) and the 14:30-14:45 Sydney RBA move (out 16:25). Book placebo p 0.027 comes from the US leg only.",
+   "files": [
+    "results/research_bots/round8/t4/i17_cb_overshoot/RESULTS.md",
+    "results/research_bots/round8/t4/i17_cb_overshoot/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t4"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t4/i17_cb_overshoot/candidate.pine"
+   ],
+   "key": "r8_cb_overshoot",
+   "type": "strategy",
+   "degree": 18
+  },
+  {
+   "id": "strategy:r8_quad_witching",
+   "name": "Quad-witching open fade",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: the declared luck test (2021-25 placebo p 0.40) and only 4 trades a year. The same rule on ordinary Fridays loses, so the effect belongs to expiry days. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.53,
+    "p2": 0.2,
+    "p3": 1.32
+   },
+   "sharpe_note": "MNQ, real cost; MES 0.45 / 0.14 / 1.15.",
+   "dollars_per_year": 241,
+   "summary": "On quad-witching days, at 10:00 New York trade against the overnight move; 1 ATR stop; out 15:55. $62 a trade on MNQ.",
+   "files": [
+    "results/research_bots/round8/t4/i18_quad_witching/RESULTS.md",
+    "results/research_bots/round8/t4/i18_quad_witching/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t4"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t4/i18_quad_witching/candidate.pine"
+   ],
+   "key": "r8_quad_witching",
+   "type": "strategy",
+   "degree": 18
+  },
+  {
+   "id": "strategy:r8_gold_calendar",
+   "name": "Gold calendar sweep (month-end, festivals, options expiry)",
+   "verdict": "failed",
+   "caveat": "DEAD at the first screen: month-end made money only from 2020 (gold's bull run; random 3-day gold longs did nearly as well); festivals and the options-expiry short lost. Strong in 2004-2012 GLD, broke after 2013. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": -0.26,
+    "p2": 1.38,
+    "p3": 1.35
+   },
+   "sharpe_note": "Month-end pick, real MGC cost.",
+   "dollars_per_year": 529,
+   "summary": "12 versions plus a GLD 2004-2012 gate. Holds 2-5 days.",
+   "files": [
+    "results/research_bots/round8/t4/i19_gold_calendar/RESULTS.md",
+    "results/research_bots/round8/t4/i19_gold_calendar/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t4"
+   ],
+   "key": "r8_gold_calendar",
+   "type": "strategy",
+   "degree": 9
+  },
+  {
+   "id": "strategy:r8_gold_settle_mom",
+   "name": "Gold settle momentum (13:00-13:30 New York)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (weak): the pattern is real before costs (real minutes beat all 200 slot shuffles over 2013-2025) but the average move (0.024%) is about the cost (0.021%); declared luck test p 0.63; lost in p2. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": 0.41,
+    "p2": -0.79,
+    "p3": -0.01
+   },
+   "sharpe_note": "Real MGC cost.",
+   "dollars_per_year": 14,
+   "summary": "Follow a 1.5 sd move into the 13:30 settle; 30-minute hold; 3 versions.",
+   "files": [
+    "results/research_bots/round8/t4/i20_gold_settle_momentum/RESULTS.md",
+    "results/research_bots/round8/t4/i20_gold_settle_momentum/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t4"
+   ],
+   "scripts": [
+    "results/research_bots/round8/t4/i20_gold_settle_momentum/candidate.pine"
+   ],
+   "key": "r8_gold_settle_mom",
+   "type": "strategy",
+   "degree": 11
+  },
+  {
+   "id": "strategy:r8_gold_fix_short",
+   "name": "Short gold before the London fixes",
+   "verdict": "failed",
+   "caveat": "DEAD: 0 of 6 versions positive in p1. The AM-fix slide was there before 20 Mar 2015 and faded; the PM window is unusual (placebo p 0.007) but ~1.4 bp is below the ~2 bp cost. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test.",
+   "sharpe": {
+    "p1": -0.69,
+    "p2": -1.09,
+    "p3": 1.51
+   },
+   "sharpe_note": "PM-window pick, real MGC cost.",
+   "dollars_per_year": -93,
+   "summary": "Short before the 10:30 / 15:00 London fixes, cover after; 6 versions; 35-minute hold.",
+   "files": [
+    "results/research_bots/round8/t4/i21_gold_fix_short/RESULTS.md",
+    "results/research_bots/round8/t4/i21_gold_fix_short/DECLARATION.md"
+   ],
+   "code": [
+    "scripts/research_bots/round8/t4"
+   ],
+   "key": "r8_gold_fix_short",
+   "type": "strategy",
+   "degree": 7
   },
   {
    "id": "lesson:wide_stops",
@@ -7362,6 +7969,61 @@
     }
    ],
    "degree": 5
+  },
+  {
+   "id": "lesson:r8_asx_costs_and_us",
+   "name": "ASX day trades: the SPI cost is big and the ASX follows the US",
+   "plain": "On the ASX 200, a round trip costs 2.24 points on SPI AP (3.2 on the mini) against a 50-80 point day range, so intraday ideas making about 1 point a trade before costs (noise area, early bird) lose in every period. Ideas built on the US night mostly re-trade what ES does during the Sydney day. The part that worked was buying the ASX at 10:10 on Monday after a weak S&P week - a rebound after the gap down, held for days, not hours.",
+   "key": "r8_asx_costs_and_us",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r8_asx_noise",
+     "says": "supports",
+     "note": "All 16 versions lost in every period."
+    },
+    {
+     "strategy": "strategy:r8_asx_us_night",
+     "says": "supports",
+     "note": "Three 2020 trades carried it; R2 0.49 against ES."
+    },
+    {
+     "strategy": "strategy:r8_weekly_flush4",
+     "says": "against",
+     "note": "Monday relay A$862 a trade, 11 of 13 years up."
+    }
+   ],
+   "degree": 5
+  },
+  {
+   "id": "lesson:r8_gold_london_breaks",
+   "name": "Gold: the London open breaks the Asian range; most other gold timing ideas fail",
+   "plain": "Unlike the Nasdaq (round 7: the Asian range is not a level New York respects), gold's 01:05-04:05 London range breaks into a move that keeps going to the US afternoon - a whole plateau of nearby windows worked. But the edge is small per trade ($8 on MGC), so fills decide it. Fading or shorting gold sessions, the London fix, the settle and calendar days all failed in the 2013-2025 bull market.",
+   "key": "r8_gold_london_breaks",
+   "type": "lesson",
+   "evidence_notes": [
+    {
+     "strategy": "strategy:r8_gold_london_bo",
+     "says": "supports",
+     "note": "1.20 / 0.68 / 0.91; luck p 0.050; +1 tick a side pushes p2 under 0.5."
+    },
+    {
+     "strategy": "strategy:r8_gold_western_short",
+     "says": "supports",
+     "note": "Shorts run over by the bull market."
+    },
+    {
+     "strategy": "strategy:r8_gold_fix_short",
+     "says": "supports",
+     "note": "Fix slide faded after 2015."
+    },
+    {
+     "strategy": "strategy:r7_asia_range",
+     "says": "against",
+     "note": "On the Nasdaq the Asian range did not work (round 7)."
+    }
+   ],
+   "degree": 7
   },
   {
    "id": "rule:day_trading_loses",
@@ -8708,6 +9370,182 @@
    "degree": 1
   },
   {
+   "id": "script:results/research_bots/round8/t1/dip_oco/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t1/dip_oco/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t1/dip_oco/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t1/gold_dip/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t1/gold_dip/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t1/gold_dip/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t1/weekly_flush4/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t1/weekly_flush4/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t1/weekly_flush4/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t2/i06_night_hold/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t2/i06_night_hold/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t2/i06_night_hold/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t2/i08_london_breakout/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t2/i08_london_breakout/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t2/i08_london_breakout/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t3/i12_asx_after_us_night/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t3/i12_asx_after_us_night/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t3/i12_asx_after_us_night/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t3/i15_asx_calendar/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t3/i15_asx_calendar/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t3/i15_asx_calendar/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t4/i16_fomc_2y_drift/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t4/i16_fomc_2y_drift/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t4/i16_fomc_2y_drift/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t4/i17_cb_overshoot/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t4/i17_cb_overshoot/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t4/i17_cb_overshoot/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t4/i18_quad_witching/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t4/i18_quad_witching/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t4/i18_quad_witching/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/round8/t4/i20_gold_settle_momentum/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/round8/t4/i20_gold_settle_momentum/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/round8/t4/i20_gold_settle_momentum/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
    "id": "script:results/strategy_search/palab_down_days_TEST.pine",
    "name": "palab_down_days_TEST.pine",
    "on_pa_lab": false,
@@ -8917,6 +9755,21 @@
   },
   {
    "source": "source:r7_scout_social",
+   "type": "made_by",
+   "target": "creator:lab_scouts"
+  },
+  {
+   "source": "source:r8_scout_designs",
+   "type": "made_by",
+   "target": "creator:lab_scouts"
+  },
+  {
+   "source": "source:r8_scout_papers",
+   "type": "made_by",
+   "target": "creator:lab_scouts"
+  },
+  {
+   "source": "source:r8_scout_social",
    "type": "made_by",
    "target": "creator:lab_scouts"
   },
@@ -19486,6 +20339,1526 @@
    "target": "check:gate_1993"
   },
   {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:random_dirs"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "near_miss_of",
+   "target": "strategy:r7_asia_range"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses_timeframe",
+   "target": "timeframe:wk"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:breadth_vote"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:exit_strength"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "near_miss_of",
+   "target": "strategy:r7_weekly_flush"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "passed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "near_miss_of",
+   "target": "strategy:r7_dip_limit_day"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "uses",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "failed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r8_dip_book4",
+   "type": "near_miss_of",
+   "target": "strategy:r7_dip_limit_day"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:exit_strength"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "uses",
+   "target": "ingredient:scale_in"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "uses",
+   "target": "ingredient:exit_strength"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "near_miss_of",
+   "target": "strategy:ibs"
+  },
+  {
+   "source": "strategy:r8_asx_super",
+   "type": "near_miss_of",
+   "target": "strategy:r7_ibs_pension"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "near_miss_of",
+   "target": "strategy:r7_weak_close_night"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_gold_london_noise",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "uses_timeframe",
+   "target": "timeframe:m15"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_gold_krueger",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "uses",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_gold_nfp_cpi",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "uses",
+   "target": "ingredient:close_location"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_asx_close_flush",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "failed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "uses",
+   "target": "ingredient:close_entry"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "near_miss_of",
+   "target": "strategy:r7_fomc_reversal"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "came_from",
+   "target": "source:r8_scout_designs"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "tested_on",
+   "target": "market:asx"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "uses_timeframe",
+   "target": "timeframe:overnight"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "uses",
+   "target": "ingredient:time_stop"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "near_miss_of",
+   "target": "strategy:r7_fomc_reversal"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "tested_on",
+   "target": "market:es"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "passed",
+   "target": "check:second_market"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "failed",
+   "target": "check:luck_dayshift"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "came_from",
+   "target": "source:r8_scout_social"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:r8_gold_calendar",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "part_of",
+   "target": "study:r8"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "came_from",
+   "target": "source:r8_scout_papers"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "tested_on",
+   "target": "market:gold"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
    "source": "lesson:wide_stops",
    "type": "came_from",
    "target": "source:kaminski_lo_2014"
@@ -20811,6 +23184,66 @@
    "target": "lesson:r7_flow_sizing"
   },
   {
+   "source": "lesson:r8_asx_costs_and_us",
+   "type": "about",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "lesson:r8_asx_costs_and_us",
+   "type": "about",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_asx_noise",
+   "type": "evidence_for",
+   "target": "lesson:r8_asx_costs_and_us"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "evidence_for",
+   "target": "lesson:r8_asx_costs_and_us"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "evidence_against",
+   "target": "lesson:r8_asx_costs_and_us"
+  },
+  {
+   "source": "lesson:r8_gold_london_breaks",
+   "type": "about",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "lesson:r8_gold_london_breaks",
+   "type": "about",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "lesson:r8_gold_london_breaks",
+   "type": "about",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "evidence_for",
+   "target": "lesson:r8_gold_london_breaks"
+  },
+  {
+   "source": "strategy:r8_gold_western_short",
+   "type": "evidence_for",
+   "target": "lesson:r8_gold_london_breaks"
+  },
+  {
+   "source": "strategy:r8_gold_fix_short",
+   "type": "evidence_for",
+   "target": "lesson:r8_gold_london_breaks"
+  },
+  {
+   "source": "strategy:r7_asia_range",
+   "type": "evidence_against",
+   "target": "lesson:r8_gold_london_breaks"
+  },
+  {
    "source": "rule:day_trading_loses",
    "type": "came_from",
    "target": "source:chague_2019"
@@ -21344,10 +23777,65 @@
    "source": "strategy:r7_weekly_flush",
    "type": "has_script",
    "target": "script:results/research_bots/round7/t4/weekly_flush/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_gold_london_bo",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t2/i08_london_breakout/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_weekly_flush4",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t1/weekly_flush4/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_dip_oco",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t1/dip_oco/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_gold_dip",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t1/gold_dip/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_gold_night",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t2/i06_night_hold/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_asx_us_night",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t3/i12_asx_after_us_night/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_asx_calendar",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t3/i15_asx_calendar/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_fed_2y_drift",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t4/i16_fomc_2y_drift/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_cb_overshoot",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t4/i17_cb_overshoot/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_quad_witching",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t4/i18_quad_witching/candidate.pine"
+  },
+  {
+   "source": "strategy:r8_gold_settle_mom",
+   "type": "has_script",
+   "target": "script:results/research_bots/round8/t4/i20_gold_settle_momentum/candidate.pine"
   }
  ],
  "meta": {
-  "built": "2026-12-22 10:38",
+  "built": "2026-12-24 07:00",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -21447,7 +23935,11 @@
    "R7-T3": 304,
    "R7-T1": 1128,
    "R7-T2": 247,
-   "r7verify": 9
+   "r7verify": 9,
+   "R8-T4": 235,
+   "R8-T1": 478,
+   "r8t2": 297,
+   "r8t3": 230
   }
  }
 }

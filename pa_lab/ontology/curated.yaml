@@ -66,6 +66,8 @@ markets:
   - {id: btc, name: Bitcoin (BTC; Binance spot / perps)}
   - {id: eth, name: Ether (ETH; Binance spot / perps)}
   - {id: crypto_top20, name: Top-20 crypto coins (point-in-time), note: "Top 20 Binance USDT coins by 30-day median volume, chosen each month from all 565 coins incl. delisted ones (round 5)."}
+  - {id: gold, name: Gold (MGC / GC / 1OZ; lab data Dukascopy XAUUSD), note: "Added round 8 (24 Dec 2026). Spot-gold CFD minutes Dec 2012 - Dec 2025; costs MGC 0.324 pts a round trip ($10/pt)."}
+  - {id: asx, name: ASX 200 (SPI 200 AP / mini AM; lab data Dukascopy AUSIDXAUD), note: "Added round 8. Index CFD minutes Jan 2013 - Dec 2025, uneven early years (2015 thin); SPI AP 2.24 pts a round trip (A$25/pt), mini 3.2 pts (A$5/pt)."}
 
 timeframes:
   - {id: m1, name: 1 minute, group: day trade}
@@ -240,6 +242,9 @@ sources:
   - {id: r7_scout_designs, name: "Round-7 scout C: 12 original designs, 8 of them day trades", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round7/scout_designs.md, note: "Written from the lab notes only (no market data): shorter holds of the weak-close edge, weekly IBS, event and session designs."}
   - {id: r7_scout_papers, name: "Round-7 scout P: papers and quant research (day trades first)", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round7/scout_papers.md, note: "9 day-trade and 3 few-day ideas from papers; figures quoted are the sources' claims."}
   - {id: r7_scout_social, name: "Round-7 scout S: YouTube / Instagram / TradingView / forums / independent testers", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round7/scout_social.md, note: "Creator ideas with third-party tests where they exist; numbers are not lab results."}
+  - {id: r8_scout_designs, name: "Round-8 scout C: designs for the dip edge, gold sessions and Sydney hours", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round8/scout_designs.md, note: "Written from the lab notes only (no market data)."}
+  - {id: r8_scout_papers, name: "Round-8 scout P: papers on gold sessions, the ASX and event drifts", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round8/scout_papers.md, note: "Figures quoted are the sources' claims."}
+  - {id: r8_scout_social, name: "Round-8 scout S: creators and independent testers (gold breakouts, Krueger, ASX)", kind: lab research notes, by: [lab_scouts], file: results/research_bots/round8/scout_social.md, note: "Creator ideas; numbers are not lab results."}
   - {id: fomc_press_2019, name: "Boguth, Gregoire & Martineau 2019 - FOMC press conferences and the first-half-hour overshoot", kind: paper, by: [boguth_gm], year: 2019, claim: "The first 30 minutes after a press-conference FOMC statement overshoot and reverse by the next day"}
   - {id: dash_for_cash_2020, name: "Etula, Rinne, Suominen & Vaittinen 2020 - Dash for Cash (RFS)", kind: paper, by: [etula_rsv], year: 2020, claim: "Funds sell stocks for month-end cash on the last day that still settles in time; prices recover into the turn of the month"}
   # creators (round 3 scout_social / scout_sites)
@@ -311,6 +316,7 @@ studies:
   - {id: r5, name: "Round 5: 7 research ideas", folder: results/research_bots/round5, date: 17 Dec 2026, summary: "7 research ideas sent by the user: 5 on MNQ (tester R5-M, 84 versions: noise-area momentum, last 30 minutes, multi-horizon trend, Turtle, 5-minute ORB control) and 3 on crypto (tester R5-C, 144 versions: Donchian ensemble, BTC above SMA50, Turtle on BTC+ETH). Data stops at 31 Dec 2025 - 2026 is kept unseen for the user's own TradingView test. MNQ cost $1.50 a side + 1 tick ($4 / 2 points a round trip). Luck test matched to the rule (day-shift placebo for long-only). None held up fully; passed all but the luck test: multi-horizon trend (MNQ), Turtle S1/S2 and BTC SMA50 (crypto). The ORB control came out ~0 after costs, as expected - the fill/cost model looks right.", files: [results/research_bots/round5/BRIEF.md, results/research_bots/round5/mnq/SCOREBOARD.md, results/research_bots/round5/crypto/RESULTS.md, results/research_bots/round5/mnq/COMMON_DECLARATION.md, results/research_bots/round5/crypto/DECLARATION.md], code: [scripts/research_bots/round5/mnq, scripts/research_bots/round5/crypto]}
   - {id: r6, name: "Round 6: 25 ideas like the ones the user kept", folder: results/research_bots/round6, date: 20-21 Dec 2026, summary: "Brief: 'more like the ones I kept' - variations and combinations of the strategies the user liked on the testing page (IBS, dip + VIX stretch, MFI, noise area, Hoffman IRB, Chew, EMA 34/55/200, VWAP + MACD), holds from intraday to about 2 weeks. Three scouts (combiner, papers, social) gave 25 ideas, run by 4 testers: T1a daily dips A (774 versions), T1b daily dips B (624), T2 intraday momentum (714), T3 pullbacks 5m-1h (384). Real MNQ / MES costs, data to 31 Dec 2025 (2026 kept for the user's TradingView test). Nothing held up fully. Passed all but the luck test: three-index vote, month-end flow dip, noise-band washout, fear-curve dip. 14 near-misses, 10 failed. None beat plain IBS or the user's dip + VIX stretch. T3 found the Feb-May 2013 data hole (DATA_HOLE_NOTE.md).", files: [results/research_bots/round6/BRIEF.md, results/research_bots/round6/SHORTLIST.md, results/research_bots/round6/COMMON_RULES_TESTERS.md, results/research_bots/round6/t1a/SCOREBOARD.md, results/research_bots/round6/t1b/SCOREBOARD.md, results/research_bots/round6/t2/SCOREBOARD.md, results/research_bots/round6/t3/SCOREBOARD.md, results/research_bots/DATA_HOLE_NOTE.md], code: [scripts/research_bots/round6/t1a, scripts/research_bots/round6/t1b, scripts/research_bots/round6/t2, scripts/research_bots/round6/t3]}
   - {id: r7, name: "Round 7: 25 ideas, day trades first", folder: results/research_bots/round7, date: 22 Dec 2026, summary: "Brief: do the whole search again for strategies as good as the kept ones, new ideas welcome, day trades (under a day) first, holds up to about 2 weeks fine. Three scouts (designer, papers, social) gave 25 ideas, run by 4 testers: T1 close-to-next-day (680 stage-2 versions), T2 intraday flat by 16:00 (245), T3 events and flows (304 rows), T4 swings of 10 days or less (136). Real MNQ / MES costs plus 2x cost, bad fills and NNQ views; data to 31 Dec 2025 (2026 kept for the user's TradingView test). One pass: the opening drive after a big first 5 minutes (fragile - hinges on the first minute after 09:35; an independent re-check found no backtest error). Passed all but the luck test: IBS dip + pension-flow 2nd contract (not better than plain IBS per contract). 11 near-misses (best: dip-day limit day trade, Weekly Flush), 12 failed. Nothing beat plain IBS or dip + VIX stretch.", files: [results/research_bots/round7/BRIEF.md, results/research_bots/round7/SHORTLIST.md, results/research_bots/round7/COMMON_RULES_TESTERS.md, results/research_bots/round7/t1/SCOREBOARD.md, results/research_bots/round7/t2/SCOREBOARD.md, results/research_bots/round7/t3/SCOREBOARD.md, results/research_bots/round7/t4/SCOREBOARD.md, results/research_bots/round7/t2/i11_open_drive/VERIFY.md], code: [scripts/research_bots/round7/t1, scripts/research_bots/round7/t2, scripts/research_bots/round7/t3, scripts/research_bots/round7/t4, scripts/research_bots/round7/verify]}
+  - {id: r8, name: "Round 8: 21 ideas, now also gold and the ASX", folder: results/research_bots/round8, date: 23-24 Dec 2026, summary: "Brief: the round 7 request again, plus gold and ASX futures (the user tests those too). New data: Dukascopy gold and ASX 200 minutes Dec 2012 - Dec 2025 (a slow, rate-limited download). Four testers: T1 the dip edge on four markets, T2 gold sessions, T3 the ASX in the Sydney day, T4 events and calendar; 881 versions logged. One pass: the gold Asian-range London breakout (fragile: $8 a trade, thin against slippage; luck p 0.050 right at the bar; independent rebuild matched exactly). Passed all but the luck test: the 4-market Weekly Flush book with a Monday ASX relay (independent rebuild matched). Near-misses: dip-day OCO, gold Asian relay after a weak COMEX day, gold dip book, quad-witching fade, Fed 2-year drift, central-bank overshoot fade, gold settle momentum. All four ASX ideas failed: SPI costs (2-3 points) eat small ASX moves, and the ASX mostly follows the US futures.", files: [results/research_bots/round8/BRIEF.md, results/research_bots/round8/SHORTLIST.md, results/research_bots/round8/DATA.md, results/research_bots/round8/DATA_COVERAGE.md, results/research_bots/round8/t1/SCOREBOARD.md, results/research_bots/round8/t2/SCOREBOARD.md, results/research_bots/round8/t3/SCOREBOARD.md, results/research_bots/round8/t4/SCOREBOARD.md, results/research_bots/round8/t2/i08_london_breakout/VERIFY.md, results/research_bots/round8/t1/weekly_flush4/VERIFY.md], code: [scripts/research_bots/round8/t1, scripts/research_bots/round8/t2, scripts/research_bots/round8/t3, scripts/research_bots/round8/t4, scripts/research_bots/round8/verify]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -2482,6 +2488,380 @@ strategies:
     files: [results/research_bots/round7/t4/washout_thrust/RESULTS.md, results/research_bots/round7/t4/washout_thrust/DECLARATION.md, results/research_bots/round7/t4/washout_thrust/GATE.md]
     code: [scripts/research_bots/round7/t4]
 
+  # ---------------- Round 8 (21 ideas; gold and the ASX added; data to 31 Dec 2025) ----------------
+  - id: r8_gold_london_bo
+    name: "Gold Asian-range London breakout"
+    study: r8
+    verdict: passed
+    near_miss_of: [r7_asia_range]
+    caveat: "PASSED the lab bar (Sharpe >= 0.5 in p2 and p3, positive at 0.02% cost, t-test p 0.005, slot shuffle p 0.050 on p2+p3 - exactly at the bar) but FRAGILE: $8 a trade on 1 MGC; one extra tick of slippage a side puts p2 under 0.5; without the best 1% of trades $6,213 in 13 years; sells lost in p3. Independent rebuild matched every trade. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_social, r8_scout_designs]
+    markets: [gold]
+    timeframes: [m1, m5]
+    uses: [time_window, stop_entry, session_exit, no_target]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, min_trades, t_test, luck_shuffle, random_dirs, audit_match]
+    failed: [deflated_sharpe]
+    sharpe: {p1: 1.2, p2: 0.68, p3: 0.91}
+    sharpe_note: "Real MGC cost; TradingView-way fills the same. +0.2 pts a round trip 0.85 / 0.43 / 0.77. 25 neighbouring range windows and exit times (check only) all positive in every period."
+    dollars_per_year: 2240
+    summary: "Range = high/low of 01:05-04:05 London (skip if wider than 1% of price); buy stop above and sell stop below, one cancels the other (the other side returns after a stop-out); 1% stop; out at 19:00 London. ~280 trades a year, $8 a trade, worst drop -$4,592, losing years 2019 and 2023. 22 of 40 versions positive in all periods. The London first-30-minute breakout family (S-5) was weak."
+    files: [results/research_bots/round8/t2/i08_london_breakout/RESULTS.md, results/research_bots/round8/t2/i08_london_breakout/DECLARATION.md, results/research_bots/round8/t2/i08_london_breakout/VERIFY.md]
+    code: [scripts/research_bots/round8/t2]
+    scripts: [results/research_bots/round8/t2/i08_london_breakout/candidate.pine]
+  - id: r8_weekly_flush4
+    name: "Weekly Flush book: Nasdaq + S&P + ASX + Monday ASX relay"
+    study: r8
+    verdict: near_miss
+    near_miss_of: [r7_weekly_flush, ibs]
+    caveat: "PASSED all but the luck test (day-shift family-wise p 0.18; Bonferroni and deflated Sharpe). Only slightly better than holding the same three markets (1.00 / 0.61 / 1.05). Independent rebuild matched (1.09 / 0.78 / 1.95) with no look-ahead after the tester's own breadth-timing fix. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs]
+    markets: [nq, es, asx]
+    timeframes: [wk, d1]
+    uses: [close_location, breadth_vote, scale_in, exit_strength, time_stop, close_entry, long_only]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, min_trades, beats_hold, audit_match]
+    failed: [luck_dayshift, t_test, deflated_sharpe]
+    sharpe: {p1: 1.07, p2: 0.78, p3: 1.95}
+    sharpe_note: "Book of the traded legs, real costs. MNQ leg 1.00 / 0.88 / 1.58; MES 0.84 / 0.38 / 1.93; ASX own leg 0.29 / 0.10 / -0.02; Monday relay 0.89 / 0.62 / 1.53."
+    dollars_per_year: 3311
+    summary: "At each market's last close of the week buy when weekly IBS < 0.25; 2 contracts when 2+ markets flushed and had already closed; after a S&P flush week also buy SPI at 10:10 Sydney on Monday; exit above the 5-day average or the 10th close. All 12 versions positive in every period. Relay A$862 a trade on SPI AP (77% winners, 11 of 13 years up) - it buys the ASX rebound after the Monday gap down, not the gap. Gold left out (its weekly flush was flat)."
+    files: [results/research_bots/round8/t1/weekly_flush4/RESULTS.md, results/research_bots/round8/t1/weekly_flush4/DECLARATION.md, results/research_bots/round8/t1/weekly_flush4/VERIFY.md]
+    code: [scripts/research_bots/round8/t1]
+    scripts: [results/research_bots/round8/t1/weekly_flush4/candidate.pine]
+  - id: r8_dip_oco
+    name: "Dip-day OCO long (limit below + stop above)"
+    study: r8
+    verdict: near_miss
+    near_miss_of: [r7_dip_limit_day, ibs]
+    caveat: "NEAR-MISS: not better than holding the index (pooled 0.75 vs 0.91-0.95) and the Bonferroni / deflated-Sharpe tests; passed the day-shift placebo (p 0.018). Buying the next open after the same weak close did as well. Lost on gold and the ASX. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs]
+    markets: [nq, es]
+    timeframes: [d1, m5]
+    uses: [close_location, limit_entry, stop_entry, session_exit, long_only]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, min_trades, luck_dayshift]
+    failed: [beats_hold, t_test, deflated_sharpe]
+    sharpe: {p1: 1.12, p2: 0.67, p3: 1.18}
+    sharpe_note: "Nasdaq, real MNQ cost (pooled NQ+ES 0.73 / 0.58 / 1.19; S&P 0.11 / 0.38 / 1.15). TradingView-way Nasdaq 1.14 / 0.67 / 1.18."
+    dollars_per_year: 1505
+    summary: "After an IBS < 0.25 close, next session: buy limit at the close - 0.5 ATR and buy stop at the close + 0.25 ATR, one cancels the other; limit leg targets the signal close; out at 16:00. ~51 trades a year, $30 a trade on MNQ, held ~5 hours. All 48 versions positive."
+    files: [results/research_bots/round8/t1/dip_oco/RESULTS.md, results/research_bots/round8/t1/dip_oco/DECLARATION.md]
+    code: [scripts/research_bots/round8/t1]
+    scripts: [results/research_bots/round8/t1/dip_oco/candidate.pine]
+  - id: r8_dip_book4
+    name: "Four-market dip-limit book"
+    study: r8
+    verdict: failed
+    near_miss_of: [r7_dip_limit_day]
+    caveat: "DEAD at the old-years gate: the dip-limit day trade lost on gold and the ASX daily data. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs]
+    markets: [nq, es, gold, asx]
+    timeframes: [d1]
+    uses: [close_location, limit_entry, session_exit, long_only]
+    passed: []
+    failed: [gate_1993]
+    summary: "The round-7 dip-limit day trade pooled over Nasdaq, S&P, gold and the ASX; the gold and ASX legs lost before minute data was touched."
+    files: [results/research_bots/round8/t1/dip_book/RESULTS.md, results/research_bots/round8/t1/dip_book/DECLARATION.md, results/research_bots/round8/t1/GATE.md]
+    code: [scripts/research_bots/round8/t1]
+  - id: r8_gold_dip
+    name: "Gold dip book (uptrend IBS dip, 2 contracts on US sell-off days)"
+    study: r8
+    verdict: near_miss
+    near_miss_of: [ibs]
+    caveat: "NEAR-MISS: lost in p3 (27 trades) and the luck tests (family-wise p 0.97); no better than holding gold. The plain gold IBS dip is about zero (0.16). Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs, r8_scout_papers]
+    markets: [gold]
+    timeframes: [d1]
+    uses: [close_location, trend_filter, scale_in, atr_stop, exit_strength, close_entry, long_only]
+    passed: [first_screen, p2_sharpe, real_cost]
+    failed: [p3_sharpe, min_trades, beats_hold, luck_dayshift, deflated_sharpe]
+    sharpe: {p1: 0.56, p2: 1.08, p3: -0.32}
+    sharpe_note: "Real MGC cost; buy-and-hold gold 0.54 over all years."
+    dollars_per_year: 559
+    summary: "At the 17:00 New York close, above the 100-day average with IBS < 0.2: buy (2 contracts on US margin-call days); 2.5 ATR stop; exit above the 5-day average or the 10th close. ~18 trades a year, $32 a trade. Side finding: plain 17:00 -> 03:00 overnight gold longs did well (that is t2's night-hold card)."
+    files: [results/research_bots/round8/t1/gold_dip/RESULTS.md, results/research_bots/round8/t1/gold_dip/DECLARATION.md]
+    code: [scripts/research_bots/round8/t1]
+    scripts: [results/research_bots/round8/t1/gold_dip/candidate.pine]
+  - id: r8_asx_super
+    name: "ASX dip + super-inflow 2nd contract"
+    study: r8
+    verdict: failed
+    near_miss_of: [ibs, r7_ibs_pension]
+    caveat: "DEAD at the first screen (robust p1 0.29 < 0.30). The super-inflow window did rank the dips better (14.7 vs 1.8 points a trade), but the ASX IBS dip is weak at SPI costs. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs]
+    markets: [asx]
+    timeframes: [d1]
+    uses: [close_location, scale_in, exit_strength, close_entry, long_only]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: 0.38, p2: 1.18, p3: 0.1}
+    sharpe_note: "Own Sharpe of the robust best; SPI AP cost."
+    summary: "ASX IBS dip with a 2nd contract in the superannuation inflow window; 24 versions."
+    files: [results/research_bots/round8/t1/asx_super/RESULTS.md, results/research_bots/round8/t1/asx_super/DECLARATION.md]
+    code: [scripts/research_bots/round8/t1]
+  - id: r8_gold_night
+    name: "Gold Asian relay: buy limit after a weak COMEX day"
+    study: r8
+    verdict: near_miss
+    near_miss_of: [r7_weak_close_night]
+    caveat: "NEAR-MISS: p2 Sharpe 0.48 (< 0.5), too few trades (28 in p2, 12 in p3) and the luck test (placebo p 0.15). The weak-COMEX-day filter does the work: the same limit on other nights made ~$2.70 a trade. The every-night baseline was a 2024-25 rally effect (placebo clock windows p 0.69). Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs, r8_scout_papers, r8_scout_social]
+    markets: [gold]
+    timeframes: [overnight, m5]
+    uses: [close_location, vol_filter, limit_entry, time_stop, long_only]
+    passed: [first_screen, p3_sharpe, p2p3_profit, real_cost, stress_cost]
+    failed: [p2_sharpe, min_trades, luck_dayshift, t_test, deflated_sharpe]
+    sharpe: {p1: 0.64, p2: 0.48, p3: 1.66}
+    sharpe_note: "Real MGC cost; TradingView-way 0.68 / 0.48 / 1.66. Every-night baseline 0.35 / 0.21 / 2.14."
+    dollars_per_year: 284
+    summary: "After a COMEX session down 1+ sd that settled in its bottom quarter: buy limit at settle - 0.25 ATR from the 18:00 reopen to 02:55; target the COMEX midpoint, else out at 03:00 New York. ~10 trades a year, $29 a trade, worst drop $285. 150 versions. The published 18:00-03:00 Mon-Thu hold (S-2) scored -0.05 in p1."
+    files: [results/research_bots/round8/t2/i06_night_hold/RESULTS.md, results/research_bots/round8/t2/i06_night_hold/DECLARATION.md]
+    code: [scripts/research_bots/round8/t2]
+    scripts: [results/research_bots/round8/t2/i06_night_hold/candidate.pine]
+  - id: r8_gold_western_short
+    name: "Short gold's Western session after an Asian run-up"
+    study: r8
+    verdict: failed
+    caveat: "DEAD at the first screen (robust 0.20); no version positive in all periods - the gold bull market ran over the shorts. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_papers]
+    markets: [gold]
+    timeframes: [m5]
+    uses: [time_window, atr_stop, time_stop]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: 0.14, p2: -0.5, p3: -1.4}
+    sharpe_note: "Real MGC cost."
+    dollars_per_year: -274
+    summary: "Run-up >= 0.5 ATR in Asia: short at 03:00 New York, out 16:59, 1 ATR stop. 36 versions + 6 mirrors."
+    files: [results/research_bots/round8/t2/i07_west_short/RESULTS.md, results/research_bots/round8/t2/i07_west_short/DECLARATION.md]
+    code: [scripts/research_bots/round8/t2]
+  - id: r8_gold_london_noise
+    name: "Gold London-morning drive (noise area)"
+    study: r8
+    verdict: failed
+    caveat: "DEAD at the first screen (robust -0.02): gold's London moves do not keep going. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs]
+    markets: [gold]
+    timeframes: [m5]
+    uses: [time_window, session_exit]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: 0.43, p2: -0.62, p3: -0.01}
+    sharpe_note: "Real MGC cost."
+    dollars_per_year: 204
+    summary: "Noise-area band style on the London morning; 32 versions; out 11:00 New York."
+    files: [results/research_bots/round8/t2/i09_london_drive/RESULTS.md, results/research_bots/round8/t2/i09_london_drive/DECLARATION.md]
+    code: [scripts/research_bots/round8/t2]
+  - id: r8_gold_krueger
+    name: "Krueger late-London 15-minute candle, first break"
+    study: r8
+    verdict: failed
+    caveat: "DEAD (robust -1.81): about 0 R before costs, the same as a random walk; tiny candles make cost about 0.26 R. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_social]
+    markets: [gold]
+    timeframes: [m15]
+    uses: [stop_entry, time_window, session_exit]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: -1.0, p2: -1.76, p3: -0.8}
+    sharpe_note: "Real MGC cost."
+    dollars_per_year: -1059
+    summary: "First break of the 06:30 New York 15-minute candle, out 16:00; 9 versions."
+    files: [results/research_bots/round8/t2/i10_late_london_candle/RESULTS.md, results/research_bots/round8/t2/i10_late_london_candle/DECLARATION.md]
+    code: [scripts/research_bots/round8/t2]
+  - id: r8_gold_nfp_cpi
+    name: "Gold NFP/CPI reaction, follow to the settle"
+    study: r8
+    verdict: failed
+    caveat: "DEAD (robust 0.24): no better than random days (family-wise p 0.58), as on the Nasdaq in round 7. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_papers]
+    markets: [gold]
+    timeframes: [m5]
+    uses: [calendar_window, tight_stop, time_stop]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: 0.42, p2: 0.47, p3: 0.07}
+    sharpe_note: "Real MGC cost."
+    dollars_per_year: 113
+    summary: "Big 5-minute reaction after 08:30 releases: follow it, stop at the 08:29 price, out 11:30; 16 versions + 8 fades."
+    files: [results/research_bots/round8/t2/i11_nfp_cpi/RESULTS.md, results/research_bots/round8/t2/i11_nfp_cpi/DECLARATION.md]
+    code: [scripts/research_bots/round8/t2]
+  - id: r8_asx_us_night
+    name: "ASX after the US night (relay / rebound / gap fade)"
+    study: r8
+    verdict: failed
+    caveat: "FAILED: passed the first screen, then lost every year 2021-2024; three 2020 trades made more than the whole profit; it mostly tracks ES during the Sydney day (R2 0.49); random-day placebo p 0.999. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs, r8_scout_papers, r8_scout_social]
+    markets: [asx]
+    timeframes: [m5]
+    uses: [close_location, atr_stop, session_exit, long_only]
+    passed: [first_screen]
+    failed: [p2_sharpe, p2p3_profit, luck_dayshift, t_test, deflated_sharpe]
+    sharpe: {p1: 0.52, p2: -1.54, p3: 1.25}
+    sharpe_note: "SPI AP cost (A$25/pt), A$."
+    dollars_per_year: 1117
+    summary: "After a weak ES close and an ASX gap down >= 0.25 ATR, buy at 10:10 Sydney, 1 ATR stop, out 16:25; 175 versions (relay, rebound, gap fade, mirrors). The 1-ATR gap-fade baseline was positive in all periods but under 0.5."
+    files: [results/research_bots/round8/t3/i12_asx_after_us_night/RESULTS.md, results/research_bots/round8/t3/i12_asx_after_us_night/DECLARATION.md]
+    code: [scripts/research_bots/round8/t3]
+    scripts: [results/research_bots/round8/t3/i12_asx_after_us_night/candidate.pine]
+  - id: r8_asx_close_flush
+    name: "ASX closing-auction flush, one night (MES hedge)"
+    study: r8
+    verdict: failed
+    caveat: "DEAD at the first screen: unhedged it is half the US night; hedged, ~6 bp a trade is left, less than the two legs' costs. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs, r8_scout_papers, r8_scout_social]
+    markets: [asx]
+    timeframes: [overnight]
+    uses: [close_location, close_entry, time_stop, long_only]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: 0.09, p2: 0.06, p3: 0.27}
+    sharpe_note: "SPI AP cost (A$25/pt), A$."
+    dollars_per_year: 392
+    summary: "IBS < 0.25 down day, buy the 16:25 close, hedge with MES, out 16:25 next day; 24 versions."
+    files: [results/research_bots/round8/t3/i13_asx_close_flush/RESULTS.md, results/research_bots/round8/t3/i13_asx_close_flush/DECLARATION.md]
+    code: [scripts/research_bots/round8/t3]
+  - id: r8_asx_noise
+    name: "ASX day-session noise area + early bird"
+    study: r8
+    verdict: failed
+    caveat: "DEAD: all 16 versions lost in every period - about 1 point a trade before costs against 2.24-3.2 points of SPI cost. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs, r8_scout_papers, r8_scout_social]
+    markets: [asx]
+    timeframes: [m5]
+    uses: [time_window, session_exit]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: -0.29, p2: -0.46, p3: -1.79}
+    sharpe_note: "SPI AP cost (A$25/pt), A$."
+    dollars_per_year: -2618
+    summary: "Noise-area band on the SPI day session; the early-bird baseline (buy 10:10, sell 16:30) had no edge even before costs."
+    files: [results/research_bots/round8/t3/i14_asx_noise_area/RESULTS.md, results/research_bots/round8/t3/i14_asx_noise_area/DECLARATION.md]
+    code: [scripts/research_bots/round8/t3]
+  - id: r8_asx_calendar
+    name: "ASX calendar: index-rebalance close short, end of financial year"
+    study: r8
+    verdict: failed
+    caveat: "FAILED: the rebalance short lost in p3 with ~7 trades a year (event days did beat other Fridays, placebo p 0.002, but Bonferroni p 0.22); the end-of-financial-year buy died at the 1993-2012 gate. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs, r8_scout_papers, r8_scout_social]
+    markets: [asx]
+    timeframes: [m5, d1]
+    uses: [calendar_window, time_window]
+    passed: [first_screen]
+    failed: [p2_sharpe, p3_sharpe, min_trades, t_test, gate_1993]
+    sharpe: {p1: 0.55, p2: 0.38, p3: -0.16}
+    sharpe_note: "SPI AP cost (A$25/pt), A$."
+    dollars_per_year: 634
+    summary: "Sell 15:10, buy back 16:12 on index event days (A$86 a trade); EOFY: buy the last June day, sell the 5th July day (12 trades)."
+    files: [results/research_bots/round8/t3/i15_asx_calendar/RESULTS.md, results/research_bots/round8/t3/i15_asx_calendar/DECLARATION.md]
+    code: [scripts/research_bots/round8/t3]
+    scripts: [results/research_bots/round8/t3/i15_asx_calendar/candidate.pine]
+  - id: r8_fed_2y_drift
+    name: "Fed day 2-year yield drift (3-week hold)"
+    study: r8
+    verdict: near_miss
+    near_miss_of: [r7_fomc_reversal]
+    caveat: "NEAR-MISS: only 2 trades in p3 (Sharpe -0.03) and the luck test - random non-Fed days did about as well (family-wise 0.39). Mostly 'long the index for 3 weeks'. Gold and SPI legs (report only) were not better than holding. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_papers]
+    markets: [nq, es, gold, asx]
+    timeframes: [d1]
+    uses: [calendar_window, close_entry, time_stop, long_only]
+    passed: [first_screen, p2_sharpe, real_cost, gate_1993]
+    failed: [p3_sharpe, min_trades, luck_dayshift, deflated_sharpe]
+    sharpe: {p1: 0.81, p2: 0.89, p3: -0.01}
+    sharpe_note: "MNQ, real cost; MES 0.67 / 0.91 / -0.03; gold 0.25 / -0.19 / 0.15; SPI 0.66 / 0.54 / -0.62."
+    dollars_per_year: 1285
+    summary: "On Fed statement days, if the 2-year yield fell, buy the 16:00 close, sell 15 trading days later. ~4 trades a year, $343 a trade on MNQ."
+    files: [results/research_bots/round8/t4/i16_fomc_2y_drift/RESULTS.md, results/research_bots/round8/t4/i16_fomc_2y_drift/DECLARATION.md, results/research_bots/round8/t4/i16_fomc_2y_drift/gold_spi_legs.md]
+    code: [scripts/research_bots/round8/t4]
+    scripts: [results/research_bots/round8/t4/i16_fomc_2y_drift/candidate.pine]
+  - id: r8_cb_overshoot
+    name: "Central-bank overshoot fade (Fed US + gold, RBA)"
+    study: r8
+    verdict: near_miss
+    near_miss_of: [r7_fomc_reversal]
+    caveat: "NEAR-MISS: the book passes the first screen only because of the round-7 US leg; the gold and RBA legs had 0 of 8 versions positive in p1; failed p3. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_designs]
+    markets: [nq, es, gold, asx]
+    timeframes: [m5, overnight]
+    uses: [calendar_window, time_window, time_stop]
+    passed: [first_screen, p2_sharpe]
+    failed: [p3_sharpe, t_test, deflated_sharpe]
+    sharpe: {p1: 0.38, p2: 1.14, p3: -0.36}
+    sharpe_note: "4-leg book; gold leg -0.38 / 0.80 / -0.22; RBA leg -0.29 / -0.33 / 1.19."
+    summary: "Fade the 14:10-14:30 Fed move (gold: out 03:00 NY next day) and the 14:30-14:45 Sydney RBA move (out 16:25). Book placebo p 0.027 comes from the US leg only."
+    files: [results/research_bots/round8/t4/i17_cb_overshoot/RESULTS.md, results/research_bots/round8/t4/i17_cb_overshoot/DECLARATION.md]
+    code: [scripts/research_bots/round8/t4]
+    scripts: [results/research_bots/round8/t4/i17_cb_overshoot/candidate.pine]
+  - id: r8_quad_witching
+    name: "Quad-witching open fade"
+    study: r8
+    verdict: near_miss
+    caveat: "NEAR-MISS: the declared luck test (2021-25 placebo p 0.40) and only 4 trades a year. The same rule on ordinary Fridays loses, so the effect belongs to expiry days. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_social]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [calendar_window, time_window, atr_stop, session_exit]
+    passed: [first_screen, p3_sharpe, p2p3_profit, real_cost, second_market]
+    failed: [p2_sharpe, min_trades, luck_dayshift]
+    sharpe: {p1: 0.53, p2: 0.2, p3: 1.32}
+    sharpe_note: "MNQ, real cost; MES 0.45 / 0.14 / 1.15."
+    dollars_per_year: 241
+    summary: "On quad-witching days, at 10:00 New York trade against the overnight move; 1 ATR stop; out 15:55. $62 a trade on MNQ."
+    files: [results/research_bots/round8/t4/i18_quad_witching/RESULTS.md, results/research_bots/round8/t4/i18_quad_witching/DECLARATION.md]
+    code: [scripts/research_bots/round8/t4]
+    scripts: [results/research_bots/round8/t4/i18_quad_witching/candidate.pine]
+  - id: r8_gold_calendar
+    name: "Gold calendar sweep (month-end, festivals, options expiry)"
+    study: r8
+    verdict: failed
+    caveat: "DEAD at the first screen: month-end made money only from 2020 (gold's bull run; random 3-day gold longs did nearly as well); festivals and the options-expiry short lost. Strong in 2004-2012 GLD, broke after 2013. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_social, r8_scout_papers]
+    markets: [gold]
+    timeframes: [d1]
+    uses: [calendar_window, long_only]
+    passed: [gate_1993]
+    failed: [first_screen]
+    sharpe: {p1: -0.26, p2: 1.38, p3: 1.35}
+    sharpe_note: "Month-end pick, real MGC cost."
+    dollars_per_year: 529
+    summary: "12 versions plus a GLD 2004-2012 gate. Holds 2-5 days."
+    files: [results/research_bots/round8/t4/i19_gold_calendar/RESULTS.md, results/research_bots/round8/t4/i19_gold_calendar/DECLARATION.md]
+    code: [scripts/research_bots/round8/t4]
+  - id: r8_gold_settle_mom
+    name: "Gold settle momentum (13:00-13:30 New York)"
+    study: r8
+    verdict: near_miss
+    caveat: "NEAR-MISS (weak): the pattern is real before costs (real minutes beat all 200 slot shuffles over 2013-2025) but the average move (0.024%) is about the cost (0.021%); declared luck test p 0.63; lost in p2. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_papers]
+    markets: [gold]
+    timeframes: [m5]
+    uses: [time_window, session_exit]
+    passed: [first_screen]
+    failed: [p2_sharpe, p3_sharpe, luck_shuffle]
+    sharpe: {p1: 0.41, p2: -0.79, p3: -0.01}
+    sharpe_note: "Real MGC cost."
+    dollars_per_year: 14
+    summary: "Follow a 1.5 sd move into the 13:30 settle; 30-minute hold; 3 versions."
+    files: [results/research_bots/round8/t4/i20_gold_settle_momentum/RESULTS.md, results/research_bots/round8/t4/i20_gold_settle_momentum/DECLARATION.md]
+    code: [scripts/research_bots/round8/t4]
+    scripts: [results/research_bots/round8/t4/i20_gold_settle_momentum/candidate.pine]
+  - id: r8_gold_fix_short
+    name: "Short gold before the London fixes"
+    study: r8
+    verdict: failed
+    caveat: "DEAD: 0 of 6 versions positive in p1. The AM-fix slide was there before 20 Mar 2015 and faded; the PM window is unusual (placebo p 0.007) but ~1.4 bp is below the ~2 bp cost. Results stop at 31 Dec 2025; 2026 is the user's unseen TradingView test."
+    sources: [r8_scout_papers]
+    markets: [gold]
+    timeframes: [m5]
+    uses: [time_window]
+    passed: []
+    failed: [first_screen]
+    sharpe: {p1: -0.69, p2: -1.09, p3: 1.51}
+    sharpe_note: "PM-window pick, real MGC cost."
+    dollars_per_year: -93
+    summary: "Short before the 10:30 / 15:00 London fixes, cover after; 6 versions; 35-minute hold."
+    files: [results/research_bots/round8/t4/i21_gold_fix_short/RESULTS.md, results/research_bots/round8/t4/i21_gold_fix_short/DECLARATION.md]
+    code: [scripts/research_bots/round8/t4]
+
 lessons:
   - id: wide_stops
     name: Wide stops beat tight stops
@@ -2722,6 +3102,23 @@ lessons:
     evidence:
       - {strategy: r7_ibs_pension, note: "SIZE2 pick: passed all but the luck test; FILTER mode 1.32 / 1.03 / 1.33 pooled vs plain IBS 1.59 / 1.11 / 2.62."}
       - {strategy: r6_dip_addon, note: "Round 6: an add-on contract also added money, not Sharpe."}
+  - id: r8_asx_costs_and_us
+    name: "ASX day trades: the SPI cost is big and the ASX follows the US"
+    plain: "On the ASX 200, a round trip costs 2.24 points on SPI AP (3.2 on the mini) against a 50-80 point day range, so intraday ideas making about 1 point a trade before costs (noise area, early bird) lose in every period. Ideas built on the US night mostly re-trade what ES does during the Sydney day. The part that worked was buying the ASX at 10:10 on Monday after a weak S&P week - a rebound after the gap down, held for days, not hours."
+    ingredients: [time_window, session_exit]
+    evidence:
+      - {strategy: r8_asx_noise, note: "All 16 versions lost in every period."}
+      - {strategy: r8_asx_us_night, note: "Three 2020 trades carried it; R2 0.49 against ES."}
+      - {strategy: r8_weekly_flush4, says: against, note: "Monday relay A$862 a trade, 11 of 13 years up."}
+  - id: r8_gold_london_breaks
+    name: "Gold: the London open breaks the Asian range; most other gold timing ideas fail"
+    plain: "Unlike the Nasdaq (round 7: the Asian range is not a level New York respects), gold's 01:05-04:05 London range breaks into a move that keeps going to the US afternoon - a whole plateau of nearby windows worked. But the edge is small per trade ($8 on MGC), so fills decide it. Fading or shorting gold sessions, the London fix, the settle and calendar days all failed in the 2013-2025 bull market."
+    ingredients: [stop_entry, time_window, session_exit]
+    evidence:
+      - {strategy: r8_gold_london_bo, note: "1.20 / 0.68 / 0.91; luck p 0.050; +1 tick a side pushes p2 under 0.5."}
+      - {strategy: r8_gold_western_short, note: "Shorts run over by the bull market."}
+      - {strategy: r8_gold_fix_short, note: "Fix slide faded after 2015."}
+      - {strategy: r7_asia_range, says: against, note: "On the Nasdaq the Asian range did not work (round 7)."}
 
 rules:
   - id: day_trading_loses
