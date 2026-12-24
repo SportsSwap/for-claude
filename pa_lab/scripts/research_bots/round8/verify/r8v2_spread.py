@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-LAB = Path(__file__).resolve().parents[3]
+LAB = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(LAB / "scripts"))
 import fetch_dukascopy as fd  # noqa: E402
 
