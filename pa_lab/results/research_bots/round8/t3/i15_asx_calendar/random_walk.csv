@@ -1,0 +1,37 @@
+seed,name,n,sh_gross,bp_gross
+1,15a short event day 15:10 -> 16:12,35,0.4657497752589775,1.3917171454453088
+1,15a short event day 15:40 -> 16:12,35,0.11632869957435636,0.2610582091313819
+1,"15b buy close of 3rd-last June day, sell close of July day 5",5,0.6850928562908754,61.02939497920846
+1,"15b buy close of 3rd-last June day, sell close of July day 10",5,0.6763743251412688,208.56473783568765
+1,"15b buy close of last June day, sell close of July day 5",5,0.48243111049980913,92.69192046174372
+1,"15b buy close of last June day, sell close of July day 10",5,0.5798021990158503,242.4924652521074
+2,15a short event day 15:10 -> 16:12,35,-0.7305427480583659,-2.973951945888744
+2,15a short event day 15:40 -> 16:12,35,-0.6162329319866383,-1.6390088330515653
+2,"15b buy close of 3rd-last June day, sell close of July day 5",5,-0.10808435274362839,-25.506691076670826
+2,"15b buy close of 3rd-last June day, sell close of July day 10",5,0.05040213429106427,9.788943534525213
+2,"15b buy close of last June day, sell close of July day 5",5,-0.10749027554403523,-32.498204844768765
+2,"15b buy close of last June day, sell close of July day 10",5,0.008783267576098952,2.172212031646115
+3,15a short event day 15:10 -> 16:12,35,0.6029779279731268,2.316633629108086
+3,15a short event day 15:40 -> 16:12,35,0.36300954926784934,0.8073127407576495
+3,"15b buy close of 3rd-last June day, sell close of July day 5",5,-0.5187205156452599,-134.57933318289201
+3,"15b buy close of 3rd-last June day, sell close of July day 10",5,-0.6374579554316944,-221.3073909562121
+3,"15b buy close of last June day, sell close of July day 5",5,-0.09108442651853785,-17.03792042970988
+3,"15b buy close of last June day, sell close of July day 10",5,-0.5224210766853088,-106.15803557435699
+4,15a short event day 15:10 -> 16:12,35,0.09345364630203451,0.40983750183887013
+4,15a short event day 15:40 -> 16:12,35,0.07496999917471146,0.2334471010943352
+4,"15b buy close of 3rd-last June day, sell close of July day 5",5,-0.6536028835855182,-161.7235704836102
+4,"15b buy close of 3rd-last June day, sell close of July day 10",5,-0.7284657066472426,-186.82253090562585
+4,"15b buy close of last June day, sell close of July day 5",5,-0.881819223003206,-86.23626999479347
+4,"15b buy close of last June day, sell close of July day 10",5,-0.7478369743529351,-110.96551496289564
+5,15a short event day 15:10 -> 16:12,35,0.29460347411027765,1.0448984048928225
+5,15a short event day 15:40 -> 16:12,35,0.49678516536621503,1.2657941552631107
+5,"15b buy close of 3rd-last June day, sell close of July day 5",5,0.095848708371422,21.02779541911258
+5,"15b buy close of 3rd-last June day, sell close of July day 10",5,0.3651587956136921,114.1639288171671
+5,"15b buy close of last June day, sell close of July day 5",5,0.4379168013888173,74.38665565559587
+5,"15b buy close of last June day, sell close of July day 10",5,0.49455166931863315,169.32912501612756
+6,15a short event day 15:10 -> 16:12,35,-0.09479702106033842,-0.32977633585185867
+6,15a short event day 15:40 -> 16:12,35,0.021906312383990833,0.05704854929846992
+6,"15b buy close of 3rd-last June day, sell close of July day 5",5,-0.40267536530417275,-91.84513755049588
+6,"15b buy close of 3rd-last June day, sell close of July day 10",5,-0.0884783635015067,-19.769250470574722
+6,"15b buy close of last June day, sell close of July day 5",5,-0.2550696252041027,-66.92659654942248
+6,"15b buy close of last June day, sell close of July day 10",5,0.019911019372970754,5.134468287524688

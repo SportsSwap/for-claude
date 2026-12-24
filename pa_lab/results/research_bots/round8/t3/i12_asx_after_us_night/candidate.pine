@@ -1,0 +1,145 @@
+// FAILED p2 (lost Oct 2021 - Jul 2024) - lab pick of round 8 idea 12, kept only as a script to look at. NOT a survivor.
+// UNTESTED in TradingView - PA Lab round 8, tester R8-T3, idea 12 "ASX after the US night" (2026-12-24).
+// Lab result (Dukascopy AUSIDXAUD ASX 200 minutes + ES/NQ minutes, Jan 2013 - 31 Dec 2025 only; 2026 is left for your
+//   own TradingView test). SPI 200 AP (A$25/pt), real cost 2.24 points a round trip. Sharpe p1 Jan 2013-Sep 2021 /
+//   p2 Oct 2021-Jul 2024 / p3 Aug 2024-Dec 2025: 0.52 / -1.54 / 1.25 (all 0.26). 309 trades in 13 years (~24 a year),
+//   about A$1,117 a year on 1 AP (A$47 a trade); mini SPI (A$5/pt, 3.2 pts) about A$109 a year. Worst drop A$32,400.
+//   Without the best 1% of trades (3 trades, mostly March 2020) it LOSES A$15,200. Luck: t-test p 0.37; family-wise
+//   random-day placebo p 0.999 over 174 versions. Whole gain explained by ES moving during the Sydney day (R2 0.49).
+//   Stop/limit/target fills: the lab pick has only a stop and a time exit, so the TradingView way gives the same result.
+// Rules (SPI chart, Sydney time; times are minutes after the session OPEN / before the session CLOSE, so on SPI:
+//   10:10 = open + 20 min, 16:25 = close - 5 min):
+//   1. US condition: the US (ES) regular session 09:30-16:00 New York that closed just before this ASX day (Monday ->
+//      Friday's) closed in the bottom 25% of its range (IBS < 0.25) AND below the previous US close. If that US session
+//      is missing (US holiday), no trade.
+//   2. Gap: SPI price at 10:10 is at least 0.25 x ATR14 below the previous day-session close (16:30 candle close).
+//      ATR14 = average true range of the last 14 completed SPI day sessions (09:50-16:30).
+//   3. Buy at the 10:10 candle close. Stop = entry - 1.0 x ATR14 (on a touch). Sell at the 16:25 candle close.
+// CHART: ASX24:AP1! (SPI 200) or ASX24:AM1! (mini) on 1, 2 or 5-minute candles (10:10 and 16:25 must be candle closes).
+//   Needs ~3 weeks of intraday history for ATR14 (TradingView keeps plenty on 1-5 minute charts).
+// Placing it from Sydney (fully by hand): check the US close at breakfast (06:00-08:00 Sydney); at 10:10 buy if the
+//   rules say so and rest the stop; sell at 16:25.
+// Costs: preset 0.003% a side + 1 tick. Set real costs in Properties: SPI about A$3 per side + 1 point slippage.
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise. Margin check off (margin 0%).
+// Gold and ASX: built for and tested ONLY on the ASX 200 SPI (lab CFD). The Market hours input lets it run on other
+//   charts (it then uses that market's open + 20 min and close - 5 min with the US reference symbol), but that was NOT
+//   tested in the lab. No volatility index is used. History symbol: not needed (the chart's own 14 sessions; on
+//   NNQ/NES charts the rule would read those charts directly - untested there).
+//@version=6
+strategy("FAILED p2 - ASX Sydney relay: buy SPI gap-down after weak US close - PA Lab R8 - UNTESTED in TradingView",
+     shorttitle = "ASX Sydney relay", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+gapMult  = input.float(0.25, "Gap down at least (x ATR14)", minval = 0.0, step = 0.05)
+stopMult = input.float(1.0, "Stop (x ATR14 below entry; 0 = none)", minval = 0.0, step = 0.25)
+useUS    = input.bool(true, "Need a weak US close (lab pick: on)")
+usSym    = input.symbol("CME_MINI:ES1!", "US reference symbol")
+ibsMax   = input.float(0.25, "US close location (IBS) below", minval = 0.0, maxval = 1.0, step = 0.05)
+entOff   = input.int(20, "Entry: minutes after the session open (SPI 09:50 + 20 = 10:10)", minval = 1)
+exOff    = input.int(5, "Exit: minutes before the session close (SPI 16:30 - 5 = 16:25)", minval = 0)
+
+// ---- Market hours (MARKETS_GOLD_ASX.md block) ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York; everything else -> New York 09:30-16:00.")
+mktCust = input.session("0950-1630", "Custom hours", group = "Market")
+mktCtz  = input.string("Australia/Sydney", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+sess = mktName == "Custom" ? mktCust : mktName == "New York 09:30-16:00" ? "0930-1600" : mktName == "COMEX gold 08:20-13:30 New York" ? "0820-1330" : mktName == "ASX SPI futures 09:50-16:30 Sydney" ? "0950-1630" : "1000-1600"
+tz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+openM  = int(str.tonumber(str.substring(sess, 0, 2))) * 60 + int(str.tonumber(str.substring(sess, 2, 4)))
+closeM = int(str.tonumber(str.substring(sess, 5, 7))) * 60 + int(str.tonumber(str.substring(sess, 7, 9)))
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 300
+    runtime.error("Use an intraday chart with 1, 2 or 5-minute candles.")
+
+// ---- the US regular session (09:30-16:00 New York) read from 30-minute US candles ----
+usRth() =>
+    ny = "America/New_York"
+    m = hour(time, ny) * 60 + minute(time, ny)
+    k = year(time, ny) * 10000 + month(time, ny) * 100 + dayofmonth(time, ny)
+    var float h = na
+    var float l = na
+    var int   curK = na
+    var float lastC = na
+    var float lastIbs = na
+    var bool  lastDown = false
+    var float lastT = na
+    if m >= 570 and m < 960
+        if na(curK) or curK != k
+            curK := k
+            h := high
+            l := low
+        else
+            h := math.max(h, high)
+            l := math.min(l, low)
+        if m + 30 == 960                                   // the 15:30 candle closes the session at 16:00
+            rng = h - l
+            lastIbs := rng > 0 ? (close - l) / rng : 0.5
+            lastDown := not na(lastC) and close < lastC
+            lastC := close
+            lastT := time_close
+    [lastIbs, lastDown, lastT]
+
+[usIbs, usDown, usT] = request.security(usSym, "30", usRth(), lookahead = barmerge.lookahead_off)
+
+// ---- the chart's own day session: previous close and ATR14 from completed sessions ----
+minOf(t) => hour(t, tz) * 60 + minute(t, tz)
+dayKey(t) => year(t, tz) * 10000 + month(t, tz) * 100 + dayofmonth(t, tz)
+mo = minOf(time)
+mc = minOf(time_close)
+k  = dayKey(time)
+inSess = mo >= openM and mc <= closeM and mc > openM
+
+var float sH = na
+var float sL = na
+var float sC = na
+var int   sK = na
+var float prevC = na
+var trs = array.new_float()
+if inSess
+    if na(sK) or sK != k
+        if not na(sK)                                      // finish the previous session
+            tr = na(prevC) ? sH - sL : math.max(sH, prevC) - math.min(sL, prevC)
+            array.push(trs, tr)
+            if array.size(trs) > 14
+                array.shift(trs)
+            prevC := sC
+        sK := k
+        sH := high
+        sL := low
+    else
+        sH := math.max(sH, high)
+        sL := math.min(sL, low)
+    sC := close
+atr = array.size(trs) == 14 ? array.avg(trs) : na
+
+// ---- signal at open + entOff, exit at close - exOff ----
+isMon = dayofweek(time, tz) == dayofweek.monday
+usAge = na(usT) ? na : (time_close - usT) / 3600000.0
+usFresh = not na(usAge) and usAge > 0 and (isMon ? usAge <= 60 : usAge <= 12)
+usOk = not useUS or (usFresh and usIbs < ibsMax and usDown)
+inPos = strategy.position_size != 0
+if inSess and mc == openM + entOff and sK == k and not inPos and not na(atr) and not na(prevC) and atr > 0
+    gap = (close - prevC) / atr
+    if gap <= -gapMult and usOk
+        strategy.entry("Relay", strategy.long, qty = orderQty())
+        if stopMult > 0
+            strategy.exit("Stop", "Relay", stop = close - stopMult * atr)
+if inPos and (mc >= closeM - exOff or not inSess)
+    strategy.close_all(comment = "time exit")
+
+plot(atr, "ATR14 (day sessions)", display = display.data_window)
+plot(prevC, "Previous session close", color = color.gray, style = plot.style_linebr)

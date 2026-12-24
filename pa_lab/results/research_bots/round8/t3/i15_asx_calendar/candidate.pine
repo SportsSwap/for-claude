@@ -1,0 +1,77 @@
+// FAILED (lost in p3, too few trades to judge) - lab pick of round 8 idea 15a. NOT a survivor; kept only to look at.
+// UNTESTED in TradingView - PA Lab round 8, tester R8-T3, idea 15a "ASX index event day: short into the close" (2026-12-24).
+// Lab result (Dukascopy AUSIDXAUD ASX 200 minutes, Jan 2013 - 31 Dec 2025 only; 2026 is left for your own test).
+//   SPI 200 AP (A$25/pt), real cost 2.24 points a round trip. Sharpe p1 Jan 2013-Sep 2021 / p2 Oct 2021-Jul 2024 /
+//   p3 Aug 2024-Dec 2025: 0.55 / 0.38 / -0.16 (all 0.46). 96 trades in 13 years (~7 a year: 63 / 21 / 12 per period),
+//   about A$634 a year on 1 AP (A$86 a trade, 49% winners); mini SPI (A$5/pt, 3.2 pts) about A$91 a year.
+//   Worst drop A$3,400; worst month -A$731. Event days 8.8 bp a trade before costs vs about -1 bp on all other Fridays
+//   (random-day placebo p 0.002, but the t-test is weak: t 1.6, Bonferroni p 0.22). Bad fills (+2 pts a side): ~zero.
+//   Clock market orders only: the TradingView way of filling gives the same result.
+// Rules (SPI chart, Sydney time; times are minutes before the session CLOSE, so on SPI 16:30: 15:10 = close - 80 min,
+//   16:12 = close - 18 min):
+//   Event days = the 3rd Friday of March, June, September, December (S&P/ASX quarterly rebalance) and the last weekday
+//   of February, May, August, November (MSCI review days, rule-of-thumb date). ASX holidays are NOT shifted here (the
+//   lab moved a holiday 3rd Friday to the ASX day before; check the ASX calendar yourself on those rare days).
+//   Sell 1 SPI at the 15:10 candle close (input: 15:40), buy back at the 16:12 candle close. No stop.
+// CHART: ASX24:AP1! or ASX24:AM1! on 1 or 2-minute candles (15:10 and 16:12 must be candle closes).
+// Placing it from Sydney (fully by hand): on the ~8 event days a year, sell at 15:10 and buy back at 16:12.
+// Costs: preset 0.003% a side + 1 tick. Set real costs in Properties: SPI about A$3 per side + 1 point slippage.
+// Position size: "Auto" = 1 contract on futures, % of equity otherwise. Margin check off (margin 0%).
+// Gold and ASX: built for and tested ONLY on the ASX 200 SPI (lab CFD). The Market hours input lets it run on other
+//   charts (close - 80 / close - 18 minutes of that market), NOT tested in the lab. No volatility index is used.
+//   History symbol: not needed (no lookback).
+//@version=6
+strategy("FAILED p3 - ASX index-rebalance day: short SPI 15:10 to 16:12 - PA Lab R8 - UNTESTED in TradingView",
+     shorttitle = "ASX rebalance-day short", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true)
+
+entSel = input.string("15:10", "Sell at (SPI clock)", options = ["15:10", "15:40"],
+     tooltip = "15:10 = session close - 80 minutes (lab pick); 15:40 = close - 50 minutes.")
+exOff  = input.int(18, "Buy back: minutes before the session close (SPI 16:30 - 18 = 16:12)", minval = 1)
+useSP  = input.bool(true, "S&P/ASX quarterly days (3rd Friday Mar/Jun/Sep/Dec)")
+useMS  = input.bool(true, "MSCI days (last weekday Feb/May/Aug/Nov)")
+
+// ---- Market hours (MARKETS_GOLD_ASX.md block) ----
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market",
+     tooltip = "Auto: ASX / ASX24 charts -> ASX SPI futures 09:50-16:30 Sydney (futures) or ASX shares 10:00-16:00 Sydney; gold (GC, MGC, 1OZ, XAU..., GLD) -> COMEX gold 08:20-13:30 New York; everything else -> New York 09:30-16:00.")
+mktCust = input.session("0950-1630", "Custom hours", group = "Market")
+mktCtz  = input.string("Australia/Sydney", "Custom time zone", group = "Market")
+isAsx   = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+isGold  = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+mktName = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+sess = mktName == "Custom" ? mktCust : mktName == "New York 09:30-16:00" ? "0930-1600" : mktName == "COMEX gold 08:20-13:30 New York" ? "0820-1330" : mktName == "ASX SPI futures 09:50-16:30 Sydney" ? "0950-1630" : "1000-1600"
+tz = mktName == "Custom" ? mktCtz : str.contains(mktName, "Sydney") ? "Australia/Sydney" : "America/New_York"
+closeM = int(str.tonumber(str.substring(sess, 5, 7))) * 60 + int(str.tonumber(str.substring(sess, 7, 9)))
+entOff = entSel == "15:10" ? 80 : 50
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+if not timeframe.isintraday or timeframe.in_seconds() > 120
+    runtime.error("Use a 1 or 2-minute chart.")
+
+daysIn(y, m) => m == 2 ? (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0) ? 29 : 28) : (m == 4 or m == 6 or m == 9 or m == 11) ? 30 : 31
+y   = year(time, tz)
+mon = month(time, tz)
+dom = dayofmonth(time, tz)
+dow = dayofweek(time, tz)
+isSP = useSP and dow == dayofweek.friday and dom >= 15 and dom <= 21 and (mon == 3 or mon == 6 or mon == 9 or mon == 12)
+lastWk = dow == dayofweek.friday ? dom + 3 > daysIn(y, mon) : (dow != dayofweek.saturday and dow != dayofweek.sunday and dom + 1 > daysIn(y, mon))
+isMS = useMS and lastWk and (mon == 2 or mon == 5 or mon == 8 or mon == 11)
+mc = hour(time_close, tz) * 60 + minute(time_close, tz)
+
+inPos = strategy.position_size != 0
+if (isSP or isMS) and mc == closeM - entOff and not inPos
+    strategy.entry("Event short", strategy.short, qty = orderQty())
+if inPos and (mc >= closeM - exOff or mc < closeM - entOff)
+    strategy.close_all(comment = "buy back")
+
+bgcolor(isSP or isMS ? color.new(color.orange, 92) : na, title = "Event day")
