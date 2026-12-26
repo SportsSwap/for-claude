@@ -1,0 +1,234 @@
+{
+ "LS_same_settings": {
+  "name": "15m_k50_z1.5_S2_F1_LS",
+  "periods": {
+   "p1": {
+    "sharpe": 0.16466819179539466,
+    "trades": 505,
+    "net_pts": 2746.2229999999745,
+    "usd": 6464.28599999995,
+    "pts_per_trade": 5.438065346534603
+   },
+   "p2": {
+    "sharpe": 0.37027506786013314,
+    "trades": 202,
+    "net_pts": 3174.079000000009,
+    "usd": 5376.318000000009,
+    "pts_per_trade": 15.713262376237667
+   },
+   "p3": {
+    "sharpe": 0.18059700700053097,
+    "trades": 96,
+    "net_pts": 957.5540000000001,
+    "usd": 1915.1079999999965,
+    "pts_per_trade": 9.974520833333335
+   },
+   "all": {
+    "sharpe": 0.216468200632275,
+    "trades": 803,
+    "net_pts": 6877.8559999999825,
+    "usd": 13755.71199999996,
+    "pts_per_trade": 8.565200498131983
+   }
+  },
+  "buys_n": 549,
+  "buys_usd": 23068.342000000026,
+  "sells_n": 254,
+  "sells_usd": -9312.630000000063,
+  "usd_year": 1051.7634096713389,
+  "worst_drop": 4929.912000000009
+ },
+ "no_entries_1500_to_1700_report_only": {
+  "p1": 0.9681199001355192,
+  "p2": 0.990347084864049,
+  "p3": 0.5059111457646532,
+  "all": 0.9176628145730655,
+  "usd_year": 1831.2084097859329,
+  "trades": 539
+ },
+ "buy_hold_usd_per_year": {
+  "2012": -21.82000000000062,
+  "2013": 1320.6640000000007,
+  "2014": 1363.4839999999995,
+  "2015": 720.5159999999996,
+  "2016": 465.02800000000025,
+  "2017": 3063.402,
+  "2018": -116.81999999999971,
+  "2019": 4811.84,
+  "2020": 8278.637999999999,
+  "2021": 6918.32,
+  "2022": -10769.239999999998,
+  "2023": 11730.499999999996,
+  "2024": 8420.106,
+  "2025": 8431.580000000002
+ },
+ "matched_pairs_by_timeframe": {
+  "1m": {
+   "F1_better_than_F0_of": [
+    1,
+    18
+   ],
+   "F1_minus_F0_mean_sharpe": -0.26982222222222224,
+   "S1_better_than_S2_of": [
+    24,
+    27
+   ],
+   "S1_minus_S2_mean_sharpe": 0.6636444444444444,
+   "S1_minus_S2_mean_gross_sharpe": -0.16006296296296293
+  },
+  "5m": {
+   "F1_better_than_F0_of": [
+    9,
+    18
+   ],
+   "F1_minus_F0_mean_sharpe": 0.003122222222222219,
+   "S1_better_than_S2_of": [
+    9,
+    27
+   ],
+   "S1_minus_S2_mean_sharpe": -0.11285185185185184,
+   "S1_minus_S2_mean_gross_sharpe": -0.03960000000000002
+  },
+  "15m": {
+   "F1_better_than_F0_of": [
+    9,
+    18
+   ],
+   "F1_minus_F0_mean_sharpe": -0.006661111111111133,
+   "S1_better_than_S2_of": [
+    9,
+    27
+   ],
+   "S1_minus_S2_mean_sharpe": -0.17413333333333336,
+   "S1_minus_S2_mean_gross_sharpe": -0.06545185185185186
+  }
+ },
+ "gross_vs_net_by_tf_session": {
+  "1m_S1": {
+   "positive_net_p1_p2_p3_all3": [
+    0,
+    20,
+    17,
+    0
+   ],
+   "positive_gross_p1_p2_p3_all3": [
+    23,
+    27,
+    21,
+    18
+   ],
+   "mean_sharpe_all_net_gross": [
+    -0.6915222222222224,
+    0.41605555555555546
+   ],
+   "median_trades_a_year": 585.0152905198777,
+   "median_gross_pts_per_trade_all": 0.899650536622105,
+   "cost_share_of_gross_pts_median": NaN
+  },
+  "1m_S2": {
+   "positive_net_p1_p2_p3_all3": [
+    2,
+    7,
+    21,
+    2
+   ],
+   "positive_gross_p1_p2_p3_all3": [
+    25,
+    26,
+    27,
+    25
+   ],
+   "mean_sharpe_all_net_gross": [
+    -1.3551666666666666,
+    0.5761185185185186
+   ],
+   "median_trades_a_year": 1339.908256880734,
+   "median_gross_pts_per_trade_all": 0.8462758210981923,
+   "cost_share_of_gross_pts_median": 1.3234455860343526
+  },
+  "5m_S1": {
+   "positive_net_p1_p2_p3_all3": [
+    15,
+    26,
+    22,
+    14
+   ],
+   "positive_gross_p1_p2_p3_all3": [
+    27,
+    27,
+    23,
+    23
+   ],
+   "mean_sharpe_all_net_gross": [
+    0.22661851851851847,
+    0.6642222222222223
+   ],
+   "median_trades_a_year": 216.5137614678899,
+   "median_gross_pts_per_trade_all": 2.775650070621469,
+   "cost_share_of_gross_pts_median": 0.40350907769480876
+  },
+  "5m_S2": {
+   "positive_net_p1_p2_p3_all3": [
+    18,
+    21,
+    27,
+    15
+   ],
+   "positive_gross_p1_p2_p3_all3": [
+    27,
+    25,
+    27,
+    25
+   ],
+   "mean_sharpe_all_net_gross": [
+    0.33947037037037037,
+    0.7038222222222222
+   ],
+   "median_trades_a_year": 274.08256880733944,
+   "median_gross_pts_per_trade_all": 3.5528424390243902,
+   "cost_share_of_gross_pts_median": 0.3152405487217586
+  },
+  "15m_S1": {
+   "positive_net_p1_p2_p3_all3": [
+    26,
+    26,
+    14,
+    14
+   ],
+   "positive_gross_p1_p2_p3_all3": [
+    27,
+    27,
+    16,
+    16
+   ],
+   "mean_sharpe_all_net_gross": [
+    0.3525,
+    0.5823703703703704
+   ],
+   "median_trades_a_year": 96.10091743119266,
+   "median_gross_pts_per_trade_all": 4.273026261585994,
+   "cost_share_of_gross_pts_median": 0.2621093181824482
+  },
+  "15m_S2": {
+   "positive_net_p1_p2_p3_all3": [
+    23,
+    27,
+    24,
+    23
+   ],
+   "positive_gross_p1_p2_p3_all3": [
+    27,
+    27,
+    25,
+    25
+   ],
+   "mean_sharpe_all_net_gross": [
+    0.5266333333333334,
+    0.6478222222222223
+   ],
+   "median_trades_a_year": 85.39755351681957,
+   "median_gross_pts_per_trade_all": 10.788732894736842,
+   "cost_share_of_gross_pts_median": 0.10381200562916695
+  }
+ }
+}

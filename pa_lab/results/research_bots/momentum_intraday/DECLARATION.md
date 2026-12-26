@@ -46,3 +46,42 @@ candidate_intraday.pine for the pick if it passes the first screen (else the bes
 Pine v6, any symbol, the chart timeframe is the bar size, inputs for session / filter / direction, title with the lab
 status and "UNTESTED - needs to be backtested" (<= 120 chars), NNQ and MARKETS_GOLD_ASX.md rules (S1 = that market's
 own day session on gold/ASX charts), margin 0, Position size Auto = 1 contract.
+
+## Addendum 2026-12-26 (tester, BEFORE any grid result was run): how the wording is read in code
+Reason: the declaration leaves a few mechanics open; they are fixed here before results so they cannot be tuned.
+No rule, version or pass-bar item changes.
+- Bars: 1m = the Dukascopy minutes themselves; 5m and 15m built from them, anchored at 18:00 New York (= clock
+  aligned); minutes in the 17:00 New York hour dropped (as #54). M and theta are computed on ALL bars of the chart
+  (the 24-hour series, like an MNQ1! chart), for S1 too; S1 only limits when positions may be open.
+- S1 entry window: a signal bar may open a position if it STARTS at or after 09:30 and CLOSES at or before 15:55 New
+  York (so the last entry bar closes 15:55 on 1m and 5m, 15:45 on 15m). Exits by the opposite cross can happen at
+  any S1 bar. Everything is closed at the close of the bar that ends at 16:00 (the 15:59 / 15:55 / 15:45 bar); if a
+  day's data stops earlier (half days, missing minutes), at the last bar of that day ending at or before 16:00.
+- F1 daily momentum: the daily bar is #54's 18:00-17:00 futures day; for every bar of session day d the value used
+  is close(d-1) / close(d-21) - 1 (trading days in the data), i.e. the previous completed day only. Up = > 0,
+  down = < 0 (exactly 0 or not yet available = neither, no entry for F1).
+- F1 blocks ENTRIES only: a long is opened only on an up day; in LS a short is opened only on a down day. Exits are
+  never filtered (a cross below always closes a long, a cross above always closes a short); a reversal happens only
+  when the new side is allowed that day, otherwise the position just goes flat.
+- Robust neighbours: one step in timeframe (1m-5m-15m), k (10-20-50) or z (1.0-1.5-2.0), within the same
+  session / filter / direction group (6 groups of 27). Pick needs >= 30 p1 trades.
+- Slot shuffle: each 1-minute close-to-close log move is swapped with a random one from the same calendar year and
+  the same minute of the 18:00-17:00 day (the move across the 2013 hole stays in place); 5m / 15m / daily closes are
+  rebuilt from the shuffled 1-minute closes and F1 is recomputed from the shuffled daily closes. Only closes matter
+  to the grid (no stop). Statistic: whole-span daily Sharpe at real MNQ cost; family-wise max over all 162.
+  1,000 shuffles (fixed now for compute time: one shuffle re-runs 162 versions on ~3.9 million 1-minute bars).
+- Random walk: the whole 162-version grid on 6 driftless 24-hour random-walk minute paths (lab_checks), zero cost.
+- "Gross" (zero cost) is also run for every version to show whether costs are what kills 1m / 5m.
+
+## Addendum 2026-12-26 (tester, after the grid and the independent check; nothing here changes the pick)
+- Correction: the line above "S1 is not affected, S2 is" by the 2015-early 2018 overnight data gap is wrong. M uses
+  the k bars before each candle and the threshold the 200 before that, and both reach back into the night, so the
+  New York-day (S1) versions are affected too (their signals are computed on a 24-hour series with missing nights).
+- Pass bar: CLAUDE.md item 8 is read as in rounds 7 and 8 (and momentum4's clarification): Sharpe >= 0.5 in BOTH p2
+  and p3 at real cost (and positive), positive at 0.02%, shuffle p <= 0.05. A version failing only one non-luck item
+  is a NEAR-MISS. The report-only checks (ATR stop, 15:00 cut-offs) are never used to rescue a fail.
+- Slot shuffle: cut from 1,000 to 200 draws in total (over all 162 versions), to free processor time for the other
+  testers; the pick's status no longer hinges on it (see the pass-bar line above). The 84 draws already done are
+  kept (seeds 1-4, 21 each) and 116 more were drawn with new seeds (5-7).
+- Filter reports (item 6): trades are split at ENTRY time (kept = the filter allowed the entry bar), not by whether
+  the filtered version held the position at some later bar (the first report used that hindsight split).

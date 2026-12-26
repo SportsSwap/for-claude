@@ -1,0 +1,35 @@
+{
+ "n_shuffles": 200,
+ "statistic": "whole-span (Dec 2012 - Dec 2025) daily Sharpe at real MNQ cost",
+ "pick": "15m_k50_z1.5_S2_F1_L",
+ "pick_real": 0.8826,
+ "pick_single_p": 0.05970149253731343,
+ "pick_familywise_p": 0.35323383084577115,
+ "null_max_median": 0.8229854307782354,
+ "null_max_p95": 1.0697542931650545,
+ "null_pick_median": 0.4953723415508716,
+ "null_pick_p95": 0.8957929092644242,
+ "null_mean_all_versions": -0.32997295927219605,
+ "null_mean_by_tf": {
+  "1m": -1.0401269820910555,
+  "5m": -0.08165201379941513,
+  "15m": 0.13186011807388254
+ },
+ "real_mean_by_tf": {
+  "1m": -1.0233444444444446,
+  "5m": 0.28304444444444443,
+  "15m": 0.4395666666666666
+ },
+ "versions_single_p_le_0.05": 54,
+ "versions_familywise_p_le_0.05": 0,
+ "best_version_real": "15m_k10_z1.5_S2_F1_L",
+ "best_version_real_sharpe": 0.9036,
+ "best_version_fam_p": 0.30845771144278605,
+ "lowest_single_p": {
+  "1m_k10_z1.5_S1_F0_L": 0.004975124378109453,
+  "1m_k20_z1.5_S1_F0_L": 0.004975124378109453,
+  "1m_k50_z2_S1_F0_L": 0.004975124378109453,
+  "5m_k10_z1.5_S1_F0_L": 0.004975124378109453,
+  "5m_k20_z1.5_S1_F0_L": 0.004975124378109453
+ }
+}

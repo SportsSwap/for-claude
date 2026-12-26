@@ -1,0 +1,181 @@
+// LAB STATUS: NEAR-MISS (p3 Sharpe 0.43, under the 0.5 bar) and FAILS the luck tests (slot shuffle family-wise p 0.35,
+//   single p 0.06, 200 shuffles; Bonferroni and deflated Sharpe fail).
+//   Also NOT better than simply holding MNQ on risk-adjusted return: whole-span Sharpe 0.88 vs 0.90 (it earns about half
+//   as much, $1,760 vs $3,390 a year on 1 MNQ, but with well under half the worst drop: $4,750 vs $11,770).
+// UNTESTED in TradingView - PA Lab intraday momentum threshold cross (short-timeframe version of #54), 2026-12-26.
+//   Paper trade / 1 contract only.
+// Lab result (Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test). 162
+//   versions on 1 / 5 / 15-minute bars. Lab pick (chosen on 2013-Sep 2021 only) = 15-MINUTE candles, k 50, z 1.5,
+//   WHOLE futures day (holds overnight), daily-trend filter ON, LONG ONLY. Real MNQ costs ($0.62 a side + 1 tick):
+//   Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.95 / 0.94 / 0.43 (549 trades, ~42 a year).
+//   About $1,760 a year on 1 MNQ, $42 a trade, worst drop about $4,750, worst month -$1,600, 8 losses in a row at most.
+//   Win rate 43%. Held about 2 days (median 54 hours; 25% under 22 hours, 25% over 5 days). In a trade ~42% of the time.
+//   Made money in 2022 (+$910) when holding MNQ lost $10,800. Losing years: 2013 (flat), 2014, 2016.
+//   Costs matter little at 15 minutes (2x cost: Sharpe 0.81). 1-MINUTE versions lose: costs (1.12 pts a trade) are
+//   bigger than the ~0.9 point a 1-minute trade makes. 5-minute: about half the edge goes to costs; 15m is the best.
+//   The "New York day only, flat at 16:00" setting was worse at the same settings (0.23 / 1.37 / -0.71).
+//   NQ/MNQ only: not run on S&P, gold or ASX - those are your own first tests.
+// Rules: M = close / close k bars ago - 1. Threshold = z x the standard deviation of M over the 200 bars ending at the
+//   PREVIOUS bar (completed bars only), so the lines scale to any symbol and timeframe by themselves.
+//   BUY at the close of the 15-minute candle where M crosses above +threshold, but only if the DAILY trend is up:
+//   yesterday's daily close is above the daily close 20 trading days before it (completed days only).
+//   SELL (to flat) at the close where M crosses below -threshold (always - the filter never blocks an exit).
+//   No stop, no target. Options: "New York day only" (entries 09:30-15:55 New York, everything closed at the 16:00
+//   close; lab: worse); "Long and short" (shorts only when the daily trend is DOWN; lab: shorts lost $9,300);
+//   1.5 x ATR(14) stop (lab report-only: Sharpe 0.81 / 1.21 / 0.43, $1,350 a year, worst drop $2,600, 18% winners);
+//   "No new entries 15:00-17:00 New York" (lab report-only: 0.97 / 0.99 / 0.51, $1,830 a year).
+// CHART: MNQ1! (or NQ1!, NNQ1!), 15-minute candles, whole futures day (TradingView futures charts show it by default;
+//   the lab used 18:00-17:00 New York). The lab's CFD data stops about 16:15 New York and, for most of 2015, all of
+//   2016-2017 and early 2018, has no overnight minutes (16:15-02:00 New York): your TradingView run will differ most
+//   in those years. Half days (13:00 close): with "New York day only" the lab closed at 13:00; this script closes at
+//   the first candle after the halt instead (a few days a year).
+// QQQ, SPY and stocks: regular hours only give 26 fifteen-minute candles a day, so k = 50 there is ~2 days instead of
+//   ~half a day - NOT the tested rule; turn on extended hours, or treat it as a new, untested version.
+// SYDNEY: orders come at any 15-minute close of the futures day. In the lab 47% of orders fell between 00:00 and 07:00
+//   Sydney and 62% between 22:00 and 09:00. You need a TradingView alert sent to a broker (automation) to follow it;
+//   placing it by hand only while awake was NOT tested. New York 09:30-16:00 = 00:30/01:30-07:00/08:00 Sydney in the
+//   Sydney summer (Oct-Apr) and 23:30-06:00 in the Sydney winter.
+// CONTRACT ROLLS: on continuous futures (MNQ1!, NQ1!) turn on back-adjustment (chart settings > Symbol > "Back-adjust"
+//   / the "B-ADJ" button), or the price jump at each quarterly roll can make a false momentum cross.
+// HISTORY: MNQ only started trading in May 2019. For a test from 2013 like the lab's, use NQ1! (same index, $20 a point:
+//   divide the $ by 10 for 1 MNQ) or type CME_MINI:NQ1! in "History symbol" so M and the trend come from NQ1!.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick). The preset 0.003% is about $1.50 a side on MNQ,
+//   more than the real cost - change it for a fair test.
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
+//   symbol" Auto) M, the threshold and the daily trend come from CME_MINI:MNQ1! / MES1! (completed bars only); orders
+//   and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties
+//   (lab: NNQ cost 2.25 points a round trip -> about $170 a year on 1 NNQ).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto: "New York day only" then means that market's own day session - entries until 5 minutes before its
+//   close, everything closed at its close; the daily trend uses that chart's own daily candles). NOT tested in the lab
+//   on gold or ASX - those are your own first tests. Set real costs in Properties.
+//@version=6
+strategy("NEAR-MISS (p3 Sharpe 0.43) - PA Lab Momentum cross 15m (MNQ, daily trend, long) - UNTESTED - needs to be backtested",
+     shorttitle = "Momentum cross 15m", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 0)
+
+kLen    = input.int(50, "k: compare the close with the close this many bars ago", minval = 1, tooltip = "Lab pick 50 (grid 10 / 20 / 50).")
+zMult   = input.float(1.5, "z: threshold = z x stdev of momentum", minval = 0.0, step = 0.5, tooltip = "Lab pick 1.5 (grid 1.0 / 1.5 / 2.0).")
+sdLen   = input.int(200, "Stdev length (bars, ending at the previous bar)", minval = 2, tooltip = "Lab: 200.")
+sessSel = input.string("Whole futures day (lab pick)", "Session", options = ["Whole futures day (lab pick)", "New York day only, flat at the close"],
+     tooltip = "New York day only (lab S1): entries on candles that start at or after the session open and close at least 5 minutes before the session close; everything is closed at the close of the candle that ends at the session close. Lab: worse than the whole day at the pick's settings.")
+useTrend = input.bool(true, "Daily trend filter (lab pick: on)", tooltip = "Buy only if yesterday's daily close is above the daily close this many trading days before it (completed days only). Exits are never blocked.")
+dLen    = input.int(20, "Daily trend look-back (days)", minval = 1, tooltip = "Lab: 20.")
+dirSel  = input.string("Long only (lab pick)", "Direction", options = ["Long only (lab pick)", "Long and short (shorts only on daily down-trend)"],
+     tooltip = "Lab: the shorts lost money (Sharpe 0.16 / 0.37 / 0.18 for long and short). With the daily filter off, shorts are taken on every cross below (not tested in the lab).")
+useCut  = input.bool(false, "No new entries 15:00-17:00 New York (lab report-only)", tooltip = "Blocks new entries on candles that end in the hour before the session close and the hour after it (New York day: 15:00-16:00; whole day: 15:00-17:00 New York).")
+useStop = input.bool(false, "1.5 x ATR(14) stop (lab report-only, off in the pick)")
+stopMul = input.float(1.5, "Stop: ATR multiple", minval = 0.1, step = 0.5)
+
+// ---- Market hours (used only by "New York day only" and the 15:00 cut-off)
+mktSel = input.string("Auto", "Market hours", group = "Market",
+     options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"],
+     tooltip = "Auto: ASX charts -> ASX SPI futures or ASX shares hours; gold charts -> COMEX gold hours; everything else -> New York 09:30-16:00 (the lab).")
+custSess = input.session("0930-1600", "Custom hours", group = "Market")
+custTz   = input.string("America/New_York", "Custom time zone", group = "Market")
+bool isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmm(s) => int(str.tonumber(str.substring(s, 0, 2))) * 60 + int(str.tonumber(str.substring(s, 2, 4)))
+int openMin  = mkt == "New York 09:30-16:00" ? 570 : mkt == "COMEX gold 08:20-13:30 New York" ? 500 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 590 : mkt == "ASX shares 10:00-16:00 Sydney" ? 600 : hhmm(str.substring(custSess, 0, 4))
+int closeMin = mkt == "New York 09:30-16:00" ? 960 : mkt == "COMEX gold 08:20-13:30 New York" ? 810 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 990 : mkt == "ASX shares 10:00-16:00 Sydney" ? 960 : hhmm(str.substring(custSess, 5, 9))
+string tz = mkt == "Custom" ? custTz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+
+// ---- History symbol: NNQ / NES only trade since 24 Aug 2026; momentum, threshold and daily trend can come from MNQ1! / MES1!
+histIn = input.string("Auto", "History symbol (momentum source)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only M, the threshold and the daily trend are read from it (completed bars); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- momentum and the vol-scaled threshold (completed bars only: the stdev window ends at the previous bar)
+momCalc() =>
+    float m = close / close[kLen] - 1
+    float sdPrev = ta.stdev(m, sdLen)[1]          // Pine's default stdev is the population one, as in the lab
+    [m, sdPrev]
+
+[mLoc, sdLoc] = momCalc()
+[mSec, sdSec] = request.security(histTk, timeframe.period, momCalc(), lookahead = barmerge.lookahead_off)
+bool useHist = histTk != syminfo.tickerid
+float M  = useHist ? mSec : mLoc
+float th = zMult * (useHist ? sdSec : sdLoc)
+
+// ---- daily trend of the PREVIOUS completed day: close[1] / close[1 + dLen] - 1 on the daily chart. With
+//      lookahead_on and the [1] offset this is the standard no-repaint way to read yesterday's finished daily bar.
+float dMom = request.security(histTk, "D", close[1] / close[1 + dLen] - 1, lookahead = barmerge.lookahead_on)
+bool dUp = not na(dMom) and dMom > 0
+bool dDn = not na(dMom) and dMom < 0
+
+bool ready   = not na(M) and not na(M[1]) and not na(th) and not na(th[1])
+bool crossUp = ready and M[1] <= th[1] and M > th
+bool crossDn = ready and M[1] >= -th[1] and M < -th
+bool longOnly = dirSel == "Long only (lab pick)"
+bool nyOnly   = sessSel == "New York day only, flat at the close"
+
+// ---- session clock (in the chosen market's time zone): candle start and end in minutes after midnight
+int stMin = hour(time, tz) * 60 + minute(time, tz)
+int enMin = hour(time_close, tz) * 60 + minute(time_close, tz)
+int enAdj = enMin == 0 and stMin > 0 ? 1440 : enMin                    // a candle ending at midnight
+bool inSess   = timeframe.isintraday and stMin >= openMin and enAdj <= closeMin and enAdj > openMin
+bool entryWin = timeframe.isintraday and stMin >= openMin and enAdj <= closeMin - 5
+bool cutNow   = useCut and timeframe.isintraday and enAdj > closeMin - 60 and enAdj <= closeMin + 60
+bool flatNow  = nyOnly and (not inSess or enAdj >= closeMin)           // the closing candle, or any candle outside the session
+bool canEnter = (nyOnly ? entryWin : true) and not cutNow
+bool longOk   = canEnter and (not useTrend or dUp)
+bool shortOk  = canEnter and not longOnly and (not useTrend or dDn)
+
+float atr14 = ta.atr(14)
+var float stopLvl = na
+var int stopSide = 0
+bool isLong  = strategy.position_size > 0
+bool isShort = strategy.position_size < 0
+if strategy.position_size == 0
+    stopLvl := na
+    stopSide := 0
+
+// exits at this candle's close (never filtered); a reversal happens only if the new side is allowed now
+if isLong and crossDn and not shortOk
+    strategy.close("Long", comment = "Cross below")
+if isShort and crossUp and not longOk
+    strategy.close("Short", comment = "Cross above")
+
+// entries at this candle's close
+if crossUp and longOk and not isLong
+    strategy.entry("Long", strategy.long, qty = orderQty(), comment = "Cross above")
+    stopLvl := close - stopMul * atr14
+    stopSide := 1
+if crossDn and shortOk and not isShort
+    strategy.entry("Short", strategy.short, qty = orderQty(), comment = "Cross below")
+    stopLvl := close + stopMul * atr14
+    stopSide := -1
+
+// New York day only: everything closed at the close of the candle that ends at the session close
+if flatNow and strategy.position_size != 0
+    strategy.close_all(comment = "Session close")
+
+// optional stop, fixed at the entry candle's close - stopMul x ATR(14): fills on a touch, or at the open if price gaps
+if useStop and stopSide == 1 and not na(stopLvl)
+    strategy.exit("Stop L", from_entry = "Long", stop = stopLvl, comment = "ATR stop")
+if useStop and stopSide == -1 and not na(stopLvl)
+    strategy.exit("Stop S", from_entry = "Short", stop = stopLvl, comment = "ATR stop")
+
+plot(M, "Momentum M", color = color.new(color.blue, 0), linewidth = 2)
+plot(th, "+threshold", color = color.new(color.green, 0))
+plot(-th, "-threshold", color = color.new(color.red, 0))
+hline(0, "Zero", color = color.new(color.gray, 50))
+plotshape(crossUp, "Cross above", shape.triangleup, location.bottom, color.new(color.green, 0), size = size.tiny)
+plotshape(crossDn, "Cross below", shape.triangledown, location.top, color.new(color.red, 0), size = size.tiny)
+bgcolor(useTrend and dUp ? color.new(color.green, 92) : useTrend and dDn ? color.new(color.red, 94) : na, title = "Daily trend")
