@@ -146,6 +146,7 @@ creators:
   - {id: ticker_trading, name: ticker_trading.y, kind: Instagram creator}
   - {id: the_quant_room, name: the_quant_room, kind: video creator}
   - {id: bardfx, name: bard.fx, kind: video creator}
+  - {id: ea_forexlab, name: EA ForexLab, kind: Instagram creator}
   - {id: strategy_video_maker, name: '"How to find trading strategies" video', kind: video creator}
   - {id: the_user, name: The user (own rules / screenshots), kind: the user}
   - {id: r4_youtube, name: Round-4 YouTube creators (not named), kind: video creator, note: "13 YouTube ideas sent by the user on 16 Dec 2026; the files do not name the channels."}
@@ -204,6 +205,7 @@ creators:
 sources:
   # videos / posts the user sent
   - {id: two_breaks_video, name: '"2 Breaks 1 Tap" video (+224R in 5 weeks)', kind: video, by: [tradingnoir], claim: "+224R in 5 weeks", file: results/two_breaks/DECLARATION.md}
+  - {id: momx_reel, name: "'Momentum Trading: The Logic Behind the Strategy' reel", kind: video, by: [ea_forexlab], claim: "Illustrative signals, not backtested results (the reel's own words)", file: results/research_bots/momentum_cross/DECLARATION.md}
   - {id: ce50_reel, name: CE50 opening-range reel, kind: Instagram reel, by: [ticker_trading], claim: "NQ 1-minute, outside-close filter held up of 10 tried", file: results/ce50/DECLARATION.md}
   - {id: first_candle_video, name: First Candle Rule video, kind: video, by: [the_quant_room], file: results/first_candle_rule/declaration.md}
   - {id: wickless_video, name: '"88%+ winrate entry model" (wickless candles)', kind: video, by: [bardfx], claim: "88%+ win rate", file: results/wickless/declaration.md}
@@ -317,6 +319,7 @@ studies:
   - {id: r6, name: "Round 6: 25 ideas like the ones the user kept", folder: results/research_bots/round6, date: 20-21 Dec 2026, summary: "Brief: 'more like the ones I kept' - variations and combinations of the strategies the user liked on the testing page (IBS, dip + VIX stretch, MFI, noise area, Hoffman IRB, Chew, EMA 34/55/200, VWAP + MACD), holds from intraday to about 2 weeks. Three scouts (combiner, papers, social) gave 25 ideas, run by 4 testers: T1a daily dips A (774 versions), T1b daily dips B (624), T2 intraday momentum (714), T3 pullbacks 5m-1h (384). Real MNQ / MES costs, data to 31 Dec 2025 (2026 kept for the user's TradingView test). Nothing held up fully. Passed all but the luck test: three-index vote, month-end flow dip, noise-band washout, fear-curve dip. 14 near-misses, 10 failed. None beat plain IBS or the user's dip + VIX stretch. T3 found the Feb-May 2013 data hole (DATA_HOLE_NOTE.md).", files: [results/research_bots/round6/BRIEF.md, results/research_bots/round6/SHORTLIST.md, results/research_bots/round6/COMMON_RULES_TESTERS.md, results/research_bots/round6/t1a/SCOREBOARD.md, results/research_bots/round6/t1b/SCOREBOARD.md, results/research_bots/round6/t2/SCOREBOARD.md, results/research_bots/round6/t3/SCOREBOARD.md, results/research_bots/DATA_HOLE_NOTE.md], code: [scripts/research_bots/round6/t1a, scripts/research_bots/round6/t1b, scripts/research_bots/round6/t2, scripts/research_bots/round6/t3]}
   - {id: r7, name: "Round 7: 25 ideas, day trades first", folder: results/research_bots/round7, date: 22 Dec 2026, summary: "Brief: do the whole search again for strategies as good as the kept ones, new ideas welcome, day trades (under a day) first, holds up to about 2 weeks fine. Three scouts (designer, papers, social) gave 25 ideas, run by 4 testers: T1 close-to-next-day (680 stage-2 versions), T2 intraday flat by 16:00 (245), T3 events and flows (304 rows), T4 swings of 10 days or less (136). Real MNQ / MES costs plus 2x cost, bad fills and NNQ views; data to 31 Dec 2025 (2026 kept for the user's TradingView test). One pass: the opening drive after a big first 5 minutes (fragile - hinges on the first minute after 09:35; an independent re-check found no backtest error). Passed all but the luck test: IBS dip + pension-flow 2nd contract (not better than plain IBS per contract). 11 near-misses (best: dip-day limit day trade, Weekly Flush), 12 failed. Nothing beat plain IBS or dip + VIX stretch.", files: [results/research_bots/round7/BRIEF.md, results/research_bots/round7/SHORTLIST.md, results/research_bots/round7/COMMON_RULES_TESTERS.md, results/research_bots/round7/t1/SCOREBOARD.md, results/research_bots/round7/t2/SCOREBOARD.md, results/research_bots/round7/t3/SCOREBOARD.md, results/research_bots/round7/t4/SCOREBOARD.md, results/research_bots/round7/t2/i11_open_drive/VERIFY.md], code: [scripts/research_bots/round7/t1, scripts/research_bots/round7/t2, scripts/research_bots/round7/t3, scripts/research_bots/round7/t4, scripts/research_bots/round7/verify]}
   - {id: r8, name: "Round 8: 21 ideas, now also gold and the ASX", folder: results/research_bots/round8, date: 23-24 Dec 2026, summary: "Brief: the round 7 request again, plus gold and ASX futures (the user tests those too). New data: Dukascopy gold and ASX 200 minutes Dec 2012 - Dec 2025 (a slow, rate-limited download). Four testers: T1 the dip edge on four markets, T2 gold sessions, T3 the ASX in the Sydney day, T4 events and calendar; 881 versions logged. One pass: the gold Asian-range London breakout (fragile: $8 a trade, thin against slippage; luck p 0.050 right at the bar; independent rebuild matched exactly). Passed all but the luck test: the 4-market Weekly Flush book with a Monday ASX relay (independent rebuild matched). Near-misses: dip-day OCO, gold Asian relay after a weak COMEX day, gold dip book, quad-witching fade, Fed 2-year drift, central-bank overshoot fade, gold settle momentum. All four ASX ideas failed: SPI costs (2-3 points) eat small ASX moves, and the ASX mostly follows the US futures.", files: [results/research_bots/round8/BRIEF.md, results/research_bots/round8/SHORTLIST.md, results/research_bots/round8/DATA.md, results/research_bots/round8/DATA_COVERAGE.md, results/research_bots/round8/t1/SCOREBOARD.md, results/research_bots/round8/t2/SCOREBOARD.md, results/research_bots/round8/t3/SCOREBOARD.md, results/research_bots/round8/t4/SCOREBOARD.md, results/research_bots/round8/t2/i08_london_breakout/VERIFY.md, results/research_bots/round8/t1/weekly_flush4/VERIFY.md], code: [scripts/research_bots/round8/t1, scripts/research_bots/round8/t2, scripts/research_bots/round8/t3, scripts/research_bots/round8/t4, scripts/research_bots/round8/verify]}
+  - {id: momx_study, name: "Momentum threshold cross (EA ForexLab reel)", folder: results/research_bots/momentum_cross, date: 26 Dec 2026, summary: "The user's reel: buy when momentum (close / close k bars ago - 1) crosses above +theta, sell below -theta. Theta scaled by the stdev of momentum so one rule fits any chart. 144 versions on NQ only (user's choice). Pick 4h k50 z0.5 long only: passed all but the luck test and did not beat holding MNQ (half the worst drop, 70% of the profit). Independent rebuild matched exactly.", files: [results/research_bots/momentum_cross/DECLARATION.md, results/research_bots/momentum_cross/RESULTS.md, results/research_bots/momentum_cross/VERIFY.md, results/research_bots/momentum_cross/REGIMES.md], code: [scripts/research_bots/momentum_cross]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -2861,6 +2864,25 @@ strategies:
     summary: "Short before the 10:30 / 15:00 London fixes, cover after; 6 versions; 35-minute hold."
     files: [results/research_bots/round8/t4/i21_gold_fix_short/RESULTS.md, results/research_bots/round8/t4/i21_gold_fix_short/DECLARATION.md]
     code: [scripts/research_bots/round8/t4]
+  - id: momx_cross
+    name: "Momentum threshold cross (4h, buys only)"
+    study: momx_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "PASSED all but the luck test (slot shuffle family-wise p 0.87; Bonferroni; deflated Sharpe) and NOT better than holding MNQ (whole span 0.84 vs 0.90). The edge is mostly being long a rising Nasdaq ~2/3 of the time with smaller drops; random entries with the same hold lengths matched it 22-47% of the time. About 10 trades made 93% of the profit. Results stop at 31 Dec 2025."
+    sources: [momx_reel]
+    markets: [nq]
+    timeframes: [h4]
+    uses: [indicator_cross, vol_filter, opposite_signal, no_target, long_only]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, audit_match]
+    failed: [luck_shuffle, t_test, deflated_sharpe, beats_hold, min_trades]
+    sharpe: {p1: 0.86, p2: 0.74, p3: 1.00}
+    sharpe_note: "Real MNQ cost; buy-and-hold 1.03 / 0.52 / 0.95. Long-and-short (the reel) 0.04 / 0.44 / 0.27 - shorts lost $13k. 'Momentum fades' exit worse in 31 of 36 long-only versions. 15m bars lose to costs."
+    dollars_per_year: 2409
+    summary: "M = close / close 50 bars ago - 1; lines = 0.5 x stdev of M over the previous 200 bars; buy at the close on a cross above, sell to flat on a cross below. 135 trades, $233 a trade, worst drop $5,950 (holding $11,770), 2020 crash -$600 vs -$5,400. Median hold 17 days. 68 of 144 versions positive in all periods (57 of 72 long-only). The theta filter removed 151 trades averaging -48 points vs plain momentum sign. Lab data lacks overnight minutes 2015-early 2018 (fewer 4h bars a day)."
+    files: [results/research_bots/momentum_cross/RESULTS.md, results/research_bots/momentum_cross/DECLARATION.md, results/research_bots/momentum_cross/VERIFY.md, results/research_bots/momentum_cross/REGIMES.md]
+    code: [scripts/research_bots/momentum_cross]
+    scripts: [results/research_bots/momentum_cross/candidate.pine]
 
 lessons:
   - id: wide_stops

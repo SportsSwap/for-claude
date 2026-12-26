@@ -342,6 +342,14 @@ SCRIPTS = [  # first 6 best to worst; then the 16 Dec additions: top 3, then the
          result="Real costs, data to 31 Dec 2025 (2026 unseen): MNQ Sharpe 0.81 / 0.89 / -0.01, about $1,285 a year on 1 MNQ, $343 a trade; MES about $732 a year. About 4 trades a year, 67% winners. On gold and the ASX (report only): gold about $130 a year, SPI about A$3,578 a year but lost A$12,632 in 2025.",
          failed="Only 2 trades Aug 2024 - Dec 2025 (Sharpe -0.03) and the luck test: random non-Fed days did about as well (it is mostly 'long the index for 3 weeks').",
          settings="On each scheduled Fed statement day, if the US 2-year yield (TVC:US02Y) fell that day, buy at the 16:00 close and sell at the close 15 trading days later. No stop."),
+    dict(id="momxcross", name="Momentum threshold cross (EA ForexLab reel) - 4h MNQ, buys only", status="keep", added="26 Dec 2026", round="Momentum reel", section="From your momentum reel (26 Dec 2026)",
+         note="Not better than simply holding MNQ: about $2,400 a year vs $3,400 for holding. Its one real plus is about half the worst drop ($5,950 vs $11,770). Most of the profit is from about 10 big rebound trades.",
+         info="An independent re-check rebuilt it and got exactly the same 135 trades. Holds days to weeks (median 17 days, longest 79) - longer than your usual 2 weeks. The reel's buy-AND-sell version lost on the sells ($13,000). On QQQ/stocks use the header note: 4h candles there are a different look-back.",
+         file=RB / "momentum_cross/candidate.pine",
+         chart="MNQ1! (NQ1!, NNQ1!) 4-hour chart, extended hours on. Orders at 4-hour candle closes - about half fall 00:00-07:00 Sydney, so use a TradingView alert to a broker. About 10 trades a year, in a trade ~63% of the time.",
+         result="Real MNQ costs, data to 31 Dec 2025 (2026 unseen): Sharpe 0.86 / 0.74 / 1.00 (holding MNQ 1.03 / 0.52 / 0.95). About $2,400 a year on 1 MNQ, $233 a trade, worst month -$1,890, worst drop $5,950, 6 losses in a row at most. Losing years 2015, 2016, 2018, 2022. 2020 crash -$600 (holding -$5,400). 68 of 144 versions made money in every period; 57 of the 72 buys-only versions did. Costs barely matter (2x cost: 0.83).",
+         failed="The luck tests (shuffle p 0.87; random buys with the same hold lengths did as well 22-47% of the time) and 'beats holding the index'. The edge is mostly being long a rising Nasdaq, with smaller drops.",
+         settings="Momentum M = close / close 50 bars ago - 1. Lines = 0.5 x the spread (standard deviation) of M over the last 200 completed bars. Buy at the close when M crosses above the top line; sell to flat when it crosses below the bottom line. No stop, no target."),
 ]
 
 R3_END = "6 Nov 2026 - the lab already saw most of 2026; only 7 Nov 2026 onwards is unseen"

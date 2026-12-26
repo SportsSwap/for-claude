@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-24 07:00)
+# PA Lab memory - short index (2026-12-26 06:32)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 
@@ -55,6 +55,7 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Chew 50 EMA two-touch + engulfing: NEAR-MISS · 1 hour · Sharpe 0.90/0.68/1.12 · $1,238/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe
 - Al Brooks High 2 / Low 2: NEAR-MISS · 2 hours · Sharpe 0.81/-0.70/1.04 · $339/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, Works on the S&P 500 too, Luck test (shuffled market)
 - Turtle System 1 / 2 on BTC + ETH: NEAR-MISS · Daily (hold days), 1 hour · Sharpe -/1.02/1.03 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index
+- Momentum threshold cross (4h, buys only): NEAR-MISS · 4 hours · Sharpe 0.86/0.74/1.00 · $2,409/yr · missed: Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Beats holding the index, 30 trades per period
 - Williams VIX Fix dip: NEAR-MISS · Daily (hold days) · Sharpe 0.95/0.44/0.97 · $1,296/yr · missed: Sharpe 0.5 in p2, 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Noise-band washout dip (big open-to-close drop, close near the low): NEAR-MISS · Daily (hold days) · Sharpe 1.32/0.53/0.96 · $1,573/yr · missed: 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - BTC above SMA(50), else cash: NEAR-MISS · Daily (hold days) · Sharpe -/0.82/0.86 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index, Deflated Sharpe

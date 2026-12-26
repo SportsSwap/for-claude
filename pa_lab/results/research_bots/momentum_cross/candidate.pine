@@ -18,11 +18,18 @@
 //   4-hour candles from 18:00: 18-22, 22-02, 02-06, 06-10, 10-14, 14-17). Any symbol and timeframe runs; only the lab
 //   pick settings on MNQ 4h were tested. (The lab's CFD data stops about 16:15 New York, so its last candle of the day
 //   closed then, not at 17:00: a few trades can differ by that last 45 minutes.)
+//   Also: the lab's data has no overnight minutes (16:15-02:00 New York) for most of 2015, all of 2016-2017 and early
+//   2018, so those years had ~4 candles a day instead of 6 and k = 50 spanned ~12 days instead of ~8. Your TradingView
+//   run will differ most in 2015-2018 (the pick's small losing years).
+// QQQ, SPY and stocks: regular hours give only ~2 four-hour candles a day, so k = 50 there is ~25 trading days - NOT
+//   the tested rule. For about the same look-back (~8 trading days) on QQQ try 1-hour candles with k about 58 (8 days x
+//   7 hourly candles) - also a new, untested version.
 // SYDNEY: 4-hour candles close at about 14:00, 18:00, 22:00, 02:00, 06:00, 09:00 Sydney (Nov-Mar) and 12:00, 16:00,
 //   20:00, 00:00, 04:00, 07:00 (Apr-Sep). About half the lab's orders fell while you sleep (00:00-07:00): use a
 //   TradingView alert to a broker, or place it at the next candle you are awake for (not tested - a few hours late).
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
-//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick). The preset 0.003% is about $1.50 a side on MNQ,
+//   more than the real cost - change it for a fair test.
 // Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
 // Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
 // NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
