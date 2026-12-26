@@ -389,11 +389,47 @@
    "degree": 1
   },
   {
+   "id": "study:momi_study",
+   "name": "Short-chart momentum cross (1 / 5 / 15 minutes)",
+   "folder": "results/research_bots/momentum_intraday",
+   "date": "26 Dec 2026",
+   "summary": "The user asked for the #54 momentum cross on short charts. 162 versions on NQ. 1m dies on costs (0.4-0.9 points a trade against 1.12), 5m half works, 15m works best. Pick 15m k50 z1.5 whole day + daily trend filter, long only: near-miss (p3 0.43) and fails luck. Independent rebuild matched all 162.",
+   "files": [
+    "results/research_bots/momentum_intraday/DECLARATION.md",
+    "results/research_bots/momentum_intraday/RESULTS.md",
+    "results/research_bots/momentum_intraday/VERIFY.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum_intraday"
+   ],
+   "key": "momi_study",
+   "type": "study",
+   "degree": 1
+  },
+  {
+   "id": "study:mom15_study",
+   "name": "15 slow momentum rules on MNQ",
+   "folder": "results/research_bots/momentum4",
+   "date": "26 Dec 2026",
+   "summary": "The user's research thread: 15 published momentum rules, each with its own small settings grid (186 versions), MNQ only, 0-2 contracts sized by volatility. 5 passed all but the luck test (AHL sigmoid, Cubic, t-stat, Breakout, KAMA), 9 near-misses, 1 failed. Nothing passed the luck test; no lead over holding MNQ is proven. Benchmarks: holding MNQ and #54 only (the user dropped the third one).",
+   "files": [
+    "results/research_bots/momentum4/DECLARATION.md",
+    "results/research_bots/momentum4/RESULTS.md",
+    "results/research_bots/momentum4/VERIFY_M06_M07.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "key": "mom15_study",
+   "type": "study",
+   "degree": 15
+  },
+  {
    "id": "market:nq",
    "name": "Nasdaq-100 (MNQ / NQ)",
    "key": "nq",
    "type": "market",
-   "degree": 116
+   "degree": 132
   },
   {
    "id": "market:es",
@@ -524,7 +560,7 @@
    "group": "day trade",
    "key": "m1",
    "type": "timeframe",
-   "degree": 18
+   "degree": 19
   },
   {
    "id": "timeframe:m3",
@@ -540,7 +576,7 @@
    "group": "day trade",
    "key": "m5",
    "type": "timeframe",
-   "degree": 40
+   "degree": 42
   },
   {
    "id": "timeframe:m10",
@@ -556,7 +592,7 @@
    "group": "day trade",
    "key": "m15",
    "type": "timeframe",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "timeframe:m20",
@@ -596,7 +632,7 @@
    "group": "swing",
    "key": "h4",
    "type": "timeframe",
-   "degree": 13
+   "degree": 17
   },
   {
    "id": "timeframe:h8",
@@ -620,7 +656,7 @@
    "group": "swing",
    "key": "d1",
    "type": "timeframe",
-   "degree": 68
+   "degree": 78
   },
   {
    "id": "timeframe:mo",
@@ -692,7 +728,7 @@
    "kind": "the user",
    "key": "the_user",
    "type": "creator",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "creator:r4_youtube",
@@ -1141,7 +1177,17 @@
    "file": "results/research_bots/momentum_cross/DECLARATION.md",
    "key": "momx_reel",
    "type": "source",
-   "degree": 2
+   "degree": 3
+  },
+  {
+   "id": "source:mom15_thread",
+   "name": "Momentum research thread (15 published momentum rules)",
+   "kind": "lab research notes",
+   "claim": "Quick index test 2001-2018 only; treated as unverified",
+   "file": "results/research_bots/momentum4/DECLARATION.md",
+   "key": "mom15_thread",
+   "type": "source",
+   "degree": 16
   },
   {
    "id": "source:ce50_reel",
@@ -1920,7 +1966,7 @@
    "plain": "Must make money on years nobody mined (1993-2012) before minute data is touched.",
    "key": "gate_1993",
    "type": "check",
-   "degree": 39
+   "degree": 53
   },
   {
    "id": "check:first_screen",
@@ -1928,7 +1974,7 @@
    "plain": "The pick chosen on 2013-2021 needs a Sharpe of at least 0.3 at real MNQ cost, or it is dead.",
    "key": "first_screen",
    "type": "check",
-   "degree": 95
+   "degree": 111
   },
   {
    "id": "check:p2_sharpe",
@@ -1936,7 +1982,7 @@
    "plain": "Sharpe at least 0.5 in Oct 2021 - Jul 2024 (years the pick never saw).",
    "key": "p2_sharpe",
    "type": "check",
-   "degree": 78
+   "degree": 93
   },
   {
    "id": "check:p3_sharpe",
@@ -1944,7 +1990,7 @@
    "plain": "Sharpe at least 0.5 in Aug 2024 - Nov 2026.",
    "key": "p3_sharpe",
    "type": "check",
-   "degree": 74
+   "degree": 90
   },
   {
    "id": "check:p2p3_profit",
@@ -1952,7 +1998,7 @@
    "plain": "Must make money in both later periods.",
    "key": "p2p3_profit",
    "type": "check",
-   "degree": 80
+   "degree": 95
   },
   {
    "id": "check:real_cost",
@@ -1960,7 +2006,7 @@
    "plain": "About $1.24 commission + 1 tick slippage each side (1.12 Nasdaq points a round trip).",
    "key": "real_cost",
    "type": "check",
-   "degree": 65
+   "degree": 81
   },
   {
    "id": "check:stress_cost",
@@ -1968,7 +2014,7 @@
    "plain": "Still profitable at 4x the normal cost assumption.",
    "key": "stress_cost",
    "type": "check",
-   "degree": 45
+   "degree": 60
   },
   {
    "id": "check:luck_shuffle",
@@ -1976,7 +2022,7 @@
    "plain": "A reshuffled, patternless market must not do as well (p 0.05 or less, counting every version tried).",
    "key": "luck_shuffle",
    "type": "check",
-   "degree": 62
+   "degree": 78
   },
   {
    "id": "check:t_test",
@@ -1984,7 +2030,7 @@
    "plain": "Average result per trade must stand out from zero after allowing for every version tried (Bonferroni).",
    "key": "t_test",
    "type": "check",
-   "degree": 41
+   "degree": 57
   },
   {
    "id": "check:deflated_sharpe",
@@ -1992,7 +2038,7 @@
    "plain": "Sharpe adjusted for the number of trials must give at least 95% chance of a real edge.",
    "key": "deflated_sharpe",
    "type": "check",
-   "degree": 48
+   "degree": 62
   },
   {
    "id": "check:min_trades",
@@ -2000,7 +2046,7 @@
    "plain": "Too few trades cannot be judged.",
    "key": "min_trades",
    "type": "check",
-   "degree": 35
+   "degree": 36
   },
   {
    "id": "check:confirm_markets",
@@ -2016,7 +2062,7 @@
    "plain": "Must do better (risk-adjusted) than simply holding the index.",
    "key": "beats_hold",
    "type": "check",
-   "degree": 42
+   "degree": 56
   },
   {
    "id": "check:beats_macd",
@@ -2050,7 +2096,7 @@
    "plain": "The auditor rebuilds it from the rule text alone and must get the same numbers.",
    "key": "audit_match",
    "type": "check",
-   "degree": 5
+   "degree": 8
   },
   {
    "id": "check:random_dirs",
@@ -2120,7 +2166,7 @@
    "plain": "Exit only on a stop, signal or time.",
    "key": "no_target",
    "type": "ingredient",
-   "degree": 4
+   "degree": 18
   },
   {
    "id": "ingredient:exit_strength",
@@ -2147,7 +2193,7 @@
    "plain": "Flat at 16:00 New York.",
    "key": "session_exit",
    "type": "ingredient",
-   "degree": 44
+   "degree": 45
   },
   {
    "id": "ingredient:break_even",
@@ -2165,7 +2211,7 @@
    "plain": "Stop follows price (EMA, ATR or swing).",
    "key": "trailing",
    "type": "ingredient",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "ingredient:opposite_signal",
@@ -2174,7 +2220,7 @@
    "plain": "Close (and maybe reverse) on the opposite signal.",
    "key": "opposite_signal",
    "type": "ingredient",
-   "degree": 5
+   "degree": 6
   },
   {
    "id": "ingredient:trend_filter",
@@ -2183,7 +2229,7 @@
    "plain": "Only buy above (sell below) a long moving average.",
    "key": "trend_filter",
    "type": "ingredient",
-   "degree": 40
+   "degree": 43
   },
   {
    "id": "ingredient:htf_filter",
@@ -2201,7 +2247,7 @@
    "plain": "Trade only when volatility (VIX / range) is high or low.",
    "key": "vol_filter",
    "type": "ingredient",
-   "degree": 32
+   "degree": 34
   },
   {
    "id": "ingredient:time_window",
@@ -2210,7 +2256,7 @@
    "plain": "Only take trades in set hours (e.g. 09:30-13:45 New York).",
    "key": "time_window",
    "type": "ingredient",
-   "degree": 39
+   "degree": 40
   },
   {
    "id": "ingredient:news_filter",
@@ -2273,7 +2319,7 @@
    "plain": "Buys only, no sells.",
    "key": "long_only",
    "type": "ingredient",
-   "degree": 74
+   "degree": 90
   },
   {
    "id": "ingredient:vol_sizing",
@@ -2282,7 +2328,7 @@
    "plain": "Exposure shrinks when recent volatility is high.",
    "key": "vol_sizing",
    "type": "ingredient",
-   "degree": 8
+   "degree": 23
   },
   {
    "id": "ingredient:scale_in",
@@ -2318,7 +2364,7 @@
    "plain": "Enter when indicators cross (MACD, Vortex, RSI vs its average, EMA 34/55).",
    "key": "indicator_cross",
    "type": "ingredient",
-   "degree": 6
+   "degree": 18
   },
   {
    "id": "ingredient:volume_filter",
@@ -2336,7 +2382,7 @@
    "plain": "Enter when price makes a new N-day high (Donchian / Turtle); exit on a shorter channel or its midpoint.",
    "key": "donchian_break",
    "type": "ingredient",
-   "degree": 3
+   "degree": 5
   },
   {
    "id": "ingredient:breadth_vote",
@@ -4286,7 +4332,7 @@
     "Luck test": "day-shift p 0.25 (fam 0.43) - FAIL",
     "Fate": "PASSED all but luck test; does not beat holding at the same volatility"
    },
-   "degree": 28
+   "degree": 42
   },
   {
    "id": "strategy:r5_noise_area",
@@ -7296,7 +7342,424 @@
    ],
    "key": "momx_cross",
    "type": "strategy",
+   "degree": 25
+  },
+  {
+   "id": "strategy:momi_cross",
+   "name": "Momentum cross for short charts (15m, daily trend, long)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: p3 0.43 and the shuffle (family-wise p 0.35). Swing trade (about 2 days), not a day trade. Since Aug 2024 about 65% of random entries did as well.",
+   "sharpe": {
+    "p1": 0.95,
+    "p2": 0.94,
+    "p3": 0.43
+   },
+   "sharpe_note": "5m with the same settings 0.87 / 0.61 / 1.31 (hindsight, not the pick). Flat by 16:00 was worse on 5m and 15m; over half the profit is outside New York hours.",
+   "dollars_per_year": 1764,
+   "summary": "162 versions: positive in all periods 1m 2/54, 5m 29/54, 15m 37/54. $42 a trade, worst drop $4,750, +$914 in 2022. The daily filter does not remove losers (blocked trades averaged +5.8 points, kept +25.6). Shorts lose.",
+   "files": [
+    "results/research_bots/momentum_intraday/RESULTS.md",
+    "results/research_bots/momentum_intraday/VERIFY.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum_intraday"
+   ],
+   "scripts": [
+    "results/research_bots/momentum_intraday/candidate_intraday.pine"
+   ],
+   "key": "momi_cross",
+   "type": "strategy",
+   "degree": 26
+  },
+  {
+   "id": "strategy:mom15_m07",
+   "name": "AHL sigmoid (M07)",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but luck (shuffle p 0.79). Best of the 15; lead over holding (0.99 vs 0.90) is not proven and comes from 2022.",
+   "sharpe": {
+    "p1": 1.01,
+    "p2": 0.89,
+    "p3": 1.06
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 3749,
+   "summary": "EMA pairs 16/48, 32/96, 64/192 through a sigmoid that fades very stretched trends. Worst drop $8,658.",
+   "files": [
+    "results/research_bots/momentum4/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M07/candidate.pine"
+   ],
+   "key": "mom15_m07",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m06",
+   "name": "Cubic trend (M06)",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but luck (shuffle p 0.91). Lead over holding not proven; needs a very long price history.",
+   "sharpe": {
+    "p1": 0.91,
+    "p2": 1.09,
+    "p3": 0.92
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 4467,
+   "summary": "Five trend filters 32-512 days; phi - phi^3 so extreme trends get no size. Worst drop $8,661, 1.25 MNQ on average.",
+   "files": [
+    "results/research_bots/momentum4/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M06/candidate.pine"
+   ],
+   "key": "mom15_m06",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m03",
+   "name": "t-stat trend (M03)",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but luck (shuffle p 0.99). 18 holds in 13 years.",
+   "sharpe": {
+    "p1": 0.75,
+    "p2": 1.04,
+    "p3": 0.59
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2450,
+   "summary": "Newey-West t-stat of the 63 and 126-day slope, vote above 2. Flat almost all of 2022; worst drop $5,500.",
+   "files": [
+    "results/research_bots/momentum4/M03/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M03/candidate.pine"
+   ],
+   "key": "mom15_m03",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m02",
+   "name": "Breakout (Carver) (M02)",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but luck, on the line (p3 0.505; 0.39 with a shorter warm-up).",
+   "sharpe": {
+    "p1": 0.74,
+    "p2": 0.69,
+    "p3": 0.505
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 3115,
+   "summary": "Close position in its 80/160/320-day range. Worst drop $10,186.",
+   "files": [
+    "results/research_bots/momentum4/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M02/candidate.pine"
+   ],
+   "key": "mom15_m02",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m11",
+   "name": "KAMA system (M11)",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but luck (shuffle p 0.99), worse than holding and #54.",
+   "sharpe": {
+    "p1": 0.74,
+    "p2": 0.6,
+    "p3": 0.52
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 1966,
+   "summary": "KAMA turn by more than its usual wobble; the 6 ATR stop never triggered. Worst drop $8,575.",
+   "files": [
+    "results/research_bots/momentum4/M11/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M11/candidate.pine"
+   ],
+   "key": "mom15_m11",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m12",
+   "name": "52-week-high anchor (M12)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p3 0.20). The daily version as sent did 0.76 / 0.88 / 1.02 (hindsight) - fair to test on 2026.",
+   "sharpe": {
+    "p1": 0.84,
+    "p2": 1.19,
+    "p3": 0.2
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2205,
+   "summary": "Two trend votes; the high-distance cut never changed the size. Worst drop $7,105.",
+   "files": [
+    "results/research_bots/momentum4/M12/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M12/candidate.pine"
+   ],
+   "key": "mom15_m12",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m08",
+   "name": "New high + wide trail (M08)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p2 0.25). Nearly buy and hold: in 90% of days, 6 holds.",
+   "sharpe": {
+    "p1": 0.9,
+    "p2": 0.25,
+    "p3": 0.86
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2903,
+   "summary": "252-day-high close in, 10 ATR trail on the close out.",
+   "files": [
+    "results/research_bots/momentum4/M08/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M08/candidate.pine"
+   ],
+   "key": "mom15_m08",
+   "type": "strategy",
    "degree": 23
+  },
+  {
+   "id": "strategy:mom15_m01",
+   "name": "EWMAC (Carver) (M01)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p3 0.09). Bigger worst drop than holding ($13,295).",
+   "sharpe": {
+    "p1": 0.85,
+    "p2": 0.78,
+    "p3": 0.09
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2926,
+   "summary": "Four EMA gap speeds scaled by volatility.",
+   "files": [
+    "results/research_bots/momentum4/M01/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M01/candidate.pine"
+   ],
+   "key": "mom15_m01",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m04",
+   "name": "Dynamic speed (M04)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p2 0.34, p3 0.43). The thread's favourite; did not hold up on MNQ.",
+   "sharpe": {
+    "p1": 0.87,
+    "p2": 0.34,
+    "p3": 0.43
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2488,
+   "summary": "Slow 315 and fast 21-day return signs.",
+   "files": [
+    "results/research_bots/momentum4/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M04/candidate.pine"
+   ],
+   "key": "mom15_m04",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m14",
+   "name": "Trend Core (M14)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p3 0.23). The blend did no better than its parts.",
+   "sharpe": {
+    "p1": 0.76,
+    "p2": 0.82,
+    "p3": 0.23
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2860,
+   "summary": "EWMAC + breakout + straddle merge with a fast/slow tilt.",
+   "files": [
+    "results/research_bots/momentum4/M14/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M14/candidate.pine"
+   ],
+   "key": "mom15_m14",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m10",
+   "name": "Trend Intensity (M10)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p3 0.15). Does better on shuffled markets than the real one.",
+   "sharpe": {
+    "p1": 0.72,
+    "p2": 0.84,
+    "p3": 0.15
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2297,
+   "summary": "TII above 80 in, below 50 out.",
+   "files": [
+    "results/research_bots/momentum4/M10/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M10/candidate.pine"
+   ],
+   "key": "mom15_m10",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m05",
+   "name": "Straddle score (M05)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (lost in p3).",
+   "sharpe": {
+    "p1": 0.74,
+    "p2": 1.0,
+    "p3": -0.48
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 1197,
+   "summary": "Distance to the n-bar low and high in normal moves, short and long sets.",
+   "files": [
+    "results/research_bots/momentum4/M05/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M05/candidate.pine"
+   ],
+   "key": "mom15_m05",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m13",
+   "name": "Quality momentum (M13)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p2 0.17, p3 0.40). Its extra multipliers lowered the plain votes' Sharpe.",
+   "sharpe": {
+    "p1": 0.73,
+    "p2": 0.17,
+    "p3": 0.4
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 2255,
+   "summary": "Trend votes scaled by path smoothness, acceleration and convexity.",
+   "files": [
+    "results/research_bots/momentum4/M13/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M13/candidate.pine"
+   ],
+   "key": "mom15_m13",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m09",
+   "name": "Clenow momentum (M09)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS (p3 0.49). The big-move filter removed no losers.",
+   "sharpe": {
+    "p1": 0.52,
+    "p2": 0.63,
+    "p3": 0.49
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": 1385,
+   "summary": "Regression slope x R2 above the 200-bar average.",
+   "files": [
+    "results/research_bots/momentum4/M09/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M09/candidate.pine"
+   ],
+   "key": "mom15_m09",
+   "type": "strategy",
+   "degree": 21
+  },
+  {
+   "id": "strategy:mom15_m15",
+   "name": "Close momentum (last 30 minutes) (M15)",
+   "verdict": "failed",
+   "caveat": "FAILED: lost over 2013-25. Third last-hour idea to fail; about $3 a trade before costs in p1, reversed in 2024-25.",
+   "sharpe": {
+    "p1": 0.01,
+    "p2": 0.33,
+    "p3": -1.93
+   },
+   "sharpe_note": "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94.",
+   "dollars_per_year": -198,
+   "summary": "15:30 to 16:00 in the day's direction when volatility is up.",
+   "files": [
+    "results/research_bots/momentum4/M15/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/momentum4"
+   ],
+   "scripts": [
+    "results/research_bots/momentum4/M15/candidate.pine"
+   ],
+   "key": "mom15_m15",
+   "type": "strategy",
+   "degree": 15
   },
   {
    "id": "lesson:wide_stops",
@@ -8092,6 +8555,14 @@
    "degree": 7
   },
   {
+   "id": "lesson:mom_long_nasdaq",
+   "name": "Slow momentum on MNQ is mostly being long the Nasdaq",
+   "plain": "16 momentum strategies on MNQ (a reel's cross plus 15 published rules): nearly all make money long only, shorts lose for almost every one, and none passes the luck test - on shuffled years the same rules do about as well. Sharpe gaps to holding are inside luck, and the best two owe their lead to stepping back in 2022. Their real plus is smaller drops. On short bars the cost per trade decides: 1-minute trades make less than the 1.12-point cost.",
+   "key": "mom_long_nasdaq",
+   "type": "lesson",
+   "degree": 8
+  },
+  {
    "id": "rule:day_trading_loses",
    "name": "Assume discretionary day trading loses",
    "kind": "mindset",
@@ -8492,6 +8963,246 @@
    "degree": 2
   },
   {
+   "id": "script:results/research_bots/momentum4/M01/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M01/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M01/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M02/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M02/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M02/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M03/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M03/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M03/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M04/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M04/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M04/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M05/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M05/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M05/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M06/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M06/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M06/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M07/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M07/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M07/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M08/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M08/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M08/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M09/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M09/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M09/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M10/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M10/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M10/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M11/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M11/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M11/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M12/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M12/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M12/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M13/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M13/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M13/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M14/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M14/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M14/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum4/M15/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum4/M15/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum4/M15/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
    "id": "script:results/research_bots/momentum_cross/candidate.pine",
    "name": "candidate.pine",
    "on_pa_lab": false,
@@ -8504,6 +9215,22 @@
    ],
    "in_repo": true,
    "key": "results/research_bots/momentum_cross/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/momentum_intraday/candidate_intraday.pine",
+   "name": "candidate_intraday.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/momentum_intraday/candidate_intraday.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/momentum_intraday/candidate_intraday.pine",
    "type": "script",
    "degree": 1
   },
@@ -9654,6 +10381,11 @@
    "source": "source:momx_reel",
    "type": "made_by",
    "target": "creator:ea_forexlab"
+  },
+  {
+   "source": "source:mom15_thread",
+   "type": "made_by",
+   "target": "creator:the_user"
   },
   {
    "source": "source:ce50_reel",
@@ -22056,6 +22788,1591 @@
    "target": "strategy:r5_multi_trend"
   },
   {
+   "source": "strategy:momi_cross",
+   "type": "part_of",
+   "target": "study:momi_study"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "came_from",
+   "target": "source:momx_reel"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses_timeframe",
+   "target": "timeframe:m15"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses",
+   "target": "ingredient:opposite_signal"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "near_miss_of",
+   "target": "strategy:momx_cross"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "uses",
+   "target": "ingredient:donchian_break"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "uses_timeframe",
+   "target": "timeframe:h4"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "uses_timeframe",
+   "target": "timeframe:h4"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "uses",
+   "target": "ingredient:donchian_break"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "uses_timeframe",
+   "target": "timeframe:h4"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "uses_timeframe",
+   "target": "timeframe:h4"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "uses",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "uses",
+   "target": "ingredient:no_target"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "uses",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "passed",
+   "target": "check:gate_1993"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "near_miss_of",
+   "target": "strategy:r5_multi_trend"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "part_of",
+   "target": "study:mom15_study"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "came_from",
+   "target": "source:mom15_thread"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "uses",
+   "target": "ingredient:vol_filter"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "failed",
+   "target": "check:beats_hold"
+  },
+  {
    "source": "lesson:wide_stops",
    "type": "came_from",
    "target": "source:kaminski_lo_2014"
@@ -23441,6 +25758,46 @@
    "target": "lesson:r8_gold_london_breaks"
   },
   {
+   "source": "lesson:mom_long_nasdaq",
+   "type": "about",
+   "target": "ingredient:vol_sizing"
+  },
+  {
+   "source": "lesson:mom_long_nasdaq",
+   "type": "about",
+   "target": "ingredient:indicator_cross"
+  },
+  {
+   "source": "lesson:mom_long_nasdaq",
+   "type": "about",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "evidence_for",
+   "target": "lesson:mom_long_nasdaq"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "evidence_for",
+   "target": "lesson:mom_long_nasdaq"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "evidence_for",
+   "target": "lesson:mom_long_nasdaq"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "evidence_for",
+   "target": "lesson:mom_long_nasdaq"
+  },
+  {
+   "source": "strategy:momx_cross",
+   "type": "evidence_for",
+   "target": "lesson:mom_long_nasdaq"
+  },
+  {
    "source": "rule:day_trading_loses",
    "type": "came_from",
    "target": "source:chague_2019"
@@ -24034,10 +26391,90 @@
    "source": "strategy:momx_cross",
    "type": "has_script",
    "target": "script:results/research_bots/momentum_cross/candidate.pine"
+  },
+  {
+   "source": "strategy:momi_cross",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum_intraday/candidate_intraday.pine"
+  },
+  {
+   "source": "strategy:mom15_m07",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M07/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m06",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M06/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m03",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M03/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m02",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M02/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m11",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M11/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m12",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M12/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m08",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M08/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m01",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M01/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m04",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M04/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m14",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M14/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m10",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M10/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m05",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M05/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m13",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M13/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m09",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M09/candidate.pine"
+  },
+  {
+   "source": "strategy:mom15_m15",
+   "type": "has_script",
+   "target": "script:results/research_bots/momentum4/M15/candidate.pine"
   }
  ],
  "meta": {
-  "built": "2026-12-26 06:32",
+  "built": "2026-12-26 08:00",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -24142,7 +26579,14 @@
    "R8-T1": 478,
    "r8t2": 297,
    "r8t3": 230,
-   "momx": 193
+   "momx": 193,
+   "mom4c": 8,
+   "momi": 164,
+   "mom4e": 37,
+   "mom4b": 30,
+   "mom4a": 39,
+   "mom4": 50,
+   "mom4d": 40
   }
  }
 }

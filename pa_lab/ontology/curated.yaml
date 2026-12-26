@@ -206,6 +206,7 @@ sources:
   # videos / posts the user sent
   - {id: two_breaks_video, name: '"2 Breaks 1 Tap" video (+224R in 5 weeks)', kind: video, by: [tradingnoir], claim: "+224R in 5 weeks", file: results/two_breaks/DECLARATION.md}
   - {id: momx_reel, name: "'Momentum Trading: The Logic Behind the Strategy' reel", kind: video, by: [ea_forexlab], claim: "Illustrative signals, not backtested results (the reel's own words)", file: results/research_bots/momentum_cross/DECLARATION.md}
+  - {id: mom15_thread, name: "Momentum research thread (15 published momentum rules)", kind: lab research notes, by: [the_user], claim: "Quick index test 2001-2018 only; treated as unverified", file: results/research_bots/momentum4/DECLARATION.md}
   - {id: ce50_reel, name: CE50 opening-range reel, kind: Instagram reel, by: [ticker_trading], claim: "NQ 1-minute, outside-close filter held up of 10 tried", file: results/ce50/DECLARATION.md}
   - {id: first_candle_video, name: First Candle Rule video, kind: video, by: [the_quant_room], file: results/first_candle_rule/declaration.md}
   - {id: wickless_video, name: '"88%+ winrate entry model" (wickless candles)', kind: video, by: [bardfx], claim: "88%+ win rate", file: results/wickless/declaration.md}
@@ -320,6 +321,8 @@ studies:
   - {id: r7, name: "Round 7: 25 ideas, day trades first", folder: results/research_bots/round7, date: 22 Dec 2026, summary: "Brief: do the whole search again for strategies as good as the kept ones, new ideas welcome, day trades (under a day) first, holds up to about 2 weeks fine. Three scouts (designer, papers, social) gave 25 ideas, run by 4 testers: T1 close-to-next-day (680 stage-2 versions), T2 intraday flat by 16:00 (245), T3 events and flows (304 rows), T4 swings of 10 days or less (136). Real MNQ / MES costs plus 2x cost, bad fills and NNQ views; data to 31 Dec 2025 (2026 kept for the user's TradingView test). One pass: the opening drive after a big first 5 minutes (fragile - hinges on the first minute after 09:35; an independent re-check found no backtest error). Passed all but the luck test: IBS dip + pension-flow 2nd contract (not better than plain IBS per contract). 11 near-misses (best: dip-day limit day trade, Weekly Flush), 12 failed. Nothing beat plain IBS or dip + VIX stretch.", files: [results/research_bots/round7/BRIEF.md, results/research_bots/round7/SHORTLIST.md, results/research_bots/round7/COMMON_RULES_TESTERS.md, results/research_bots/round7/t1/SCOREBOARD.md, results/research_bots/round7/t2/SCOREBOARD.md, results/research_bots/round7/t3/SCOREBOARD.md, results/research_bots/round7/t4/SCOREBOARD.md, results/research_bots/round7/t2/i11_open_drive/VERIFY.md], code: [scripts/research_bots/round7/t1, scripts/research_bots/round7/t2, scripts/research_bots/round7/t3, scripts/research_bots/round7/t4, scripts/research_bots/round7/verify]}
   - {id: r8, name: "Round 8: 21 ideas, now also gold and the ASX", folder: results/research_bots/round8, date: 23-24 Dec 2026, summary: "Brief: the round 7 request again, plus gold and ASX futures (the user tests those too). New data: Dukascopy gold and ASX 200 minutes Dec 2012 - Dec 2025 (a slow, rate-limited download). Four testers: T1 the dip edge on four markets, T2 gold sessions, T3 the ASX in the Sydney day, T4 events and calendar; 881 versions logged. One pass: the gold Asian-range London breakout (fragile: $8 a trade, thin against slippage; luck p 0.050 right at the bar; independent rebuild matched exactly). Passed all but the luck test: the 4-market Weekly Flush book with a Monday ASX relay (independent rebuild matched). Near-misses: dip-day OCO, gold Asian relay after a weak COMEX day, gold dip book, quad-witching fade, Fed 2-year drift, central-bank overshoot fade, gold settle momentum. All four ASX ideas failed: SPI costs (2-3 points) eat small ASX moves, and the ASX mostly follows the US futures.", files: [results/research_bots/round8/BRIEF.md, results/research_bots/round8/SHORTLIST.md, results/research_bots/round8/DATA.md, results/research_bots/round8/DATA_COVERAGE.md, results/research_bots/round8/t1/SCOREBOARD.md, results/research_bots/round8/t2/SCOREBOARD.md, results/research_bots/round8/t3/SCOREBOARD.md, results/research_bots/round8/t4/SCOREBOARD.md, results/research_bots/round8/t2/i08_london_breakout/VERIFY.md, results/research_bots/round8/t1/weekly_flush4/VERIFY.md], code: [scripts/research_bots/round8/t1, scripts/research_bots/round8/t2, scripts/research_bots/round8/t3, scripts/research_bots/round8/t4, scripts/research_bots/round8/verify]}
   - {id: momx_study, name: "Momentum threshold cross (EA ForexLab reel)", folder: results/research_bots/momentum_cross, date: 26 Dec 2026, summary: "The user's reel: buy when momentum (close / close k bars ago - 1) crosses above +theta, sell below -theta. Theta scaled by the stdev of momentum so one rule fits any chart. 144 versions on NQ only (user's choice). Pick 4h k50 z0.5 long only: passed all but the luck test and did not beat holding MNQ (half the worst drop, 70% of the profit). Independent rebuild matched exactly.", files: [results/research_bots/momentum_cross/DECLARATION.md, results/research_bots/momentum_cross/RESULTS.md, results/research_bots/momentum_cross/VERIFY.md, results/research_bots/momentum_cross/REGIMES.md], code: [scripts/research_bots/momentum_cross]}
+  - {id: momi_study, name: "Short-chart momentum cross (1 / 5 / 15 minutes)", folder: results/research_bots/momentum_intraday, date: 26 Dec 2026, summary: "The user asked for the #54 momentum cross on short charts. 162 versions on NQ. 1m dies on costs (0.4-0.9 points a trade against 1.12), 5m half works, 15m works best. Pick 15m k50 z1.5 whole day + daily trend filter, long only: near-miss (p3 0.43) and fails luck. Independent rebuild matched all 162.", files: [results/research_bots/momentum_intraday/DECLARATION.md, results/research_bots/momentum_intraday/RESULTS.md, results/research_bots/momentum_intraday/VERIFY.md], code: [scripts/research_bots/momentum_intraday]}
+  - {id: mom15_study, name: "15 slow momentum rules on MNQ", folder: results/research_bots/momentum4, date: 26 Dec 2026, summary: "The user's research thread: 15 published momentum rules, each with its own small settings grid (186 versions), MNQ only, 0-2 contracts sized by volatility. 5 passed all but the luck test (AHL sigmoid, Cubic, t-stat, Breakout, KAMA), 9 near-misses, 1 failed. Nothing passed the luck test; no lead over holding MNQ is proven. Benchmarks: holding MNQ and #54 only (the user dropped the third one).", files: [results/research_bots/momentum4/DECLARATION.md, results/research_bots/momentum4/RESULTS.md, results/research_bots/momentum4/VERIFY_M06_M07.md], code: [scripts/research_bots/momentum4]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -2884,6 +2887,311 @@ strategies:
     code: [scripts/research_bots/momentum_cross]
     scripts: [results/research_bots/momentum_cross/candidate.pine]
 
+  # ---------------- Momentum: short charts and the 15 rules (26 Dec 2026; NQ only, data to 31 Dec 2025) ----------------
+  - id: momi_cross
+    name: "Momentum cross for short charts (15m, daily trend, long)"
+    study: momi_study
+    verdict: near_miss
+    near_miss_of: [momx_cross]
+    caveat: "NEAR-MISS: p3 0.43 and the shuffle (family-wise p 0.35). Swing trade (about 2 days), not a day trade. Since Aug 2024 about 65% of random entries did as well."
+    sources: [momx_reel]
+    markets: [nq]
+    timeframes: [m15, m5, m1]
+    uses: [indicator_cross, vol_filter, trend_filter, opposite_signal, long_only]
+    passed: [first_screen, p2_sharpe, p2p3_profit, real_cost, stress_cost, min_trades, audit_match]
+    failed: [p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.95, p2: 0.94, p3: 0.43}
+    sharpe_note: "5m with the same settings 0.87 / 0.61 / 1.31 (hindsight, not the pick). Flat by 16:00 was worse on 5m and 15m; over half the profit is outside New York hours."
+    dollars_per_year: 1764
+    summary: "162 versions: positive in all periods 1m 2/54, 5m 29/54, 15m 37/54. $42 a trade, worst drop $4,750, +$914 in 2022. The daily filter does not remove losers (blocked trades averaged +5.8 points, kept +25.6). Shorts lose."
+    files: [results/research_bots/momentum_intraday/RESULTS.md, results/research_bots/momentum_intraday/VERIFY.md]
+    code: [scripts/research_bots/momentum_intraday]
+    scripts: [results/research_bots/momentum_intraday/candidate_intraday.pine]
+  - id: mom15_m07
+    name: "AHL sigmoid (M07)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "PASSED all but luck (shuffle p 0.79). Best of the 15; lead over holding (0.99 vs 0.90) is not proven and comes from 2022."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993, audit_match]
+    failed: [luck_shuffle, t_test]
+    sharpe: {p1: 1.01, p2: 0.89, p3: 1.06}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 3749
+    summary: "EMA pairs 16/48, 32/96, 64/192 through a sigmoid that fades very stretched trends. Worst drop $8,658."
+    files: [results/research_bots/momentum4/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M07/candidate.pine]
+  - id: mom15_m06
+    name: "Cubic trend (M06)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "PASSED all but luck (shuffle p 0.91). Lead over holding not proven; needs a very long price history."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993, audit_match]
+    failed: [luck_shuffle, t_test]
+    sharpe: {p1: 0.91, p2: 1.09, p3: 0.92}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 4467
+    summary: "Five trend filters 32-512 days; phi - phi^3 so extreme trends get no size. Worst drop $8,661, 1.25 MNQ on average."
+    files: [results/research_bots/momentum4/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M06/candidate.pine]
+  - id: mom15_m03
+    name: "t-stat trend (M03)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "PASSED all but luck (shuffle p 0.99). 18 holds in 13 years."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, trend_filter]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.75, p2: 1.04, p3: 0.59}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2450
+    summary: "Newey-West t-stat of the 63 and 126-day slope, vote above 2. Flat almost all of 2022; worst drop $5,500."
+    files: [results/research_bots/momentum4/M03/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M03/candidate.pine]
+  - id: mom15_m02
+    name: "Breakout (Carver) (M02)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "PASSED all but luck, on the line (p3 0.505; 0.39 with a shorter warm-up)."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, donchian_break]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.74, p2: 0.69, p3: 0.505}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 3115
+    summary: "Close position in its 80/160/320-day range. Worst drop $10,186."
+    files: [results/research_bots/momentum4/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M02/candidate.pine]
+  - id: mom15_m11
+    name: "KAMA system (M11)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "PASSED all but luck (shuffle p 0.99), worse than holding and #54."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [h4]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p3_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.74, p2: 0.60, p3: 0.52}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 1966
+    summary: "KAMA turn by more than its usual wobble; the 6 ATR stop never triggered. Worst drop $8,575."
+    files: [results/research_bots/momentum4/M11/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M11/candidate.pine]
+  - id: mom15_m12
+    name: "52-week-high anchor (M12)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p3 0.20). The daily version as sent did 0.76 / 0.88 / 1.02 (hindsight) - fair to test on 2026."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [h4]
+    uses: [vol_sizing, no_target, long_only, trend_filter]
+    passed: [first_screen, p2_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.84, p2: 1.19, p3: 0.20}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2205
+    summary: "Two trend votes; the high-distance cut never changed the size. Worst drop $7,105."
+    files: [results/research_bots/momentum4/M12/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M12/candidate.pine]
+  - id: mom15_m08
+    name: "New high + wide trail (M08)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p2 0.25). Nearly buy and hold: in 90% of days, 6 holds."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, donchian_break, trailing]
+    passed: [first_screen, p3_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p2_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.90, p2: 0.25, p3: 0.86}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2903
+    summary: "252-day-high close in, 10 ATR trail on the close out."
+    files: [results/research_bots/momentum4/M08/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M08/candidate.pine]
+  - id: mom15_m01
+    name: "EWMAC (Carver) (M01)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p3 0.09). Bigger worst drop than holding ($13,295)."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.85, p2: 0.78, p3: 0.09}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2926
+    summary: "Four EMA gap speeds scaled by volatility."
+    files: [results/research_bots/momentum4/M01/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M01/candidate.pine]
+  - id: mom15_m04
+    name: "Dynamic speed (M04)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p2 0.34, p3 0.43). The thread's favourite; did not hold up on MNQ."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p2_sharpe, p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.87, p2: 0.34, p3: 0.43}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2488
+    summary: "Slow 315 and fast 21-day return signs."
+    files: [results/research_bots/momentum4/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M04/candidate.pine]
+  - id: mom15_m14
+    name: "Trend Core (M14)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p3 0.23). The blend did no better than its parts."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.76, p2: 0.82, p3: 0.23}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2860
+    summary: "EWMAC + breakout + straddle merge with a fast/slow tilt."
+    files: [results/research_bots/momentum4/M14/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M14/candidate.pine]
+  - id: mom15_m10
+    name: "Trend Intensity (M10)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p3 0.15). Does better on shuffled markets than the real one."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.72, p2: 0.84, p3: 0.15}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2297
+    summary: "TII above 80 in, below 50 out."
+    files: [results/research_bots/momentum4/M10/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M10/candidate.pine]
+  - id: mom15_m05
+    name: "Straddle score (M05)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (lost in p3)."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [h4]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, real_cost, gate_1993]
+    failed: [p3_sharpe, p2p3_profit, stress_cost, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.74, p2: 1.00, p3: -0.48}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 1197
+    summary: "Distance to the n-bar low and high in normal moves, short and long sets."
+    files: [results/research_bots/momentum4/M05/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M05/candidate.pine]
+  - id: mom15_m13
+    name: "Quality momentum (M13)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p2 0.17, p3 0.40). Its extra multipliers lowered the plain votes' Sharpe."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [d1]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p2_sharpe, p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.73, p2: 0.17, p3: 0.40}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 2255
+    summary: "Trend votes scaled by path smoothness, acceleration and convexity."
+    files: [results/research_bots/momentum4/M13/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M13/candidate.pine]
+  - id: mom15_m09
+    name: "Clenow momentum (M09)"
+    study: mom15_study
+    verdict: near_miss
+    near_miss_of: [r5_multi_trend]
+    caveat: "NEAR-MISS (p3 0.49). The big-move filter removed no losers."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [h4]
+    uses: [vol_sizing, no_target, long_only, indicator_cross]
+    passed: [first_screen, p2_sharpe, p2p3_profit, real_cost, stress_cost, gate_1993]
+    failed: [p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.52, p2: 0.63, p3: 0.49}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: 1385
+    summary: "Regression slope x R2 above the 200-bar average."
+    files: [results/research_bots/momentum4/M09/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M09/candidate.pine]
+  - id: mom15_m15
+    name: "Close momentum (last 30 minutes) (M15)"
+    study: mom15_study
+    verdict: failed
+    caveat: "FAILED: lost over 2013-25. Third last-hour idea to fail; about $3 a trade before costs in p1, reversed in 2024-25."
+    sources: [mom15_thread]
+    markets: [nq]
+    timeframes: [m5]
+    uses: [time_window, vol_filter, session_exit]
+    passed: []
+    failed: [first_screen, real_cost, p3_sharpe, luck_shuffle, t_test, deflated_sharpe, beats_hold]
+    sharpe: {p1: 0.01, p2: 0.33, p3: -1.93}
+    sharpe_note: "Real MNQ cost, 0-2 MNQ. Holding 1 MNQ 1.05 / 0.53 / 0.94."
+    dollars_per_year: -198
+    summary: "15:30 to 16:00 in the day's direction when volatility is up."
+    files: [results/research_bots/momentum4/M15/RESULTS.md]
+    code: [scripts/research_bots/momentum4]
+    scripts: [results/research_bots/momentum4/M15/candidate.pine]
+
 lessons:
   - id: wide_stops
     name: Wide stops beat tight stops
@@ -3141,6 +3449,11 @@ lessons:
       - {strategy: r8_gold_western_short, note: "Shorts run over by the bull market."}
       - {strategy: r8_gold_fix_short, note: "Fix slide faded after 2015."}
       - {strategy: r7_asia_range, says: against, note: "On the Nasdaq the Asian range did not work (round 7)."}
+  - id: mom_long_nasdaq
+    name: "Slow momentum on MNQ is mostly being long the Nasdaq"
+    plain: "16 momentum strategies on MNQ (a reel's cross plus 15 published rules): nearly all make money long only, shorts lose for almost every one, and none passes the luck test - on shuffled years the same rules do about as well. Sharpe gaps to holding are inside luck, and the best two owe their lead to stepping back in 2022. Their real plus is smaller drops. On short bars the cost per trade decides: 1-minute trades make less than the 1.12-point cost."
+    ingredients: [vol_sizing, indicator_cross, long_only]
+    evidence: [mom15_m07, mom15_m06, mom15_m08, momi_cross, momx_cross]
 
 rules:
   - id: day_trading_loses
