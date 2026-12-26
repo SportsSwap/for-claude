@@ -76,3 +76,7 @@ Pine v6 (the lab standard; all lab scripts are v6) candidate.pine for each rule 
 chart, any stock or futures symbol, exposure from the formulas above, Position size: Auto = round(exposure) contracts
 on futures (0-2) / exposure x equity on stocks; title with lab status and "UNTESTED - needs to be backtested",
 <= 120 characters; NNQ History symbol and MARKETS_GOLD_ASX.md header rules; margin 0.
+
+## Addendum 2026-12-26 (before results): no MACD benchmark
+The user asked to drop the MACD(12,144,9) comparison completely ("forget about the macd one now"). The benchmarks are
+buy-and-hold MNQ and the momentum-cross pick (#54) only. Nothing else changes.
