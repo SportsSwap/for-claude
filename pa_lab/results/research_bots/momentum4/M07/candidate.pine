@@ -162,7 +162,7 @@ rollQuantile(float v, int w, int minp, float q) =>
 // the thread's ewvol: EW stdev of returns (span 35 days) x sqrt(252 days), floored at its 2-year 5% quantile
 ewVol(int bpdays) =>
     int span = 35 * bpdays
-    float bpy = 252.0 * bpdays
+    float bpy = timeframe.isweekly ? 52.0 : timeframe.ismonthly ? 12.0 : 252.0 * bpdays
     float r = close / close[1] - 1
     float v = ewStd(r, span) * math.sqrt(bpy)
     float fl = rollQuantile(v, int(2 * bpy), int(bpy / 2), 0.05)

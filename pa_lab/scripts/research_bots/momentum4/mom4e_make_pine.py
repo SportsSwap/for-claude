@@ -4,6 +4,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+if "--overwrite-reviewed-scripts" not in sys.argv:
+    raise SystemExit("M02, M03 and M06 candidate.pine were hand-fixed after this generator ran (PINE_REVIEW.md); "
+                     "re-running would undo the fixes. Pass --overwrite-reviewed-scripts only if you mean that.")
 from mom4e_pine_text import HEAD, TITLE, SHORT, LABEL  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[3] / "results" / "research_bots" / "momentum4"

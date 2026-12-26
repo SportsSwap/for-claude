@@ -80,7 +80,7 @@ bandPct  = input.float(10.0, "Stocks: trade only when the change is at least thi
 int tfMin = timeframe.isintraday ? int(math.round(timeframe.in_seconds() / 60)) : 0
 int bpdAuto = timeframe.isintraday ? (syminfo.type == "futures" or syminfo.type == "crypto" ? int(math.ceil(1380.0 / tfMin)) : int(math.ceil(390.0 / tfMin))) : 1
 int bpd = bpdIn > 0 ? bpdIn : bpdAuto
-float bpy = 252.0 * bpd
+float bpy = timeframe.isweekly ? 52.0 : timeframe.ismonthly ? 12.0 : 252.0 * bpd
 
 sc(float n) =>
     math.max(1, int(math.floor(n * scaleIn + 0.5)))
