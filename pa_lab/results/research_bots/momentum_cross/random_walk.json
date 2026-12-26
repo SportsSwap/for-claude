@@ -1,0 +1,130 @@
+{
+ "per_path": [
+  {
+   "seed": 0,
+   "path_buy_hold_sharpe": -0.19382308274494778,
+   "mean_gross_L": -0.23485012941880598,
+   "mean_gross_LS": -0.09534639122921001,
+   "share_positive_gross": 0.2847222222222222,
+   "pick_gross": 0.006058898688282496,
+   "max_gross": 0.6770636200582628,
+   "share_abs_t_gt_3.5": 0.006944444444444444,
+   "mean_real_cost": -0.8193322898647865
+  },
+  {
+   "seed": 1,
+   "path_buy_hold_sharpe": 0.7012767336314465,
+   "mean_gross_L": 0.5307014783555286,
+   "mean_gross_LS": 0.07518387608072431,
+   "share_positive_gross": 0.7986111111111112,
+   "pick_gross": 0.7928254903830125,
+   "max_gross": 0.9332516432914776,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.14375222884303643
+  },
+  {
+   "seed": 2,
+   "path_buy_hold_sharpe": 0.5983898704732876,
+   "mean_gross_L": 0.45372767638475775,
+   "mean_gross_LS": 0.12499353920406889,
+   "share_positive_gross": 0.875,
+   "pick_gross": 0.6484652538763104,
+   "max_gross": 0.8743605619870536,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.10636031593846279
+  },
+  {
+   "seed": 3,
+   "path_buy_hold_sharpe": -0.32448072908117875,
+   "mean_gross_L": -0.19379745339276594,
+   "mean_gross_LS": 0.012844042884539287,
+   "share_positive_gross": 0.3263888888888889,
+   "pick_gross": 0.04140644738309624,
+   "max_gross": 0.6084230594809555,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.9740467825183031
+  },
+  {
+   "seed": 4,
+   "path_buy_hold_sharpe": 0.20667983039329244,
+   "mean_gross_L": 0.15411475374619873,
+   "mean_gross_LS": 0.07217284093277525,
+   "share_positive_gross": 0.7152777777777778,
+   "pick_gross": 0.13914967528122021,
+   "max_gross": 0.48937928108604944,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.45859629447481676
+  },
+  {
+   "seed": 5,
+   "path_buy_hold_sharpe": -0.4625654724195867,
+   "mean_gross_L": -0.24417535152394715,
+   "mean_gross_LS": 0.08201842378781536,
+   "share_positive_gross": 0.3680555555555556,
+   "pick_gross": -0.05696975732802801,
+   "max_gross": 0.5099770321878526,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.7659751040610636
+  },
+  {
+   "seed": 6,
+   "path_buy_hold_sharpe": 0.25371313735932677,
+   "mean_gross_L": 0.11600923711522507,
+   "mean_gross_LS": -0.06932893591487646,
+   "share_positive_gross": 0.5555555555555556,
+   "pick_gross": 0.3669443983744796,
+   "max_gross": 0.4339136976900911,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.4875877791662196
+  },
+  {
+   "seed": 7,
+   "path_buy_hold_sharpe": -0.15623199959431494,
+   "mean_gross_L": -0.27866697082130554,
+   "mean_gross_LS": -0.23615430179705607,
+   "share_positive_gross": 0.19444444444444445,
+   "pick_gross": -0.2199208124402036,
+   "max_gross": 0.5120528904857143,
+   "share_abs_t_gt_3.5": 0.013888888888888888,
+   "mean_real_cost": -0.9307129068210949
+  },
+  {
+   "seed": 8,
+   "path_buy_hold_sharpe": -0.26721174201022313,
+   "mean_gross_L": -0.2923559476336426,
+   "mean_gross_LS": -0.15328965479614506,
+   "share_positive_gross": 0.1111111111111111,
+   "pick_gross": -0.2952942725155601,
+   "max_gross": 0.26952882805911244,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.9772170951456227
+  },
+  {
+   "seed": 9,
+   "path_buy_hold_sharpe": 0.18725795326132763,
+   "mean_gross_L": -0.020272853591347593,
+   "mean_gross_LS": -0.12951342852410924,
+   "share_positive_gross": 0.3263888888888889,
+   "pick_gross": 0.09317278521350025,
+   "max_gross": 0.56852208403161,
+   "share_abs_t_gt_3.5": 0.0,
+   "mean_real_cost": -0.754418759700843
+  }
+ ],
+ "mean_over_paths": {
+  "path_buy_hold_sharpe": 0.05430044992684298,
+  "mean_gross_L": -0.0009565560780104596,
+  "mean_gross_LS": -0.03164199893714738,
+  "share_positive_gross": 0.45555555555555555,
+  "pick_gross": 0.151583810691611,
+  "max_gross": 0.5876472698358179,
+  "share_abs_t_gt_3.5": 0.0020833333333333333,
+  "mean_real_cost": -0.6417999556534248
+ },
+ "se_over_paths": {
+  "mean_gross_L": 0.0966428201464247,
+  "mean_gross_LS": 0.0384855652179172,
+  "pick_gross": 0.11168186698011756
+ },
+ "corr_L_vs_path_buy_hold": 0.9578430361295801
+}

@@ -1,0 +1,120 @@
+// PASSED all but luck test (slot shuffle family-wise p 0.87, single p 0.19; Bonferroni and deflated Sharpe fail).
+//   Also NOT better than simply holding MNQ: whole-span Sharpe 0.84 vs 0.90 for buy and hold (but half the worst drop).
+// UNTESTED in TradingView - PA Lab momentum threshold cross (EA ForexLab reel), 2026-12-26. Paper trade / 1 contract only.
+// Lab result (Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test), lab pick
+//   = 4-hour bars, k 50, z 0.5, LONG ONLY, exit on the opposite signal. Real MNQ costs ($0.62 a side + 1 tick):
+//   Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.86 / 0.74 / 1.00 (135 trades, ~10 a year).
+//   About $2,400 a year on 1 MNQ, $233 a trade, worst drop about $5,900, worst month -$1,890, 6 losses in a row at most.
+//   Win rate 50%. Held 17 days (median; 25% under 8 days, 25% over 30 days, longest 79). In a trade ~63% of the time.
+//   Costs hardly matter (2x cost or +2 ticks a side: Sharpe 0.83). Losing years: 2015, 2016, 2018, 2022 (-$4,100).
+//   The reel's own long AND short version at the same settings is weak (Sharpe 0.04 / 0.44 / 0.27): shorts lost $13,000.
+//   NQ/MNQ only: not run on S&P, DAX, Nikkei, Russell, gold or ASX (your choice) - those are your own first tests.
+// Rules: M = close / close k bars ago - 1. Threshold = z x the standard deviation of M over the 200 bars ending at the
+//   PREVIOUS bar (completed bars only), so the lines scale to any symbol and timeframe by themselves.
+//   BUY at the close of the bar where M crosses above +threshold. SELL (to flat) at the close where M crosses below
+//   -threshold. Options: "Long and short" = the reel (a cross below goes short); "Momentum fades" = also close when M
+//   goes back through 0, then wait for a new cross. Optional 3 x ATR(14) stop (lab report-only: Sharpe 0.90 / 0.73 / 0.97).
+// CHART: MNQ1! (or NQ1!, NNQ1!), 4-hour candles, EXTENDED hours on (the lab used the whole 18:00-17:00 New York day;
+//   4-hour candles from 18:00: 18-22, 22-02, 02-06, 06-10, 10-14, 14-17). Any symbol and timeframe runs; only the lab
+//   pick settings on MNQ 4h were tested. (The lab's CFD data stops about 16:15 New York, so its last candle of the day
+//   closed then, not at 17:00: a few trades can differ by that last 45 minutes.)
+// SYDNEY: 4-hour candles close at about 14:00, 18:00, 22:00, 02:00, 06:00, 09:00 Sydney (Nov-Mar) and 12:00, 16:00,
+//   20:00, 00:00, 04:00, 07:00 (Apr-Sep). About half the lab's orders fell while you sleep (00:00-07:00): use a
+//   TradingView alert to a broker, or place it at the next candle you are awake for (not tested - a few hours late).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
+//   symbol" Auto) M and the threshold come from CME_MINI:MNQ1! / MES1! on the same timeframe (completed bars only);
+//   orders and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties
+//   (lab: NNQ cost 2.25 points a round trip -> about $240 a year on 1 NNQ).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (it uses no
+//   market hours: the threshold scales to each chart by itself). NOT tested in the lab on gold or ASX - those are your
+//   own first tests. Set real costs in Properties.
+//@version=6
+strategy("PASSED all but luck test - PA Lab Momentum threshold cross (MNQ 4h, long) - UNTESTED - needs to be backtested",
+     shorttitle = "Momentum cross", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = true, pyramiding = 0)
+
+kLen    = input.int(50, "k: compare the close with the close this many bars ago", minval = 1, tooltip = "Lab pick 50 (grid 10 / 20 / 50).")
+zMult   = input.float(0.5, "z: threshold = z x stdev of momentum", minval = 0.0, step = 0.5, tooltip = "Lab pick 0.5 (grid 0.5 / 1.0 / 1.5). 0 = plain momentum sign.")
+sdLen   = input.int(200, "Stdev length (bars, ending at the previous bar)", minval = 2, tooltip = "Lab: 200.")
+dirSel  = input.string("Long only (lab pick)", "Direction", options = ["Long only (lab pick)", "Long and short (the reel)"])
+exitSel = input.string("Opposite signal (lab pick)", "Exit", options = ["Opposite signal (lab pick)", "Momentum fades (M back through 0)"])
+useStop = input.bool(false, "3 x ATR(14) stop (lab report-only, off in the pick)")
+stopMul = input.float(3.0, "Stop: ATR multiple", minval = 0.1, step = 0.5)
+
+// ---- History symbol: NNQ / NES only trade since 24 Aug 2026; momentum and the threshold can come from MNQ1! / MES1!
+histIn = input.string("Auto", "History symbol (momentum source)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only M and the threshold are read from it (same timeframe, completed bars); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- momentum and the vol-scaled threshold (completed bars only: the stdev window ends at the previous bar)
+momCalc() =>
+    float m = close / close[kLen] - 1
+    float sdPrev = ta.stdev(m, sdLen)[1]          // Pine's default stdev is the population one, as in the lab
+    [m, sdPrev]
+
+[mLoc, sdLoc] = momCalc()
+[mSec, sdSec] = request.security(histTk, timeframe.period, momCalc(), lookahead = barmerge.lookahead_off)
+bool useHist = histTk != syminfo.tickerid
+float M  = useHist ? mSec : mLoc
+float th = zMult * (useHist ? sdSec : sdLoc)
+
+bool ready   = not na(M) and not na(M[1]) and not na(th) and not na(th[1])
+bool crossUp = ready and M[1] <= th[1] and M > th
+bool crossDn = ready and M[1] >= -th[1] and M < -th
+bool longOnly = dirSel == "Long only (lab pick)"
+bool fadeExit = exitSel == "Momentum fades (M back through 0)"
+float atr14 = ta.atr(14)
+
+var float stopLvl = na
+var int stopSide = 0
+bool isLong  = strategy.position_size > 0
+bool isShort = strategy.position_size < 0
+if strategy.position_size == 0
+    stopLvl := na
+    stopSide := 0
+
+// exits at this bar's close (a reversal in "Long and short" is done by the opposite entry below, not by a close)
+bool revToShort = crossDn and not longOnly
+if isLong and ((crossDn and longOnly) or (fadeExit and ready and M < 0 and not revToShort))
+    strategy.close("Long", comment = crossDn ? "Cross below" : "Momentum faded")
+if isShort and fadeExit and ready and M > 0 and not crossUp
+    strategy.close("Short", comment = "Momentum faded")
+
+// entries at this bar's close (only on a cross; after a fade exit it waits for a new cross)
+if crossUp and not isLong
+    strategy.entry("Long", strategy.long, qty = orderQty(), comment = "Cross above")
+    stopLvl := close - stopMul * atr14
+    stopSide := 1
+if revToShort and not isShort
+    strategy.entry("Short", strategy.short, qty = orderQty(), comment = "Cross below")
+    stopLvl := close + stopMul * atr14
+    stopSide := -1
+
+// optional stop, fixed at the entry bar's close - stopMul x ATR(14): fills on a touch, or at the open if price gaps
+if useStop and stopSide == 1 and not na(stopLvl)
+    strategy.exit("Stop L", from_entry = "Long", stop = stopLvl, comment = "ATR stop")
+if useStop and stopSide == -1 and not na(stopLvl)
+    strategy.exit("Stop S", from_entry = "Short", stop = stopLvl, comment = "ATR stop")
+
+plot(M, "Momentum M", color = color.new(color.blue, 0), linewidth = 2)
+plot(th, "+threshold", color = color.new(color.green, 0))
+plot(-th, "-threshold", color = color.new(color.red, 0))
+hline(0, "Zero", color = color.new(color.gray, 50))
+plotshape(crossUp, "Cross above", shape.triangleup, location.bottom, color.new(color.green, 0), size = size.tiny)
+plotshape(crossDn, "Cross below", shape.triangledown, location.top, color.new(color.red, 0), size = size.tiny)

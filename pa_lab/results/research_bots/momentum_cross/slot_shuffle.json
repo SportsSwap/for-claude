@@ -1,0 +1,16 @@
+{
+ "n_shuffles": 2000,
+ "statistic": "whole-span (Dec 2012 - Dec 2025) daily Sharpe at real MNQ cost",
+ "pick": "4h_k50_z0.5_L_opp",
+ "pick_real": 0.8437,
+ "pick_single_p": 0.18640679660169915,
+ "pick_familywise_p": 0.8705647176411794,
+ "null_max_median": 0.9513290035645132,
+ "null_max_p95": 1.1611691816470655,
+ "null_pick_median": 0.6822859877066908,
+ "null_pick_p95": 0.9715031811212465,
+ "null_mean_all_versions": 0.23303536442780326,
+ "versions_familywise_p_le_0.05": 0,
+ "best_version_real": "4h_k50_z1_L_opp",
+ "best_version_fam_p": 0.43228385807096453
+}
