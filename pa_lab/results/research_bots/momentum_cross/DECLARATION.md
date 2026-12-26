@@ -75,3 +75,9 @@ candidate.pine for the pick if it passes the first screen (else for the best ver
 Pine v6, any symbol and timeframe, the vol-scaled threshold, inputs for k, z, direction and exit, title with the lab
 status and "UNTESTED - needs to be backtested", MARKETS_GOLD_ASX.md and NNQ header rules, margin 0, Position size
 Auto = 1 contract on futures.
+
+## Addendum 2026-12-26 (before results): MNQ only
+The user said the other markets do not need to be tested ("You don't have to run the tests on the others I think it
+should be fine"). So the unchanged-pick runs on ES/MES, DAX, Nikkei, Russell, gold and the ASX are dropped. The
+"second market" item of the pass bar is therefore not tested and is reported as "not run (user's choice)".
+Everything else is unchanged.
