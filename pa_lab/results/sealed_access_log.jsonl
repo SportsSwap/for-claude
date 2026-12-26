@@ -1053,3 +1053,5 @@
 {"utc": "2026-12-26T07:51:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 20305, "argv": ["-c"]}
 {"utc": "2026-12-26T07:53:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 21188, "argv": ["-c"]}
 {"utc": "2026-12-26T07:53:16+00:00", "event": "unlock_close", "step": "final_test", "pid": 21188, "argv": ["-c"]}
+{"utc": "2026-12-26T07:54:33+00:00", "event": "unlock_open", "step": "final_test", "pid": 21445, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4v/chk.py"]}
+{"utc": "2026-12-26T07:54:33+00:00", "event": "unlock_close", "step": "final_test", "pid": 21445, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4v/chk.py"]}
