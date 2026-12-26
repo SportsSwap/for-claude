@@ -873,3 +873,175 @@
 {"utc": "2026-12-26T06:29:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 30800, "argv": ["-c"]}
 {"utc": "2026-12-26T06:30:20+00:00", "event": "unlock_open", "step": "final_test", "pid": 30913, "argv": ["-c"]}
 {"utc": "2026-12-26T06:30:20+00:00", "event": "unlock_close", "step": "final_test", "pid": 30913, "argv": ["-c"]}
+{"utc": "2026-12-26T07:16:49+00:00", "event": "unlock_open", "step": "final_test", "pid": 10031, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momi_peek.py"]}
+{"utc": "2026-12-26T07:16:50+00:00", "event": "unlock_close", "step": "final_test", "pid": 10031, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momi_peek.py"]}
+{"utc": "2026-12-26T07:23:18+00:00", "event": "unlock_open", "step": "final_test", "pid": 11103, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_repro.py"]}
+{"utc": "2026-12-26T07:23:18+00:00", "event": "unlock_close", "step": "final_test", "pid": 11103, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_repro.py"]}
+{"utc": "2026-12-26T07:23:59+00:00", "event": "unlock_open", "step": "final_test", "pid": 11195, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "build"]}
+{"utc": "2026-12-26T07:24:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 11195, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "build"]}
+{"utc": "2026-12-26T07:24:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 11195, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "build"]}
+{"utc": "2026-12-26T07:24:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 11195, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "build"]}
+{"utc": "2026-12-26T07:24:08+00:00", "event": "unlock_open", "step": "final_test", "pid": 11265, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "grid"]}
+{"utc": "2026-12-26T07:24:08+00:00", "event": "unlock_close", "step": "final_test", "pid": 11265, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "grid"]}
+{"utc": "2026-12-26T07:24:10+00:00", "event": "unlock_open", "step": "final_test", "pid": 11372, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_grid.py"]}
+{"utc": "2026-12-26T07:24:11+00:00", "event": "unlock_close", "step": "final_test", "pid": 11372, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_grid.py"]}
+{"utc": "2026-12-26T07:24:43+00:00", "event": "unlock_open", "step": "final_test", "pid": 11810, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_repro.py"]}
+{"utc": "2026-12-26T07:24:43+00:00", "event": "unlock_close", "step": "final_test", "pid": 11810, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_repro.py"]}
+{"utc": "2026-12-26T07:25:15+00:00", "event": "unlock_open", "step": "final_test", "pid": 11906, "argv": ["x", "shuffle", "3", "999"]}
+{"utc": "2026-12-26T07:25:15+00:00", "event": "unlock_close", "step": "final_test", "pid": 11906, "argv": ["x", "shuffle", "3", "999"]}
+{"utc": "2026-12-26T07:25:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 11916, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_pick.py", "15", "50", "1.5", "S2", "F1", "L"]}
+{"utc": "2026-12-26T07:25:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 11916, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_pick.py", "15", "50", "1.5", "S2", "F1", "L"]}
+{"utc": "2026-12-26T07:25:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 12021, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_gap.py"]}
+{"utc": "2026-12-26T07:25:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 12021, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_gap.py"]}
+{"utc": "2026-12-26T07:26:07+00:00", "event": "unlock_open", "step": "final_test", "pid": 12072, "argv": ["scripts/research_bots/momentum4/mom4c_run.py", "prep"]}
+{"utc": "2026-12-26T07:26:07+00:00", "event": "unlock_close", "step": "final_test", "pid": 12072, "argv": ["scripts/research_bots/momentum4/mom4c_run.py", "prep"]}
+{"utc": "2026-12-26T07:26:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 12106, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4/chk_bars.py"]}
+{"utc": "2026-12-26T07:26:15+00:00", "event": "unlock_close", "step": "final_test", "pid": 12106, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4/chk_bars.py"]}
+{"utc": "2026-12-26T07:26:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 12119, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:17+00:00", "event": "unlock_open", "step": "final_test", "pid": 12106, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4/chk_bars.py"]}
+{"utc": "2026-12-26T07:26:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 12119, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 12106, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4/chk_bars.py"]}
+{"utc": "2026-12-26T07:26:19+00:00", "event": "unlock_open", "step": "final_test", "pid": 12119, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:19+00:00", "event": "unlock_close", "step": "final_test", "pid": 12119, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:30+00:00", "event": "unlock_open", "step": "final_test", "pid": 12178, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4/t1.py"]}
+{"utc": "2026-12-26T07:26:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 12178, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4/t1.py"]}
+{"utc": "2026-12-26T07:26:30+00:00", "event": "unlock_open", "step": "final_test", "pid": 12184, "argv": ["-c"]}
+{"utc": "2026-12-26T07:26:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 12184, "argv": ["-c"]}
+{"utc": "2026-12-26T07:26:42+00:00", "event": "unlock_open", "step": "final_test", "pid": 12265, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:42+00:00", "event": "unlock_close", "step": "final_test", "pid": 12265, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:42+00:00", "event": "unlock_open", "step": "final_test", "pid": 12265, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:42+00:00", "event": "unlock_close", "step": "final_test", "pid": 12265, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "main"]}
+{"utc": "2026-12-26T07:26:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 12283, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "shuffle", "1000"]}
+{"utc": "2026-12-26T07:26:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 12283, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "shuffle", "1000"]}
+{"utc": "2026-12-26T07:27:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 12331, "argv": ["-"]}
+{"utc": "2026-12-26T07:27:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 12331, "argv": ["-"]}
+{"utc": "2026-12-26T07:27:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 12331, "argv": ["-"]}
+{"utc": "2026-12-26T07:27:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 12331, "argv": ["-"]}
+{"utc": "2026-12-26T07:27:20+00:00", "event": "unlock_open", "step": "final_test", "pid": 12385, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "4"]}
+{"utc": "2026-12-26T07:27:20+00:00", "event": "unlock_open", "step": "final_test", "pid": 12383, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "2"]}
+{"utc": "2026-12-26T07:27:20+00:00", "event": "unlock_open", "step": "final_test", "pid": 12382, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "1"]}
+{"utc": "2026-12-26T07:27:21+00:00", "event": "unlock_open", "step": "final_test", "pid": 12384, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "3"]}
+{"utc": "2026-12-26T07:27:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 12385, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "4"]}
+{"utc": "2026-12-26T07:27:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 12383, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "2"]}
+{"utc": "2026-12-26T07:27:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 12382, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "1"]}
+{"utc": "2026-12-26T07:27:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 12384, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "250", "3"]}
+{"utc": "2026-12-26T07:27:28+00:00", "event": "unlock_open", "step": "final_test", "pid": 12418, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "grid"]}
+{"utc": "2026-12-26T07:27:29+00:00", "event": "unlock_close", "step": "final_test", "pid": 12418, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "grid"]}
+{"utc": "2026-12-26T07:27:45+00:00", "event": "unlock_open", "step": "final_test", "pid": 12454, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "data"]}
+{"utc": "2026-12-26T07:27:45+00:00", "event": "unlock_close", "step": "final_test", "pid": 12454, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "data"]}
+{"utc": "2026-12-26T07:27:48+00:00", "event": "unlock_open", "step": "final_test", "pid": 12469, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "report"]}
+{"utc": "2026-12-26T07:27:48+00:00", "event": "unlock_close", "step": "final_test", "pid": 12469, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "report"]}
+{"utc": "2026-12-26T07:27:50+00:00", "event": "unlock_open", "step": "final_test", "pid": 12480, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "luck"]}
+{"utc": "2026-12-26T07:27:50+00:00", "event": "unlock_close", "step": "final_test", "pid": 12480, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "luck"]}
+{"utc": "2026-12-26T07:27:52+00:00", "event": "unlock_open", "step": "final_test", "pid": 12489, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "data"]}
+{"utc": "2026-12-26T07:27:53+00:00", "event": "unlock_close", "step": "final_test", "pid": 12489, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "data"]}
+{"utc": "2026-12-26T07:27:54+00:00", "event": "unlock_open", "step": "final_test", "pid": 12489, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "data"]}
+{"utc": "2026-12-26T07:27:54+00:00", "event": "unlock_close", "step": "final_test", "pid": 12489, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "data"]}
+{"utc": "2026-12-26T07:28:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 12509, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "grid"]}
+{"utc": "2026-12-26T07:28:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 12509, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "grid"]}
+{"utc": "2026-12-26T07:28:04+00:00", "event": "unlock_open", "step": "final_test", "pid": 12518, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4d/chk.py"]}
+{"utc": "2026-12-26T07:28:04+00:00", "event": "unlock_close", "step": "final_test", "pid": 12518, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4d/chk.py"]}
+{"utc": "2026-12-26T07:28:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 12546, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_x.py"]}
+{"utc": "2026-12-26T07:28:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 12546, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_x.py"]}
+{"utc": "2026-12-26T07:28:25+00:00", "event": "unlock_open", "step": "final_test", "pid": 12594, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4d/chk2.py"]}
+{"utc": "2026-12-26T07:28:25+00:00", "event": "unlock_close", "step": "final_test", "pid": 12594, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4d/chk2.py"]}
+{"utc": "2026-12-26T07:28:28+00:00", "event": "unlock_open", "step": "final_test", "pid": 12605, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "report"]}
+{"utc": "2026-12-26T07:28:28+00:00", "event": "unlock_close", "step": "final_test", "pid": 12605, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "report"]}
+{"utc": "2026-12-26T07:28:37+00:00", "event": "unlock_open", "step": "final_test", "pid": 12631, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "grid"]}
+{"utc": "2026-12-26T07:28:37+00:00", "event": "unlock_close", "step": "final_test", "pid": 12631, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "grid"]}
+{"utc": "2026-12-26T07:28:45+00:00", "event": "unlock_open", "step": "final_test", "pid": 12654, "argv": ["x"]}
+{"utc": "2026-12-26T07:28:45+00:00", "event": "unlock_close", "step": "final_test", "pid": 12654, "argv": ["x"]}
+{"utc": "2026-12-26T07:28:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 12659, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "bench"]}
+{"utc": "2026-12-26T07:28:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 12659, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "bench"]}
+{"utc": "2026-12-26T07:28:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 12659, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "bench"]}
+{"utc": "2026-12-26T07:28:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 12659, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "bench"]}
+{"utc": "2026-12-26T07:28:57+00:00", "event": "unlock_open", "step": "final_test", "pid": 12765, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "report"]}
+{"utc": "2026-12-26T07:28:57+00:00", "event": "unlock_open", "step": "final_test", "pid": 12784, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "grid"]}
+{"utc": "2026-12-26T07:28:57+00:00", "event": "unlock_close", "step": "final_test", "pid": 12784, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "grid"]}
+{"utc": "2026-12-26T07:28:57+00:00", "event": "unlock_close", "step": "final_test", "pid": 12765, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "report"]}
+{"utc": "2026-12-26T07:28:58+00:00", "event": "unlock_open", "step": "final_test", "pid": 12765, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "report"]}
+{"utc": "2026-12-26T07:28:58+00:00", "event": "unlock_close", "step": "final_test", "pid": 12765, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "report"]}
+{"utc": "2026-12-26T07:29:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 12742, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "shuffle", "1000", "2"]}
+{"utc": "2026-12-26T07:29:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 12742, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "shuffle", "1000", "2"]}
+{"utc": "2026-12-26T07:29:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 12821, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "ext"]}
+{"utc": "2026-12-26T07:29:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 12821, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "ext"]}
+{"utc": "2026-12-26T07:29:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 12743, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "placebo"]}
+{"utc": "2026-12-26T07:29:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 12743, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "placebo"]}
+{"utc": "2026-12-26T07:29:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 12744, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "rw", "200"]}
+{"utc": "2026-12-26T07:29:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 12744, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "rw", "200"]}
+{"utc": "2026-12-26T07:29:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 12741, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "shuffle", "1000", "1"]}
+{"utc": "2026-12-26T07:29:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 12741, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "shuffle", "1000", "1"]}
+{"utc": "2026-12-26T07:29:05+00:00", "event": "unlock_open", "step": "final_test", "pid": 12848, "argv": ["x"]}
+{"utc": "2026-12-26T07:29:05+00:00", "event": "unlock_close", "step": "final_test", "pid": 12848, "argv": ["x"]}
+{"utc": "2026-12-26T07:29:06+00:00", "event": "unlock_open", "step": "final_test", "pid": 12848, "argv": ["x"]}
+{"utc": "2026-12-26T07:29:06+00:00", "event": "unlock_close", "step": "final_test", "pid": 12848, "argv": ["x"]}
+{"utc": "2026-12-26T07:29:11+00:00", "event": "unlock_open", "step": "final_test", "pid": 12865, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "report"]}
+{"utc": "2026-12-26T07:29:11+00:00", "event": "unlock_close", "step": "final_test", "pid": 12865, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "report"]}
+{"utc": "2026-12-26T07:29:25+00:00", "event": "unlock_open", "step": "final_test", "pid": 12895, "argv": ["-c"]}
+{"utc": "2026-12-26T07:29:25+00:00", "event": "unlock_close", "step": "final_test", "pid": 12895, "argv": ["-c"]}
+{"utc": "2026-12-26T07:29:26+00:00", "event": "unlock_open", "step": "final_test", "pid": 12908, "argv": ["-"]}
+{"utc": "2026-12-26T07:29:26+00:00", "event": "unlock_close", "step": "final_test", "pid": 12908, "argv": ["-"]}
+{"utc": "2026-12-26T07:29:30+00:00", "event": "unlock_open", "step": "final_test", "pid": 12928, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "grid"]}
+{"utc": "2026-12-26T07:29:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 12928, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "grid"]}
+{"utc": "2026-12-26T07:29:39+00:00", "event": "unlock_open", "step": "final_test", "pid": 12990, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "report"]}
+{"utc": "2026-12-26T07:29:39+00:00", "event": "unlock_close", "step": "final_test", "pid": 12990, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "report"]}
+{"utc": "2026-12-26T07:29:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 12968, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle4h", "500", "22"]}
+{"utc": "2026-12-26T07:29:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 12968, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle4h", "500", "22"]}
+{"utc": "2026-12-26T07:29:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 12966, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle1d", "1000", "12"]}
+{"utc": "2026-12-26T07:29:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 12966, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle1d", "1000", "12"]}
+{"utc": "2026-12-26T07:29:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 12965, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle1d", "1000", "11"]}
+{"utc": "2026-12-26T07:29:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 12965, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle1d", "1000", "11"]}
+{"utc": "2026-12-26T07:29:48+00:00", "event": "unlock_open", "step": "final_test", "pid": 12967, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle4h", "500", "21"]}
+{"utc": "2026-12-26T07:29:48+00:00", "event": "unlock_close", "step": "final_test", "pid": 12967, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "shuffle4h", "500", "21"]}
+{"utc": "2026-12-26T07:29:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 13068, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "shuffle", "B", "1000", "2"]}
+{"utc": "2026-12-26T07:29:55+00:00", "event": "unlock_close", "step": "final_test", "pid": 13068, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "shuffle", "B", "1000", "2"]}
+{"utc": "2026-12-26T07:29:56+00:00", "event": "unlock_open", "step": "final_test", "pid": 13066, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "shuffle", "A", "1000", "1"]}
+{"utc": "2026-12-26T07:29:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 13066, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "shuffle", "A", "1000", "1"]}
+{"utc": "2026-12-26T07:30:08+00:00", "event": "unlock_open", "step": "final_test", "pid": 13094, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "extras"]}
+{"utc": "2026-12-26T07:30:09+00:00", "event": "unlock_close", "step": "final_test", "pid": 13094, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "extras"]}
+{"utc": "2026-12-26T07:30:13+00:00", "event": "unlock_open", "step": "final_test", "pid": 13110, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "report"]}
+{"utc": "2026-12-26T07:30:13+00:00", "event": "unlock_close", "step": "final_test", "pid": 13110, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "report"]}
+{"utc": "2026-12-26T07:30:56+00:00", "event": "unlock_open", "step": "final_test", "pid": 13265, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "placebo"]}
+{"utc": "2026-12-26T07:30:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 13265, "argv": ["scripts/research_bots/momentum4/mom4a_run.py", "placebo"]}
+{"utc": "2026-12-26T07:32:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 13371, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "rw", "60"]}
+{"utc": "2026-12-26T07:32:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 13371, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "rw", "60"]}
+{"utc": "2026-12-26T07:32:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 13370, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "placebo", "1000", "31"]}
+{"utc": "2026-12-26T07:32:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 13370, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "placebo", "1000", "31"]}
+{"utc": "2026-12-26T07:33:50+00:00", "event": "unlock_open", "step": "final_test", "pid": 13536, "argv": ["scripts/research_bots/momentum4/mom4e_pinecheck.py"]}
+{"utc": "2026-12-26T07:33:50+00:00", "event": "unlock_close", "step": "final_test", "pid": 13536, "argv": ["scripts/research_bots/momentum4/mom4e_pinecheck.py"]}
+{"utc": "2026-12-26T07:38:19+00:00", "event": "unlock_open", "step": "final_test", "pid": 14093, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_header.py"]}
+{"utc": "2026-12-26T07:38:20+00:00", "event": "unlock_close", "step": "final_test", "pid": 14093, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_header.py"]}
+{"utc": "2026-12-26T07:38:52+00:00", "event": "unlock_open", "step": "final_test", "pid": 14194, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_f1.py"]}
+{"utc": "2026-12-26T07:38:53+00:00", "event": "unlock_close", "step": "final_test", "pid": 14194, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_f1.py"]}
+{"utc": "2026-12-26T07:39:29+00:00", "event": "unlock_open", "step": "final_test", "pid": 14325, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_shuffle.py"]}
+{"utc": "2026-12-26T07:39:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 14325, "argv": ["scripts/research_bots/momentum_intraday/verify/momiv_shuffle.py"]}
+{"utc": "2026-12-26T07:39:52+00:00", "event": "unlock_open", "step": "final_test", "pid": 14378, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "luck"]}
+{"utc": "2026-12-26T07:39:52+00:00", "event": "unlock_close", "step": "final_test", "pid": 14378, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "luck"]}
+{"utc": "2026-12-26T07:40:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 14427, "argv": ["-c"]}
+{"utc": "2026-12-26T07:40:16+00:00", "event": "unlock_close", "step": "final_test", "pid": 14427, "argv": ["-c"]}
+{"utc": "2026-12-26T07:42:54+00:00", "event": "unlock_open", "step": "final_test", "pid": 15301, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_d.py"]}
+{"utc": "2026-12-26T07:42:55+00:00", "event": "unlock_close", "step": "final_test", "pid": 15301, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/momiv_d.py"]}
+{"utc": "2026-12-26T07:44:15+00:00", "event": "unlock_open", "step": "final_test", "pid": 16382, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "38", "7"]}
+{"utc": "2026-12-26T07:44:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 16381, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "39", "6"]}
+{"utc": "2026-12-26T07:44:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 16382, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "38", "7"]}
+{"utc": "2026-12-26T07:44:17+00:00", "event": "unlock_open", "step": "final_test", "pid": 16476, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "filters"]}
+{"utc": "2026-12-26T07:44:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 16476, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "filters"]}
+{"utc": "2026-12-26T07:44:17+00:00", "event": "unlock_open", "step": "final_test", "pid": 16380, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "39", "5"]}
+{"utc": "2026-12-26T07:44:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 16381, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "39", "6"]}
+{"utc": "2026-12-26T07:44:18+00:00", "event": "unlock_close", "step": "final_test", "pid": 16380, "argv": ["scripts/research_bots/momentum_intraday/momi_run.py", "shuffle", "39", "5"]}
+{"utc": "2026-12-26T07:44:21+00:00", "event": "unlock_open", "step": "final_test", "pid": 16553, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "luck"]}
+{"utc": "2026-12-26T07:44:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 16553, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "luck"]}
+{"utc": "2026-12-26T07:44:35+00:00", "event": "unlock_open", "step": "final_test", "pid": 16710, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "report"]}
+{"utc": "2026-12-26T07:44:35+00:00", "event": "unlock_close", "step": "final_test", "pid": 16710, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "report"]}
+{"utc": "2026-12-26T07:44:43+00:00", "event": "unlock_open", "step": "final_test", "pid": 16864, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "luck"]}
+{"utc": "2026-12-26T07:44:43+00:00", "event": "unlock_close", "step": "final_test", "pid": 16864, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "luck"]}
+{"utc": "2026-12-26T07:45:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 17007, "argv": ["-c"]}
+{"utc": "2026-12-26T07:45:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 17007, "argv": ["-c"]}
+{"utc": "2026-12-26T07:45:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 17043, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "rw"]}
+{"utc": "2026-12-26T07:45:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 17043, "argv": ["scripts/research_bots/momentum4/mom4d_run.py", "rw"]}
+{"utc": "2026-12-26T07:45:29+00:00", "event": "unlock_open", "step": "final_test", "pid": 17278, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "rw", "200"]}
+{"utc": "2026-12-26T07:45:29+00:00", "event": "unlock_close", "step": "final_test", "pid": 17278, "argv": ["scripts/research_bots/momentum4/mom4b_run.py", "rw", "200"]}
+{"utc": "2026-12-26T07:46:32+00:00", "event": "unlock_open", "step": "final_test", "pid": 17793, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "placebo", "2000"]}
+{"utc": "2026-12-26T07:46:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 17793, "argv": ["scripts/research_bots/momentum4/mom4e_run.py", "placebo", "2000"]}
+{"utc": "2026-12-26T07:47:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 18446, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4e_ep.py"]}
+{"utc": "2026-12-26T07:47:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 18446, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4e_ep.py"]}

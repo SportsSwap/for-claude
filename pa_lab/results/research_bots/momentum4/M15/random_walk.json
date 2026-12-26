@@ -1,0 +1,106 @@
+{
+ "n_seeds": 12,
+ "n_days": 1400,
+ "session": "24h, lab_checks.random_walk_bars, driftless and +15%/yr",
+ "by_version": {
+  "0.0|gate=off,m04=off,dir=both": {
+   "mean_gross": -0.0004,
+   "se": 0.0997,
+   "mean_real": -1.1018,
+   "trades": 1399.0
+  },
+  "0.0|gate=off,m04=off,dir=long": {
+   "mean_gross": 0.1006,
+   "se": 0.1109,
+   "mean_real": -0.6763,
+   "trades": 701.5833
+  },
+  "0.0|gate=off,m04=on,dir=both": {
+   "mean_gross": -0.0079,
+   "se": 0.1015,
+   "mean_real": -0.7299,
+   "trades": 597.6667
+  },
+  "0.0|gate=off,m04=on,dir=long": {
+   "mean_gross": 0.0527,
+   "se": 0.1082,
+   "mean_real": -0.5478,
+   "trades": 438.8333
+  },
+  "0.0|gate=on,m04=off,dir=both": {
+   "mean_gross": -0.0581,
+   "se": 0.1389,
+   "mean_real": -0.8649,
+   "trades": 753.0833
+  },
+  "0.0|gate=on,m04=off,dir=long": {
+   "mean_gross": -0.0252,
+   "se": 0.1171,
+   "mean_real": -0.5985,
+   "trades": 376.3333
+  },
+  "0.0|gate=on,m04=on,dir=both": {
+   "mean_gross": -0.0845,
+   "se": 0.1179,
+   "mean_real": -0.6621,
+   "trades": 378.6667
+  },
+  "0.0|gate=on,m04=on,dir=long": {
+   "mean_gross": -0.0915,
+   "se": 0.1203,
+   "mean_real": -0.5744,
+   "trades": 275.5
+  },
+  "0.15|gate=off,m04=off,dir=both": {
+   "mean_gross": 0.0395,
+   "se": 0.1366,
+   "mean_real": -0.72,
+   "trades": 1399.0
+  },
+  "0.15|gate=off,m04=off,dir=long": {
+   "mean_gross": 0.185,
+   "se": 0.1355,
+   "mean_real": -0.3652,
+   "trades": 740.4167
+  },
+  "0.15|gate=off,m04=on,dir=both": {
+   "mean_gross": 0.1065,
+   "se": 0.1287,
+   "mean_real": -0.3696,
+   "trades": 626.75
+  },
+  "0.15|gate=off,m04=on,dir=long": {
+   "mean_gross": 0.1559,
+   "se": 0.1277,
+   "mean_real": -0.301,
+   "trades": 593.5
+  },
+  "0.15|gate=on,m04=off,dir=both": {
+   "mean_gross": -0.054,
+   "se": 0.1573,
+   "mean_real": -0.5709,
+   "trades": 755.0
+  },
+  "0.15|gate=on,m04=off,dir=long": {
+   "mean_gross": 0.0195,
+   "se": 0.13,
+   "mean_real": -0.3575,
+   "trades": 398.6667
+  },
+  "0.15|gate=on,m04=on,dir=both": {
+   "mean_gross": -0.0166,
+   "se": 0.1347,
+   "mean_real": -0.3947,
+   "trades": 397.9167
+  },
+  "0.15|gate=on,m04=on,dir=long": {
+   "mean_gross": 0.0109,
+   "se": 0.1248,
+   "mean_real": -0.3526,
+   "trades": 377.0833
+  }
+ },
+ "mean_gross_no_drift": -0.014296575444204767,
+ "se_no_drift": 0.09973007210298519,
+ "mean_gross_drift": 0.055835789617672694
+}

@@ -1,0 +1,14 @@
+{
+ "pick": "gate=on,m04=off,dir=both",
+ "positive_real_of_8": {
+  "p1": 1,
+  "p2": 6,
+  "p3": 0,
+  "all": 0,
+  "p1_p2_p3": 0
+ },
+ "sd_sharpe_all_versions": 0.26362690086017937,
+ "days": 3090,
+ "first_day": "2012-12-03",
+ "last_day": "2025-12-31"
+}
