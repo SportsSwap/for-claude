@@ -1,0 +1,180 @@
+// NEAR-MISS - failed Aug 2024-2025: Sharpe 0.20 there, the lab needs 0.5 in both late periods. The luck tests fail
+//   too (slot shuffle: single p 0.23, over the rule's own versions p 0.85).
+//   Also NOT better than simply holding MNQ: whole-span Sharpe 0.84 vs 0.90 for buy and hold (#54: 0.84).
+// UNTESTED in TradingView - PA Lab M12 52-week-high anchor (trend, sized by distance from the high), 2026-12-26.
+//   Source: the user's momentum research thread (George & Hwang's 52-week-high idea on top of two trend signs).
+//   Paper trade / 1 contract only.
+// Lab result (Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test), lab pick
+//   = 4-hour bars, look-back scale 0.5, LONG ONLY (6 versions tried, picked on 2013-Sep 2021 only). Real MNQ costs
+//   ($0.62 a side + 1 tick): Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.84 / 1.19 / 0.20.
+//   WEAK LATELY: 2024 made only $390 while holding 1 MNQ made $8,400.
+//   About $2,200 a year (holding 0, 1 or 2 MNQ, 0.73 on average), worst drop about $7,100, worst month -$2,000, 10 losses
+//   in a row at most. 358 trades (~27 a year, ~58 orders a year with size changes), win rate 35%. Held 1 day (median; many
+//   quick in-and-outs; 25% over 8 days, longest 76). In the market 58% of the time. Losing years: 2015 (-$220), 2018 (-$530).
+//   It made $570 in 2022, when holding lost $10,800. 2x cost: Sharpe 0.78 / 1.17 / 0.18.
+//   Buy and hold 1 MNQ, same days: 1.05 / 0.53 / 0.94, $3,400 a year, worst drop $11,800.
+//   As the thread sent it (DAILY chart, scale 1): 0.76 / 0.88 / 1.02, $3,000 a year, worst drop $7,500, ~12 orders a year.
+//   That was not the lab's pick by the rule written down beforehand, but it is steadier, needs one look a day and is easy
+//   to place from Sydney - set the chart to daily and "Look-back scale" to 1 to test it (whole-span Sharpe 0.80).
+// Rules (lengths below are BEFORE the scale; the lab pick halves them: 126-bar return and high, 100-bar average):
+//   Two trend votes: close above the close 252 bars ago, and close above its 200-bar average. Both up = long. Split or
+//   both down = flat. The size is then cut when price is far under its 252-bar highest close: full at 95% of the high or
+//   more, half at 80% or less, in a straight line between.
+//   PLAINLY: on the lab pick (4-hour bars, 126 bars = about ONE MONTH, not 52 weeks) that cut never changed the number of
+//   contracts, so the "52-week-high" part did nothing here - it is a two-vote trend rule.
+//   Size: exposure = weight x 20% / the market's volatility (average of the last ~35 days), at most 2. Contracts =
+//   round(exposure), checked at every candle close. No stop, no target. Orders fill at the next candle's open.
+// CHART: MNQ1! (or NQ1!, NNQ1!), 4-hour candles, EXTENDED hours on (the lab used the whole 18:00-17:00 New York day; 4-hour
+//   candles from 18:00: 18-22, 22-02, 02-06, 06-10, 10-14, 14-17). Any symbol and timeframe runs; only MNQ was tested.
+//   The lab's CFD data stops about 16:15 New York, so its last candle of the day closed then, not at 17:00. It also has no
+//   overnight minutes (16:15-02:00) for most of 2015, all of 2016-2017 and early 2018: ~4 candles a day instead of 6. In
+//   those years the look-backs covered ~1.5 times as many days and the volatility read ~20-30% too high (smaller size),
+//   so your TradingView run will differ most there.
+//   QQQ, SPY and stocks: regular hours give only 2 four-hour candles a day, so the look-backs span 3 times as many days -
+//   NOT the tested rule. 1-hour candles on QQQ (~7 a day) are closer. Also a new, untested version.
+// SYDNEY: 4-hour candles close at about 14:00, 18:00, 22:00, 02:00, 06:00, 09:00 Sydney (Nov-Mar) and 12:00, 16:00, 20:00,
+//   00:00, 04:00, 07:00 (Apr-Sep). The order goes in as the next candle opens (the same moment; after the 17:00 New York
+//   close, one hour later). About half the lab's orders fell while you sleep (56% in 00:00-07:00): use a TradingView
+//   alert to a broker, or place it at the next candle you are awake for (not tested - a few hours late).
+// Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2); exposure x equity on stocks, ETFs, indices
+//   and coins (in 10% steps - not lab tested). Margin check off (margin 0%) so futures trade on a $10k test account.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. For MNQ set Settings > Properties: commission $0.62
+//   per contract per side + slippage 1 tick (the preset is about $1.50 a side, more than the real cost).
+// History: MNQ1! only starts in May 2019, too short for the look-backs. "History symbol" Auto reads the signal and the
+//   volatility from CME_MINI:NQ1! on MNQ and NNQ charts (ES1! on MES and NES, GC1! on 1OZ, AP1! on AM1!); orders and
+//   fills stay on the chart. A grey background = not enough history yet, no trades. If grey stays long on MNQ1!, put
+//   the script on NQ1! instead (1 NQ = 10 MNQ in dollars).
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point, trading since 24 Aug 2026) work too. NNQ's 0.5-point tick doubles the
+//   slippage in points: set it in Properties (lab: NNQ cost 2.25 points a round trip -> about $210 a year at 1x NNQ).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (it uses no
+//   market hours; the volatility sizing scales to each chart). NOT tested in the lab on gold or ASX - those are your own
+//   first tests. Set real costs in Properties. Big contracts (GC, NQ, AP) at 1 contract are much larger than 1 MNQ.
+//@version=6
+strategy("NEAR-MISS - failed Aug 2024-25 - PA Lab M12 52-week-high anchor (MNQ 4h, long) - UNTESTED - needs to be backtested",
+     shorttitle = "M12 High anchor", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 1500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 0)
+
+scaleIn = input.float(0.5, "Look-back scale", minval = 0.1, step = 0.5, group = "Rule", tooltip = "Multiplies every look-back below. Lab grid 0.5 / 1 / 2; lab pick 0.5 on 4-hour bars.")
+nHigh  = input.int(252, "Return and highest-close look-back (bars)", minval = 1, group = "Rule")
+nMa    = input.int(200, "Moving average (bars)", minval = 1, group = "Rule")
+useAnc = input.bool(true, "Cut the size when price is far below its highest close", group = "Rule", tooltip = "Lab: on. Full size at 95% of the highest close or more, half size at 80% or less. On the lab pick it never changed the number of contracts.")
+bool longOnly = true                                       // this rule only buys
+
+// ---- sizing
+targetVol = input.float(20.0, "Target volatility, % a year", minval = 1.0, group = "Size", tooltip = "Lab: 20. Exposure = weight x 20% / the market's own volatility.") / 100
+capExp    = input.float(2.0, "Largest exposure (x)", minval = 0.1, group = "Size", tooltip = "Lab: 2, so 0, 1 or 2 contracts.")
+baseCon   = input.float(1.0, "Futures: contracts at exposure 1.0", minval = 0.1, group = "Size", tooltip = "Lab main result: 1 (holds round(exposure) = 0, 1 or 2 contracts). 5 = finer steps, 0 to 10 contracts.")
+sizeMode  = input.string("Auto", "Position size", options = ["Auto", "Contracts = round(exposure)", "Exposure x equity"], group = "Size", tooltip = "Auto = round(exposure) contracts on futures; exposure x equity on stocks, ETFs, indices and coins.")
+rebStep   = input.float(10.0, "Stocks: change the holding in steps of (% of equity)", minval = 1.0, group = "Size", tooltip = "Exposure is rounded to this step, so stocks do not trade a few shares every bar. Not used on futures.") / 100
+bpdIn     = input.float(0.0, "Bars per trading day (0 = Auto)", minval = 0.0, group = "Size", tooltip = "Only used by the volatility. Auto: daily chart 1; futures 4-hour 6; stocks 390 minutes a day; coins, forex and CFDs 24 hours.")
+float barMin   = timeframe.in_seconds() / 60.0
+float dayMin   = syminfo.type == "futures" ? 1380.0 : syminfo.type == "crypto" or syminfo.type == "forex" or syminfo.type == "cfd" ? 1440.0 : 390.0
+float bpd      = bpdIn > 0 ? bpdIn : timeframe.isintraday ? math.max(1.0, math.ceil(dayMin / barMin)) : timeframe.isdaily ? 1.0 : timeframe.isweekly ? 0.2 : 1.0 / 21.0
+float volSpan  = math.max(2.0, math.round(35.0 * bpd))
+float barsYear = 252.0 * bpd
+int   floorWin = int(math.max(8.0, math.floor(2.0 * barsYear)))
+
+// ---- History symbol: MNQ / MES only trade since May 2019 and NNQ / NES since 24 Aug 2026, too short for these look-backs
+histIn = input.string("Auto", "History symbol (signal and volatility source)", group = "History",
+     tooltip = "Auto = CME_MINI:NQ1! on MNQ and NNQ charts, CME_MINI:ES1! on MES and NES charts, COMEX:GC1! on 1OZ, ASX24:AP1! on AM (same market, much longer history), otherwise this chart itself. Or type a symbol. Only the signal and the volatility are read from it (same timeframe, completed bars); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" or syminfo.root == "MNQ" ? "CME_MINI:NQ1!" : syminfo.root == "NES" or syminfo.root == "MES" ? "CME_MINI:ES1!" : syminfo.root == "1OZ" ? "COMEX:GC1!" : syminfo.root == "AM" and syminfo.prefix == "ASX24" ? "ASX24:AP1!" : syminfo.tickerid
+f_len(simple float n, simple float s) => math.max(1, int(math.floor(n * s + 0.5)))
+
+// ---- vol: exponentially weighted stdev of the bar returns (span 35 DAYS), a year's worth, never below its own 2-year
+//      5% quantile. Same arithmetic as the lab (pandas ewm std, adjust = False, bias-corrected; linear quantile).
+f_place(array<float> a, float x) =>          // first index whose value is >= x (a is sorted upwards)
+    int lo = 0
+    int hi = array.size(a)
+    while lo < hi
+        int mid = int(math.floor((lo + hi) / 2))
+        if array.get(a, mid) < x
+            lo := mid + 1
+        else
+            hi := mid
+    lo
+
+volCalc() =>
+    float r = close / close[1] - 1
+    float a = 2.0 / (volSpan + 1.0)
+    var float mu = 0.0
+    var float vr = 0.0
+    var float sw = 1.0
+    var int   n  = 0
+    if not na(r)
+        n += 1
+        if n == 1
+            mu := r
+        else
+            float d = r - mu
+            vr := (1 - a) * (vr + a * d * d)
+            mu := mu + a * d
+            sw := (1 - a) * (1 - a) * sw + a * a
+    float v = n >= volSpan and sw < 1 ? math.sqrt(vr / (1 - sw)) * math.sqrt(barsYear) : na
+    var array<float> inOrder = array.new<float>()
+    var array<float> sorted  = array.new<float>()
+    float out = v
+    if not na(v)
+        array.push(inOrder, v)
+        array.insert(sorted, f_place(sorted, v), v)
+        if array.size(inOrder) > floorWin
+            float old = array.shift(inOrder)
+            array.remove(sorted, f_place(sorted, old))
+        int m = array.size(sorted)
+        if m >= int(floorWin / 4)
+            float q = 0.05 * (m - 1)
+            int   j = int(math.floor(q))
+            float lowQ = array.get(sorted, j) + (q - j) * (array.get(sorted, math.min(j + 1, m - 1)) - array.get(sorted, j))
+            out := math.max(v, lowQ)
+    out
+
+// ---- the rule on the signal symbol's own bars (completed bars only)
+int lenHi = f_len(nHigh, scaleIn)
+int lenMa = f_len(nMa, scaleIn)
+
+ruleCalc() =>
+    float ma  = ta.sma(close, lenMa)
+    float top = ta.highest(close, lenHi)
+    float vv  = volCalc()
+    bool  ok  = not na(close[lenHi]) and not na(close[lenMa - 1])
+    float w   = 0.5 * math.sign(close / close[lenHi] - 1) + 0.5 * math.sign(close - ma)
+    float anc = useAnc ? 0.5 + 0.5 * math.max(0.0, math.min(1.0, (close / top - 0.80) / 0.15)) : 1.0
+    [ok ? math.max(w * anc, 0.0) : na, vv, ma, top]
+
+[WL, volL, maLineL, topLineL] = ruleCalc()
+[WS, volS, maLineS, topLineS] = request.security(histTk, timeframe.period, ruleCalc(), lookahead = barmerge.lookahead_off)
+bool useHist = histTk != syminfo.tickerid
+float W = useHist ? WS : WL
+float vol = useHist ? volS : volL
+float maLine = useHist ? maLineS : maLineL
+float topLine = useHist ? topLineS : topLineL
+
+// ---- exposure -> position. Decided at this bar's close, filled at the NEXT bar's open (market orders only).
+bool  ready = not na(W) and not na(vol) and vol > 0
+float expo  = ready ? math.max(-capExp, math.min(capExp, W * targetVol / vol)) : 0.0
+if longOnly
+    expo := math.max(expo, 0.0)
+bool  asContracts = sizeMode == "Contracts = round(exposure)" or (sizeMode == "Auto" and syminfo.type == "futures")
+float tgtCon = math.sign(expo) * math.floor(math.abs(expo) * baseCon + 0.5)
+float stepE  = math.sign(expo) * math.floor(math.abs(expo) / rebStep + 0.5) * rebStep
+var float lastE = 0.0
+float diff = 0.0
+if asContracts
+    diff := tgtCon - strategy.position_size
+else if stepE != lastE
+    float raw = math.abs(stepE) * math.max(strategy.equity, 0.0) / (close * syminfo.pointvalue)
+    float qty = syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.floor(raw)
+    diff := math.sign(stepE) * qty - strategy.position_size
+if barstate.isconfirmed
+    if diff > 0
+        strategy.order("Buy", strategy.long, qty = diff, comment = "Buy to " + str.tostring(strategy.position_size + diff))
+    if diff < 0
+        strategy.order("Sell", strategy.short, qty = -diff, comment = "Sell to " + str.tostring(strategy.position_size + diff))
+    lastE := stepE
+
+plot(expo, "Exposure (x)", color = color.new(color.blue, 0), display = display.data_window + display.status_line)
+plot(asContracts ? tgtCon : stepE, "Target (contracts, or x equity)", color = color.new(color.orange, 0), style = plot.style_stepline, display = display.data_window + display.status_line)
+plot(vol * 100, "Volatility % a year", color = color.gray, display = display.data_window)
+bgcolor(ready ? na : color.new(color.gray, 85), title = "Not ready yet (not enough history)")
+plot(maLine, "Moving average", color = color.new(color.orange, 0), linewidth = 2)
+plot(topLine, "Highest close", color = color.new(color.green, 40))
