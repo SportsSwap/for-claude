@@ -21,8 +21,9 @@
 //   Decided at the bar's close, filled at the NEXT bar's open (process_orders_on_close = false); completed bars only.
 //   A trade happens only when round(exposure x base) changes. No stop, no target.
 // CHART: MNQ1! (or NQ1!, NNQ1!), DAILY candles (the CME 18:00-17:00 New York futures day). Any symbol runs; only the
-//   lab pick on Nasdaq-100 daily bars was tested. (The lab's CFD data mostly ends about 16:15 New York, so its daily
-//   close was then, not at 17:00: small differences.)
+//   lab pick on Nasdaq-100 daily bars was tested.
+//   The lab's CFD day did not always end at 17:00 New York: about 16:15 from 2018 on, 16:00 on most days in 2015-17,
+//   about 17:00 on many days in 2013-14. Small differences.
 // SYDNEY: the daily candle closes at 17:00 New York = 09:00 Sydney (Nov-Mar), 07:00 (Apr-Sep), 08:00 in the
 //   March / October weeks between the two clock changes. The order fills at the 18:00 New York open = 10:00 / 08:00 /
 //   09:00 Sydney. So: look after the morning close; the order goes in at the open an hour later (about 8 times a year).
@@ -30,7 +31,14 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick). The preset is about $1.50 a side on MNQ (a bit more).
 // Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2 with the cap of 2) / exposure x equity on stocks,
 //   ETFs, indices and coins (whole shares; trades only when the change is >= 10% of the position, not a lab rule).
-// Margin check off (margin 0%) so 2 futures contracts can trade on a $10k test account.
+// Margin check off (margin 0%) so 2 futures contracts can trade on any starting capital.
+// STARTING CAPITAL: preset $50,000 (about the value of 1 MNQ). The lab's worst drop was about $13,300 on 0-2 MNQ, so a
+//   $10,000 start can go to or below zero and TradingView's % figures (drawdown %, Sharpe) then mean little; the $
+//   results on futures do not change with it. In Settings > Properties set about: MNQ1!, MES1!, MGC1!, AM1! 50,000; NQ1!,
+//   ES1!, GC1! 500,000 (never under 200,000); AP1! 250,000; NNQ1!, NES1!, 1OZ1! 5,000. QQQ, shares and ASX:XJO: 50,000 is fine
+//   (the size follows the capital; it must be well above the price of one share or unit).
+// CONTRACT ROLLS: MNQ1! / NQ1! join quarterly contracts. Turn on back-adjustment (chart settings > Symbol, or the "B-ADJ"
+//   button), or every roll jump during a hold is counted as profit or loss.
 // History symbol: the look-backs are long (up to ~1,000 bars, plus 2 years for the vol floor and a running average
 //   scale). MNQ only trades since May 2019 and NNQ (E-nano, $0.20 a point) since 24 Aug 2026, so by default ("Auto") the
 //   signal comes from CME_MINI:NQ1! on MNQ / NNQ charts (ES1! on MES / NES), same timeframe, completed bars; orders and
@@ -44,7 +52,7 @@
 //   tests. Set real costs in Properties.
 //@version=6
 strategy("NEAR-MISS - failed 2024-25 + luck test - PA Lab EWMAC (MNQ daily, long, x2) - UNTESTED - needs to be backtested",
-     shorttitle = "M01 EWMAC", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     shorttitle = "M01 EWMAC", overlay = false, initial_capital = 50000, margin_long = 0, margin_short = 0,
      max_bars_back = 5000, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
      process_orders_on_close = false, pyramiding = 0)
 
@@ -118,7 +126,10 @@ rollQ05(float v, int W, int minp) =>
                 lo := mid + 1
             else
                 hi := mid
-        win.insert(lo, v)
+        if lo >= win.size()
+            win.push(v)
+        else
+            win.insert(lo, v)
         if q.size() > W
             float old = q.shift()
             int a = 0
@@ -208,6 +219,29 @@ bool bigEnough = mode == "Contracts: round(exposure x base)" ? true : (tgt == 0 
 if diff != 0 and bigEnough
     strategy.order(diff > 0 ? "Buy" : "Sell", diff > 0 ? strategy.long : strategy.short, qty = math.abs(diff),
          comment = "to " + str.tostring(tgt))
+
+// ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
+var bool wasReady = false
+var bool tooDear = false
+var float maxExpo = 0.0
+if not na(eS)
+    wasReady := true
+    maxExpo := math.max(maxExpo, math.abs(expo))
+if not (mode == "Contracts: round(exposure x base)") and expo != 0 and syminfo.type != "crypto" and math.abs(expo) * strategy.equity < close * syminfo.pointvalue
+    tooDear := true
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string msgTxt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if not wasReady
+            msgTxt := "NO TRADES: not enough candles loaded for this rule.\nUse DAILY candles (see CHART in the script's notes),\nor a symbol with more history such as NQ1!."
+        else if tooDear
+            msgTxt := "NO TRADES: one share or unit costs more than the\nposition this script wants. Raise Initial capital\nin Settings > Properties."
+        else if mode == "Contracts: round(exposure x base)" and maxExpo > 0 and maxExpo * baseC < 0.5
+            msgTxt := "NO TRADES: the biggest size asked for was " + str.tostring(maxExpo * baseC, "#.##") + " contract;\nit needs 0.5 to round up to 1. This market moves too much:\nraise 'Contracts per 1.0 of exposure (futures)'."
+        else
+            msgTxt := "NO TRADES YET: no signal in the loaded candles."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = msgTxt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
 
 plot(expo, "Exposure (x)", color = color.new(color.blue, 0), linewidth = 2)
 plot(tgt, "Target position", color = color.new(color.orange, 0), style = plot.style_stepline)

@@ -31,7 +31,12 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick). Costs decide this rule: ~$2.24 a round trip on
 //   1 MNQ against an average move of a few dollars.
 // Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
-// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// Margin check off (margin 0%) so 1 futures contract can trade on any starting capital.
+// STARTING CAPITAL: the preset $10,000 covers 1 MNQ (the lab's worst drop was $7,600, over 13 years). In Settings >
+//   Properties set about: NQ1! / ES1! / GC1! 100,000 or more; AP1! 100,000; QQQ and shares: any amount well above one share.
+// HOW FAR BACK: TradingView loads about 5,000 candles on the free plan, 10,000 on Essential / Plus and 20,000 on Premium.
+//   On 5-minute candles that is only about 18, 36 and 72 trading days with extended hours on (64, 128 and 256 with regular
+//   hours only), so a normal chart test is short. 30-minute candles reach 6 times further back and give the same trades.
 // NNQ1! / NES1! (E-nano) work too. NNQ only trades since 24 Aug 2026, so by default ("History symbol" Auto) the daily
 //   M04 direction and vol rank come from CME_MINI:MNQ1! / MES1! daily bars (completed bars only); the 15:30 signal,
 //   orders and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties.
@@ -84,8 +89,8 @@ dailyCalc() =>
 
 [wD, rkD] = request.security(histTk, "D", dailyCalc(), lookahead = barmerge.lookahead_on)
 float m04Dir = math.sign(wD)
-bool full = not na(rkD) and rkD > 2.0 / 3.0
-bool half = not na(rkD) and rkD > 1.0 / 3.0 and not full
+bool full = not na(rkD) and rkD > 2.0 / 3.0 + 0.000001          // the tiny extra stops rounding from counting an exact tie as above (as the lab)
+bool half = not na(rkD) and rkD > 1.0 / 3.0 + 0.000001 and not full
 bool base2 = halfSel == "Base 2 contracts (full 2, half 1)"
 float mult = not useGate ? (base2 ? 2.0 : 1.0) : base2 ? (full ? 2.0 : half ? 1.0 : 0.0) : halfSel == "Skip half-size days" ? (full ? 1.0 : 0.0) : (full or half ? 1.0 : 0.0)
 
@@ -130,6 +135,22 @@ if entryBar and strategy.position_size == 0 and not na(prevClose) and not na(pre
 if exitBar
     prevClose := close
     prevCloseT := time_close
+
+// ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
+var int nSignalBars = 0
+if entryBar
+    nSignalBars += 1
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string msgTxt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if nSignalBars == 0 or na(prevClose)
+            msgTxt := "NO TRADES: this chart has no candle closing " + str.tostring(minsBefore) + " minutes before\nthe market close, or none closing at the close.\nUse 5-MINUTE candles."
+        else if useGate and na(rkD)
+            msgTxt := "NO TRADES: the vol gate needs about 275 daily candles\nof history. Use a symbol with more history, or\nswitch the vol gate off."
+        else
+            msgTxt := "NO TRADES YET: no signal in the loaded candles."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = msgTxt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
 
 plot(prevClose, "Previous day's close", color = color.new(color.gray, 0), style = plot.style_stepline)
 plotshape(entryBar and not na(r) and r > 0, "Up at 15:30", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.tiny)

@@ -30,16 +30,24 @@
 //   MNQ1! only starts in May 2019, so "History symbol" Auto reads the numbers from CME_MINI:NQ1! (about 1999 on). In a lab
 //   replica, history from 1999 gave the lab's contracts on 100% of days since Oct 2021; from May 2019 only, 100%.
 //   To test from 2013, put it on NQ1! itself (1 NQ = 10 MNQ in dollars).
-//   The lab's CFD day ends about 16:15 New York (futures 17:00), and it had no overnight prices for most of 2015-2017
-//   and early 2018, so a size change can land a day earlier or later.
+//   The lab's CFD day did not always end at 17:00 New York: about 16:15 from 2018 on, 16:00 on most days in 2015-17,
+//   about 17:00 on many days in 2013-14. It had no overnight prices for most of 2015-2017 and early 2018,
+//   so a size change can land a day earlier or later.
 // SYDNEY: the daily bar closes at 09:00 (Nov to early Mar), 08:00 (a few weeks in Mar and Oct) or 07:00 (Apr-Sep); the
 //   order fills at the 18:00 New York open = 10:00 / 09:00 / 08:00 Sydney. One look each morning is enough.
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
 // Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2); on stocks, ETFs, indices and coins =
 //   exposure x equity (up to 2x equity; set the cap to 1 for no borrowing), re-sized in steps of 0.2.
-// Margin check off (margin 0%) so futures contracts can trade on a $10k test account. Real trading needs
+// Margin check off (margin 0%) so futures contracts can trade on any starting capital. Real trading needs
 //   more: the worst drop in the lab was $5,500, before any margin the broker asks for.
+// STARTING CAPITAL: preset $50,000 (about the value of 1 MNQ). The lab's worst drop was about $5,500 on 0-2 MNQ, most
+//   of a $10,000 start, which makes TradingView's % figures (drawdown %, Sharpe) look extreme; the $
+//   results on futures do not change with it. In Settings > Properties set about: MNQ1!, MES1!, MGC1!, AM1! 50,000; NQ1!,
+//   ES1!, GC1! 500,000 (never under 200,000); AP1! 250,000; NNQ1!, NES1!, 1OZ1! 5,000. QQQ, shares and ASX:XJO: 50,000 is fine
+//   (the size follows the capital; it must be well above the price of one share or unit).
+// CONTRACT ROLLS: MNQ1! / NQ1! join quarterly contracts. Turn on back-adjustment (chart settings > Symbol, or the "B-ADJ"
+//   button), or every roll jump during a hold is counted as profit or loss.
 // NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
 //   symbol" Auto) the numbers come from CME_MINI:NQ1! / ES1! on the same timeframe (completed bars only); orders and
 //   fills stay on the chart. NNQ's 0.5-point tick doubles the slippage: set it in Properties (lab: about $240 a year on NNQ).
@@ -48,7 +56,7 @@
 //   own first tests. Set real costs in Properties.
 //@version=6
 strategy("PASSED all but luck test - PA Lab M03 t-stat trend (MNQ daily, long) - UNTESTED - needs to be backtested",
-     shorttitle = "M03 t-stat trend", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     shorttitle = "M03 t-stat trend", overlay = false, initial_capital = 50000, margin_long = 0, margin_short = 0,
      max_bars_back = 1500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
      process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 0)
 
@@ -104,7 +112,11 @@ volFloor(float v) =>
     float res = v
     if not na(v)
         array.push(fifo, v)
-        array.insert(srt, lowerBound(srt, v), v)
+        int ix = lowerBound(srt, v)
+        if ix >= array.size(srt)
+            array.push(srt, v)
+        else
+            array.insert(srt, ix, v)
         if array.size(fifo) > floorLen
             float old = array.shift(fifo)
             array.remove(srt, lowerBound(srt, old))
@@ -168,7 +180,8 @@ nwT(int n) =>
     t
 
 // ---- Yang-Zhang volatility over 63 days (sample variances), x sqrt(bars per year), then the floor
-int yzLen = math.max(3, math.round(63 * bpd))
+bool tooSmall = 63 * bpd > 4900          // very small candles: the 63-day window is longer than TradingView can look back
+int yzLen = math.min(4900, math.max(3, math.round(63 * bpd)))
 yzVol() =>
     float on = math.log(open / close[1])
     float oc = math.log(close / open)
@@ -190,7 +203,7 @@ calcRule() =>
 
 // ---- all numbers from completed bars only (no look-ahead)
 [expo, sig, volNow] = request.security(histTk, timeframe.period, calcRule(), lookahead = barmerge.lookahead_off)
-float e = na(expo) ? 0.0 : longOnly ? math.max(expo, 0.0) : expo
+float e = na(expo) or tooSmall ? 0.0 : longOnly ? math.max(expo, 0.0) : expo
 
 // ---- decide at this bar's close, fill at the next bar's open; trade only when the rounded size changes
 float tgt = strategy.position_size
@@ -207,6 +220,31 @@ if diff > 0
     strategy.order("Buy", strategy.long, qty = diff, comment = tgt == 0 ? "Cover" : "Buy to " + str.tostring(tgt))
 if diff < 0
     strategy.order("Sell", strategy.short, qty = -diff, comment = tgt == 0 ? "Sell to flat" : "Sell to " + str.tostring(tgt))
+
+// ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
+var bool wasReady = false
+var bool tooDear = false
+var float maxExpo = 0.0
+if not na(expo)
+    wasReady := true
+    maxExpo := math.max(maxExpo, math.abs(e))
+if not (useContracts) and e != 0 and syminfo.type != "crypto" and math.abs(e) * strategy.equity < close * syminfo.pointvalue
+    tooDear := true
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string msgTxt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if tooSmall
+            msgTxt := "NO TRADES: these candles are too small for\nthis rule's volatility window.\nUse DAILY candles (tested), 4-hour or 1-hour."
+        else if not wasReady
+            msgTxt := "NO TRADES: not enough candles loaded for this rule.\nUse DAILY candles (see CHART in the script's notes),\nor a symbol with more history such as NQ1!."
+        else if tooDear
+            msgTxt := "NO TRADES: one share or unit costs more than the\nposition this script wants. Raise Initial capital\nin Settings > Properties."
+        else if useContracts and maxExpo > 0 and maxExpo * baseQty < 0.5
+            msgTxt := "NO TRADES: the biggest size asked for was " + str.tostring(maxExpo * baseQty, "#.##") + " contract;\nit needs 0.5 to round up to 1. This market moves too much:\nraise 'Base contracts (futures)'."
+        else
+            msgTxt := "NO TRADES YET: no signal in the loaded candles."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = msgTxt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
 
 plot(e, "Exposure (after direction)", color = color.new(color.blue, 0), linewidth = 2)
 plot(sig, "Weight (average of the two t-stat signs)", color = color.new(color.orange, 40), display = display.all)

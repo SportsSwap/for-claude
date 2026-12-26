@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-26 08:00)
+# PA Lab memory - short index (2026-12-26 15:13)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 

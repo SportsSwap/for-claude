@@ -29,9 +29,16 @@
 // Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2 with "Contracts per 1.0 exposure" = 1, as the
 //   lab main result), exposure x equity on stocks, ETFs, indices and coins (rebalanced only when the size is off by
 //   more than the band). Lab report only: 5 contracts per 1.0 exposure (finer sizing) gave 0.81 / 1.07 / 0.18 per contract.
-// Margin check off (margin 0%) so futures contracts can trade on a $10k test account.
-// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
-//   symbol" Auto) TII and volatility come from CME_MINI:MNQ1! / MES1! on the same timeframe (completed bars only);
+// Margin check off (margin 0%) so futures contracts can trade on any starting capital.
+// STARTING CAPITAL: preset $50,000 (about the value of 1 MNQ). The lab's worst drop was about $10,400 on 0-2 MNQ, so a
+//   $10,000 start can go to or below zero and TradingView's % figures (drawdown %, Sharpe) then mean little; the $
+//   results on futures do not change with it. In Settings > Properties set about: MNQ1!, MES1!, MGC1!, AM1! 50,000; NQ1!,
+//   ES1!, GC1! 500,000 (never under 200,000); AP1! 250,000; NNQ1!, NES1!, 1OZ1! 5,000. QQQ, shares and ASX:XJO: 50,000 is fine
+//   (the size follows the capital; it must be well above the price of one share or unit).
+// CONTRACT ROLLS: MNQ1! / NQ1! join quarterly contracts. Turn on back-adjustment (chart settings > Symbol, or the "B-ADJ"
+//   button), or every roll jump during a hold is counted as profit or loss.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. MNQ only trades since May 2019 and NNQ since 24 Aug 2026, so by default ("History
+//   symbol" Auto) TII and volatility come from CME_MINI:NQ1! / ES1! on the same timeframe (completed bars only);
 //   orders and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties.
 // Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (it uses no
 //   market hours: all lengths are in bars and the size scales to each chart). NOT tested in the lab on gold or ASX -
@@ -40,7 +47,7 @@
 //   volatility floor's first 2 years and TradingView's percentile method can differ slightly (only calm stretches).
 //@version=6
 strategy("NEAR-MISS - failed p3 + luck - PA Lab M10 Trend Intensity (MNQ daily, long) - UNTESTED - needs to be backtested",
-     shorttitle = "M10 Trend Intensity", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     shorttitle = "M10 Trend Intensity", overlay = false, initial_capital = 50000, margin_long = 0, margin_short = 0,
      max_bars_back = 5000, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
      process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 20)
 
@@ -54,8 +61,8 @@ capExp  = input.float(2.0, "Exposure cap", minval = 0.1, step = 0.5)
 bpdIn   = input.int(0, "Bars a day (0 = Auto)", minval = 0, tooltip = "Daily charts: 1. Intraday Auto: 23 hours / bar size on futures (4h -> 6), 24 h on coins, 6.5 h on stocks.")
 
 histIn = input.string("Auto", "History symbol (signal source)", group = "History",
-     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only the signal and volatility are read from it (same timeframe, completed bars); orders and fills stay on this chart.")
-string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+     tooltip = "Auto = CME_MINI:NQ1! on MNQ and NNQ charts, CME_MINI:ES1! on MES and NES charts (same index points, much longer history), otherwise this chart itself. Or type a symbol. Only the signal and volatility are read from it (same timeframe, completed bars); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" or syminfo.root == "MNQ" ? "CME_MINI:NQ1!" : syminfo.root == "NES" or syminfo.root == "MES" ? "CME_MINI:ES1!" : syminfo.tickerid
 
 sizeMode = input.string("Auto", "Position size", options = ["Auto", "Contracts (round of exposure)", "Exposure x equity"], group = "Position size")
 perExp   = input.int(1, "Contracts per 1.0 exposure (futures)", minval = 1, group = "Position size", tooltip = "Lab main = 1 (holds 0, 1 or 2 contracts). Lab report: 5.")
@@ -141,6 +148,29 @@ if barstate.isconfirmed and diff != 0 and bandOk
         strategy.close_all(comment = "Flat")
     else
         strategy.order("Size", diff > 0 ? strategy.long : strategy.short, qty = math.abs(diff), comment = "To " + str.tostring(target))
+
+// ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
+var bool wasReady = false
+var bool tooDear = false
+var float maxExpo = 0.0
+if not na(vol) and not na(tiiNow)
+    wasReady := true
+    maxExpo := math.max(maxExpo, math.abs(expo))
+if not (mode == "Contracts (round of exposure)") and expo != 0 and syminfo.type != "crypto" and math.abs(expo) * strategy.equity < close * syminfo.pointvalue
+    tooDear := true
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string msgTxt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if not wasReady
+            msgTxt := "NO TRADES: not enough candles loaded for this rule.\nUse DAILY candles (see CHART in the script's notes),\nor a symbol with more history such as NQ1!."
+        else if tooDear
+            msgTxt := "NO TRADES: one share or unit costs more than the\nposition this script wants. Raise Initial capital\nin Settings > Properties."
+        else if mode == "Contracts (round of exposure)" and maxExpo > 0 and maxExpo * perExp < 0.5
+            msgTxt := "NO TRADES: the biggest size asked for was " + str.tostring(maxExpo * perExp, "#.##") + " contract;\nit needs 0.5 to round up to 1. This market moves too much:\nraise 'Contracts per 1.0 exposure (futures)'."
+        else
+            msgTxt := "NO TRADES YET: no signal in the loaded candles."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = msgTxt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
 
 plot(tiiNow, "TII", color = color.new(color.blue, 0), linewidth = 2)
 hline(80, "Buy above", color = color.new(color.green, 30))

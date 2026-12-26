@@ -25,9 +25,11 @@
 //   1.5 x ATR(14) stop (lab report-only: Sharpe 0.81 / 1.21 / 0.43, $1,350 a year, worst drop $2,600, 18% winners);
 //   "No new entries 15:00-17:00 New York" (lab report-only: 0.97 / 0.99 / 0.51, $1,830 a year).
 // CHART: MNQ1! (or NQ1!, NNQ1!), 15-minute candles, whole futures day (TradingView futures charts show it by default;
-//   the lab used 18:00-17:00 New York). The lab's CFD data stops about 16:15 New York and, for most of 2015, all of
-//   2016-2017 and early 2018, has no overnight minutes (16:15-02:00 New York): your TradingView run will differ most
-//   in those years. Half days (13:00 close): with "New York day only" the lab closed at 13:00; this script closes at
+//   the lab used 18:00-17:00 New York).
+//   The lab's CFD day did not always end at 17:00 New York: about 16:15 from 2018 on, 16:00 on most days in 2015-17,
+//   about 17:00 on many days in 2013-14.
+//   For most of 2015, all of 2016-2017 and early 2018 it has no overnight minutes (16:15-02:00 New York): your
+//   TradingView run will differ most in those years. Half days (13:00 close): with "New York day only" the lab closed at 13:00; this script closes at
 //   the first candle after the halt instead (a few days a year).
 // QQQ, SPY and stocks: regular hours only give 26 fifteen-minute candles a day, so k = 50 there is ~2 days instead of
 //   ~half a day - NOT the tested rule; turn on extended hours, or treat it as a new, untested version.
@@ -43,7 +45,12 @@
 //   (MNQ: commission $0.62 per contract per side + slippage 1 tick). The preset 0.003% is about $1.50 a side on MNQ,
 //   more than the real cost - change it for a fair test.
 // Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
-// Margin check off (margin 0%) so 1 futures contract can trade on a $10k test account.
+// Margin check off (margin 0%) so 1 futures contract can trade on any starting capital.
+// STARTING CAPITAL: the preset $10,000 covers 1 MNQ (the lab's worst drop was $4,750). In Settings > Properties set about:
+//   NQ1! / ES1! / GC1! 100,000 or more; AP1! 100,000; QQQ and shares: any amount well above the price of one share.
+// HOW FAR BACK: TradingView loads about 5,000 candles on the free plan, 10,000 on Essential / Plus and 20,000 on Premium.
+//   On 15-minute futures candles that is only about 54, 109 and 217 trading days (roughly 9, 18 and 36 trades), so a test
+//   from 2013 needs TradingView's Deep Backtesting.
 // NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
 //   symbol" Auto) M, the threshold and the daily trend come from CME_MINI:MNQ1! / MES1! (completed bars only); orders
 //   and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties
@@ -171,6 +178,24 @@ if useStop and stopSide == 1 and not na(stopLvl)
     strategy.exit("Stop L", from_entry = "Long", stop = stopLvl, comment = "ATR stop")
 if useStop and stopSide == -1 and not na(stopLvl)
     strategy.exit("Stop S", from_entry = "Short", stop = stopLvl, comment = "ATR stop")
+
+// ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
+var bool wasReady = false
+if ready
+    wasReady := true
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string msgTxt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if not wasReady
+            msgTxt := "NO TRADES: not enough candles loaded (the rule needs\nk + the stdev length, about 250 candles)."
+        else if nyOnly and not timeframe.isintraday
+            msgTxt := "NO TRADES: 'New York day only' needs an intraday chart.\nUse 15-MINUTE candles."
+        else if useTrend and na(dMom)
+            msgTxt := "NO TRADES: the daily trend filter needs about\n25 daily candles of history on this symbol."
+        else
+            msgTxt := "NO TRADES YET: no allowed signal in the loaded candles.\nUse 15-MINUTE candles and load more history."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = msgTxt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
 
 plot(M, "Momentum M", color = color.new(color.blue, 0), linewidth = 2)
 plot(th, "+threshold", color = color.new(color.green, 0))
