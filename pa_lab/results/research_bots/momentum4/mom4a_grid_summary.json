@@ -1,0 +1,48 @@
+{
+ "picks": {
+  "M01": {
+   "pick": "M01_1D_x2_L",
+   "robust_p1": 0.713,
+   "eligible_30": true,
+   "first_screen": "pass",
+   "positive_real": {
+    "p1": 10,
+    "p2": 12,
+    "p3": 8
+   },
+   "positive_all_three": 8,
+   "positive_whole": 10,
+   "as_sent": "M01_1D_x1_L"
+  },
+  "M05": {
+   "pick": "M05_4h_x2_L",
+   "robust_p1": 0.7246,
+   "eligible_30": true,
+   "first_screen": "pass",
+   "positive_real": {
+    "p1": 12,
+    "p2": 11,
+    "p3": 10
+   },
+   "positive_all_three": 9,
+   "positive_whole": 12,
+   "as_sent": "M05_1D_x1_L"
+  },
+  "M14": {
+   "pick": "M14_1D_x2_L",
+   "robust_p1": 0.7272,
+   "eligible_30": true,
+   "first_screen": "pass",
+   "positive_real": {
+    "p1": 12,
+    "p2": 12,
+    "p3": 8
+   },
+   "positive_all_three": 8,
+   "positive_whole": 12,
+   "as_sent": "M14_1D_x1_L"
+  }
+ },
+ "sd_sharpe_all_versions": 0.20952258981517277,
+ "secs": 1.8
+}
