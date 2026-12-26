@@ -1047,3 +1047,7 @@
 {"utc": "2026-12-26T07:47:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 18446, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/mom4e_ep.py"]}
 {"utc": "2026-12-26T07:49:33+00:00", "event": "unlock_open", "step": "final_test", "pid": 19380, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "luck"]}
 {"utc": "2026-12-26T07:49:33+00:00", "event": "unlock_close", "step": "final_test", "pid": 19380, "argv": ["scripts/research_bots/momentum4/mom4_run.py", "luck"]}
+{"utc": "2026-12-26T07:50:31+00:00", "event": "unlock_open", "step": "final_test", "pid": 20031, "argv": ["-c"]}
+{"utc": "2026-12-26T07:50:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 20031, "argv": ["-c"]}
+{"utc": "2026-12-26T07:51:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 20305, "argv": ["-c"]}
+{"utc": "2026-12-26T07:51:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 20305, "argv": ["-c"]}
