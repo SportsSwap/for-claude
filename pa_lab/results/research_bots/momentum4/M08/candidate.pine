@@ -1,0 +1,140 @@
+// NEAR-MISS - failed: Sharpe Oct 2021-Jul 2024 only 0.25 (the lab needs 0.5 in both later periods) and the luck tests
+//   (slot shuffle, 700 draws: family-wise p 0.99, single p 0.61; day-shift placebo p 0.55; Bonferroni and deflated
+//   Sharpe fail). NOT better than simply holding MNQ: whole-span Sharpe 0.77 vs 0.90 - it is
+//   in the market 90% of days, so it is nearly "hold MNQ, sized by volatility".
+// UNTESTED in TradingView - PA Lab momentum rule M08 New high + wide trail (Wilcox & Crittenden), 2026-12-26.
+// Lab result (Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test), lab pick
+//   = DAILY bars, as-sent lengths (252-day high, ATR 10), LONG ONLY, sized by volatility. Real MNQ costs ($0.62 a side
+//   + 1 tick): Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.90 / 0.25 / 0.86.
+//   About $2,900 a year on the 0-2 MNQ sizing, worst drop about $11,100, worst month -$4,000. Only 6 holds in 13 years
+//   (one lasted Jun 2013 - Mar 2020); ~8 contract changes a year (1 <-> 2 MNQ as volatility moves). Losing years:
+//   2015, 2016, 2018, 2022 (-$9,100). Costs do not matter (0.02%: 0.90 / 0.24 / 0.86).
+//   Buy and hold 1 MNQ: Sharpe 1.05 / 0.53 / 0.94, $3,400 a year, worst drop $11,800. Lab #54 (momentum cross 4h):
+//   0.86 / 0.74 / 1.00, $2,400 a year, drop $5,900. Old years (Yahoo Nasdaq-100 1993-2012, 0.02%): Sharpe 0.62 vs
+//   0.48 holding - alive (it stepped aside in 2001-2002). Scale 0.5 / 2 (126- / 504-day high) were tied in 2013-21
+//   (identical trades); later: 0.40 / -0.12 in Oct 2021-Jul 2024.
+// Rules: BUY when the close is the highest close of the last 252 x scale bars (today included). Track the highest close
+//   since the entry; SELL to flat when a CLOSE is more than 10 x ATR(10 x scale) below it (a stop "on the close":
+//   the exit fills at the next open, not intrabar). Re-enter on the next 252-bar-high close.
+//   Size = 20% / volatility, capped at 2 (volatility = exponentially weighted stdev of daily returns, span 35 days,
+//   x sqrt(252), floored at its own 2-year 5% low). Decided at the CLOSE of a bar (completed bars only), filled at the
+//   NEXT bar's open (process_orders_on_close off).
+// CHART: MNQ1! (or NQ1!, NNQ1!), DAILY candles (the 18:00-17:00 New York futures day). Any stock or futures symbol
+//   and timeframe runs; only the lab pick on MNQ daily was tested. On intraday charts the lengths stay in bars and the
+//   volatility span becomes 35 days of bars (bars a day: Auto, or set it). Lab 4h versions (report): 0.67-0.81 in
+//   2013-21, 0.02-0.77 in Oct 2021-Jul 2024.
+// SYDNEY: the daily candle closes at 17:00 New York = 09:00 Sydney (early Nov - early Mar), 07:00 (Apr - Sep), 08:00
+//   in the shoulder weeks. The order fills at the 18:00 New York open = 10:00 / 08:00 / 09:00 Sydney. Changes are rare
+//   (about 8 a year): check the strategy each morning after the close, or use a TradingView alert.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2 with "Contracts per 1.0 exposure" = 1, as the
+//   lab main result), exposure x equity on stocks, ETFs, indices and coins (rebalanced only when the size is off by
+//   more than the band). Lab report only: 5 contracts per 1.0 exposure gave 0.97 / 0.59 / 0.79 per contract.
+// Margin check off (margin 0%) so futures contracts can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
+//   symbol" Auto) the signal and volatility come from CME_MINI:MNQ1! / MES1! on the same timeframe (completed bars
+//   only); orders and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (it uses no
+//   market hours: all lengths are in bars and the size scales to each chart). NOT tested in the lab on gold or ASX -
+//   those are your own first tests. Set real costs in Properties.
+// Small differences from the lab: the lab's daily history before Dec 2012 came from the Yahoo Nasdaq-100 index, the
+//   volatility floor's first 2 years and TradingView's percentile method can differ slightly (only calm stretches).
+//@version=6
+strategy("NEAR-MISS - failed p2 + luck - PA Lab M08 New high + wide trail (MNQ daily, long) - UNTESTED - needs to be backtested",
+     shorttitle = "M08 New high trail", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 5000, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 20)
+
+scale   = input.float(1.0, "Lookback scale (x 252-bar high, x ATR 10)", minval = 0.1, step = 0.5, tooltip = "Lab pick 1 = as sent (grid 0.5 / 1 / 2).")
+trailK  = input.float(10.0, "Trail: ATR multiple below the highest close", minval = 0.1, step = 0.5)
+tgtVol  = input.float(0.20, "Target volatility (0.20 = 20%)", minval = 0.01, step = 0.05)
+capExp  = input.float(2.0, "Exposure cap", minval = 0.1, step = 0.5)
+bpdIn   = input.int(0, "Bars a day (0 = Auto)", minval = 0, tooltip = "Daily charts: 1. Intraday Auto: 23 hours / bar size on futures (4h -> 6), 24 h on coins, 6.5 h on stocks.")
+
+histIn = input.string("Auto", "History symbol (signal source)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only the signal and volatility are read from it (same timeframe, completed bars); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "Contracts (round of exposure)", "Exposure x equity"], group = "Position size")
+perExp   = input.int(1, "Contracts per 1.0 exposure (futures)", minval = 1, group = "Position size", tooltip = "Lab main = 1 (holds 0, 1 or 2 contracts). Lab report: 5.")
+bandPct  = input.float(10.0, "Exposure x equity: rebalance band %", minval = 0, group = "Position size", tooltip = "Stocks / ETFs / coins: only resize when the size is off by more than this % (not lab-tested).")
+
+// ---- lengths (lookback scale, rounded half up)
+nHigh = math.max(1, math.round(252 * scale))
+nAtr  = math.max(1, math.round(10 * scale))
+float tfMin = timeframe.in_seconds() / 60.0
+int bpd = bpdIn > 0 ? bpdIn : timeframe.isintraday ? int(math.ceil((syminfo.type == "futures" ? 1380.0 : syminfo.type == "crypto" ? 1440.0 : 390.0) / tfMin)) : 1
+float bpy = timeframe.isintraday ? 252.0 * bpd : timeframe.isweekly ? 52.0 : timeframe.ismonthly ? 12.0 : 252.0
+float span = timeframe.isintraday ? 35.0 * bpd : 35.0
+
+// ---- volatility: EW stdev of bar returns (span 35 days), annualised, floored at its 2-year 5% quantile
+ewVol() =>
+    float r = close / close[1] - 1
+    float a = 2.0 / (span + 1)
+    var float m = na
+    var float vb = na
+    var int cnt = 0
+    if not na(r)
+        if na(m)
+            m := r
+            vb := 0.0
+        else
+            float d = r - m
+            m := m + a * d
+            vb := (1 - a) * (vb + a * d * d)
+        cnt += 1
+    float v = cnt >= span ? math.sqrt(vb * (2 - a) / (2 - 2 * a)) * math.sqrt(bpy) : na
+    var array<float> hist = array.new<float>()
+    if not na(v)
+        array.push(hist, v)
+        if array.size(hist) > int(2 * bpy)
+            array.shift(hist)
+    float fl = array.size(hist) >= int(bpy / 2) ? array.percentile_linear_interpolation(hist, 5) : na
+    na(v) ? na : na(fl) ? v : math.max(v, fl)
+
+// ---- the rule: new 252-bar closing high in, wide ATR trail on the close out (completed bars only)
+calc() =>
+    float hi = ta.highest(close, nHigh)
+    float a = ta.atr(nAtr)
+    var bool inPos = false
+    var float top = na
+    if na(hi) or na(a)
+        inPos := false
+    else if inPos
+        top := math.max(top, close)
+        if close < top - trailK * a
+            inPos := false
+    else if close >= hi
+        inPos := true
+        top := close
+    [inPos ? 1.0 : 0.0, ewVol(), inPos ? top - trailK * a : na]
+
+[wLoc, vLoc, sLoc] = calc()
+[wSec, vSec, sSec] = request.security(histTk, timeframe.period, calc(), lookahead = barmerge.lookahead_off)
+bool useHist = histTk != syminfo.tickerid
+float w   = useHist ? wSec : wLoc
+float vol = useHist ? vSec : vLoc
+float trailLine = useHist ? sSec : sLoc
+
+// ---- exposure -> position
+float expo = na(vol) or vol <= 0 or na(w) ? 0.0 : math.max(-capExp, math.min(capExp, w * tgtVol / vol))
+string mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "Contracts (round of exposure)" : "Exposure x equity") : sizeMode
+float target = 0.0
+if mode == "Contracts (round of exposure)"
+    float x = expo * perExp
+    target := math.sign(x) * math.floor(math.abs(x) + 0.5)            // round half up, sign kept (lab rule)
+else
+    float raw = expo * strategy.equity / (close * syminfo.pointvalue)
+    target := syminfo.type == "crypto" ? math.sign(raw) * math.floor(math.abs(raw) * 1e6) / 1e6 : math.sign(raw) * math.floor(math.abs(raw))
+float cur = strategy.position_size
+float diff = target - cur
+bool bandOk = mode == "Contracts (round of exposure)" or target == 0 or cur == 0 or math.sign(target) != math.sign(cur) or math.abs(diff) > bandPct / 100 * math.abs(cur)
+if barstate.isconfirmed and diff != 0 and bandOk
+    if target == 0
+        strategy.close_all(comment = "Flat")
+    else
+        strategy.order("Size", diff > 0 ? strategy.long : strategy.short, qty = math.abs(diff), comment = "To " + str.tostring(target))
+
+plot(trailLine, "Trail (close below -> out at next open)", color = color.new(color.red, 0), style = plot.style_linebr)
+plotshape(w > 0 and nz(w[1]) == 0, "New high entry", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.tiny)

@@ -1,0 +1,161 @@
+// NEAR-MISS - failed: Sharpe Aug 2024-Dec 2025 0.49 (the lab needs 0.5 in both later periods) and the luck tests
+//   (slot shuffle, 700 draws: family-wise p 1.00, single p 0.47; day-shift placebo p 0.50; Bonferroni and deflated
+//   Sharpe fail). NOT better than simply holding MNQ: whole-span Sharpe 0.54 vs 0.90.
+// UNTESTED in TradingView - PA Lab momentum rule M09 Clenow regression momentum, 2026-12-26. Paper trade first.
+// Lab result (Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test), lab pick
+//   = 4-HOUR bars, lookback scale 2 (180-bar regression, SMA 200, 180-bar move check), LONG ONLY, sized by volatility.
+//   Real MNQ costs ($0.62 a side + 1 tick): Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 =
+//   0.52 / 0.63 / 0.49. About $1,400 a year on the 0-2 MNQ sizing, worst drop about $5,900, worst month -$2,100.
+//   72 holds in 13 years (~5.5 a year, median 10 days, 25% over 5 weeks), win rate 33%, up to 16 losing holds in a
+//   row; ~15 contract changes a year. In the market ~41% of days. Losing years: 2013, 2015, 2016, 2018, 2021, 2022.
+//   Costs hardly matter (0.02%: 0.52 / 0.63 / 0.48). The 4-sigma move filter does NOT pick out losers: entries it
+//   blocks (split at entry time) made +$15,900 without it; with or without it the rule earns ~$1,380 a year.
+//   Buy and hold 1 MNQ: Sharpe 1.05 / 0.53 / 0.94, $3,400 a year, worst drop $11,800. Lab #54 (momentum cross 4h):
+//   0.86 / 0.74 / 1.00, $2,400 a year, drop $5,900. Old years (Yahoo Nasdaq-100 1993-2012, as-sent DAILY settings,
+//   0.02%): Sharpe 0.38 vs 0.48 holding - alive. The as-sent daily version (90 bars): 0.27 / 0.60 / 0.12.
+//   Long and short at the pick (report only): 0.31 / 0.24 / 0.50 - shorts add nothing.
+// Rules: fit a straight line to ln(close) over the last 90 x scale bars. score = (e^(slope x bars a year) - 1) x R^2.
+//   BUY when score > 0, close > SMA(100 x scale) and no bar in the last 90 x scale bars moved more than 4 standard
+//   deviations (of those same bar returns). SELL to flat when close < the SMA or score < 0. Size x clip(R^2 / 0.5,
+//   0.25, 1). Option "Long and short": the mirror (short when score < 0, close < SMA, no big move).
+//   Size = weight x 20% / volatility, capped at 2 (volatility = exponentially weighted stdev of 4h returns, span 35
+//   days = 210 bars, x sqrt(1,512), floored at its own 2-year 5% low). Decided at the CLOSE of a bar (completed bars
+//   only), filled at the NEXT bar's open (process_orders_on_close off).
+// CHART: MNQ1! (or NQ1!, NNQ1!), 4-hour candles, EXTENDED hours on (the lab used the whole 18:00-17:00 New York day;
+//   4-hour candles from 18:00: 18-22, 22-02, 02-06, 06-10, 10-14, 14-17). Any stock or futures symbol and timeframe
+//   runs; only the lab pick on MNQ 4h was tested. (The lab's CFD data stops about 16:15 New York, so its last candle
+//   closed then, not at 17:00.) The lab's data also has no overnight minutes for most of 2015, all of 2016-2017 and
+//   early 2018 (about 4 candles a day instead of 6), so your TradingView run will differ most in 2015-2018.
+// QQQ, SPY and stocks: regular hours give only ~2 four-hour candles a day, so 180 bars there is ~90 trading days, not
+//   the tested ~30 days ("Bars a day" Auto = 2 on stocks keeps the volatility right, not the lookbacks).
+// SYDNEY: 4-hour candles close at about 14:00, 18:00, 22:00, 02:00, 06:00, 09:00 Sydney (Nov-Mar) and 12:00, 16:00,
+//   20:00, 00:00, 04:00, 07:00 (Apr-Sep); the order fills at the next candle's open. About half the orders fall while
+//   you sleep: use a TradingView alert to a broker, or place it at the next candle you are awake for (not tested).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2 with "Contracts per 1.0 exposure" = 1, as the
+//   lab main result), exposure x equity on stocks, ETFs, indices and coins (rebalanced only when the size is off by
+//   more than the band). Lab report only: 5 contracts per 1.0 exposure gave 0.59 / 0.81 / 0.79 per contract.
+// Margin check off (margin 0%) so futures contracts can trade on a $10k test account.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
+//   symbol" Auto) the signal and volatility come from CME_MINI:MNQ1! / MES1! on the same timeframe (completed bars
+//   only); orders and fills stay on the chart. NNQ's 0.5-point tick doubles the slippage in points: set it in Properties.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (it uses no
+//   market hours: all lengths are in bars and the size scales to each chart). NOT tested in the lab on gold or ASX -
+//   those are your own first tests. Set real costs in Properties.
+// Small differences from the lab: slope = ta.linreg(ln close, n, 0) - ta.linreg(ln close, n, 1) and R^2 =
+//   ta.correlation(ln close, bar_index, n)^2 are the same least-squares line as the lab's; the lab left the return
+//   across its 2013 data hole out of the move check (TradingView has no hole); the volatility floor's first 2 years and
+//   TradingView's percentile method can differ slightly (only calm stretches).
+//@version=6
+strategy("NEAR-MISS - failed p3 + luck - PA Lab M09 Clenow momentum (MNQ 4h, long) - UNTESTED - needs to be backtested",
+     shorttitle = "M09 Clenow", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 5000, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 20)
+
+scale   = input.float(2.0, "Lookback scale (x 90-bar regression, x SMA 100)", minval = 0.1, step = 0.5, tooltip = "Lab pick 2 on 4h (grid 0.5 / 1 / 2). 1 = as sent.")
+dirSel  = input.string("Long only (lab pick)", "Direction", options = ["Long only (lab pick)", "Long and short"])
+kSig    = input.float(4.0, "Big move: standard deviations", minval = 0.5, step = 0.5)
+tgtVol  = input.float(0.20, "Target volatility (0.20 = 20%)", minval = 0.01, step = 0.05)
+capExp  = input.float(2.0, "Exposure cap", minval = 0.1, step = 0.5)
+bpdIn   = input.int(0, "Bars a day (0 = Auto)", minval = 0, tooltip = "Daily charts: 1. Intraday Auto: 23 hours / bar size on futures (4h -> 6), 24 h on coins, 6.5 h on stocks.")
+
+histIn = input.string("Auto", "History symbol (signal source)", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ (E-nano Nasdaq) charts, CME_MINI:MES1! on NES (E-nano S&P) charts, otherwise this chart itself. Or type a symbol, e.g. CME_MINI:NQ1!. Only the signal and volatility are read from it (same timeframe, completed bars); orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "Contracts (round of exposure)", "Exposure x equity"], group = "Position size")
+perExp   = input.int(1, "Contracts per 1.0 exposure (futures)", minval = 1, group = "Position size", tooltip = "Lab main = 1 (holds 0, 1 or 2 contracts). Lab report: 5.")
+bandPct  = input.float(10.0, "Exposure x equity: rebalance band %", minval = 0, group = "Position size", tooltip = "Stocks / ETFs / coins: only resize when the size is off by more than this % (not lab-tested).")
+
+// ---- lengths (lookback scale, rounded half up)
+nReg  = math.max(2, math.round(90 * scale))
+nMa   = math.max(1, math.round(100 * scale))
+nMove = math.max(2, math.round(90 * scale))
+float tfMin = timeframe.in_seconds() / 60.0
+int bpd = bpdIn > 0 ? bpdIn : timeframe.isintraday ? int(math.ceil((syminfo.type == "futures" ? 1380.0 : syminfo.type == "crypto" ? 1440.0 : 390.0) / tfMin)) : 1
+float bpy = timeframe.isintraday ? 252.0 * bpd : timeframe.isweekly ? 52.0 : timeframe.ismonthly ? 12.0 : 252.0
+float span = timeframe.isintraday ? 35.0 * bpd : 35.0
+bool allowShort = dirSel == "Long and short"
+
+// ---- volatility: EW stdev of bar returns (span 35 days), annualised, floored at its 2-year 5% quantile
+ewVol() =>
+    float r = close / close[1] - 1
+    float a = 2.0 / (span + 1)
+    var float m = na
+    var float vb = na
+    var int cnt = 0
+    if not na(r)
+        if na(m)
+            m := r
+            vb := 0.0
+        else
+            float d = r - m
+            m := m + a * d
+            vb := (1 - a) * (vb + a * d * d)
+        cnt += 1
+    float v = cnt >= span ? math.sqrt(vb * (2 - a) / (2 - 2 * a)) * math.sqrt(bpy) : na
+    var array<float> hist = array.new<float>()
+    if not na(v)
+        array.push(hist, v)
+        if array.size(hist) > int(2 * bpy)
+            array.shift(hist)
+    float fl = array.size(hist) >= int(bpy / 2) ? array.percentile_linear_interpolation(hist, 5) : na
+    na(v) ? na : na(fl) ? v : math.max(v, fl)
+
+// ---- the rule: Clenow score, SMA filter, big-move filter (completed bars only)
+calc() =>
+    float y = math.log(close)
+    float slope = ta.linreg(y, nReg, 0) - ta.linreg(y, nReg, 1)
+    float rc = ta.correlation(y, bar_index, nReg)
+    float r2 = na(rc) ? na : rc * rc
+    float score = na(slope) or na(r2) ? na : (math.exp(slope * bpy) - 1) * r2
+    float ma = ta.sma(close, nMa)
+    float lr = math.log(close / close[1])
+    float sd = ta.stdev(lr, nMove)                 // population stdev (Pine default), as in the lab
+    bool big = ta.highest(math.abs(lr), nMove) > kSig * sd
+    var int p = 0
+    if na(score) or na(ma) or na(sd)
+        p := 0
+    else
+        if p == 1 and (close < ma or score < 0)
+            p := 0
+        else if p == -1 and (close > ma or score > 0)
+            p := 0
+        if p == 0
+            if score > 0 and close > ma and not big
+                p := 1
+            else if allowShort and score < 0 and close < ma and not big
+                p := -1
+    float wt = p == 0 or na(r2) ? 0.0 : p * math.max(0.25, math.min(1.0, r2 / 0.5))
+    [wt, ewVol(), score]
+
+[wLoc, vLoc, scLoc] = calc()
+[wSec, vSec, scSec] = request.security(histTk, timeframe.period, calc(), lookahead = barmerge.lookahead_off)
+bool useHist = histTk != syminfo.tickerid
+float w   = useHist ? wSec : wLoc
+float vol = useHist ? vSec : vLoc
+float scoreNow = useHist ? scSec : scLoc
+
+// ---- exposure -> position
+float expo = na(vol) or vol <= 0 or na(w) ? 0.0 : math.max(-capExp, math.min(capExp, w * tgtVol / vol))
+string mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "Contracts (round of exposure)" : "Exposure x equity") : sizeMode
+float target = 0.0
+if mode == "Contracts (round of exposure)"
+    float x = expo * perExp
+    target := math.sign(x) * math.floor(math.abs(x) + 0.5)            // round half up, sign kept (lab rule)
+else
+    float raw = expo * strategy.equity / (close * syminfo.pointvalue)
+    target := syminfo.type == "crypto" ? math.sign(raw) * math.floor(math.abs(raw) * 1e6) / 1e6 : math.sign(raw) * math.floor(math.abs(raw))
+float cur = strategy.position_size
+float diff = target - cur
+bool bandOk = mode == "Contracts (round of exposure)" or target == 0 or cur == 0 or math.sign(target) != math.sign(cur) or math.abs(diff) > bandPct / 100 * math.abs(cur)
+if barstate.isconfirmed and diff != 0 and bandOk
+    if target == 0
+        strategy.close_all(comment = "Flat")
+    else
+        strategy.order("Size", diff > 0 ? strategy.long : strategy.short, qty = math.abs(diff), comment = "To " + str.tostring(target))
+
+plot(scoreNow, "Clenow score", color = color.new(color.blue, 0), linewidth = 2)
+hline(0, "Zero", color = color.new(color.gray, 50))
+plot(w, "Weight (R^2 size)", color = color.new(color.orange, 0), style = plot.style_stepline)

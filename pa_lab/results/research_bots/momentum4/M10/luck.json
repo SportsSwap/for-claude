@@ -1,0 +1,54 @@
+{
+ "slot_shuffle": {
+  "n_shuffles": 700,
+  "statistic": "whole-span (Dec 2012 - Dec 2025) daily Sharpe, real MNQ cost",
+  "null_max_median": 1.0100595219781265,
+  "null_max_p95": 1.231986746678745,
+  "versions_fam_p_le_0.05": 0,
+  "pick": {
+   "name": "M10_1D_s2_L",
+   "real": 0.6729617514563823,
+   "single_p": 0.9001426533523538,
+   "familywise_p": 1.0,
+   "null_median": 0.8429532394900696,
+   "null_p95": 1.064956709280773
+  },
+  "family": "max over the 30 mom4b versions (M08/M09/M10)"
+ },
+ "day_shift_placebo": {
+  "n": 1000,
+  "pick": {
+   "name": "M10_1D_s2_L",
+   "real": 0.6729617514563823,
+   "single_p": 0.6043956043956044,
+   "familywise_p": 0.9660339660339661,
+   "null_median": 0.7192001445376506
+  },
+  "family": "max over the 30 mom4b versions"
+ },
+ "random_walk": {
+  "no_drift_gross": {
+   "mean_all_30_versions": 0.0316263167583302,
+   "rule_mean": 0.03724330867936269,
+   "pick_mean": 0.05594388025326956
+  },
+  "no_drift": {
+   "mean_all_30_versions": 0.0048390621106025496,
+   "rule_mean": 0.013123643109387807,
+   "pick_mean": 0.053054363825617915,
+   "pick_p95": 0.45562872981175206
+  },
+  "drift_gross": {
+   "mean_all_30_versions": 0.45730277782551804,
+   "rule_mean": 0.422400594124804,
+   "pick_mean": 0.7019069055922736
+  },
+  "drift": {
+   "mean_all_30_versions": 0.4460085497767547,
+   "rule_mean": 0.41226608809483334,
+   "pick_mean": 0.7007068628867329,
+   "pick_p95": 1.2178188265575003
+  }
+ },
+ "random_walk_note": "walk starts at the real first NQ level; '<lab>' = real MNQ cost (1.12 pts), '<lab>_gross' = no cost; 4h moves normal with the real 4h stdev; daily warm-up also a walk"
+}
