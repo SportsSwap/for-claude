@@ -1,0 +1,47 @@
+{
+ "M03": {
+  "same_contracts_as_lab": 1.0,
+  "from_1999_like_NQ1!": {
+   "first_exposure": "1999-12-29",
+   "same_all_nq_days": 1.0,
+   "same_from_Oct_2021": 1.0,
+   "same_from_2024": 1.0
+  },
+  "from_2019_like_MNQ1!": {
+   "first_exposure": "2019-10-28",
+   "same_all_nq_days": 0.9325973271353865,
+   "same_from_Oct_2021": 1.0,
+   "same_from_2024": 1.0
+  }
+ },
+ "M02": {
+  "same_contracts_as_lab": 1.0,
+  "from_1999_like_NQ1!": {
+   "first_exposure": "1999-10-22",
+   "same_all_nq_days": 0.99456685783278,
+   "same_from_Oct_2021": 0.9963536918869644,
+   "same_from_2024": 0.9980657640232108
+  },
+  "from_2019_like_MNQ1!": {
+   "first_exposure": "2019-08-23",
+   "same_all_nq_days": 0.8907611853573504,
+   "same_from_Oct_2021": 0.9389243391066545,
+   "same_from_2024": 0.9226305609284333
+  }
+ },
+ "M06": {
+  "same_contracts_as_lab": 1.0,
+  "from_1999_like_NQ1!": {
+   "first_exposure": "1999-10-21",
+   "same_all_nq_days": 0.940839118623604,
+   "same_from_Oct_2021": 0.9690063810391978,
+   "same_from_2024": 0.9574468085106383
+  },
+  "from_2019_like_MNQ1!": {
+   "first_exposure": "2019-08-22",
+   "same_all_nq_days": 0.8181289947704823,
+   "same_from_Oct_2021": 0.8915223336371924,
+   "same_from_2024": 0.8588007736943907
+  }
+ }
+}

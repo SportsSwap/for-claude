@@ -1,0 +1,215 @@
+// PASSED all but luck test (slot shuffle, 1,000 draws: family-wise p over its 12 versions 0.99, single p 0.65; Bonferroni t-test over all 186 versions p 0.90).
+//   Risk-adjusted it is NOT better than simply holding 1 MNQ: whole-span Sharpe 0.78 vs 0.90 (Oct 2021-Jul 2024 1.04 vs 0.53, Aug 2024-Dec 2025 0.59 vs 0.94).
+//   Testing-page pick #54 (momentum cross) on the same days: 0.84.
+// UNTESTED in TradingView - PA Lab M03 t-stat trend (Baltas & Kosowski: Newey-West t-stat trend, Yang-Zhang vol sizing), 2026-12-26.
+//   Paper trade / small size only. It can hold 2 MNQ.
+// Lab result (Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025; 2026 never used - it is your fresh test), lab pick
+//   = daily bars, lookback scale 0.5 (63 and 126 days), LONG ONLY
+//   (12 versions tried, picked on 2013-Sep 2021 only).
+//   Real MNQ costs ($0.62 a side + 1 tick): Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 =
+//   0.75 / 1.04 / 0.59. About $2,500 a year holding 0, 1 or 2 MNQ (0.9 on average); worst month -$3,700,
+//   worst drop $5,500 (holding 1 MNQ: $3,400 a year, worst drop $11,800).
+//   In a trade 69% of days, 18 holds in 13 years (median 157 days), 5 size changes a year, longest losing
+//   streak 3 holds. Losing years: 2015 (-$1,100), 2016 (-$290), 2018 (-$180), 2022 (-$3,700).
+//   Without the best 1% of days it makes only $100 a year. Costs hardly matter (2x cost 0.77, +2 ticks a side 0.77).
+//   NQ/MNQ only: not run on S&P, gold or ASX - those are your own first tests.
+// Other settings (inputs), Sharpe in the same three periods: as sent (scale 1, long and short) 0.76 / 0.50 / 0.77 ($2,700 a year);
+//   scale 1 long only 0.79 / 1.02 / 0.77 ($2,900 a year); scale 2 long only 0.73 / 0.52 / 1.00 ($2,800 a year);
+//   4-hour chart, long only: scale 0.5 0.62 / 0.90 / 0.05 ($1,300 a year), 1 0.56 / 0.61 / 0.80 ($1,700 a year), 2 0.76 / 0.49 / 0.45 ($1,700 a year).
+//   Shorts lost money in all 6 long-and-short versions.
+// Rules: fit a straight line through ln(close) over the last 63 bars and over the last 126 bars. Its t-stat (Newey-West,
+//   so runs of days in the same direction do not fool it) says how sure the slope is. Each window votes +1 if t > 2,
+//   -1 if t < -2, else 0; weight = the average of the two votes (1, 0.5, 0, -0.5, -1).
+//   Exposure = weight x 20% / yearly volatility (Yang-Zhang, 63 days, never below its 2-year 5% low), at most 2.
+//   Long only: a negative weight = flat. Contracts = exposure rounded (0, 1 or 2 MNQ). No stop, no target.
+//   Decided at the bar's close from completed bars, filled at the NEXT bar's open. A trade only happens when the
+//   rounded number of contracts changes.
+// CHART: MNQ1! (or NQ1!, NNQ1!), DAILY candles (the lab's day is 18:00-17:00 New York, as TradingView's futures day).
+//   Lookbacks count BARS: on a 4-hour chart use the 4-hour results above (extended hours on), not the daily ones.
+//   The lab warmed the rule up on Nasdaq-100 index days since 1985. Small differences you cannot avoid:
+//   MNQ1! only starts in May 2019, so "History symbol" Auto reads the numbers from CME_MINI:NQ1! (about 1999 on). In a lab
+//   replica, history from 1999 gave the lab's contracts on 100% of days since Oct 2021; from May 2019 only, 100%.
+//   To test from 2013, put it on NQ1! itself (1 NQ = 10 MNQ in dollars).
+//   The lab's CFD day ends about 16:15 New York (futures 17:00), and it had no overnight prices for most of 2015-2017
+//   and early 2018, so a size change can land a day earlier or later.
+// SYDNEY: the daily bar closes at 09:00 (Nov to early Mar), 08:00 (a few weeks in Mar and Oct) or 07:00 (Apr-Sep); the
+//   order fills at the 18:00 New York open = 10:00 / 09:00 / 08:00 Sydney. One look each morning is enough.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick).
+// Position size: "Auto" = round(exposure) contracts on futures (0, 1 or 2); on stocks, ETFs, indices and coins =
+//   exposure x equity (up to 2x equity; set the cap to 1 for no borrowing), re-sized in steps of 0.2.
+// Margin check off (margin 0%) so futures contracts can trade on a $10k test account. Real trading needs
+//   more: the worst drop in the lab was $5,500, before any margin the broker asks for.
+// NNQ1! / NES1! (E-nano, $0.20 / $0.50 a point) work too. NNQ only trades since 24 Aug 2026, so by default ("History
+//   symbol" Auto) the numbers come from CME_MINI:NQ1! / ES1! on the same timeframe (completed bars only); orders and
+//   fills stay on the chart. NNQ's 0.5-point tick doubles the slippage: set it in Properties (lab: about $240 a year on NNQ).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (it uses no
+//   market hours: everything scales to each chart by itself). NOT tested in the lab on gold or ASX - those are your
+//   own first tests. Set real costs in Properties.
+//@version=6
+strategy("PASSED all but luck test - PA Lab M03 t-stat trend (MNQ daily, long) - UNTESTED - needs to be backtested",
+     shorttitle = "M03 t-stat trend", overlay = false, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     max_bars_back = 1500, commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 0)
+
+scaleIn = input.float(0.5, "Lookback scale", options = [0.5, 1.0, 2.0], tooltip = "Lab pick 0.5 (63 and 126 bars). 1 = as sent (126 and 252), 2 = 252 and 504.")
+tThr    = input.float(2.0, "t-stat threshold", minval = 0.0, step = 0.5, tooltip = "Lab: 2. 0 = just the direction of the line (lab report-only: worse).")
+longOnly  = input.string("Long only", "Direction", options = ["Long only", "Long and short"], tooltip = "Lab pick: long only. Long and short = as sent by the research thread.") == "Long only"
+targetVol = input.float(20.0, "Target yearly volatility %", minval = 1.0, step = 1.0, tooltip = "Lab: 20.") / 100
+expCap    = input.float(2.0, "Biggest exposure (cap)", minval = 0.1, step = 0.5, tooltip = "Lab: 2 (so 0, 1 or 2 contracts).")
+
+// ---- History symbol: MNQ starts in May 2019 and NNQ in Aug 2026, so the rule's numbers come from NQ1! / ES1! by default
+histIn = input.string("Auto", "History symbol (source of the rule's numbers)", group = "History",
+     tooltip = "Auto = CME_MINI:NQ1! on MNQ / NNQ charts and CME_MINI:ES1! on MES / NES charts (same index points, much longer history), otherwise this chart itself. Or type a symbol. Same timeframe, completed bars; orders and fills stay on this chart.")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "MNQ" or syminfo.root == "NNQ" ? "CME_MINI:NQ1!" : syminfo.root == "MES" or syminfo.root == "NES" ? "CME_MINI:ES1!" : syminfo.tickerid
+
+// ---- bars per day: 1 on daily; on intraday futures 23 hours / bar size rounded up (4h = 6, as the lab)
+bpdIn = input.float(0.0, "Bars per day (0 = Auto)", minval = 0.0, group = "History",
+     tooltip = "Only used by the volatility estimate. Auto: daily = 1; 4h futures = 6 (lab); stocks use a 6.5-hour day; weekly = 0.2.")
+float dayMin = syminfo.type == "futures" ? 1380.0 : syminfo.type == "crypto" or syminfo.type == "forex" or syminfo.type == "cfd" ? 1440.0 : 390.0
+float tfMin  = timeframe.in_seconds() / 60.0
+float bpd = bpdIn > 0 ? bpdIn : timeframe.isintraday ? math.max(1.0, math.ceil(dayMin / tfMin)) : timeframe.isweekly ? 0.2 : timeframe.ismonthly ? 1.0 / 21 : 1.0 / timeframe.multiplier
+float bpy = 252.0 * bpd
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "Contracts = round(exposure x base)", "Exposure x equity"], group = "Position size",
+     tooltip = "Auto = round(exposure) contracts on futures (0, 1 or 2 with base 1); exposure x equity on stocks, ETFs, indices and coins.")
+baseQty  = input.float(1.0, "Base contracts (futures)", minval = 0.1, step = 1.0, group = "Position size", tooltip = "Lab main: 1 (0-2 contracts). 5 = finer sizing, 0-10 contracts (lab report-only).")
+equityPct = input.float(100.0, "% of equity for exposure 1.0 (stocks)", minval = 0.1, group = "Position size")
+expStep  = input.float(0.2, "Stocks: re-size only when exposure moves to a new step of", minval = 0.01, step = 0.05, group = "Position size",
+     tooltip = "Exposure is rounded to this step and shares change only when the step changes (0.2 = the lab's report-only 5-contract sizing).")
+bool useContracts = sizeMode == "Auto" ? syminfo.type == "futures" : sizeMode == "Contracts = round(exposure x base)"
+
+// ---- keep x between lo and hi; na stays na
+clampX(float x, float lo, float hi) =>
+    na(x) ? na : math.max(lo, math.min(hi, x))
+
+// ---- volatility floor: never below the 5% quantile of its own last 2 years (needs half a year of values), as the lab.
+//      A first-in-first-out list plus a sorted copy; the quantile is linearly interpolated like the lab's.
+int floorLen = math.max(2, math.floor(2 * bpy))
+int floorMin = math.max(1, math.floor(bpy / 2))
+lowerBound(array<float> a, float x) =>
+    int lo = 0
+    int hi = array.size(a)
+    while lo < hi
+        int mid = math.floor((lo + hi) / 2)
+        if array.get(a, mid) < x
+            lo := mid + 1
+        else
+            hi := mid
+    lo
+
+volFloor(float v) =>
+    var array<float> fifo = array.new<float>()
+    var array<float> srt  = array.new<float>()
+    float res = v
+    if not na(v)
+        array.push(fifo, v)
+        array.insert(srt, lowerBound(srt, v), v)
+        if array.size(fifo) > floorLen
+            float old = array.shift(fifo)
+            array.remove(srt, lowerBound(srt, old))
+        int k = array.size(srt)
+        if k >= floorMin
+            float pos = 0.05 * (k - 1)
+            int lo = math.floor(pos)
+            float a = array.get(srt, lo)
+            float b = array.get(srt, math.min(lo + 1, k - 1))
+            res := math.max(v, a + (pos - lo) * (b - a))
+    res
+
+// ---- Newey-West t-stat of the slope of ln(close) on time over the last n bars. Bartlett weights 1 - l / (L + 1),
+//      L = floor(4 (n / 100)^(2/9)); same formula as the lab's numpy version (tested to 1e-6)
+nwT(int n) =>
+    var array<float> y = array.new<float>()
+    array.push(y, math.log(close))
+    if array.size(y) > n
+        array.shift(y)
+    float t = na
+    if array.size(y) == n
+        int L = math.floor(4 * math.pow(n / 100.0, 2.0 / 9.0))
+        float w1 = 1 <= L ? 1 - 1.0 / (L + 1) : 0.0
+        float w2 = 2 <= L ? 1 - 2.0 / (L + 1) : 0.0
+        float w3 = 3 <= L ? 1 - 3.0 / (L + 1) : 0.0
+        float w4 = 4 <= L ? 1 - 4.0 / (L + 1) : 0.0
+        float w5 = 5 <= L ? 1 - 5.0 / (L + 1) : 0.0
+        float w6 = 6 <= L ? 1 - 6.0 / (L + 1) : 0.0
+        float w7 = 7 <= L ? 1 - 7.0 / (L + 1) : 0.0
+        float w8 = 8 <= L ? 1 - 8.0 / (L + 1) : 0.0
+        float xb = (n - 1) / 2.0
+        float nf = n
+        float sxx = nf * (nf * nf - 1) / 12
+        float m = array.avg(y)
+        float b = 0.0
+        for j = 0 to n - 1
+            b += (j - xb) * array.get(y, j)
+        b := b / sxx
+        float z1 = 0.0
+        float z2 = 0.0
+        float z3 = 0.0
+        float z4 = 0.0
+        float z5 = 0.0
+        float z6 = 0.0
+        float z7 = 0.0
+        float z8 = 0.0
+        float S = 0.0
+        for j = 0 to n - 1
+            float d = j - xb
+            float x = d * (array.get(y, j) - m - b * d)
+            S += x * (x + 2 * (w1 * z1 + w2 * z2 + w3 * z3 + w4 * z4 + w5 * z5 + w6 * z6 + w7 * z7 + w8 * z8))
+            z8 := z7
+            z7 := z6
+            z6 := z5
+            z5 := z4
+            z4 := z3
+            z3 := z2
+            z2 := z1
+            z1 := x
+        t := S > 0 ? b * sxx / math.sqrt(S) : na
+    t
+
+// ---- Yang-Zhang volatility over 63 days (sample variances), x sqrt(bars per year), then the floor
+int yzLen = math.max(3, math.round(63 * bpd))
+yzVol() =>
+    float on = math.log(open / close[1])
+    float oc = math.log(close / open)
+    float rs = math.log(high / open) * math.log(high / close) + math.log(low / open) * math.log(low / close)
+    float k  = 0.34 / (1.34 + (yzLen + 1.0) / (yzLen - 1.0))
+    float v  = ta.variance(on, yzLen, false) + k * ta.variance(oc, yzLen, false) + (1 - k) * ta.sma(rs, yzLen)
+    volFloor(na(v) ? na : math.sqrt(math.max(v, 0.0) * bpy))
+
+int n1 = math.floor(126 * scaleIn + 0.5)
+int n2 = math.floor(252 * scaleIn + 0.5)
+calcRule() =>
+    float t1 = nwT(n1)
+    float t2 = nwT(n2)
+    float v = yzVol()
+    float s1 = t1 > tThr ? 1.0 : t1 < -tThr ? -1.0 : 0.0
+    float s2 = t2 > tThr ? 1.0 : t2 < -tThr ? -1.0 : 0.0
+    float w = na(t1) or na(t2) ? na : 0.5 * (s1 + s2)
+    [clampX(w * targetVol / v, -expCap, expCap), w, v]
+
+// ---- all numbers from completed bars only (no look-ahead)
+[expo, sig, volNow] = request.security(histTk, timeframe.period, calcRule(), lookahead = barmerge.lookahead_off)
+float e = na(expo) ? 0.0 : longOnly ? math.max(expo, 0.0) : expo
+
+// ---- decide at this bar's close, fill at the next bar's open; trade only when the rounded size changes
+float tgt = strategy.position_size
+float stepNow = math.sign(e) * math.floor(math.abs(e) / expStep + 0.5) * expStep
+var float stepHeld = 0.0
+if useContracts
+    tgt := math.sign(e) * math.floor(math.abs(e) * baseQty + 0.5)
+else if math.abs(stepNow - stepHeld) > expStep / 2
+    float raw = strategy.equity * equityPct / 100 * math.abs(stepNow) / (close * syminfo.pointvalue)
+    tgt := math.sign(stepNow) * (syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.floor(raw))
+    stepHeld := stepNow
+float diff = tgt - strategy.position_size
+if diff > 0
+    strategy.order("Buy", strategy.long, qty = diff, comment = tgt == 0 ? "Cover" : "Buy to " + str.tostring(tgt))
+if diff < 0
+    strategy.order("Sell", strategy.short, qty = -diff, comment = tgt == 0 ? "Sell to flat" : "Sell to " + str.tostring(tgt))
+
+plot(e, "Exposure (after direction)", color = color.new(color.blue, 0), linewidth = 2)
+plot(sig, "Weight (average of the two t-stat signs)", color = color.new(color.orange, 40), display = display.all)
+plot(volNow * 100, "Yearly volatility %", color = color.new(color.gray, 50), display = display.data_window)
+plot(useContracts ? tgt : stepNow, "Size wanted from the next open", color = color.new(color.green, 0), style = plot.style_stepline)
+hline(0, "Zero", color = color.new(color.gray, 50))
