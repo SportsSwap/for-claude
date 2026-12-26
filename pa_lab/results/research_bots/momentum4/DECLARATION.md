@@ -80,3 +80,61 @@ on futures (0-2) / exposure x equity on stocks; title with lab status and "UNTES
 ## Addendum 2026-12-26 (before results): no MACD benchmark
 The user asked to drop the MACD(12,144,9) comparison completely ("forget about the macd one now"). The benchmarks are
 buy-and-hold MNQ and the momentum-cross pick (#54) only. Nothing else changes.
+
+## Addendum 2026-12-26 (before any data for these): all 15 rules, best settings, every one on the testing page
+The user: "Test all 15" ... "just make the code and find the best stuff for it ... I just want to be able to still
+test it all". So the other 11 rules from the research thread are added, each gets a small declared settings grid
+(bar size, lookback scale, long only vs long/short), each is picked on p1 by the robust neighbour score, and EVERY one
+of the 15 gets a Pine script on the testing page labelled with its lab result (pass / passed all but luck /
+near-miss / failed). Benchmarks: buy-and-hold MNQ and #54 only. Same costs, periods, luck tests and pass bar as above.
+Bonferroni and the family-wise tests count every version of every rule.
+
+### The 11 added rules (as sent by the research thread; sizing as above: exposure = weight x 0.20 / vol, or
+### (forecast/10) x 0.20 / vol, vol = EW stdev span 35, cap +-2; decided at the close, filled at the next open)
+- M01 EWMAC (Carver): speeds 8, 16, 32, 64; raw = (EMA(f) - EMA(4f)) / (close x vol / sqrt(bars per year)); each
+  scaled to mean |forecast| 10; average x 1.13; clip +-20.
+- M03 t-stat trend (Baltas & Kosowski): Newey-West t-stat of the slope of log price on time over 126 and 252 bars
+  (lag = floor(4 (n/100)^(2/9))); +1 if t > 2, -1 if t < -2, else 0; average the two; sized with Yang-Zhang vol (63).
+- M05 Straddle score (Benhamou et al. 2025): for n, a = ln(C / lowest close n) / (sd x sqrt n), b = ln(highest
+  close n / C) / (sd x sqrt n) (sd = stdev of daily log returns over n), score_n = Phi(a) - Phi(b); short set
+  (10, 20, 40, 60) and long set (250, 500) averaged within each set, weighted 0.25 / 0.75; forecast = 20 x score.
+- M08 New high + wide trail (Wilcox & Crittenden): buy when the close is the 252-bar highest close; exit when the
+  close falls more than 10 x ATR(10) below the highest close since entry. Long only; exposure = 0.20 / vol.
+- M09 Clenow: 90-bar regression of log close on time; score = (exp(slope x bars per year) - 1) x R^2; long when
+  score > 0 and close > SMA100 and no daily move over 4 sigma (90-bar stdev) in the last 90 bars; exit when close <
+  SMA100 or score < 0; exposure x clip(R^2 / 0.5, 0.25, 1).
+- M10 Trend Intensity (Pee 2002): dev = close - SMA60; TII = 100 x sum of positive dev / sum of |dev| over 30 bars;
+  long above 80, short below 20, exit at 50.
+- M11 KAMA system: KAMA(10, 2, 30); filter = 0.5 x 20-bar stdev of KAMA changes; long when KAMA rises more than the
+  filter above its lowest value since the last signal, short when it falls more than the filter below its highest;
+  6 x ATR(20) stop on the close.
+- M12 52-week-high anchor: weight = 0.5 sign(252-bar return) + 0.5 sign(close - SMA200); long weights x (0.5 + 0.5
+  clip((close / 252-bar highest close - 0.80) / 0.15, 0, 1)). Long only.
+- M13 Quality momentum: base = mean(sign(63-bar return), sign(252-bar return)); x clip(1 - 3 ID, 0.5, 1.5) with ID =
+  sign(252-bar return) x (share of down days - share of up days) over 252 bars; x clip(1 + 0.25 z, 0.5, 1.5) where z =
+  the 756-bar z-score of the quadratic coefficient of a 252-bar fit of log price; halve when the 21-bar convexity
+  (same quadratic fit over 21 bars) is in its top 20% (longs) / bottom 20% (shorts) of the last 252 bars.
+- M14 Trend Core (merge): fast = mean(EWMAC 8, 16; breakout 20, 40; straddle short set); slow = mean(EWMAC 32, 64;
+  breakout 80, 160, 320; straddle long set); weight on fast 0.5, but 0.1 in a correction (252-bar up, 21-bar down)
+  and 0.6 in a rebound (252-bar down, 21-bar up); x 1.15; soft cap 10 z exp(-(z/2.5)^2 / 2) with z = forecast / 10;
+  halve shorts after a 2-year (504-bar) loss when vol is in its top third (252 bars); scale by 20% / own 126-bar
+  realised vol, clip 0.5-1.5.
+- M15 Close momentum, stress-gated (Gao et al.; Baltussen et al.): 5-minute bars, New York time. Signal = close at
+  15:30 / prior day's 16:00 close - 1; at 15:30 trade in its direction, out at the 16:00 close; full size if the
+  20-day realised-vol rank over 252 days > 2/3, half if > 1/3, else no trade; only trade in M04's direction
+  (as-sent M04 on daily bars, previous completed day). A real day trade (30 minutes).
+Where the research thread's text leaves a detail open, the tester writes the choice here as a dated addendum
+BEFORE running that rule, picking the plainest reading.
+
+### Settings grid for the 11 added rules (and an extension for the first 4)
+- M01, M03, M05, M09, M10, M11, M13, M14: bar size {daily, 4-hour (18:00 NY anchor)} x lookback scale {0.5, 1, 2}
+  (all lookbacks/speeds/horizons multiplied; the vol estimator keeps its span in DAYS, i.e. x6 on 4h) x direction
+  {long only, long/short} = 12 versions each.
+- M08, M12 (long only by design): bar size {daily, 4h} x scale {0.5, 1, 2} = 6 each.
+- M15: vol gate {as sent, off} x M04 direction filter {as sent, off} x direction {both, long only} = 8.
+- Extension for M04, M07, M02, M06 (report next to their declared daily long-only grid above): bar size {daily, 4h}
+  x scale {0.5, 1, 2} x direction {long only, long/short} = 12 each; their declared daily long-only pick stays the
+  main result.
+- Neighbours: scale one step; same bar size and direction. Pick per rule on p1 robust score; >= 30 p1 trades (or
+  rebalances) where possible, else stated.
+- 4h bars: decide at a 4h close, fill at the next 4h open. On the 4h versions the Pine script uses the chart's bars.
