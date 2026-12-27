@@ -1366,3 +1366,112 @@
 {"utc": "2026-12-27T20:42:50+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
 {"utc": "2026-12-27T20:43:32+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
 {"utc": "2026-12-27T20:43:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:43:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:43:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:43:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:43:55+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:05+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:05+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:14+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:16+00:00", "event": "unlock_refused", "step": null, "pid": 1440, "argv": ["sc.py", "I24"], "requested": "final_test", "env": null}
+{"utc": "2026-12-27T20:44:28+00:00", "event": "unlock_open", "step": "final_test", "pid": 1461, "argv": ["sc.py", "I24"]}
+{"utc": "2026-12-27T20:44:28+00:00", "event": "unlock_close", "step": "final_test", "pid": 1461, "argv": ["sc.py", "I24"]}
+{"utc": "2026-12-27T20:44:32+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:44+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:44+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:44:56+00:00", "event": "unlock_open", "step": "final_test", "pid": 1476, "argv": ["sc.py", "I17"]}
+{"utc": "2026-12-27T20:44:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 1476, "argv": ["sc.py", "I17"]}
+{"utc": "2026-12-27T20:45:05+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:45:05+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:45:22+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:45:22+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:45:23+00:00", "event": "unlock_open", "step": "final_test", "pid": 1486, "argv": ["sc.py", "M01"]}
+{"utc": "2026-12-27T20:45:24+00:00", "event": "unlock_close", "step": "final_test", "pid": 1486, "argv": ["sc.py", "M01"]}
+{"utc": "2026-12-27T20:45:42+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:45:42+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:45:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 1499, "argv": ["sc.py", "I16"]}
+{"utc": "2026-12-27T20:45:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 1499, "argv": ["sc.py", "I16"]}
+{"utc": "2026-12-27T20:46:12+00:00", "event": "unlock_open", "step": "final_test", "pid": 1514, "argv": ["sc.py", "I01"]}
+{"utc": "2026-12-27T20:46:12+00:00", "event": "unlock_close", "step": "final_test", "pid": 1514, "argv": ["sc.py", "I01"]}
+{"utc": "2026-12-27T20:46:34+00:00", "event": "unlock_open", "step": "final_test", "pid": 1529, "argv": ["sc.py", "I21"]}
+{"utc": "2026-12-27T20:46:34+00:00", "event": "unlock_close", "step": "final_test", "pid": 1529, "argv": ["sc.py", "I21"]}
+{"utc": "2026-12-27T20:47:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 1542, "argv": ["sc.py", "I09"]}
+{"utc": "2026-12-27T20:47:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 1542, "argv": ["sc.py", "I09"]}
+{"utc": "2026-12-27T20:47:06+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:47:06+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:47:23+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:47:23+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:47:32+00:00", "event": "unlock_open", "step": "final_test", "pid": 1560, "argv": ["sc.py", "I22"]}
+{"utc": "2026-12-27T20:47:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 1560, "argv": ["sc.py", "I22"]}
+{"utc": "2026-12-27T20:47:51+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:47:51+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:48:04+00:00", "event": "unlock_open", "step": "final_test", "pid": 1576, "argv": ["sc.py", "I18"]}
+{"utc": "2026-12-27T20:48:04+00:00", "event": "unlock_close", "step": "final_test", "pid": 1576, "argv": ["sc.py", "I18"]}
+{"utc": "2026-12-27T20:48:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:48:14+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:48:30+00:00", "event": "unlock_open", "step": "final_test", "pid": 1598, "argv": ["sc.py", "I11"]}
+{"utc": "2026-12-27T20:48:30+00:00", "event": "unlock_close", "step": "final_test", "pid": 1598, "argv": ["sc.py", "I11"]}
+{"utc": "2026-12-27T20:48:39+00:00", "event": "unlock_open", "step": "final_test", "pid": 1631, "argv": ["sc.py", "I24"]}
+{"utc": "2026-12-27T20:48:39+00:00", "event": "unlock_close", "step": "final_test", "pid": 1631, "argv": ["sc.py", "I24"]}
+{"utc": "2026-12-27T20:50:15+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:15+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:17+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:17+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:19+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:19+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:21+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:24+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:24+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:26+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:26+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:28+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:28+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:31+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:31+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:33+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:33+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:35+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:35+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:38+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:38+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:40+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:40+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:42+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:43+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:45+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:45+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:49+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:49+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:52+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:52+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:54+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:54+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:56+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:56+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:58+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:50:58+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:01+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:04+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:04+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:06+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:06+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:08+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:09+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:11+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:11+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:13+00:00", "event": "unlock_open", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:13+00:00", "event": "unlock_close", "step": "final_test", "pid": 1209, "argv": ["scripts/research_bots/intraday11/verify/i11v_spread.py"]}
+{"utc": "2026-12-27T20:51:36+00:00", "event": "unlock_open", "step": "final_test", "pid": 1674, "argv": ["scripts/research_bots/intraday11/verify/i11v_auction.py"]}
+{"utc": "2026-12-27T20:51:36+00:00", "event": "unlock_close", "step": "final_test", "pid": 1674, "argv": ["scripts/research_bots/intraday11/verify/i11v_auction.py"]}
+{"utc": "2026-12-27T20:51:46+00:00", "event": "unlock_open", "step": "final_test", "pid": 1687, "argv": ["-"]}
+{"utc": "2026-12-27T20:51:46+00:00", "event": "unlock_close", "step": "final_test", "pid": 1687, "argv": ["-"]}
+{"utc": "2026-12-27T20:52:05+00:00", "event": "unlock_open", "step": "final_test", "pid": 1726, "argv": ["-"]}
+{"utc": "2026-12-27T20:52:05+00:00", "event": "unlock_close", "step": "final_test", "pid": 1726, "argv": ["-"]}
+{"utc": "2026-12-27T20:53:15+00:00", "event": "unlock_open", "step": "final_test", "pid": 1811, "argv": ["sc.py", "I17"]}
+{"utc": "2026-12-27T20:53:16+00:00", "event": "unlock_close", "step": "final_test", "pid": 1811, "argv": ["sc.py", "I17"]}

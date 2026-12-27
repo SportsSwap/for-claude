@@ -7893,7 +7893,7 @@
    "id": "strategy:i11_m01",
    "name": "Pre-open box breakout + 09:25 check",
    "verdict": "failed",
-   "caveat": "FAILED first screen. The run's #1: Sharpe 0.06 on the clean years, 94% of the money in 2022-2025; hangs on the exact 09:25 candle.",
+   "caveat": "FAILED first screen. The run's #1: Sharpe 0.06 on the clean years, 94% of the money in 2022-2025; hangs on the exact 09:25 candle. Lead, not proof: Nasdaq opening-auction data starts at 09:25 (not 09:28) from 17 May 2021 - Sharpe about 0 before, about 2 after.",
    "sharpe": {
     "p1": 0.22,
     "p2": 2.0,
@@ -27816,7 +27816,7 @@
   }
  ],
  "meta": {
-  "built": "2026-12-27 20:43",
+  "built": "2026-12-27 20:53",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
