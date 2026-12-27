@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-26 15:13)
+# PA Lab memory - short index (2026-12-27 20:43)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 
@@ -35,6 +35,7 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 
 - Opening drive after a big first 5 minutes: PASSED · 1 minute, 5 minutes · Sharpe 0.68/0.70/2.10 · $495/yr · missed: Works on the S&P 500 too, t-test with allowance, Deflated Sharpe, Beats holding the index
 - Supertrend Day Trade (NQ 15m): PASSED · 15 minutes · Sharpe 0.93/1.41/1.12 · $1,565/yr · missed: Confirmation markets (2 of 3), Works on the S&P 500 too
+- Early trend + efficiency ratio (09:45-10:00): PASSED · 5 minutes · Sharpe 0.84/1.49/1.02 · $1,098/yr · missed: Deflated Sharpe
 - Gold Asian-range London breakout: PASSED · 1 minute, 5 minutes · Sharpe 1.20/0.68/0.91 · $2,240/yr · missed: Deflated Sharpe
 - Weekly Flush book: Nasdaq + S&P + ASX + Monday ASX relay: NEAR-MISS · Weekly (hold weeks), Daily (hold days) · Sharpe 1.07/0.78/1.95 · $3,311/yr · missed: Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Volatility filter on the dip signal: NEAR-MISS · Daily (hold days) · Sharpe 1.24/1.57/1.94 · $2,048/yr · missed: Luck test (shuffled market), t-test with allowance, Deflated Sharpe
@@ -45,11 +46,13 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Three-index washout vote (daily dip): NEAR-MISS · Daily (hold days) · Sharpe 1.23/1.12/1.47 · $2,678/yr · missed: Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - CE50 opening range (Nasdaq): NEAR-MISS · 1 minute, 3 minutes · Sharpe 0.52/0.55/1.42 · $1,670/yr · missed: Survives real MNQ costs, Works on the S&P 500 too, Sharpe 0.5 in p2
 - Hoffman Inventory Retracement Bar: NEAR-MISS · 30 minutes, 2 hours · Sharpe 0.90/0.72/1.42 · $923/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe, t-test with allowance
+- 5-minute opening range + 09:25 check: NEAR-MISS · 5 minutes · Sharpe 0.49/0.76/1.35 · $1,283/yr · missed: Luck test (shuffled market), t-test with allowance, Deflated Sharpe
 - Quad-witching open fade: NEAR-MISS · 5 minutes · Sharpe 0.53/0.20/1.32 · $241/yr · missed: Sharpe 0.5 in p2, 30 trades per period, Luck test (day-shift placebo)
 - Dip + VIX stretch with a deeper limit entry: NEAR-MISS · Daily (hold days) · Sharpe 1.14/1.67/1.28 · $1,813/yr · missed: 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - IBS dip + pension-flow 2nd contract: NEAR-MISS · Daily (hold days) · Sharpe 1.69/1.11/1.26 · $4,973/yr · missed: Luck test (day-shift placebo), Deflated Sharpe
 - Dip-day limit day trade: NEAR-MISS · Daily (hold days), 5 minutes · Sharpe 1.22/1.25/1.24 · $612/yr · missed: 30 trades per period, Works on the S&P 500 too, Deflated Sharpe
 - Dip-day OCO long (limit below + stop above): NEAR-MISS · Daily (hold days), 5 minutes · Sharpe 1.12/0.67/1.18 · $1,505/yr · missed: Beats holding the index, t-test with allowance, Deflated Sharpe
+- Abnormal-day momentum (15:00 to the close): NEAR-MISS · 5 minutes · Sharpe 0.78/0.67/1.16 · $426/yr · missed: 30 trades per period, t-test with allowance, Deflated Sharpe
 - Pre-holiday close: NEAR-MISS · Daily (hold days) · Sharpe 0.73/-0.90/1.14 · $203/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, 30 trades per period, Works on the S&P 500 too, Luck test (day-shift placebo)
 - Noise-area intraday momentum (MNQ, :00/:30 checks): NEAR-MISS · 30 minutes, 1 minute · Sharpe -0.07/1.31/1.13 · $1,070/yr · missed: First screen (p1 Sharpe 0.3), Survives real MNQ costs, Works on the S&P 500 too, t-test with allowance, Deflated Sharpe
 - Chew 50 EMA two-touch + engulfing: NEAR-MISS · 1 hour · Sharpe 0.90/0.68/1.12 · $1,238/yr · missed: Luck test (shuffled market), Works on the S&P 500 too, Deflated Sharpe
@@ -105,6 +108,7 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Closing-pressure overnight fade: NEAR-MISS · Overnight hold, 30 minutes · Sharpe 0.54/0.12/-0.37 · $303/yr · missed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, 30 trades per period, Luck test (day-shift placebo)
 - Straddle score (M05): NEAR-MISS · 4 hours · Sharpe 0.74/1.00/-0.48 · $1,197/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, Survives 0.02% cost, Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Beats holding the index
 - FOMC press-conference reversal: NEAR-MISS · Overnight hold, 5 minutes · Sharpe 0.57/1.19/-0.51 · $365/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe, Beats holding the index
+- Open + ATR extension: NEAR-MISS · 5 minutes · Sharpe 0.23/1.02/-0.77 · $262/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, t-test with allowance, Deflated Sharpe
 - Gap-and-go on calm trend days: NEAR-MISS · 15 minutes, 5 minutes · Sharpe 0.42/1.10/-0.78 · $206/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market), Works on the S&P 500 too
 - Momentum Pinball (Raschke / Connors): NEAR-MISS · Daily (hold days), 1 hour · Sharpe 0.81/0.10/-0.91 · $321/yr · missed: Sharpe 0.5 in p2, Sharpe 0.5 in p3, Profitable in p2 and p3, Luck test (shuffled market), t-test with allowance, Works on the S&P 500 too
 - Dash-for-cash month-end dip buy: NEAR-MISS · Daily (hold days) · Sharpe 0.70/1.35/-1.15 · $791/yr · missed: Sharpe 0.5 in p3, Profitable in p2 and p3, 30 trades per period, Luck test (day-shift placebo), Beats holding the index
@@ -203,6 +207,13 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Gold calendar sweep (month-end, festivals, options expiry) (Daily (hold days)): First screen (p1 Sharpe 0.3)
 - Short gold before the London fixes (5 minutes): First screen (p1 Sharpe 0.3)
 - Close momentum (last 30 minutes) (M15) (5 minutes): First screen (p1 Sharpe 0.3), Survives real MNQ costs
+- Pre-open box breakout + 09:25 check (5 minutes, 15 minutes): First screen (p1 Sharpe 0.3)
+- Pre-open box breakout (5 minutes): First screen (p1 Sharpe 0.3), Luck test (shuffled market)
+- Momentum Pinball, day trade version (5 minutes): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p2
+- Turn of the month, day session only (Daily (hold days)): First screen (p1 Sharpe 0.3), Luck test (shuffled market)
+- Friday opening-range breakout (5 minutes): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p3
+- Fed day long (13:55) (5 minutes): Sharpe 0.5 in p2, Sharpe 0.5 in p3
+- 08:00-open reversion (1 minute): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p3
 
 ## Listed, not tested yet
 
@@ -241,3 +252,4 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - ASX day trades: the SPI cost is big and the ASX follows the US
 - Gold: the London open breaks the Asian range; most other gold timing ideas fail
 - Slow momentum on MNQ is mostly being long the Nasdaq
+- Test an outside find on the years it never saw first

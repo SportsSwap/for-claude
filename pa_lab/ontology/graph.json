@@ -425,11 +425,29 @@
    "degree": 15
   },
   {
+   "id": "study:i11_study",
+   "name": "11 day trades from the intraday research run",
+   "folder": "results/research_bots/intraday11",
+   "date": "28 Dec 2026",
+   "summary": "The user's intraday research run kept 11 of ~95 versions on MNQ 2019-2025. Tested here on 2013-2025 with its exact code; Dec 2012 - Apr 2019 is the clean test it never used. 1 passed (early trend + efficiency ratio), 1 passed all but luck, 2 near-misses, 7 failed. Its #1 (pre-open box) made nothing before 2022.",
+   "files": [
+    "results/research_bots/intraday11/DECLARATION.md",
+    "results/research_bots/intraday11/MIX.md",
+    "results/research_bots/intraday11/VERIFY_I24.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "key": "i11_study",
+   "type": "study",
+   "degree": 11
+  },
+  {
    "id": "market:nq",
    "name": "Nasdaq-100 (MNQ / NQ)",
    "key": "nq",
    "type": "market",
-   "degree": 132
+   "degree": 143
   },
   {
    "id": "market:es",
@@ -560,7 +578,7 @@
    "group": "day trade",
    "key": "m1",
    "type": "timeframe",
-   "degree": 19
+   "degree": 20
   },
   {
    "id": "timeframe:m3",
@@ -576,7 +594,7 @@
    "group": "day trade",
    "key": "m5",
    "type": "timeframe",
-   "degree": 42
+   "degree": 51
   },
   {
    "id": "timeframe:m10",
@@ -592,7 +610,7 @@
    "group": "day trade",
    "key": "m15",
    "type": "timeframe",
-   "degree": 15
+   "degree": 16
   },
   {
    "id": "timeframe:m20",
@@ -656,7 +674,7 @@
    "group": "swing",
    "key": "d1",
    "type": "timeframe",
-   "degree": 78
+   "degree": 79
   },
   {
    "id": "timeframe:mo",
@@ -728,7 +746,7 @@
    "kind": "the user",
    "key": "the_user",
    "type": "creator",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "creator:r4_youtube",
@@ -1188,6 +1206,16 @@
    "key": "mom15_thread",
    "type": "source",
    "degree": 16
+  },
+  {
+   "id": "source:i11_run",
+   "name": "Intraday research run (25 strategies on MNQ 2019-2025)",
+   "kind": "lab research notes",
+   "claim": "Best: pre-open box + 09:25 check, Sharpe 1.28",
+   "file": "results/research_bots/intraday11/DECLARATION.md",
+   "key": "i11_run",
+   "type": "source",
+   "degree": 12
   },
   {
    "id": "source:ce50_reel",
@@ -1974,7 +2002,7 @@
    "plain": "The pick chosen on 2013-2021 needs a Sharpe of at least 0.3 at real MNQ cost, or it is dead.",
    "key": "first_screen",
    "type": "check",
-   "degree": 111
+   "degree": 122
   },
   {
    "id": "check:p2_sharpe",
@@ -1982,7 +2010,7 @@
    "plain": "Sharpe at least 0.5 in Oct 2021 - Jul 2024 (years the pick never saw).",
    "key": "p2_sharpe",
    "type": "check",
-   "degree": 93
+   "degree": 104
   },
   {
    "id": "check:p3_sharpe",
@@ -1990,7 +2018,7 @@
    "plain": "Sharpe at least 0.5 in Aug 2024 - Nov 2026.",
    "key": "p3_sharpe",
    "type": "check",
-   "degree": 90
+   "degree": 101
   },
   {
    "id": "check:p2p3_profit",
@@ -1998,7 +2026,7 @@
    "plain": "Must make money in both later periods.",
    "key": "p2p3_profit",
    "type": "check",
-   "degree": 95
+   "degree": 102
   },
   {
    "id": "check:real_cost",
@@ -2006,7 +2034,7 @@
    "plain": "About $1.24 commission + 1 tick slippage each side (1.12 Nasdaq points a round trip).",
    "key": "real_cost",
    "type": "check",
-   "degree": 81
+   "degree": 84
   },
   {
    "id": "check:stress_cost",
@@ -2014,7 +2042,7 @@
    "plain": "Still profitable at 4x the normal cost assumption.",
    "key": "stress_cost",
    "type": "check",
-   "degree": 60
+   "degree": 64
   },
   {
    "id": "check:luck_shuffle",
@@ -2022,7 +2050,7 @@
    "plain": "A reshuffled, patternless market must not do as well (p 0.05 or less, counting every version tried).",
    "key": "luck_shuffle",
    "type": "check",
-   "degree": 78
+   "degree": 89
   },
   {
    "id": "check:t_test",
@@ -2030,7 +2058,7 @@
    "plain": "Average result per trade must stand out from zero after allowing for every version tried (Bonferroni).",
    "key": "t_test",
    "type": "check",
-   "degree": 57
+   "degree": 60
   },
   {
    "id": "check:deflated_sharpe",
@@ -2038,7 +2066,7 @@
    "plain": "Sharpe adjusted for the number of trials must give at least 95% chance of a real edge.",
    "key": "deflated_sharpe",
    "type": "check",
-   "degree": 62
+   "degree": 66
   },
   {
    "id": "check:min_trades",
@@ -2046,7 +2074,7 @@
    "plain": "Too few trades cannot be judged.",
    "key": "min_trades",
    "type": "check",
-   "degree": 36
+   "degree": 41
   },
   {
    "id": "check:confirm_markets",
@@ -2096,7 +2124,7 @@
    "plain": "The auditor rebuilds it from the rule text alone and must get the same numbers.",
    "key": "audit_match",
    "type": "check",
-   "degree": 8
+   "degree": 9
   },
   {
    "id": "check:random_dirs",
@@ -2104,7 +2132,7 @@
    "plain": "Taking the same trades in random directions must do worse.",
    "key": "random_dirs",
    "type": "check",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "check:luck_dayshift",
@@ -2121,7 +2149,7 @@
    "plain": "Stop a set number of ATRs from the entry.",
    "key": "atr_stop",
    "type": "ingredient",
-   "degree": 40
+   "degree": 41
   },
   {
    "id": "ingredient:wide_stop",
@@ -2139,7 +2167,7 @@
    "plain": "Stop just beyond the signal bar or a small fraction of ATR.",
    "key": "tight_stop",
    "type": "ingredient",
-   "degree": 14
+   "degree": 15
   },
   {
    "id": "ingredient:sweep_stop",
@@ -2157,7 +2185,7 @@
    "plain": "Take profit at a multiple of the risk.",
    "key": "r_target",
    "type": "ingredient",
-   "degree": 33
+   "degree": 36
   },
   {
    "id": "ingredient:no_target",
@@ -2193,7 +2221,7 @@
    "plain": "Flat at 16:00 New York.",
    "key": "session_exit",
    "type": "ingredient",
-   "degree": 45
+   "degree": 56
   },
   {
    "id": "ingredient:break_even",
@@ -2211,7 +2239,7 @@
    "plain": "Stop follows price (EMA, ATR or swing).",
    "key": "trailing",
    "type": "ingredient",
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "ingredient:opposite_signal",
@@ -2229,7 +2257,7 @@
    "plain": "Only buy above (sell below) a long moving average.",
    "key": "trend_filter",
    "type": "ingredient",
-   "degree": 43
+   "degree": 44
   },
   {
    "id": "ingredient:htf_filter",
@@ -2256,7 +2284,7 @@
    "plain": "Only take trades in set hours (e.g. 09:30-13:45 New York).",
    "key": "time_window",
    "type": "ingredient",
-   "degree": 40
+   "degree": 47
   },
   {
    "id": "ingredient:news_filter",
@@ -2292,7 +2320,7 @@
    "plain": "Enter on a buy/sell stop beyond the trigger bar.",
    "key": "stop_entry",
    "type": "ingredient",
-   "degree": 33
+   "degree": 35
   },
   {
    "id": "ingredient:limit_entry",
@@ -2301,7 +2329,7 @@
    "plain": "Resting limit order at a level (FVG edge, wickless open, yesterday's high).",
    "key": "limit_entry",
    "type": "ingredient",
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "ingredient:close_entry",
@@ -2319,7 +2347,7 @@
    "plain": "Buys only, no sells.",
    "key": "long_only",
    "type": "ingredient",
-   "degree": 90
+   "degree": 92
   },
   {
    "id": "ingredient:vol_sizing",
@@ -2346,7 +2374,7 @@
    "plain": "Trade only on set calendar days (turn of the month, late June).",
    "key": "calendar_window",
    "type": "ingredient",
-   "degree": 16
+   "degree": 19
   },
   {
    "id": "ingredient:oversold_osc",
@@ -2355,7 +2383,7 @@
    "plain": "Buy when a short oscillator is very low (RSI(2), MFI(2), close far below recent highs).",
    "key": "oversold_osc",
    "type": "ingredient",
-   "degree": 11
+   "degree": 12
   },
   {
    "id": "ingredient:indicator_cross",
@@ -4372,7 +4400,7 @@
     "Luck test": "slot-shuffle p 0.001 - PASS",
     "Fate": "DEAD at first screen (p1 costs); loses on the S&P - best near-miss"
    },
-   "degree": 35
+   "degree": 38
   },
   {
    "id": "strategy:r5_orb5",
@@ -4406,7 +4434,7 @@
     "Luck test": "shuffle fam p 0.07",
     "Fate": "DEAD - control behaves as expected (about zero after costs)"
    },
-   "degree": 17
+   "degree": 18
   },
   {
    "id": "strategy:r5_turtle_mnq",
@@ -7762,6 +7790,281 @@
    "degree": 15
   },
   {
+   "id": "strategy:i11_i24",
+   "name": "Early trend + efficiency ratio (09:45-10:00)",
+   "verdict": "passed",
+   "caveat": "PASSED the declared bar (family-wise p 0.006-0.008 over 82), rebuilt independently. But the clean years as sent are only Sharpe 0.35, it leans on 2021/22/24, ER 0.6 kills p3, and it is a close cousin of the noise area (69% same day and side).",
+   "sharpe": {
+    "p1": 0.84,
+    "p2": 1.49,
+    "p3": 1.02
+   },
+   "dollars_per_year": 1098,
+   "summary": "Joins a clean early trend, 2 ATR stop, 5 ATR trail. Worst drop $1,153, 50 trades a year. With the noise area, 1 contract each: Sharpe 0.99, $2,389 a year.",
+   "files": [
+    "results/research_bots/intraday11/I24/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I24/candidate.pine"
+   ],
+   "key": "i11_i24",
+   "type": "strategy",
+   "degree": 22
+  },
+  {
+   "id": "strategy:i11_i17",
+   "name": "5-minute opening range + 09:25 check",
+   "verdict": "near_miss",
+   "caveat": "PASSED all but luck (p 0.09 over 82). As sent (200-day filter) nothing on the clean years. Fragile: 24% winners, best 1% make 84% of the profit, a 2-minute shift removes most of it.",
+   "sharpe": {
+    "p1": 0.49,
+    "p2": 0.76,
+    "p3": 1.35
+   },
+   "dollars_per_year": 1283,
+   "summary": "First 5-minute candle and the 09:25 candle agree: go, 10R target.",
+   "files": [
+    "results/research_bots/intraday11/I17/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I17/candidate.pine"
+   ],
+   "key": "i11_i17",
+   "type": "strategy",
+   "degree": 20
+  },
+  {
+   "id": "strategy:i11_i09",
+   "name": "Abnormal-day momentum (15:00 to the close)",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: too few trades (27 / 18). Best clean-years result of the 11 as sent (0.57). Mostly the noise-area bet, entered later.",
+   "sharpe": {
+    "p1": 0.78,
+    "p2": 0.67,
+    "p3": 1.16
+   },
+   "dollars_per_year": 426,
+   "summary": "Rides a day beyond 2 sd of its usual open-to-close move from 15:00. $41 a trade, 10 a year.",
+   "files": [
+    "results/research_bots/intraday11/I09/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I09/candidate.pine"
+   ],
+   "key": "i11_i09",
+   "type": "strategy",
+   "degree": 19
+  },
+  {
+   "id": "strategy:i11_i21",
+   "name": "Open + ATR extension",
+   "verdict": "near_miss",
+   "caveat": "NEAR-MISS: lost in p3; as sent 0.42 / 1.47 / -0.23. $2.50-$5.40 a trade, so slippage decides it.",
+   "sharpe": {
+    "p1": 0.23,
+    "p2": 1.02,
+    "p3": -0.77
+   },
+   "dollars_per_year": 262,
+   "summary": "Close 8 small ATRs from the open: go with it to half a daily ATR.",
+   "files": [
+    "results/research_bots/intraday11/I21/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I21/candidate.pine"
+   ],
+   "key": "i11_i21",
+   "type": "strategy",
+   "degree": 15
+  },
+  {
+   "id": "strategy:i11_m01",
+   "name": "Pre-open box breakout + 09:25 check",
+   "verdict": "failed",
+   "caveat": "FAILED first screen. The run's #1: Sharpe 0.06 on the clean years, 94% of the money in 2022-2025; hangs on the exact 09:25 candle.",
+   "sharpe": {
+    "p1": 0.22,
+    "p2": 2.0,
+    "p3": 1.88
+   },
+   "dollars_per_year": 2238,
+   "summary": "First close outside the 09:00-09:30 box if the 09:25 candle agrees; stop the other side.",
+   "files": [
+    "results/research_bots/intraday11/M01/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/M01/candidate.pine"
+   ],
+   "key": "i11_m01",
+   "type": "strategy",
+   "degree": 15
+  },
+  {
+   "id": "strategy:i11_i16",
+   "name": "Pre-open box breakout",
+   "verdict": "failed",
+   "caveat": "FAILED first screen: nothing before 2022.",
+   "sharpe": {
+    "p1": 0.01,
+    "p2": 1.66,
+    "p3": 1.58
+   },
+   "dollars_per_year": 2308,
+   "summary": "As M01 without the check; 237 trades a year.",
+   "files": [
+    "results/research_bots/intraday11/I16/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I16/candidate.pine"
+   ],
+   "key": "i11_i16",
+   "type": "strategy",
+   "degree": 14
+  },
+  {
+   "id": "strategy:i11_i18",
+   "name": "Momentum Pinball, day trade version",
+   "verdict": "failed",
+   "caveat": "FAILED first screen by a hair (0.2996).",
+   "sharpe": {
+    "p1": 0.34,
+    "p2": 0.13,
+    "p3": 1.58
+   },
+   "dollars_per_year": 507,
+   "summary": "3-day RSI extreme yesterday, first-range break today, flat at the close.",
+   "files": [
+    "results/research_bots/intraday11/I18/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I18/candidate.pine"
+   ],
+   "key": "i11_i18",
+   "type": "strategy",
+   "degree": 12
+  },
+  {
+   "id": "strategy:i11_i11",
+   "name": "Turn of the month, day session only",
+   "verdict": "failed",
+   "caveat": "FAILED first screen: flat in 2013-21.",
+   "sharpe": {
+    "p1": 0.06,
+    "p2": 0.58,
+    "p3": 0.96
+   },
+   "dollars_per_year": 596,
+   "summary": "09:31 to 16:00 on the last 1 and first 3 trading days.",
+   "files": [
+    "results/research_bots/intraday11/I11/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I11/candidate.pine"
+   ],
+   "key": "i11_i11",
+   "type": "strategy",
+   "degree": 12
+  },
+  {
+   "id": "strategy:i11_i01",
+   "name": "Friday opening-range breakout",
+   "verdict": "failed",
+   "caveat": "FAILED first screen. Friday was the only weekday positive on the clean years: a hint, not proof.",
+   "sharpe": {
+    "p1": 0.21,
+    "p2": 0.91,
+    "p3": -0.37
+   },
+   "dollars_per_year": 275,
+   "summary": "Break of the first 60 minutes on Fridays.",
+   "files": [
+    "results/research_bots/intraday11/I01/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I01/candidate.pine"
+   ],
+   "key": "i11_i01",
+   "type": "strategy",
+   "degree": 13
+  },
+  {
+   "id": "strategy:i11_i10",
+   "name": "Fed day long (13:55)",
+   "verdict": "failed",
+   "caveat": "FAILED: lost after 2021. Buys before the 14:00 statement - a bet through the news.",
+   "sharpe": {
+    "p1": 0.51,
+    "p2": -0.31,
+    "p3": -0.67
+   },
+   "dollars_per_year": -2,
+   "summary": "As sent (every Fed day to 14:55) 0.32 / 0.69 / 0.03, $190 a year.",
+   "files": [
+    "results/research_bots/intraday11/I10/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I10/candidate.pine"
+   ],
+   "key": "i11_i10",
+   "type": "strategy",
+   "degree": 13
+  },
+  {
+   "id": "strategy:i11_i22",
+   "name": "08:00-open reversion",
+   "verdict": "failed",
+   "caveat": "FAILED first screen; 4 trades a year.",
+   "sharpe": {
+    "p1": 0.15,
+    "p2": 0.75,
+    "p3": -0.75
+   },
+   "dollars_per_year": 46,
+   "summary": "Fade back to the 08:00 open from 09:31.",
+   "files": [
+    "results/research_bots/intraday11/I22/RESULTS.md"
+   ],
+   "code": [
+    "scripts/research_bots/intraday11"
+   ],
+   "scripts": [
+    "results/research_bots/intraday11/I22/candidate.pine"
+   ],
+   "key": "i11_i22",
+   "type": "strategy",
+   "degree": 13
+  },
+  {
    "id": "lesson:wide_stops",
    "name": "Wide stops beat tight stops",
    "plain": "2 x ATR stops beat 1 x ATR; stops smaller than ~1 ATR did worse (wickless); tight setup-bar stops with 3-4R targets were rarely near the top.",
@@ -8563,6 +8866,14 @@
    "degree": 8
   },
   {
+   "id": "lesson:unseen_years_first",
+   "name": "Test an outside find on the years it never saw first",
+   "plain": "The intraday run's best rule (pre-open box, Sharpe 1.28 on 2019-2025) repeated exactly on those years and made nothing on 2013 to early 2019; 7 of its 11 keepers failed the lab. Picking the best of ~95 versions on one stretch finds what suited that stretch. Check the unseen years as sent before anything else. What survived followed an early strong move (early trend, abnormal day), like the noise area.",
+   "key": "unseen_years_first",
+   "type": "lesson",
+   "degree": 6
+  },
+  {
    "id": "rule:day_trading_loses",
    "name": "Assume discretionary day trading loses",
    "kind": "mindset",
@@ -8961,6 +9272,182 @@
    "key": "palab_wickless_3to1.pine",
    "type": "script",
    "degree": 2
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I01/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I01/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I01/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I09/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I09/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I09/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I10/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I10/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I10/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I11/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I11/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I11/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I16/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I16/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I16/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I17/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I17/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I17/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I18/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I18/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I18/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I21/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I21/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I21/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I22/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I22/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I22/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/I24/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/I24/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/I24/candidate.pine",
+   "type": "script",
+   "degree": 1
+  },
+  {
+   "id": "script:results/research_bots/intraday11/M01/candidate.pine",
+   "name": "candidate.pine",
+   "on_pa_lab": false,
+   "status": "candidate only (not on PA Lab)",
+   "about": "",
+   "stats": "",
+   "chart": "",
+   "files": [
+    "results/research_bots/intraday11/M01/candidate.pine"
+   ],
+   "in_repo": true,
+   "key": "results/research_bots/intraday11/M01/candidate.pine",
+   "type": "script",
+   "degree": 1
   },
   {
    "id": "script:results/research_bots/momentum4/M01/candidate.pine",
@@ -10384,6 +10871,11 @@
   },
   {
    "source": "source:mom15_thread",
+   "type": "made_by",
+   "target": "creator:the_user"
+  },
+  {
+   "source": "source:i11_run",
    "type": "made_by",
    "target": "creator:the_user"
   },
@@ -24373,6 +24865,771 @@
    "target": "check:beats_hold"
   },
   {
+   "source": "strategy:i11_i24",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "uses",
+   "target": "ingredient:trend_filter"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "uses",
+   "target": "ingredient:trailing"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:random_dirs"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "passed",
+   "target": "check:audit_match"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "near_miss_of",
+   "target": "strategy:r5_noise_area"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "uses",
+   "target": "ingredient:tight_stop"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "passed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "near_miss_of",
+   "target": "strategy:r5_orb5"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:real_cost"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "near_miss_of",
+   "target": "strategy:r5_noise_area"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "uses",
+   "target": "ingredient:atr_stop"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "failed",
+   "target": "check:t_test"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "failed",
+   "target": "check:deflated_sharpe"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "near_miss_of",
+   "target": "strategy:r5_noise_area"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "uses_timeframe",
+   "target": "timeframe:m15"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "passed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "uses",
+   "target": "ingredient:r_target"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "passed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "uses",
+   "target": "ingredient:oversold_osc"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "uses_timeframe",
+   "target": "timeframe:d1"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "passed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "uses",
+   "target": "ingredient:stop_entry"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "failed",
+   "target": "check:stress_cost"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "uses_timeframe",
+   "target": "timeframe:m5"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "uses",
+   "target": "ingredient:calendar_window"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "uses",
+   "target": "ingredient:long_only"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "passed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "failed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "failed",
+   "target": "check:p2p3_profit"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "part_of",
+   "target": "study:i11_study"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "came_from",
+   "target": "source:i11_run"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "tested_on",
+   "target": "market:nq"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "uses_timeframe",
+   "target": "timeframe:m1"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "uses",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "uses",
+   "target": "ingredient:limit_entry"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "uses",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "passed",
+   "target": "check:p2_sharpe"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "failed",
+   "target": "check:first_screen"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "failed",
+   "target": "check:p3_sharpe"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "failed",
+   "target": "check:min_trades"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "failed",
+   "target": "check:luck_shuffle"
+  },
+  {
    "source": "lesson:wide_stops",
    "type": "came_from",
    "target": "source:kaminski_lo_2014"
@@ -25798,6 +27055,36 @@
    "target": "lesson:mom_long_nasdaq"
   },
   {
+   "source": "lesson:unseen_years_first",
+   "type": "about",
+   "target": "ingredient:time_window"
+  },
+  {
+   "source": "lesson:unseen_years_first",
+   "type": "about",
+   "target": "ingredient:session_exit"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "evidence_for",
+   "target": "lesson:unseen_years_first"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "evidence_for",
+   "target": "lesson:unseen_years_first"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "evidence_for",
+   "target": "lesson:unseen_years_first"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "evidence_for",
+   "target": "lesson:unseen_years_first"
+  },
+  {
    "source": "rule:day_trading_loses",
    "type": "came_from",
    "target": "source:chague_2019"
@@ -26471,10 +27758,65 @@
    "source": "strategy:mom15_m15",
    "type": "has_script",
    "target": "script:results/research_bots/momentum4/M15/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i24",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I24/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i17",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I17/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i09",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I09/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i21",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I21/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_m01",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/M01/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i16",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I16/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i18",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I18/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i11",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I11/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i01",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I01/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i10",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I10/candidate.pine"
+  },
+  {
+   "source": "strategy:i11_i22",
+   "type": "has_script",
+   "target": "script:results/research_bots/intraday11/I22/candidate.pine"
   }
  ],
  "meta": {
-  "built": "2026-12-26 15:13",
+  "built": "2026-12-27 20:43",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -26586,7 +27928,10 @@
    "mom4b": 30,
    "mom4a": 39,
    "mom4": 50,
-   "mom4d": 40
+   "mom4d": 40,
+   "i11c": 13,
+   "i11a": 111,
+   "i11b": 68
   }
  }
 }

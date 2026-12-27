@@ -136,3 +136,8 @@ Entries 01:45-02:00 Sydney summer, 23:45-24:00 winter; closed by 08:00 / 06:00. 
 - The script text itself was run bar by bar in the lab's home-made Pine reader on the lab's own 5-minute bars: pick, last 1,500 days: 316 of 316 trades with the same day, side and entry; 315 of 316 exits within 0.13 point (one stop missed by less than a tick in the lab was hit after rounding to the tick: $12,707 vs $12,932). As sent, last 700 days: 180 of 180.
 - The script has NOT been compiled or run on TradingView.
 - Data: Dukascopy CFD prices, not CME futures; the 22 Feb - 22 May 2013 hole has no trades. Real fills were not checked.
+
+## Added 2026-12-28 after the independent check (../VERIFY_I24.md)
+The luck value over all 82 versions of the 11 rules, not worked out above, is p 0.006-0.008 for the pick (a pass) and
+0.050-0.062 as sent (on the line). The rebuild matched the numbers and found no look-ahead. On the clean years as sent:
+Sharpe 0.35, about $126 a year, t 0.9 - not distinguishable from luck. It is a close cousin of the noise area (#7).
