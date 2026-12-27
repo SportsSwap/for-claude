@@ -1209,3 +1209,15 @@
 {"utc": "2026-12-27T20:34:50+00:00", "event": "unlock_close", "step": "final_test", "pid": 32080, "argv": ["scripts/research_bots/intraday11/verify/i11v_run.py"]}
 {"utc": "2026-12-27T20:34:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 32104, "argv": ["-"]}
 {"utc": "2026-12-27T20:34:55+00:00", "event": "unlock_close", "step": "final_test", "pid": 32104, "argv": ["-"]}
+{"utc": "2026-12-27T20:35:44+00:00", "event": "unlock_open", "step": "final_test", "pid": 345, "argv": ["scripts/research_bots/intraday11/verify/i11v_compare.py"]}
+{"utc": "2026-12-27T20:35:44+00:00", "event": "unlock_close", "step": "final_test", "pid": 345, "argv": ["scripts/research_bots/intraday11/verify/i11v_compare.py"]}
+{"utc": "2026-12-27T20:35:45+00:00", "event": "unlock_open", "step": "final_test", "pid": 345, "argv": ["scripts/research_bots/intraday11/verify/i11v_compare.py"]}
+{"utc": "2026-12-27T20:35:45+00:00", "event": "unlock_close", "step": "final_test", "pid": 345, "argv": ["scripts/research_bots/intraday11/verify/i11v_compare.py"]}
+{"utc": "2026-12-27T20:35:51+00:00", "event": "unlock_open", "step": "final_test", "pid": 396, "argv": ["scripts/research_bots/intraday11/i11b_run.py", "real"]}
+{"utc": "2026-12-27T20:35:51+00:00", "event": "unlock_close", "step": "final_test", "pid": 396, "argv": ["scripts/research_bots/intraday11/i11b_run.py", "real"]}
+{"utc": "2026-12-27T20:35:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 404, "argv": ["scripts/research_bots/intraday11/i11b_run.py", "report"]}
+{"utc": "2026-12-27T20:35:55+00:00", "event": "unlock_close", "step": "final_test", "pid": 404, "argv": ["scripts/research_bots/intraday11/i11b_run.py", "report"]}
+{"utc": "2026-12-27T20:36:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 491, "argv": ["scripts/research_bots/intraday11/verify/i11v_data.py"]}
+{"utc": "2026-12-27T20:36:14+00:00", "event": "unlock_close", "step": "final_test", "pid": 491, "argv": ["scripts/research_bots/intraday11/verify/i11v_data.py"]}
+{"utc": "2026-12-27T20:36:14+00:00", "event": "unlock_open", "step": "final_test", "pid": 491, "argv": ["scripts/research_bots/intraday11/verify/i11v_data.py"]}
+{"utc": "2026-12-27T20:36:15+00:00", "event": "unlock_close", "step": "final_test", "pid": 491, "argv": ["scripts/research_bots/intraday11/verify/i11v_data.py"]}

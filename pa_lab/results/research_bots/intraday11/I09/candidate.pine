@@ -1,0 +1,244 @@
+// LAB STATUS: NEAR-MISS - the lab pick reaches every Sharpe bar and the slot shuffle, but has only 27 and 18 trades in
+//   the last two periods (30 needed), and fails the t-test and deflated Sharpe.
+// UNTESTED in TradingView - PA Lab intraday rule I09 (sent by the user from a research run), 2026-12-28. Paper trade /
+//   1 contract only.
+// Lab data: Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025, real MNQ costs ($0.62 a side + 1 tick). 2026 was
+//   never used - it is your fresh test. 9 versions, all with a Sharpe above zero in all three periods (as sent only just
+//   in 2013-Sep 2021).
+// LAB PICK (decide at 15:00, 2 stdev): Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.78 / 0.67
+//   / 1.16, whole span 0.81 (the same with TradingView's own fill rules). About $426 a year on 1 MNQ, $40.99 a trade,
+//   136 trades (~10 a year), win rate 60%, held 60 minutes (median), worst drop $696, worst month -$616, 4 losses in a
+//   row at most. Buys $1,901, sells $3,674 in all. Losing years: 2016, 2021, 2023. Years the sender never used (Dec
+//   2012-Apr 2019): Sharpe 0.94, $229 a year.
+// AS SENT (decide at 14:00, 1.5 stdev): Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.04 / 0.99
+//   / 0.30, whole span 0.24 (the same with TradingView's own fill rules). About $187 a year on 1 MNQ, $9.80 a trade, 249
+//   trades (~19 a year), win rate 49%, held 120 minutes (median), worst drop $3,304, worst month -$993, 9 losses in a
+//   row at most. Buys $707, sells $1,733 in all. Losing years: 2014, 2016, 2019, 2020, 2021, 2024. Years the sender
+//   never used (Dec 2012-Apr 2019): Sharpe 0.57, $242 a year.
+// Luck tests, lab pick: slot shuffle p under 0.01 (1000 shuffles, over this rule's 9 versions); t-test on R with the
+//   allowance for 177 tries p 0.22 (on % 0.68); deflated Sharpe over every lab trial ever 0.05 (0.95 needed).
+// WARNING: the version AS SENT is weak over the whole span (near zero in 2013-Sep 2021 as a whole, big losing years
+//   2020, 2021 and 2024). The later decision time (15:00) is what helped.
+// BENCHMARKS: holding 1 MNQ the whole time made about $3,380 a year at Sharpe 0.91, with a worst drop of $11,800;
+//   buying every 09:30 and selling every 16:00 made $906 a year (Sharpe 0.32).
+// Against the lab's own noise-area script (testing page #7): 90% of the lab pick's trades (84% as sent) are the same
+//   day and side as #7, which is nearly always in first. As sent it adds nothing to #7 (both together: Sharpe 0.63
+//   against 0.70 for #7 alone); the lab pick adds a little (0.85).
+// RULES: once a day, a set time before the close, take today's move since the 09:30 open. Compare it with the usual
+//   OPEN-TO-CLOSE move of the last 250 completed days (their average and standard deviation; at least 120 days).
+// If today is already beyond average + k standard deviations: BUY at the next candle's open. Beyond average - k: SELL
+//   SHORT. Stop: 0.5 x the 14-day ATR (day session) from the fill. Everything is closed at 16:00 New York. No trades on
+//   13:00 half days.
+// CHART: MNQ1! (or NQ1!, NNQ1!), 5-MINUTE candles (1 to 30 minutes also work: the rule only needs a candle that closes
+//   at the decision time).
+// LONG LOOK-BACK: the 250 days are read from half-hour candles of the History symbol. On the free plan a futures chart
+//   has only about 108 such days, fewer than the 120 needed: the script then says so. Ways out: type NASDAQ:QQQ in
+//   History symbol (13 candles a day, about 380 days; very close, not identical), or Deep Backtesting.
+// SYDNEY: New York 09:30 is 01:30 in the Sydney summer (00:30 in October and from mid-March to early April, when both
+//   cities are on summer time) and 23:30 in the Sydney winter. The lab pick decides at 15:00 New York = 07:00 (summer),
+//   06:00 (change-over weeks) or 05:00 (winter) and is out one hour later. As sent: 14:00 New York, one hour earlier.
+// HOW FAR BACK: TradingView loads about 5,000 candles on the free plan, 10,000 on Essential / Plus and 20,000 on
+//   Premium. On 5-minute futures candles (about 276 a day) that is only about 18, 36 and 72 trading days. At about 10
+//   trades a year the lab pick may show no trade at all there: use 15- or 30-minute candles (3 to 6 times further back)
+//   or Deep Backtesting.
+// NNQ1! (E-nano, $0.20 a point): works; the look-back then comes from MNQ1!. About $40 a year on 1 NNQ in the lab (lab
+//   pick).
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
+//   (MNQ: commission $0.62 per contract per side + slippage 1 tick). The preset 0.003% is about $1.50 a side on MNQ,
+//   more than the real cost - change it for a fair test.
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on any starting capital.
+// STARTING CAPITAL: the preset $10,000 covers 1 MNQ (the lab's worst drop was $700 (lab pick) and $3,300 (as sent)).
+//   In Settings > Properties set about: NQ1! / ES1! / GC1! 100,000 or more; AP1! 100,000; QQQ and shares: any amount
+//   well above the price of one share.
+// NQ1! gives a longer history than MNQ1! (MNQ started in May 2019): same index, $20 a point, so divide the $ by 10.
+// CONTRACT ROLLS: every trade is closed the same day, so a quarterly roll never sits inside a trade.
+// HOLIDAYS: US stock-exchange holidays are skipped and 13:00 half days close at 13:00, as in the lab (New York hours only).
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours
+//   input, Auto). NOT tested in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+// NOT compiled in the lab (there is no TradingView compiler here): the first proof is pasting it into the Pine Editor.
+//@version=6
+strategy("NEAR-MISS (too few trades) - PA Lab Abnormal-day momentum 5m (MNQ) - UNTESTED - needs to be backtested",
+     shorttitle = "Abnormal day 5m", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 0)
+
+setSel = input.string("Lab pick", "Settings", options = ["Lab pick", "As sent", "Custom"],
+     tooltip = "Lab pick: decide 60 minutes before the close (15:00 New York), 2.0 stdev. As sent: 120 minutes before (14:00), 1.5 stdev. Custom: the two inputs below.")
+cBack  = input.int(60, "Custom: decide this many minutes before the close", minval = 10, step = 60, tooltip = "Lab grid 180 / 120 / 60 = 13:00 / 14:00 / 15:00 New York.")
+cK     = input.float(2.0, "Custom: standard deviations", minval = 0.1, step = 0.5, tooltip = "Lab grid 1.0 / 1.5 / 2.0.")
+int   backMin = setSel == "Lab pick" ? 60 : setSel == "As sent" ? 120 : cBack
+float kSd     = setSel == "Lab pick" ? 2.0 : setSel == "As sent" ? 1.5 : cK
+stopX  = input.float(0.5, "Stop, daily ATRs from the fill", minval = 0.05, step = 0.1, tooltip = "As sent: 0.5 x the 14-day ATR.")
+nMean  = input.int(250, "Days for the usual open-to-close move", minval = 20)
+minDays = input.int(120, "Fewest days needed before trading", minval = 20, tooltip = "Lab: 120. On a small TradingView plan futures may only have about 108 days: type NASDAQ:QQQ in History symbol, use Deep Backtesting, or lower this (then it is not the tested rule).")
+dirSel = input.string("Both", "Direction", options = ["Both", "Long only", "Short only"])
+
+// ---- Market hours. Auto = New York 09:30-16:00 on US markets and coins (the lab), COMEX gold 08:20-13:30 New York on
+//      gold, ASX SPI futures 09:50-16:30 or ASX shares 10:00-16:00 Sydney on ASX
+mktSel   = input.string("Auto", "Market hours", group = "Market",
+     options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"],
+     tooltip = "All times in this script are counted from the open or the close of these hours. Custom = the two settings below.")
+custSess = input.session("0930-1600", "Custom hours", group = "Market")
+custTz   = input.string("America/New_York", "Custom time zone", group = "Market")
+skipHol  = input.bool(true, "Skip US holidays (New York hours only)", group = "Market",
+     tooltip = "The lab left out days when the US stock exchange is shut (futures trade a short day then). 13:00 half days are kept: everything is closed at 13:00.")
+bool isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmm(s) => int(str.tonumber(str.substring(s, 0, 2))) * 60 + int(str.tonumber(str.substring(s, 2, 4)))
+int openMin  = mkt == "New York 09:30-16:00" ? 570 : mkt == "COMEX gold 08:20-13:30 New York" ? 500 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 590 : mkt == "ASX shares 10:00-16:00 Sydney" ? 600 : hhmm(str.substring(custSess, 0, 4))
+int closeMin = mkt == "New York 09:30-16:00" ? 960 : mkt == "COMEX gold 08:20-13:30 New York" ? 810 : mkt == "ASX SPI futures 09:50-16:30 Sydney" ? 990 : mkt == "ASX shares 10:00-16:00 Sydney" ? 960 : hhmm(str.substring(custSess, 5, 9))
+string tz  = mkt == "Custom" ? custTz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+bool nyHrs = mkt == "New York 09:30-16:00"
+
+// ---- US calendar (worked out from the date): 13:00 half days and full holidays of the stock exchange
+halfDay() =>
+    int mo = month(time, tz)
+    int dm = dayofmonth(time, tz)
+    int dw = dayofweek(time, tz)
+    bool wk = dw >= 2 and dw <= 5
+    nyHrs and ((mo == 7 and dm == 3 and wk) or (mo == 12 and dm == 24 and wk) or (mo == 11 and dw == 6 and dm >= 23 and dm <= 29))
+holiday() =>
+    int yr = year(time, tz)
+    int mo = month(time, tz)
+    int dm = dayofmonth(time, tz)
+    int dw = dayofweek(time, tz)
+    bool mon = dw == 2
+    bool fri = dw == 6
+    bool fixedDay = (mo == 1 and dm == 1) or (mo == 1 and dm == 2 and mon) or (mo == 7 and dm == 4) or (mo == 7 and dm == 3 and fri) or (mo == 7 and dm == 5 and mon) or (mo == 12 and dm == 25) or (mo == 12 and dm == 24 and fri) or (mo == 12 and dm == 26 and mon)
+    bool june19 = yr >= 2022 and mo == 6 and (dm == 19 or (dm == 18 and fri) or (dm == 20 and mon))
+    bool floatDay = (mo == 1 and mon and dm >= 15 and dm <= 21) or (mo == 2 and mon and dm >= 15 and dm <= 21) or (mo == 5 and mon and dm >= 25) or (mo == 9 and mon and dm <= 7) or (mo == 11 and dw == 5 and dm >= 22 and dm <= 28)
+    nyHrs and skipHol and (fixedDay or june19 or floatDay)
+startMin() => hour(time, tz) * 60 + minute(time, tz)
+endMin() =>
+    int e = hour(time_close, tz) * 60 + minute(time_close, tz)
+    int s = hour(time, tz) * 60 + minute(time, tz)
+    e == 0 and s > 0 ? 1440 : e
+lastMin() => halfDay() ? 780 : closeMin                     // the session's last minute today
+inHours() =>
+    int dw = dayofweek(time, tz)
+    int s = startMin()
+    int e = endMin()
+    timeframe.isintraday and dw >= 2 and dw <= 6 and not holiday() and s >= openMin and e <= lastMin() and e > s
+
+// ---- Position size: works on any symbol
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    string mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        float raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- History symbol: where the long look-back is read from (orders and fills always stay on this chart)
+histIn = input.string("Auto", "History symbol", group = "History",
+     tooltip = "Auto = CME_MINI:MNQ1! on NNQ charts, CME_MINI:MES1! on NES charts, otherwise this chart's own symbol. Or type one, e.g. CME_MINI:NQ1!. NASDAQ:QQQ has only 13 half-hour candles a day, so it reaches much further back on small TradingView plans (close to the lab's rule, not identical).")
+string histTk = histIn != "Auto" and str.length(histIn) > 0 ? histIn : syminfo.root == "NNQ" ? "CME_MINI:MNQ1!" : syminfo.root == "NES" ? "CME_MINI:MES1!" : syminfo.tickerid
+string helpTf = openMin % 30 == 0 and closeMin % 30 == 0 ? "30" : "10"          // candles that line up with the session
+
+// ---- Daily values of the chosen market hours (open to close of the session), from COMPLETED days only. They are worked
+//      out on half-hour candles, which reach much further back than small ones.
+dayStats() =>
+    var float dO = na
+    var float dH = na
+    var float dL = na
+    var float pC = na
+    var int   pT = na
+    var float a = na
+    var float sumTr = 0.0
+    var int   nTr = 0
+    var array<float> ocs = array.new<float>()
+    var float mOut = na
+    var float sOut = na
+    bool ses = inHours()
+    if ses and startMin() == openMin
+        dO := open
+        dH := high
+        dL := low
+    else if ses and not na(dO)
+        dH := math.max(dH, high)
+        dL := math.min(dL, low)
+    if ses and endMin() == lastMin() and not na(dO)
+        bool hole = na(pC) or time - nz(pT, time) > 5.5 * 86400000                 // a hole in the data is not a price move
+        float tr = hole ? dH - dL : math.max(dH, pC) - math.min(dL, pC)
+        nTr += 1
+        if nTr <= 14
+            sumTr += tr
+        if nTr == 14
+            a := sumTr / 14
+        if nTr > 14
+            a := (a * 13 + tr) / 14                                                // Wilder's 14-day ATR
+        array.push(ocs, close / dO - 1)
+        if array.size(ocs) > nMean
+            array.shift(ocs)
+        if array.size(ocs) >= 2
+            mOut := array.avg(ocs)
+            sOut := array.stdev(ocs, false)                                       // sample standard deviation
+        pC := close
+        pT := time
+        dO := na
+    [a, pC, array.size(ocs), mOut, sOut]
+
+[atrD, clD, nDays, mOc, sOc] = request.security(histTk, helpTf, dayStats(), lookahead = barmerge.lookahead_off)
+
+// ---- today: the open, and yesterday's values fixed at the first candle of the session
+bool ses  = inHours()
+int  sMin = startMin()
+int  eMin = endMin()
+var float dayO = na
+var float atrV = na
+var float mV = na
+var float sV = na
+var int   nV = 0
+var bool  done = false
+var float lastC = na                                    // this chart's own last session close (only to scale another symbol's ATR)
+if ses and sMin == openMin
+    dayO := open
+    done := false
+    atrV := histTk == syminfo.tickerid ? atrD : atrD / clD * nz(lastC, open)
+    mV := mOc
+    sV := sOc
+    nV := nz(nDays, 0)
+if ses and eMin == lastMin()
+    lastC := close
+
+// ---- the decision, once a day (not on 13:00 half days)
+bool now  = ses and not halfDay() and eMin == closeMin - backMin and not na(dayO)
+bool ready = nV >= minDays and not na(sV) and not na(atrV)
+float mv = close / dayO - 1
+bool goL = now and ready and not done and mv > mV + kSd * sV and dirSel != "Short only"
+bool goS = now and ready and not done and mv < mV - kSd * sV and dirSel != "Long only"
+if now
+    done := true
+if goL and strategy.position_size == 0
+    strategy.entry("Long", strategy.long, qty = orderQty(), comment = "Abnormal up day")
+    strategy.exit("Stop L", from_entry = "Long", loss = math.round(stopX * atrV / syminfo.mintick), comment = "Stop")
+if goS and strategy.position_size == 0
+    strategy.entry("Short", strategy.short, qty = orderQty(), comment = "Abnormal down day")
+    strategy.exit("Stop S", from_entry = "Short", loss = math.round(stopX * atrV / syminfo.mintick), comment = "Stop")
+
+// ---- flat at the close of the session
+if strategy.position_size != 0 and (not ses or eMin >= lastMin())
+    strategy.close_all(comment = "Session close", immediately = true)
+
+// ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string msgTxt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if not timeframe.isintraday or timeframe.in_seconds() > 1800
+            msgTxt := "NO TRADES: use a 5-MINUTE chart (1 to 30 minutes work)."
+        else if nV < minDays
+            msgTxt := "NO TRADES: only " + str.tostring(nV) + " earlier days found, the rule needs " + str.tostring(minDays) + ".\nType NASDAQ:QQQ in 'History symbol', or use Deep Backtesting."
+        else
+            msgTxt := "NO TRADES YET: no abnormal day in the loaded candles.\nThis is rare (lab pick about 10 a year): load more history."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = msgTxt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
+
+plot(ses and nV >= minDays ? dayO * (1 + mV + kSd * sV) : na, "Upper line", color = color.new(color.green, 0), style = plot.style_linebr)
+plot(ses and nV >= minDays ? dayO * (1 + mV - kSd * sV) : na, "Lower line", color = color.new(color.red, 0), style = plot.style_linebr)
+plotshape(goL, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.tiny)
+plotshape(goS, "Sell signal", shape.triangledown, location.abovebar, color.new(color.red, 0), size = size.tiny)
