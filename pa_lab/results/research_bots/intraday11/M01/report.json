@@ -1,0 +1,3539 @@
+{
+ "rule": "M01",
+ "as_sent": "M01 5m 3R",
+ "pick": "M01 15m 5R",
+ "pick_p1_robust_strict": 0.141,
+ "pick_p1_robust_tradingview": 0.141,
+ "pick_if_tradingview_fills": "M01 15m 5R",
+ "versions_positive": {
+  "strict": {
+   "U": 4,
+   "seen": 6,
+   "p1": 4,
+   "p2": 6,
+   "p3": 6,
+   "all": 6
+  },
+  "tradingview": {
+   "U": 4,
+   "seen": 6,
+   "p1": 4,
+   "p2": 6,
+   "p3": 6,
+   "all": 6
+  }
+ },
+ "n_versions": 6,
+ "benchmarks": {
+  "holding 1 MNQ": {
+   "U": {
+    "sharpe": 1.03,
+    "usd_year": 1448.0,
+    "worst_drop": 3527.0
+   },
+   "seen": {
+    "sharpe": 0.86,
+    "usd_year": 5237.0,
+    "worst_drop": 11785.0
+   },
+   "p1": {
+    "sharpe": 1.07,
+    "usd_year": 2616.0,
+    "worst_drop": 5458.0
+   },
+   "p2": {
+    "sharpe": 0.53,
+    "usd_year": 3286.0,
+    "worst_drop": 11785.0
+   },
+   "p3": {
+    "sharpe": 0.96,
+    "usd_year": 8326.0,
+    "worst_drop": 10142.0
+   },
+   "all": {
+    "sharpe": 0.91,
+    "usd_year": 3380.0,
+    "worst_drop": 11785.0
+   }
+  },
+  "long every 09:30-16:00 session": {
+   "U": {
+    "sharpe": -0.05,
+    "usd_year": -63.0,
+    "worst_drop": 3616.0
+   },
+   "seen": {
+    "sharpe": 0.55,
+    "usd_year": 1793.0,
+    "worst_drop": 8540.0
+   },
+   "p1": {
+    "sharpe": 0.23,
+    "usd_year": 566.0,
+    "worst_drop": 4089.0
+   },
+   "p2": {
+    "sharpe": 0.56,
+    "usd_year": 2270.0,
+    "worst_drop": 7277.0
+   },
+   "p3": {
+    "sharpe": 0.19,
+    "usd_year": 91.0,
+    "worst_drop": 6183.0
+   },
+   "all": {
+    "sharpe": 0.31,
+    "usd_year": 884.0,
+    "worst_drop": 8540.0
+   }
+  },
+  "#54 (4-hour momentum, holds for weeks)": {
+   "U": {
+    "sharpe": 0.5,
+    "usd_year": 454.0,
+    "worst_drop": 1974.0
+   },
+   "seen": {
+    "sharpe": 1.1,
+    "usd_year": 4285.0,
+    "worst_drop": 5940.0
+   },
+   "p1": {
+    "sharpe": 0.89,
+    "usd_year": 1726.0,
+    "worst_drop": 2058.0
+   },
+   "p2": {
+    "sharpe": 0.75,
+    "usd_year": 3258.0,
+    "worst_drop": 5940.0
+   },
+   "p3": {
+    "sharpe": 1.01,
+    "usd_year": 4954.0,
+    "worst_drop": 5669.0
+   },
+   "all": {
+    "sharpe": 0.86,
+    "usd_year": 2408.0,
+    "worst_drop": 5940.0
+   }
+  }
+ },
+ "as_sent_report": {
+  "strict": {
+   "periods": {
+    "U": {
+     "sharpe": 0.06,
+     "sharpe_dollars": 0.18,
+     "trades": 793,
+     "usd": 649.0,
+     "usd_year": 101.0,
+     "usd_trade": 0.82,
+     "win": 0.317,
+     "trades_year": 123.7
+    },
+    "seen": {
+     "sharpe": 1.38,
+     "sharpe_dollars": 1.54,
+     "trades": 937,
+     "usd": 26170.0,
+     "usd_year": 3922.0,
+     "usd_trade": 27.93,
+     "win": 0.367,
+     "trades_year": 140.4
+    },
+    "p1": {
+     "sharpe": 0.04,
+     "sharpe_dollars": 0.11,
+     "trades": 1115,
+     "usd": 951.0,
+     "usd_year": 108.0,
+     "usd_trade": 0.85,
+     "win": 0.318,
+     "trades_year": 126.2
+    },
+    "p2": {
+     "sharpe": 1.83,
+     "sharpe_dollars": 1.86,
+     "trades": 406,
+     "usd": 12839.0,
+     "usd_year": 4531.0,
+     "usd_trade": 31.62,
+     "win": 0.379,
+     "trades_year": 143.3
+    },
+    "p3": {
+     "sharpe": 2.36,
+     "sharpe_dollars": 2.42,
+     "trades": 209,
+     "usd": 13029.0,
+     "usd_year": 9187.0,
+     "usd_trade": 62.34,
+     "win": 0.411,
+     "trades_year": 147.4
+    },
+    "all": {
+     "sharpe": 0.87,
+     "sharpe_dollars": 1.11,
+     "trades": 1730,
+     "usd": 26819.0,
+     "usd_year": 2050.0,
+     "usd_trade": 15.5,
+     "win": 0.344,
+     "trades_year": 132.2
+    }
+   },
+   "dollars": {
+    "trades": 1730,
+    "total_usd": 26819.0,
+    "usd_per_year": 2051.0,
+    "avg_usd_per_trade": 15.5,
+    "win_rate": 0.344,
+    "per_year": {
+     "2013": -195.0,
+     "2014": -119.0,
+     "2015": -599.0,
+     "2016": 596.0,
+     "2017": -62.0,
+     "2018": 461.0,
+     "2019": 757.0,
+     "2020": -1499.0,
+     "2021": 2211.0,
+     "2022": 7217.0,
+     "2023": 3007.0,
+     "2024": 7366.0,
+     "2025": 7680.0
+    },
+    "worst_month": -1913.0,
+    "losing_months_share": 0.474,
+    "worst_drop": 3189.0,
+    "longest_losing_streak": 20,
+    "without_top1pct": 12719.0,
+    "buys": {
+     "trades": 856,
+     "usd": 11078.0,
+     "avg_usd": 12.94,
+     "win": 0.359
+    },
+    "sells": {
+     "trades": 874,
+     "usd": 15741.0,
+     "avg_usd": 18.01,
+     "win": 0.33
+    }
+   },
+   "dollars_U": {
+    "trades": 793,
+    "total_usd": 649.0,
+    "usd_per_year": 101.0,
+    "avg_usd_per_trade": 0.82,
+    "win_rate": 0.317,
+    "per_year": {
+     "2013": -195.0,
+     "2014": -119.0,
+     "2015": -599.0,
+     "2016": 596.0,
+     "2017": -62.0,
+     "2018": 461.0,
+     "2019": 568.0
+    },
+    "worst_month": -596.0,
+    "losing_months_share": 0.583,
+    "worst_drop": 1605.0,
+    "longest_losing_streak": 12,
+    "without_top1pct": -1333.0,
+    "buys": {
+     "trades": 404,
+     "usd": 687.0,
+     "avg_usd": 1.7,
+     "win": 0.337
+    },
+    "sells": {
+     "trades": 389,
+     "usd": -38.0,
+     "avg_usd": -0.1,
+     "win": 0.296
+    }
+   },
+   "dollars_seen": {
+    "trades": 937,
+    "total_usd": 26170.0,
+    "usd_per_year": 3922.0,
+    "avg_usd_per_trade": 27.93,
+    "win_rate": 0.367,
+    "per_year": {
+     "2019": 189.0,
+     "2020": -1499.0,
+     "2021": 2211.0,
+     "2022": 7217.0,
+     "2023": 3007.0,
+     "2024": 7366.0,
+     "2025": 7680.0
+    },
+    "worst_month": -1913.0,
+    "losing_months_share": 0.375,
+    "worst_drop": 3189.0,
+    "longest_losing_streak": 20,
+    "without_top1pct": 16898.0,
+    "buys": {
+     "trades": 452,
+     "usd": 10392.0,
+     "avg_usd": 22.99,
+     "win": 0.378
+    },
+    "sells": {
+     "trades": 485,
+     "usd": 15779.0,
+     "avg_usd": 32.53,
+     "win": 0.357
+    }
+   },
+   "hold": {
+    "avg_minutes": 127.2,
+    "median_minutes": 52.0
+   },
+   "exits": {
+    "target": 341,
+    "stop_or_close": 1389
+   },
+   "costs": {
+    "gross": {
+     "U": 0.61,
+     "seen": 1.52,
+     "p1": 0.47,
+     "p2": 1.96,
+     "p3": 2.44,
+     "all": 1.16
+    },
+    "main": {
+     "U": 0.06,
+     "seen": 1.38,
+     "p1": 0.04,
+     "p2": 1.83,
+     "p3": 2.36,
+     "all": 0.87
+    },
+    "x2": {
+     "U": -0.5,
+     "seen": 1.24,
+     "p1": -0.39,
+     "p2": 1.71,
+     "p3": 2.28,
+     "all": 0.58
+    },
+    "lo": {
+     "U": 0.49,
+     "seen": 1.43,
+     "p1": 0.37,
+     "p2": 1.88,
+     "p3": 2.36,
+     "all": 1.06
+    },
+    "hi": {
+     "U": 0.14,
+     "seen": 1.19,
+     "p1": 0.04,
+     "p2": 1.64,
+     "p3": 2.13,
+     "all": 0.78
+    },
+    "bad": {
+     "U": -0.39,
+     "seen": 1.27,
+     "p1": -0.3,
+     "p2": 1.73,
+     "p3": 2.29,
+     "all": 0.64
+    },
+    "sender_2pts": {
+     "U": -0.38,
+     "seen": 1.27,
+     "p1": -0.29,
+     "p2": 1.73,
+     "p3": 2.29,
+     "all": 0.65
+    },
+    "plus1tick": {
+     "U": -0.17,
+     "seen": 1.32,
+     "p1": -0.13,
+     "p2": 1.78,
+     "p3": 2.33,
+     "all": 0.75
+    },
+    "usd_year": {
+     "gross": 2347.0,
+     "main": 2051.0,
+     "x2": 1754.0,
+     "bad": 1812.0,
+     "nano": 175.0,
+     "sender_2pts": 1817.0,
+     "plus1tick": 1931.0
+    }
+   },
+   "sydney": {
+    "entries_before_midnight": 0.497,
+    "entries_00_to_03": 0.503,
+    "entries_03_to_08": 0.001,
+    "median_entry_new_york": "09:35"
+   }
+  },
+  "tradingview": {
+   "periods": {
+    "U": {
+     "sharpe": 0.06,
+     "sharpe_dollars": 0.18,
+     "trades": 793,
+     "usd": 649.0,
+     "usd_year": 101.0,
+     "usd_trade": 0.82,
+     "win": 0.317,
+     "trades_year": 123.7
+    },
+    "seen": {
+     "sharpe": 1.38,
+     "sharpe_dollars": 1.54,
+     "trades": 937,
+     "usd": 26170.0,
+     "usd_year": 3922.0,
+     "usd_trade": 27.93,
+     "win": 0.367,
+     "trades_year": 140.4
+    },
+    "p1": {
+     "sharpe": 0.04,
+     "sharpe_dollars": 0.11,
+     "trades": 1115,
+     "usd": 951.0,
+     "usd_year": 108.0,
+     "usd_trade": 0.85,
+     "win": 0.318,
+     "trades_year": 126.2
+    },
+    "p2": {
+     "sharpe": 1.83,
+     "sharpe_dollars": 1.86,
+     "trades": 406,
+     "usd": 12839.0,
+     "usd_year": 4531.0,
+     "usd_trade": 31.62,
+     "win": 0.379,
+     "trades_year": 143.3
+    },
+    "p3": {
+     "sharpe": 2.36,
+     "sharpe_dollars": 2.42,
+     "trades": 209,
+     "usd": 13029.0,
+     "usd_year": 9187.0,
+     "usd_trade": 62.34,
+     "win": 0.411,
+     "trades_year": 147.4
+    },
+    "all": {
+     "sharpe": 0.87,
+     "sharpe_dollars": 1.11,
+     "trades": 1730,
+     "usd": 26819.0,
+     "usd_year": 2050.0,
+     "usd_trade": 15.5,
+     "win": 0.344,
+     "trades_year": 132.2
+    }
+   },
+   "dollars": {
+    "trades": 1730,
+    "total_usd": 26819.0,
+    "usd_per_year": 2051.0,
+    "avg_usd_per_trade": 15.5,
+    "win_rate": 0.344,
+    "per_year": {
+     "2013": -195.0,
+     "2014": -119.0,
+     "2015": -599.0,
+     "2016": 596.0,
+     "2017": -62.0,
+     "2018": 461.0,
+     "2019": 757.0,
+     "2020": -1499.0,
+     "2021": 2211.0,
+     "2022": 7217.0,
+     "2023": 3007.0,
+     "2024": 7366.0,
+     "2025": 7680.0
+    },
+    "worst_month": -1913.0,
+    "losing_months_share": 0.474,
+    "worst_drop": 3189.0,
+    "longest_losing_streak": 20,
+    "without_top1pct": 12719.0,
+    "buys": {
+     "trades": 856,
+     "usd": 11078.0,
+     "avg_usd": 12.94,
+     "win": 0.359
+    },
+    "sells": {
+     "trades": 874,
+     "usd": 15741.0,
+     "avg_usd": 18.01,
+     "win": 0.33
+    }
+   },
+   "dollars_U": {
+    "trades": 793,
+    "total_usd": 649.0,
+    "usd_per_year": 101.0,
+    "avg_usd_per_trade": 0.82,
+    "win_rate": 0.317,
+    "per_year": {
+     "2013": -195.0,
+     "2014": -119.0,
+     "2015": -599.0,
+     "2016": 596.0,
+     "2017": -62.0,
+     "2018": 461.0,
+     "2019": 568.0
+    },
+    "worst_month": -596.0,
+    "losing_months_share": 0.583,
+    "worst_drop": 1605.0,
+    "longest_losing_streak": 12,
+    "without_top1pct": -1333.0,
+    "buys": {
+     "trades": 404,
+     "usd": 687.0,
+     "avg_usd": 1.7,
+     "win": 0.337
+    },
+    "sells": {
+     "trades": 389,
+     "usd": -38.0,
+     "avg_usd": -0.1,
+     "win": 0.296
+    }
+   },
+   "dollars_seen": {
+    "trades": 937,
+    "total_usd": 26170.0,
+    "usd_per_year": 3922.0,
+    "avg_usd_per_trade": 27.93,
+    "win_rate": 0.367,
+    "per_year": {
+     "2019": 189.0,
+     "2020": -1499.0,
+     "2021": 2211.0,
+     "2022": 7217.0,
+     "2023": 3007.0,
+     "2024": 7366.0,
+     "2025": 7680.0
+    },
+    "worst_month": -1913.0,
+    "losing_months_share": 0.375,
+    "worst_drop": 3189.0,
+    "longest_losing_streak": 20,
+    "without_top1pct": 16898.0,
+    "buys": {
+     "trades": 452,
+     "usd": 10392.0,
+     "avg_usd": 22.99,
+     "win": 0.378
+    },
+    "sells": {
+     "trades": 485,
+     "usd": 15779.0,
+     "avg_usd": 32.53,
+     "win": 0.357
+    }
+   },
+   "hold": {
+    "avg_minutes": 127.2,
+    "median_minutes": 52.0
+   },
+   "exits": {
+    "target": 341,
+    "stop_or_close": 1389
+   },
+   "costs": {
+    "gross": {
+     "U": 0.61,
+     "seen": 1.52,
+     "p1": 0.47,
+     "p2": 1.96,
+     "p3": 2.44,
+     "all": 1.16
+    },
+    "main": {
+     "U": 0.06,
+     "seen": 1.38,
+     "p1": 0.04,
+     "p2": 1.83,
+     "p3": 2.36,
+     "all": 0.87
+    },
+    "x2": {
+     "U": -0.5,
+     "seen": 1.24,
+     "p1": -0.39,
+     "p2": 1.71,
+     "p3": 2.28,
+     "all": 0.58
+    },
+    "lo": {
+     "U": 0.49,
+     "seen": 1.43,
+     "p1": 0.37,
+     "p2": 1.88,
+     "p3": 2.36,
+     "all": 1.06
+    },
+    "hi": {
+     "U": 0.14,
+     "seen": 1.19,
+     "p1": 0.04,
+     "p2": 1.64,
+     "p3": 2.13,
+     "all": 0.78
+    },
+    "bad": {
+     "U": -0.39,
+     "seen": 1.27,
+     "p1": -0.3,
+     "p2": 1.73,
+     "p3": 2.29,
+     "all": 0.64
+    },
+    "sender_2pts": {
+     "U": -0.38,
+     "seen": 1.27,
+     "p1": -0.29,
+     "p2": 1.73,
+     "p3": 2.29,
+     "all": 0.65
+    },
+    "plus1tick": {
+     "U": -0.17,
+     "seen": 1.32,
+     "p1": -0.13,
+     "p2": 1.78,
+     "p3": 2.33,
+     "all": 0.75
+    },
+    "usd_year": {
+     "gross": 2347.0,
+     "main": 2051.0,
+     "x2": 1754.0,
+     "bad": 1812.0,
+     "nano": 175.0,
+     "sender_2pts": 1817.0,
+     "plus1tick": 1931.0
+    }
+   },
+   "sydney": {
+    "entries_before_midnight": 0.497,
+    "entries_00_to_03": 0.503,
+    "entries_03_to_08": 0.001,
+    "median_entry_new_york": "09:35"
+   }
+  }
+ },
+ "as_sent_minute_checks": {
+  "base": {
+   "strict": {
+    "U": {
+     "sharpe": 0.06,
+     "usd_year": 101.0,
+     "usd_trade": 0.82,
+     "trades": 793
+    },
+    "seen": {
+     "sharpe": 1.38,
+     "usd_year": 3922.0,
+     "usd_trade": 27.93,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": 0.04,
+     "usd_year": 108.0,
+     "usd_trade": 0.85,
+     "trades": 1115
+    },
+    "p2": {
+     "sharpe": 1.83,
+     "usd_year": 4531.0,
+     "usd_trade": 31.62,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.36,
+     "usd_year": 9187.0,
+     "usd_trade": 62.34,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.87,
+     "usd_year": 2050.0,
+     "usd_trade": 15.5,
+     "trades": 1730
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.06,
+     "usd_year": 101.0,
+     "usd_trade": 0.82,
+     "trades": 793
+    },
+    "seen": {
+     "sharpe": 1.38,
+     "usd_year": 3922.0,
+     "usd_trade": 27.93,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": 0.04,
+     "usd_year": 108.0,
+     "usd_trade": 0.85,
+     "trades": 1115
+    },
+    "p2": {
+     "sharpe": 1.83,
+     "usd_year": 4531.0,
+     "usd_trade": 31.62,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.36,
+     "usd_year": 9187.0,
+     "usd_trade": 62.34,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.87,
+     "usd_year": 2050.0,
+     "usd_trade": 15.5,
+     "trades": 1730
+    }
+   }
+  },
+  "fill 1 minute late": {
+   "strict": {
+    "U": {
+     "sharpe": -0.39,
+     "usd_year": -117.0,
+     "usd_trade": -0.96,
+     "trades": 781
+    },
+    "seen": {
+     "sharpe": 1.35,
+     "usd_year": 3795.0,
+     "usd_trade": 27.11,
+     "trades": 934
+    },
+    "p1": {
+     "sharpe": -0.23,
+     "usd_year": -24.0,
+     "usd_trade": -0.19,
+     "trades": 1101
+    },
+    "p2": {
+     "sharpe": 1.75,
+     "usd_year": 4179.0,
+     "usd_trade": 29.24,
+     "trades": 405
+    },
+    "p3": {
+     "sharpe": 2.36,
+     "usd_year": 9128.0,
+     "usd_trade": 61.94,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.69,
+     "usd_year": 1878.0,
+     "usd_trade": 14.33,
+     "trades": 1715
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.39,
+     "usd_year": -117.0,
+     "usd_trade": -0.96,
+     "trades": 781
+    },
+    "seen": {
+     "sharpe": 1.35,
+     "usd_year": 3796.0,
+     "usd_trade": 27.11,
+     "trades": 934
+    },
+    "p1": {
+     "sharpe": -0.23,
+     "usd_year": -24.0,
+     "usd_trade": -0.19,
+     "trades": 1101
+    },
+    "p2": {
+     "sharpe": 1.75,
+     "usd_year": 4179.0,
+     "usd_trade": 29.24,
+     "trades": 405
+    },
+    "p3": {
+     "sharpe": 2.36,
+     "usd_year": 9128.0,
+     "usd_trade": 61.94,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.69,
+     "usd_year": 1878.0,
+     "usd_trade": 14.33,
+     "trades": 1715
+    }
+   }
+  },
+  "box 5 min early (08:55-09:24)": {
+   "strict": {
+    "U": {
+     "sharpe": -0.04,
+     "usd_year": 49.0,
+     "usd_trade": 0.39,
+     "trades": 820
+    },
+    "seen": {
+     "sharpe": 1.21,
+     "usd_year": 3531.0,
+     "usd_trade": 24.16,
+     "trades": 975
+    },
+    "p1": {
+     "sharpe": -0.07,
+     "usd_year": 31.0,
+     "usd_trade": 0.24,
+     "trades": 1153
+    },
+    "p2": {
+     "sharpe": 1.73,
+     "usd_year": 4313.0,
+     "usd_trade": 28.96,
+     "trades": 422
+    },
+    "p3": {
+     "sharpe": 2.05,
+     "usd_year": 8021.0,
+     "usd_trade": 51.71,
+     "trades": 220
+    },
+    "all": {
+     "sharpe": 0.74,
+     "usd_year": 1825.0,
+     "usd_trade": 13.3,
+     "trades": 1795
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.04,
+     "usd_year": 49.0,
+     "usd_trade": 0.39,
+     "trades": 820
+    },
+    "seen": {
+     "sharpe": 1.21,
+     "usd_year": 3531.0,
+     "usd_trade": 24.16,
+     "trades": 975
+    },
+    "p1": {
+     "sharpe": -0.07,
+     "usd_year": 31.0,
+     "usd_trade": 0.24,
+     "trades": 1153
+    },
+    "p2": {
+     "sharpe": 1.73,
+     "usd_year": 4313.0,
+     "usd_trade": 28.96,
+     "trades": 422
+    },
+    "p3": {
+     "sharpe": 2.05,
+     "usd_year": 8021.0,
+     "usd_trade": 51.71,
+     "trades": 220
+    },
+    "all": {
+     "sharpe": 0.74,
+     "usd_year": 1825.0,
+     "usd_trade": 13.3,
+     "trades": 1795
+    }
+   }
+  },
+  "box 5 min late (09:05-09:34, watch from 09:35)": {
+   "strict": {
+    "U": {
+     "sharpe": -0.1,
+     "usd_year": 36.0,
+     "usd_trade": 0.32,
+     "trades": 724
+    },
+    "seen": {
+     "sharpe": 1.2,
+     "usd_year": 3385.0,
+     "usd_trade": 26.51,
+     "trades": 852
+    },
+    "p1": {
+     "sharpe": 0.01,
+     "usd_year": 164.0,
+     "usd_trade": 1.43,
+     "trades": 1018
+    },
+    "p2": {
+     "sharpe": 1.71,
+     "usd_year": 4545.0,
+     "usd_trade": 34.44,
+     "trades": 374
+    },
+    "p3": {
+     "sharpe": 1.52,
+     "usd_year": 5986.0,
+     "usd_trade": 46.14,
+     "trades": 184
+    },
+    "all": {
+     "sharpe": 0.69,
+     "usd_year": 1744.0,
+     "usd_trade": 14.48,
+     "trades": 1576
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.1,
+     "usd_year": 36.0,
+     "usd_trade": 0.32,
+     "trades": 724
+    },
+    "seen": {
+     "sharpe": 1.2,
+     "usd_year": 3385.0,
+     "usd_trade": 26.51,
+     "trades": 852
+    },
+    "p1": {
+     "sharpe": 0.01,
+     "usd_year": 164.0,
+     "usd_trade": 1.43,
+     "trades": 1018
+    },
+    "p2": {
+     "sharpe": 1.71,
+     "usd_year": 4545.0,
+     "usd_trade": 34.44,
+     "trades": 374
+    },
+    "p3": {
+     "sharpe": 1.52,
+     "usd_year": 5986.0,
+     "usd_trade": 46.14,
+     "trades": 184
+    },
+    "all": {
+     "sharpe": 0.69,
+     "usd_year": 1744.0,
+     "usd_trade": 14.48,
+     "trades": 1576
+    }
+   }
+  },
+  "candles start 1 min later": {
+   "strict": {
+    "U": {
+     "sharpe": 0.09,
+     "usd_year": 157.0,
+     "usd_trade": 1.31,
+     "trades": 769
+    },
+    "seen": {
+     "sharpe": 1.24,
+     "usd_year": 3363.0,
+     "usd_trade": 23.94,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": 0.17,
+     "usd_year": 298.0,
+     "usd_trade": 2.41,
+     "trades": 1092
+    },
+    "p2": {
+     "sharpe": 1.48,
+     "usd_year": 3591.0,
+     "usd_trade": 25.19,
+     "trades": 404
+    },
+    "p3": {
+     "sharpe": 2.1,
+     "usd_year": 7497.0,
+     "usd_trade": 50.63,
+     "trades": 210
+    },
+    "all": {
+     "sharpe": 0.79,
+     "usd_year": 1792.0,
+     "usd_trade": 13.74,
+     "trades": 1706
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.09,
+     "usd_year": 157.0,
+     "usd_trade": 1.31,
+     "trades": 769
+    },
+    "seen": {
+     "sharpe": 1.24,
+     "usd_year": 3363.0,
+     "usd_trade": 23.94,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": 0.17,
+     "usd_year": 298.0,
+     "usd_trade": 2.41,
+     "trades": 1092
+    },
+    "p2": {
+     "sharpe": 1.48,
+     "usd_year": 3591.0,
+     "usd_trade": 25.19,
+     "trades": 404
+    },
+    "p3": {
+     "sharpe": 2.1,
+     "usd_year": 7497.0,
+     "usd_trade": 50.63,
+     "trades": 210
+    },
+    "all": {
+     "sharpe": 0.79,
+     "usd_year": 1792.0,
+     "usd_trade": 13.74,
+     "trades": 1706
+    }
+   }
+  },
+  "candles start 2 min later": {
+   "strict": {
+    "U": {
+     "sharpe": 0.09,
+     "usd_year": 147.0,
+     "usd_trade": 1.22,
+     "trades": 773
+    },
+    "seen": {
+     "sharpe": 1.15,
+     "usd_year": 3286.0,
+     "usd_trade": 23.3,
+     "trades": 941
+    },
+    "p1": {
+     "sharpe": 0.15,
+     "usd_year": 249.0,
+     "usd_trade": 2.02,
+     "trades": 1093
+    },
+    "p2": {
+     "sharpe": 1.32,
+     "usd_year": 3176.0,
+     "usd_trade": 22.0,
+     "trades": 409
+    },
+    "p3": {
+     "sharpe": 2.05,
+     "usd_year": 8224.0,
+     "usd_trade": 55.02,
+     "trades": 212
+    },
+    "all": {
+     "sharpe": 0.74,
+     "usd_year": 1748.0,
+     "usd_trade": 13.34,
+     "trades": 1714
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.09,
+     "usd_year": 147.0,
+     "usd_trade": 1.22,
+     "trades": 773
+    },
+    "seen": {
+     "sharpe": 1.15,
+     "usd_year": 3286.0,
+     "usd_trade": 23.3,
+     "trades": 941
+    },
+    "p1": {
+     "sharpe": 0.15,
+     "usd_year": 249.0,
+     "usd_trade": 2.02,
+     "trades": 1093
+    },
+    "p2": {
+     "sharpe": 1.32,
+     "usd_year": 3176.0,
+     "usd_trade": 22.0,
+     "trades": 409
+    },
+    "p3": {
+     "sharpe": 2.05,
+     "usd_year": 8224.0,
+     "usd_trade": 55.02,
+     "trades": 212
+    },
+    "all": {
+     "sharpe": 0.74,
+     "usd_year": 1748.0,
+     "usd_trade": 13.34,
+     "trades": 1714
+    }
+   }
+  },
+  "candles start 3 min later": {
+   "strict": {
+    "U": {
+     "sharpe": -0.19,
+     "usd_year": -28.0,
+     "usd_trade": -0.23,
+     "trades": 776
+    },
+    "seen": {
+     "sharpe": 1.15,
+     "usd_year": 3348.0,
+     "usd_trade": 23.81,
+     "trades": 938
+    },
+    "p1": {
+     "sharpe": -0.13,
+     "usd_year": 6.0,
+     "usd_trade": 0.05,
+     "trades": 1099
+    },
+    "p2": {
+     "sharpe": 1.51,
+     "usd_year": 3738.0,
+     "usd_trade": 26.09,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.08,
+     "usd_year": 8115.0,
+     "usd_trade": 55.06,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.64,
+     "usd_year": 1693.0,
+     "usd_trade": 12.93,
+     "trades": 1714
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.19,
+     "usd_year": -28.0,
+     "usd_trade": -0.23,
+     "trades": 776
+    },
+    "seen": {
+     "sharpe": 1.15,
+     "usd_year": 3348.0,
+     "usd_trade": 23.81,
+     "trades": 938
+    },
+    "p1": {
+     "sharpe": -0.13,
+     "usd_year": 6.0,
+     "usd_trade": 0.05,
+     "trades": 1099
+    },
+    "p2": {
+     "sharpe": 1.51,
+     "usd_year": 3738.0,
+     "usd_trade": 26.09,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.08,
+     "usd_year": 8115.0,
+     "usd_trade": 55.06,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.64,
+     "usd_year": 1693.0,
+     "usd_trade": 12.93,
+     "trades": 1714
+    }
+   }
+  },
+  "candles start 4 min later": {
+   "strict": {
+    "U": {
+     "sharpe": 0.17,
+     "usd_year": 166.0,
+     "usd_trade": 1.36,
+     "trades": 782
+    },
+    "seen": {
+     "sharpe": 0.97,
+     "usd_year": 2981.0,
+     "usd_trade": 21.28,
+     "trades": 935
+    },
+    "p1": {
+     "sharpe": 0.08,
+     "usd_year": 116.0,
+     "usd_trade": 0.93,
+     "trades": 1100
+    },
+    "p2": {
+     "sharpe": 1.19,
+     "usd_year": 2931.0,
+     "usd_trade": 20.35,
+     "trades": 408
+    },
+    "p3": {
+     "sharpe": 2.09,
+     "usd_year": 8199.0,
+     "usd_trade": 55.63,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.66,
+     "usd_year": 1602.0,
+     "usd_trade": 12.2,
+     "trades": 1717
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.17,
+     "usd_year": 166.0,
+     "usd_trade": 1.36,
+     "trades": 782
+    },
+    "seen": {
+     "sharpe": 0.97,
+     "usd_year": 2981.0,
+     "usd_trade": 21.28,
+     "trades": 935
+    },
+    "p1": {
+     "sharpe": 0.08,
+     "usd_year": 116.0,
+     "usd_trade": 0.93,
+     "trades": 1100
+    },
+    "p2": {
+     "sharpe": 1.19,
+     "usd_year": 2931.0,
+     "usd_trade": 20.35,
+     "trades": 408
+    },
+    "p3": {
+     "sharpe": 2.09,
+     "usd_year": 8199.0,
+     "usd_trade": 55.63,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.66,
+     "usd_year": 1602.0,
+     "usd_trade": 12.2,
+     "trades": 1717
+    }
+   }
+  },
+  "agree bar 5 min early (09:20-09:24)": {
+   "strict": {
+    "U": {
+     "sharpe": 0.05,
+     "usd_year": 120.0,
+     "usd_trade": 1.03,
+     "trades": 752
+    },
+    "seen": {
+     "sharpe": 0.45,
+     "usd_year": 1348.0,
+     "usd_trade": 10.47,
+     "trades": 859
+    },
+    "p1": {
+     "sharpe": -0.3,
+     "usd_year": -291.0,
+     "usd_trade": -2.42,
+     "trades": 1061
+    },
+    "p2": {
+     "sharpe": 1.22,
+     "usd_year": 2627.0,
+     "usd_trade": 20.74,
+     "trades": 359
+    },
+    "p3": {
+     "sharpe": 1.02,
+     "usd_year": 3449.0,
+     "usd_trade": 25.61,
+     "trades": 191
+    },
+    "all": {
+     "sharpe": 0.29,
+     "usd_year": 746.0,
+     "usd_trade": 6.06,
+     "trades": 1611
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.05,
+     "usd_year": 120.0,
+     "usd_trade": 1.03,
+     "trades": 752
+    },
+    "seen": {
+     "sharpe": 0.45,
+     "usd_year": 1348.0,
+     "usd_trade": 10.47,
+     "trades": 859
+    },
+    "p1": {
+     "sharpe": -0.3,
+     "usd_year": -291.0,
+     "usd_trade": -2.42,
+     "trades": 1061
+    },
+    "p2": {
+     "sharpe": 1.22,
+     "usd_year": 2627.0,
+     "usd_trade": 20.74,
+     "trades": 359
+    },
+    "p3": {
+     "sharpe": 1.02,
+     "usd_year": 3449.0,
+     "usd_trade": 25.61,
+     "trades": 191
+    },
+    "all": {
+     "sharpe": 0.29,
+     "usd_year": 746.0,
+     "usd_trade": 6.06,
+     "trades": 1611
+    }
+   }
+  },
+  "agree bar 5 min late (09:30-09:34, watch from 09:35)": {
+   "strict": {
+    "U": {
+     "sharpe": -0.23,
+     "usd_year": -61.0,
+     "usd_trade": -0.37,
+     "trades": 1045
+    },
+    "seen": {
+     "sharpe": 0.54,
+     "usd_year": 1906.0,
+     "usd_trade": 9.88,
+     "trades": 1287
+    },
+    "p1": {
+     "sharpe": -0.18,
+     "usd_year": -81.0,
+     "usd_trade": -0.47,
+     "trades": 1510
+    },
+    "p2": {
+     "sharpe": 0.85,
+     "usd_year": 2534.0,
+     "usd_trade": 13.22,
+     "trades": 543
+    },
+    "p3": {
+     "sharpe": 0.95,
+     "usd_year": 4129.0,
+     "usd_trade": 20.99,
+     "trades": 279
+    },
+    "all": {
+     "sharpe": 0.25,
+     "usd_year": 942.0,
+     "usd_trade": 5.29,
+     "trades": 2332
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.23,
+     "usd_year": -61.0,
+     "usd_trade": -0.37,
+     "trades": 1045
+    },
+    "seen": {
+     "sharpe": 0.54,
+     "usd_year": 1906.0,
+     "usd_trade": 9.88,
+     "trades": 1287
+    },
+    "p1": {
+     "sharpe": -0.18,
+     "usd_year": -81.0,
+     "usd_trade": -0.47,
+     "trades": 1510
+    },
+    "p2": {
+     "sharpe": 0.85,
+     "usd_year": 2534.0,
+     "usd_trade": 13.22,
+     "trades": 543
+    },
+    "p3": {
+     "sharpe": 0.95,
+     "usd_year": 4129.0,
+     "usd_trade": 20.99,
+     "trades": 279
+    },
+    "all": {
+     "sharpe": 0.25,
+     "usd_year": 942.0,
+     "usd_trade": 5.29,
+     "trades": 2332
+    }
+   }
+  },
+  "+1 tick slippage a side": {
+   "strict": {
+    "U": {
+     "sharpe": -0.17,
+     "usd_year": -11.0,
+     "usd_trade": -0.09,
+     "trades": 793
+    },
+    "seen": {
+     "sharpe": 1.32,
+     "usd_year": 3797.0,
+     "usd_trade": 27.03,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": -0.13,
+     "usd_year": -7.0,
+     "usd_trade": -0.06,
+     "trades": 1115
+    },
+    "p2": {
+     "sharpe": 1.78,
+     "usd_year": 4404.0,
+     "usd_trade": 30.74,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.33,
+     "usd_year": 9056.0,
+     "usd_trade": 61.45,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.75,
+     "usd_year": 1931.0,
+     "usd_trade": 14.6,
+     "trades": 1730
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.17,
+     "usd_year": -11.0,
+     "usd_trade": -0.09,
+     "trades": 793
+    },
+    "seen": {
+     "sharpe": 1.32,
+     "usd_year": 3797.0,
+     "usd_trade": 27.03,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": -0.13,
+     "usd_year": -7.0,
+     "usd_trade": -0.06,
+     "trades": 1115
+    },
+    "p2": {
+     "sharpe": 1.78,
+     "usd_year": 4404.0,
+     "usd_trade": 30.74,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.33,
+     "usd_year": 9056.0,
+     "usd_trade": 61.45,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.75,
+     "usd_year": 1931.0,
+     "usd_trade": 14.6,
+     "trades": 1730
+    }
+   }
+  },
+  "+2 ticks slippage a side": {
+   "strict": {
+    "U": {
+     "sharpe": -0.39,
+     "usd_year": -123.0,
+     "usd_trade": -1.0,
+     "trades": 793
+    },
+    "seen": {
+     "sharpe": 1.27,
+     "usd_year": 3671.0,
+     "usd_trade": 26.14,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": -0.3,
+     "usd_year": -122.0,
+     "usd_trade": -0.97,
+     "trades": 1115
+    },
+    "p2": {
+     "sharpe": 1.73,
+     "usd_year": 4277.0,
+     "usd_trade": 29.85,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.29,
+     "usd_year": 8925.0,
+     "usd_trade": 60.57,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.64,
+     "usd_year": 1811.0,
+     "usd_trade": 13.7,
+     "trades": 1730
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.39,
+     "usd_year": -123.0,
+     "usd_trade": -1.0,
+     "trades": 793
+    },
+    "seen": {
+     "sharpe": 1.27,
+     "usd_year": 3671.0,
+     "usd_trade": 26.14,
+     "trades": 937
+    },
+    "p1": {
+     "sharpe": -0.3,
+     "usd_year": -122.0,
+     "usd_trade": -0.97,
+     "trades": 1115
+    },
+    "p2": {
+     "sharpe": 1.73,
+     "usd_year": 4277.0,
+     "usd_trade": 29.85,
+     "trades": 406
+    },
+    "p3": {
+     "sharpe": 2.29,
+     "usd_year": 8925.0,
+     "usd_trade": 60.57,
+     "trades": 209
+    },
+    "all": {
+     "sharpe": 0.64,
+     "usd_year": 1811.0,
+     "usd_trade": 13.7,
+     "trades": 1730
+    }
+   }
+  }
+ },
+ "as_sent_split_0925": {
+  "U": {
+   "agrees": {
+    "trades": 793,
+    "usd_trade": 0.82,
+    "avg_R": -0.044,
+    "usd": 649.0,
+    "sharpe": 0.06
+   },
+   "disagrees": {
+    "trades": 633,
+    "usd_trade": -0.28,
+    "avg_R": 0.007,
+    "usd": -176.0,
+    "sharpe": -0.1
+   },
+   "no direction or data": {
+    "trades": 6,
+    "usd_trade": -10.48,
+    "avg_R": -0.552,
+    "usd": -63.0,
+    "sharpe": -0.3
+   },
+   "p_random_split_this_good": 0.7054
+  },
+  "seen": {
+   "agrees": {
+    "trades": 937,
+    "usd_trade": 27.93,
+    "avg_R": 0.181,
+    "usd": 26170.0,
+    "sharpe": 1.38
+   },
+   "disagrees": {
+    "trades": 732,
+    "usd_trade": 0.33,
+    "avg_R": 0.031,
+    "usd": 245.0,
+    "sharpe": 0.01
+   },
+   "no direction or data": {
+    "trades": 0,
+    "usd_trade": null,
+    "avg_R": null,
+    "usd": 0.0,
+    "sharpe": 0.0
+   },
+   "p_random_split_this_good": 0.0306
+  },
+  "p1": {
+   "agrees": {
+    "trades": 1115,
+    "usd_trade": 0.85,
+    "avg_R": -0.029,
+    "usd": 951.0,
+    "sharpe": 0.04
+   },
+   "disagrees": {
+    "trades": 916,
+    "usd_trade": -0.68,
+    "avg_R": 0.01,
+    "usd": -625.0,
+    "sharpe": -0.08
+   },
+   "no direction or data": {
+    "trades": 6,
+    "usd_trade": -10.48,
+    "avg_R": -0.552,
+    "usd": -63.0,
+    "sharpe": -0.25
+   },
+   "p_random_split_this_good": 0.6825
+  },
+  "p2": {
+   "agrees": {
+    "trades": 406,
+    "usd_trade": 31.62,
+    "avg_R": 0.245,
+    "usd": 12839.0,
+    "sharpe": 1.83
+   },
+   "disagrees": {
+    "trades": 304,
+    "usd_trade": 2.46,
+    "avg_R": 0.029,
+    "usd": 749.0,
+    "sharpe": 0.13
+   },
+   "no direction or data": {
+    "trades": 0,
+    "usd_trade": null,
+    "avg_R": null,
+    "usd": 0.0,
+    "sharpe": 0.0
+   },
+   "p_random_split_this_good": 0.0464
+  },
+  "p3": {
+   "agrees": {
+    "trades": 209,
+    "usd_trade": 62.34,
+    "avg_R": 0.317,
+    "usd": 13029.0,
+    "sharpe": 2.36
+   },
+   "disagrees": {
+    "trades": 145,
+    "usd_trade": -0.37,
+    "avg_R": 0.064,
+    "usd": -54.0,
+    "sharpe": -0.17
+   },
+   "no direction or data": {
+    "trades": 0,
+    "usd_trade": null,
+    "avg_R": null,
+    "usd": 0.0,
+    "sharpe": 0.0
+   },
+   "p_random_split_this_good": 0.0856
+  },
+  "all": {
+   "agrees": {
+    "trades": 1730,
+    "usd_trade": 15.5,
+    "avg_R": 0.078,
+    "usd": 26819.0,
+    "sharpe": 0.87
+   },
+   "disagrees": {
+    "trades": 1365,
+    "usd_trade": 0.05,
+    "avg_R": 0.02,
+    "usd": 69.0,
+    "sharpe": -0.03
+   },
+   "no direction or data": {
+    "trades": 6,
+    "usd_trade": -10.48,
+    "avg_R": -0.552,
+    "usd": -63.0,
+    "sharpe": -0.21
+   },
+   "p_random_split_this_good": 0.1532
+  }
+ },
+ "pick_report": {
+  "strict": {
+   "periods": {
+    "U": {
+     "sharpe": 0.25,
+     "sharpe_dollars": 0.34,
+     "trades": 745,
+     "usd": 1529.0,
+     "usd_year": 238.0,
+     "usd_trade": 2.05,
+     "win": 0.325,
+     "trades_year": 116.2
+    },
+    "seen": {
+     "sharpe": 1.37,
+     "sharpe_dollars": 1.47,
+     "trades": 914,
+     "usd": 27756.0,
+     "usd_year": 4160.0,
+     "usd_trade": 30.37,
+     "win": 0.383,
+     "trades_year": 137.0
+    },
+    "p1": {
+     "sharpe": 0.22,
+     "sharpe_dollars": 0.23,
+     "trades": 1072,
+     "usd": 2246.0,
+     "usd_year": 254.0,
+     "usd_trade": 2.09,
+     "win": 0.326,
+     "trades_year": 121.4
+    },
+    "p2": {
+     "sharpe": 2.0,
+     "sharpe_dollars": 2.01,
+     "trades": 390,
+     "usd": 15368.0,
+     "usd_year": 5423.0,
+     "usd_trade": 39.4,
+     "win": 0.41,
+     "trades_year": 137.6
+    },
+    "p3": {
+     "sharpe": 1.88,
+     "sharpe_dollars": 1.98,
+     "trades": 197,
+     "usd": 11671.0,
+     "usd_year": 8230.0,
+     "usd_trade": 59.24,
+     "win": 0.421,
+     "trades_year": 138.9
+    },
+    "all": {
+     "sharpe": 0.92,
+     "sharpe_dollars": 1.09,
+     "trades": 1659,
+     "usd": 29285.0,
+     "usd_year": 2238.0,
+     "usd_trade": 17.65,
+     "win": 0.357,
+     "trades_year": 126.8
+    }
+   },
+   "dollars": {
+    "trades": 1659,
+    "total_usd": 29285.0,
+    "usd_per_year": 2239.0,
+    "avg_usd_per_trade": 17.65,
+    "win_rate": 0.357,
+    "per_year": {
+     "2013": -409.0,
+     "2014": 295.0,
+     "2015": -2.0,
+     "2016": 775.0,
+     "2017": -947.0,
+     "2018": 1168.0,
+     "2019": 585.0,
+     "2020": -1011.0,
+     "2021": 3007.0,
+     "2022": 9102.0,
+     "2023": 2973.0,
+     "2024": 4980.0,
+     "2025": 8768.0
+    },
+    "worst_month": -1521.0,
+    "losing_months_share": 0.395,
+    "worst_drop": 3832.0,
+    "longest_losing_streak": 16,
+    "without_top1pct": 13163.0,
+    "buys": {
+     "trades": 842,
+     "usd": 15579.0,
+     "avg_usd": 18.5,
+     "win": 0.38
+    },
+    "sells": {
+     "trades": 817,
+     "usd": 13706.0,
+     "avg_usd": 16.78,
+     "win": 0.333
+    }
+   },
+   "dollars_U": {
+    "trades": 745,
+    "total_usd": 1529.0,
+    "usd_per_year": 239.0,
+    "avg_usd_per_trade": 2.05,
+    "win_rate": 0.325,
+    "per_year": {
+     "2013": -409.0,
+     "2014": 295.0,
+     "2015": -2.0,
+     "2016": 775.0,
+     "2017": -947.0,
+     "2018": 1168.0,
+     "2019": 648.0
+    },
+    "worst_month": -842.0,
+    "losing_months_share": 0.472,
+    "worst_drop": 1711.0,
+    "longest_losing_streak": 16,
+    "without_top1pct": -1254.0,
+    "buys": {
+     "trades": 381,
+     "usd": 895.0,
+     "avg_usd": 2.35,
+     "win": 0.354
+    },
+    "sells": {
+     "trades": 364,
+     "usd": 634.0,
+     "avg_usd": 1.74,
+     "win": 0.294
+    }
+   },
+   "dollars_seen": {
+    "trades": 914,
+    "total_usd": 27756.0,
+    "usd_per_year": 4160.0,
+    "avg_usd_per_trade": 30.37,
+    "win_rate": 0.383,
+    "per_year": {
+     "2019": -63.0,
+     "2020": -1011.0,
+     "2021": 3007.0,
+     "2022": 9102.0,
+     "2023": 2973.0,
+     "2024": 4980.0,
+     "2025": 8768.0
+    },
+    "worst_month": -1521.0,
+    "losing_months_share": 0.325,
+    "worst_drop": 3832.0,
+    "longest_losing_streak": 16,
+    "without_top1pct": 16839.0,
+    "buys": {
+     "trades": 461,
+     "usd": 14684.0,
+     "avg_usd": 31.85,
+     "win": 0.401
+    },
+    "sells": {
+     "trades": 453,
+     "usd": 13072.0,
+     "avg_usd": 28.86,
+     "win": 0.364
+    }
+   },
+   "hold": {
+    "avg_minutes": 193.8,
+    "median_minutes": 162.0
+   },
+   "exits": {
+    "target": 72,
+    "stop_or_close": 1587
+   },
+   "costs": {
+    "gross": {
+     "U": 0.69,
+     "seen": 1.49,
+     "p1": 0.56,
+     "p2": 2.11,
+     "p3": 1.95,
+     "all": 1.16
+    },
+    "main": {
+     "U": 0.25,
+     "seen": 1.37,
+     "p1": 0.22,
+     "p2": 2.0,
+     "p3": 1.88,
+     "all": 0.92
+    },
+    "x2": {
+     "U": -0.18,
+     "seen": 1.25,
+     "p1": -0.13,
+     "p2": 1.9,
+     "p3": 1.81,
+     "all": 0.69
+    },
+    "lo": {
+     "U": 0.6,
+     "seen": 1.42,
+     "p1": 0.47,
+     "p2": 2.04,
+     "p3": 1.88,
+     "all": 1.08
+    },
+    "hi": {
+     "U": 0.32,
+     "seen": 1.2,
+     "p1": 0.21,
+     "p2": 1.84,
+     "p3": 1.69,
+     "all": 0.85
+    },
+    "bad": {
+     "U": -0.13,
+     "seen": 1.26,
+     "p1": -0.09,
+     "p2": 1.91,
+     "p3": 1.82,
+     "all": 0.71
+    },
+    "sender_2pts": {
+     "U": -0.09,
+     "seen": 1.27,
+     "p1": -0.05,
+     "p2": 1.92,
+     "p3": 1.83,
+     "all": 0.74
+    },
+    "plus1tick": {
+     "U": 0.06,
+     "seen": 1.32,
+     "p1": 0.07,
+     "p2": 1.96,
+     "p3": 1.85,
+     "all": 0.82
+    },
+    "usd_year": {
+     "gross": 2523.0,
+     "main": 2239.0,
+     "x2": 1955.0,
+     "bad": 1991.0,
+     "nano": 195.0,
+     "sender_2pts": 2015.0,
+     "plus1tick": 2114.0
+    }
+   },
+   "sydney": {
+    "entries_before_midnight": 0.391,
+    "entries_00_to_03": 0.606,
+    "entries_03_to_08": 0.002,
+    "median_entry_new_york": "09:45"
+   }
+  },
+  "tradingview": {
+   "periods": {
+    "U": {
+     "sharpe": 0.25,
+     "sharpe_dollars": 0.34,
+     "trades": 745,
+     "usd": 1529.0,
+     "usd_year": 238.0,
+     "usd_trade": 2.05,
+     "win": 0.325,
+     "trades_year": 116.2
+    },
+    "seen": {
+     "sharpe": 1.37,
+     "sharpe_dollars": 1.47,
+     "trades": 914,
+     "usd": 27756.0,
+     "usd_year": 4160.0,
+     "usd_trade": 30.37,
+     "win": 0.383,
+     "trades_year": 137.0
+    },
+    "p1": {
+     "sharpe": 0.22,
+     "sharpe_dollars": 0.23,
+     "trades": 1072,
+     "usd": 2246.0,
+     "usd_year": 254.0,
+     "usd_trade": 2.09,
+     "win": 0.326,
+     "trades_year": 121.4
+    },
+    "p2": {
+     "sharpe": 2.0,
+     "sharpe_dollars": 2.01,
+     "trades": 390,
+     "usd": 15368.0,
+     "usd_year": 5423.0,
+     "usd_trade": 39.4,
+     "win": 0.41,
+     "trades_year": 137.6
+    },
+    "p3": {
+     "sharpe": 1.88,
+     "sharpe_dollars": 1.98,
+     "trades": 197,
+     "usd": 11671.0,
+     "usd_year": 8230.0,
+     "usd_trade": 59.24,
+     "win": 0.421,
+     "trades_year": 138.9
+    },
+    "all": {
+     "sharpe": 0.92,
+     "sharpe_dollars": 1.09,
+     "trades": 1659,
+     "usd": 29285.0,
+     "usd_year": 2238.0,
+     "usd_trade": 17.65,
+     "win": 0.357,
+     "trades_year": 126.8
+    }
+   },
+   "dollars": {
+    "trades": 1659,
+    "total_usd": 29285.0,
+    "usd_per_year": 2239.0,
+    "avg_usd_per_trade": 17.65,
+    "win_rate": 0.357,
+    "per_year": {
+     "2013": -409.0,
+     "2014": 295.0,
+     "2015": -2.0,
+     "2016": 775.0,
+     "2017": -947.0,
+     "2018": 1168.0,
+     "2019": 585.0,
+     "2020": -1011.0,
+     "2021": 3007.0,
+     "2022": 9102.0,
+     "2023": 2973.0,
+     "2024": 4980.0,
+     "2025": 8768.0
+    },
+    "worst_month": -1521.0,
+    "losing_months_share": 0.395,
+    "worst_drop": 3832.0,
+    "longest_losing_streak": 16,
+    "without_top1pct": 13163.0,
+    "buys": {
+     "trades": 842,
+     "usd": 15579.0,
+     "avg_usd": 18.5,
+     "win": 0.38
+    },
+    "sells": {
+     "trades": 817,
+     "usd": 13706.0,
+     "avg_usd": 16.78,
+     "win": 0.333
+    }
+   },
+   "dollars_U": {
+    "trades": 745,
+    "total_usd": 1529.0,
+    "usd_per_year": 239.0,
+    "avg_usd_per_trade": 2.05,
+    "win_rate": 0.325,
+    "per_year": {
+     "2013": -409.0,
+     "2014": 295.0,
+     "2015": -2.0,
+     "2016": 775.0,
+     "2017": -947.0,
+     "2018": 1168.0,
+     "2019": 648.0
+    },
+    "worst_month": -842.0,
+    "losing_months_share": 0.472,
+    "worst_drop": 1711.0,
+    "longest_losing_streak": 16,
+    "without_top1pct": -1254.0,
+    "buys": {
+     "trades": 381,
+     "usd": 895.0,
+     "avg_usd": 2.35,
+     "win": 0.354
+    },
+    "sells": {
+     "trades": 364,
+     "usd": 634.0,
+     "avg_usd": 1.74,
+     "win": 0.294
+    }
+   },
+   "dollars_seen": {
+    "trades": 914,
+    "total_usd": 27756.0,
+    "usd_per_year": 4160.0,
+    "avg_usd_per_trade": 30.37,
+    "win_rate": 0.383,
+    "per_year": {
+     "2019": -63.0,
+     "2020": -1011.0,
+     "2021": 3007.0,
+     "2022": 9102.0,
+     "2023": 2973.0,
+     "2024": 4980.0,
+     "2025": 8768.0
+    },
+    "worst_month": -1521.0,
+    "losing_months_share": 0.325,
+    "worst_drop": 3832.0,
+    "longest_losing_streak": 16,
+    "without_top1pct": 16839.0,
+    "buys": {
+     "trades": 461,
+     "usd": 14684.0,
+     "avg_usd": 31.85,
+     "win": 0.401
+    },
+    "sells": {
+     "trades": 453,
+     "usd": 13072.0,
+     "avg_usd": 28.86,
+     "win": 0.364
+    }
+   },
+   "hold": {
+    "avg_minutes": 193.8,
+    "median_minutes": 162.0
+   },
+   "exits": {
+    "target": 72,
+    "stop_or_close": 1587
+   },
+   "costs": {
+    "gross": {
+     "U": 0.69,
+     "seen": 1.49,
+     "p1": 0.56,
+     "p2": 2.11,
+     "p3": 1.95,
+     "all": 1.16
+    },
+    "main": {
+     "U": 0.25,
+     "seen": 1.37,
+     "p1": 0.22,
+     "p2": 2.0,
+     "p3": 1.88,
+     "all": 0.92
+    },
+    "x2": {
+     "U": -0.18,
+     "seen": 1.25,
+     "p1": -0.13,
+     "p2": 1.9,
+     "p3": 1.81,
+     "all": 0.69
+    },
+    "lo": {
+     "U": 0.6,
+     "seen": 1.42,
+     "p1": 0.47,
+     "p2": 2.04,
+     "p3": 1.88,
+     "all": 1.08
+    },
+    "hi": {
+     "U": 0.32,
+     "seen": 1.2,
+     "p1": 0.21,
+     "p2": 1.84,
+     "p3": 1.69,
+     "all": 0.85
+    },
+    "bad": {
+     "U": -0.13,
+     "seen": 1.26,
+     "p1": -0.09,
+     "p2": 1.91,
+     "p3": 1.82,
+     "all": 0.71
+    },
+    "sender_2pts": {
+     "U": -0.09,
+     "seen": 1.27,
+     "p1": -0.05,
+     "p2": 1.92,
+     "p3": 1.83,
+     "all": 0.74
+    },
+    "plus1tick": {
+     "U": 0.06,
+     "seen": 1.32,
+     "p1": 0.07,
+     "p2": 1.96,
+     "p3": 1.85,
+     "all": 0.82
+    },
+    "usd_year": {
+     "gross": 2523.0,
+     "main": 2239.0,
+     "x2": 1955.0,
+     "bad": 1991.0,
+     "nano": 195.0,
+     "sender_2pts": 2015.0,
+     "plus1tick": 2114.0
+    }
+   },
+   "sydney": {
+    "entries_before_midnight": 0.391,
+    "entries_00_to_03": 0.606,
+    "entries_03_to_08": 0.002,
+    "median_entry_new_york": "09:45"
+   }
+  }
+ },
+ "pick_minute_checks": {
+  "base": {
+   "strict": {
+    "U": {
+     "sharpe": 0.25,
+     "usd_year": 238.0,
+     "usd_trade": 2.05,
+     "trades": 745
+    },
+    "seen": {
+     "sharpe": 1.37,
+     "usd_year": 4160.0,
+     "usd_trade": 30.37,
+     "trades": 914
+    },
+    "p1": {
+     "sharpe": 0.22,
+     "usd_year": 254.0,
+     "usd_trade": 2.09,
+     "trades": 1072
+    },
+    "p2": {
+     "sharpe": 2.0,
+     "usd_year": 5423.0,
+     "usd_trade": 39.4,
+     "trades": 390
+    },
+    "p3": {
+     "sharpe": 1.88,
+     "usd_year": 8230.0,
+     "usd_trade": 59.24,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.92,
+     "usd_year": 2238.0,
+     "usd_trade": 17.65,
+     "trades": 1659
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.25,
+     "usd_year": 238.0,
+     "usd_trade": 2.05,
+     "trades": 745
+    },
+    "seen": {
+     "sharpe": 1.37,
+     "usd_year": 4160.0,
+     "usd_trade": 30.37,
+     "trades": 914
+    },
+    "p1": {
+     "sharpe": 0.22,
+     "usd_year": 254.0,
+     "usd_trade": 2.09,
+     "trades": 1072
+    },
+    "p2": {
+     "sharpe": 2.0,
+     "usd_year": 5423.0,
+     "usd_trade": 39.4,
+     "trades": 390
+    },
+    "p3": {
+     "sharpe": 1.88,
+     "usd_year": 8230.0,
+     "usd_trade": 59.24,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.92,
+     "usd_year": 2238.0,
+     "usd_trade": 17.65,
+     "trades": 1659
+    }
+   }
+  },
+  "fill 1 minute late": {
+   "strict": {
+    "U": {
+     "sharpe": 0.29,
+     "usd_year": 270.0,
+     "usd_trade": 2.33,
+     "trades": 742
+    },
+    "seen": {
+     "sharpe": 1.39,
+     "usd_year": 4223.0,
+     "usd_trade": 30.96,
+     "trades": 910
+    },
+    "p1": {
+     "sharpe": 0.26,
+     "usd_year": 285.0,
+     "usd_trade": 2.36,
+     "trades": 1067
+    },
+    "p2": {
+     "sharpe": 1.9,
+     "usd_year": 5133.0,
+     "usd_trade": 37.49,
+     "trades": 388
+    },
+    "p3": {
+     "sharpe": 2.05,
+     "usd_year": 9057.0,
+     "usd_trade": 65.2,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.95,
+     "usd_year": 2286.0,
+     "usd_trade": 18.1,
+     "trades": 1652
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.29,
+     "usd_year": 270.0,
+     "usd_trade": 2.33,
+     "trades": 742
+    },
+    "seen": {
+     "sharpe": 1.39,
+     "usd_year": 4223.0,
+     "usd_trade": 30.96,
+     "trades": 910
+    },
+    "p1": {
+     "sharpe": 0.26,
+     "usd_year": 285.0,
+     "usd_trade": 2.36,
+     "trades": 1067
+    },
+    "p2": {
+     "sharpe": 1.9,
+     "usd_year": 5133.0,
+     "usd_trade": 37.49,
+     "trades": 388
+    },
+    "p3": {
+     "sharpe": 2.05,
+     "usd_year": 9057.0,
+     "usd_trade": 65.2,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.95,
+     "usd_year": 2286.0,
+     "usd_trade": 18.1,
+     "trades": 1652
+    }
+   }
+  },
+  "box 5 min early (08:55-09:24)": {
+   "strict": {
+    "U": {
+     "sharpe": 0.14,
+     "usd_year": 184.0,
+     "usd_trade": 1.55,
+     "trades": 763
+    },
+    "seen": {
+     "sharpe": 1.34,
+     "usd_year": 4068.0,
+     "usd_trade": 28.81,
+     "trades": 942
+    },
+    "p1": {
+     "sharpe": 0.14,
+     "usd_year": 191.0,
+     "usd_trade": 1.54,
+     "trades": 1095
+    },
+    "p2": {
+     "sharpe": 2.09,
+     "usd_year": 5712.0,
+     "usd_trade": 40.27,
+     "trades": 402
+    },
+    "p3": {
+     "sharpe": 1.67,
+     "usd_year": 7367.0,
+     "usd_trade": 50.23,
+     "trades": 208
+    },
+    "all": {
+     "sharpe": 0.87,
+     "usd_year": 2165.0,
+     "usd_trade": 16.61,
+     "trades": 1705
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.14,
+     "usd_year": 184.0,
+     "usd_trade": 1.55,
+     "trades": 763
+    },
+    "seen": {
+     "sharpe": 1.34,
+     "usd_year": 4068.0,
+     "usd_trade": 28.81,
+     "trades": 942
+    },
+    "p1": {
+     "sharpe": 0.14,
+     "usd_year": 191.0,
+     "usd_trade": 1.54,
+     "trades": 1095
+    },
+    "p2": {
+     "sharpe": 2.09,
+     "usd_year": 5712.0,
+     "usd_trade": 40.27,
+     "trades": 402
+    },
+    "p3": {
+     "sharpe": 1.67,
+     "usd_year": 7367.0,
+     "usd_trade": 50.23,
+     "trades": 208
+    },
+    "all": {
+     "sharpe": 0.87,
+     "usd_year": 2165.0,
+     "usd_trade": 16.61,
+     "trades": 1705
+    }
+   }
+  },
+  "box 5 min late (09:05-09:34, watch from 09:35)": {
+   "strict": {
+    "U": {
+     "sharpe": -0.0,
+     "usd_year": 104.0,
+     "usd_trade": 0.9,
+     "trades": 740
+    },
+    "seen": {
+     "sharpe": 1.04,
+     "usd_year": 3363.0,
+     "usd_trade": 25.3,
+     "trades": 887
+    },
+    "p1": {
+     "sharpe": -0.11,
+     "usd_year": -45.0,
+     "usd_trade": -0.38,
+     "trades": 1054
+    },
+    "p2": {
+     "sharpe": 1.53,
+     "usd_year": 4270.0,
+     "usd_trade": 31.59,
+     "trades": 383
+    },
+    "p3": {
+     "sharpe": 1.95,
+     "usd_year": 8041.0,
+     "usd_trade": 60.02,
+     "trades": 190
+    },
+    "all": {
+     "sharpe": 0.62,
+     "usd_year": 1766.0,
+     "usd_trade": 14.2,
+     "trades": 1627
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.0,
+     "usd_year": 104.0,
+     "usd_trade": 0.9,
+     "trades": 740
+    },
+    "seen": {
+     "sharpe": 1.04,
+     "usd_year": 3363.0,
+     "usd_trade": 25.3,
+     "trades": 887
+    },
+    "p1": {
+     "sharpe": -0.11,
+     "usd_year": -45.0,
+     "usd_trade": -0.38,
+     "trades": 1054
+    },
+    "p2": {
+     "sharpe": 1.53,
+     "usd_year": 4270.0,
+     "usd_trade": 31.59,
+     "trades": 383
+    },
+    "p3": {
+     "sharpe": 1.95,
+     "usd_year": 8041.0,
+     "usd_trade": 60.02,
+     "trades": 190
+    },
+    "all": {
+     "sharpe": 0.62,
+     "usd_year": 1766.0,
+     "usd_trade": 14.2,
+     "trades": 1627
+    }
+   }
+  },
+  "candles start 1 min later": {
+   "strict": {
+    "U": {
+     "sharpe": 0.22,
+     "usd_year": 215.0,
+     "usd_trade": 1.86,
+     "trades": 743
+    },
+    "seen": {
+     "sharpe": 1.42,
+     "usd_year": 4304.0,
+     "usd_trade": 31.7,
+     "trades": 906
+    },
+    "p1": {
+     "sharpe": 0.21,
+     "usd_year": 270.0,
+     "usd_trade": 2.24,
+     "trades": 1063
+    },
+    "p2": {
+     "sharpe": 2.07,
+     "usd_year": 5746.0,
+     "usd_trade": 42.18,
+     "trades": 386
+    },
+    "p3": {
+     "sharpe": 1.85,
+     "usd_year": 8062.0,
+     "usd_trade": 57.17,
+     "trades": 200
+    },
+    "all": {
+     "sharpe": 0.95,
+     "usd_year": 2301.0,
+     "usd_trade": 18.25,
+     "trades": 1649
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.22,
+     "usd_year": 215.0,
+     "usd_trade": 1.86,
+     "trades": 743
+    },
+    "seen": {
+     "sharpe": 1.42,
+     "usd_year": 4304.0,
+     "usd_trade": 31.7,
+     "trades": 906
+    },
+    "p1": {
+     "sharpe": 0.21,
+     "usd_year": 270.0,
+     "usd_trade": 2.24,
+     "trades": 1063
+    },
+    "p2": {
+     "sharpe": 2.07,
+     "usd_year": 5746.0,
+     "usd_trade": 42.18,
+     "trades": 386
+    },
+    "p3": {
+     "sharpe": 1.85,
+     "usd_year": 8062.0,
+     "usd_trade": 57.17,
+     "trades": 200
+    },
+    "all": {
+     "sharpe": 0.95,
+     "usd_year": 2301.0,
+     "usd_trade": 18.25,
+     "trades": 1649
+    }
+   }
+  },
+  "candles start 2 min later": {
+   "strict": {
+    "U": {
+     "sharpe": 0.15,
+     "usd_year": 151.0,
+     "usd_trade": 1.29,
+     "trades": 751
+    },
+    "seen": {
+     "sharpe": 1.36,
+     "usd_year": 4010.0,
+     "usd_trade": 29.79,
+     "trades": 898
+    },
+    "p1": {
+     "sharpe": 0.2,
+     "usd_year": 257.0,
+     "usd_trade": 2.12,
+     "trades": 1070
+    },
+    "p2": {
+     "sharpe": 1.86,
+     "usd_year": 4962.0,
+     "usd_trade": 36.62,
+     "trades": 384
+    },
+    "p3": {
+     "sharpe": 1.88,
+     "usd_year": 8034.0,
+     "usd_trade": 58.43,
+     "trades": 195
+    },
+    "all": {
+     "sharpe": 0.88,
+     "usd_year": 2119.0,
+     "usd_trade": 16.81,
+     "trades": 1649
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.15,
+     "usd_year": 151.0,
+     "usd_trade": 1.29,
+     "trades": 751
+    },
+    "seen": {
+     "sharpe": 1.36,
+     "usd_year": 4010.0,
+     "usd_trade": 29.79,
+     "trades": 898
+    },
+    "p1": {
+     "sharpe": 0.2,
+     "usd_year": 257.0,
+     "usd_trade": 2.12,
+     "trades": 1070
+    },
+    "p2": {
+     "sharpe": 1.86,
+     "usd_year": 4962.0,
+     "usd_trade": 36.62,
+     "trades": 384
+    },
+    "p3": {
+     "sharpe": 1.88,
+     "usd_year": 8034.0,
+     "usd_trade": 58.43,
+     "trades": 195
+    },
+    "all": {
+     "sharpe": 0.88,
+     "usd_year": 2119.0,
+     "usd_trade": 16.81,
+     "trades": 1649
+    }
+   }
+  },
+  "candles start 3 min later": {
+   "strict": {
+    "U": {
+     "sharpe": -0.02,
+     "usd_year": 54.0,
+     "usd_trade": 0.46,
+     "trades": 756
+    },
+    "seen": {
+     "sharpe": 1.38,
+     "usd_year": 4031.0,
+     "usd_trade": 29.59,
+     "trades": 909
+    },
+    "p1": {
+     "sharpe": 0.05,
+     "usd_year": 149.0,
+     "usd_trade": 1.21,
+     "trades": 1083
+    },
+    "p2": {
+     "sharpe": 2.06,
+     "usd_year": 5580.0,
+     "usd_trade": 41.07,
+     "trades": 385
+    },
+    "p3": {
+     "sharpe": 1.79,
+     "usd_year": 7134.0,
+     "usd_trade": 51.36,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.83,
+     "usd_year": 2082.0,
+     "usd_trade": 16.36,
+     "trades": 1665
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.02,
+     "usd_year": 54.0,
+     "usd_trade": 0.46,
+     "trades": 756
+    },
+    "seen": {
+     "sharpe": 1.38,
+     "usd_year": 4031.0,
+     "usd_trade": 29.59,
+     "trades": 909
+    },
+    "p1": {
+     "sharpe": 0.05,
+     "usd_year": 149.0,
+     "usd_trade": 1.21,
+     "trades": 1083
+    },
+    "p2": {
+     "sharpe": 2.06,
+     "usd_year": 5580.0,
+     "usd_trade": 41.07,
+     "trades": 385
+    },
+    "p3": {
+     "sharpe": 1.79,
+     "usd_year": 7134.0,
+     "usd_trade": 51.36,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.83,
+     "usd_year": 2082.0,
+     "usd_trade": 16.36,
+     "trades": 1665
+    }
+   }
+  },
+  "candles start 4 min later": {
+   "strict": {
+    "U": {
+     "sharpe": 0.13,
+     "usd_year": 165.0,
+     "usd_trade": 1.39,
+     "trades": 762
+    },
+    "seen": {
+     "sharpe": 1.21,
+     "usd_year": 3794.0,
+     "usd_trade": 27.82,
+     "trades": 910
+    },
+    "p1": {
+     "sharpe": 0.02,
+     "usd_year": 41.0,
+     "usd_trade": 0.33,
+     "trades": 1090
+    },
+    "p2": {
+     "sharpe": 1.83,
+     "usd_year": 5044.0,
+     "usd_trade": 37.03,
+     "trades": 386
+    },
+    "p3": {
+     "sharpe": 2.0,
+     "usd_year": 8264.0,
+     "usd_trade": 59.8,
+     "trades": 196
+    },
+    "all": {
+     "sharpe": 0.78,
+     "usd_year": 2016.0,
+     "usd_trade": 15.77,
+     "trades": 1672
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.13,
+     "usd_year": 165.0,
+     "usd_trade": 1.39,
+     "trades": 762
+    },
+    "seen": {
+     "sharpe": 1.21,
+     "usd_year": 3794.0,
+     "usd_trade": 27.82,
+     "trades": 910
+    },
+    "p1": {
+     "sharpe": 0.02,
+     "usd_year": 41.0,
+     "usd_trade": 0.33,
+     "trades": 1090
+    },
+    "p2": {
+     "sharpe": 1.83,
+     "usd_year": 5044.0,
+     "usd_trade": 37.03,
+     "trades": 386
+    },
+    "p3": {
+     "sharpe": 2.0,
+     "usd_year": 8264.0,
+     "usd_trade": 59.8,
+     "trades": 196
+    },
+    "all": {
+     "sharpe": 0.78,
+     "usd_year": 2016.0,
+     "usd_trade": 15.77,
+     "trades": 1672
+    }
+   }
+  },
+  "agree bar 5 min early (09:20-09:24)": {
+   "strict": {
+    "U": {
+     "sharpe": 0.24,
+     "usd_year": 294.0,
+     "usd_trade": 2.5,
+     "trades": 754
+    },
+    "seen": {
+     "sharpe": 0.23,
+     "usd_year": 847.0,
+     "usd_trade": 6.52,
+     "trades": 867
+    },
+    "p1": {
+     "sharpe": -0.08,
+     "usd_year": -102.0,
+     "usd_trade": -0.85,
+     "trades": 1063
+    },
+    "p2": {
+     "sharpe": 0.74,
+     "usd_year": 1696.0,
+     "usd_trade": 12.89,
+     "trades": 373
+    },
+    "p3": {
+     "sharpe": 0.7,
+     "usd_year": 2561.0,
+     "usd_trade": 19.63,
+     "trades": 185
+    },
+    "all": {
+     "sharpe": 0.23,
+     "usd_year": 576.0,
+     "usd_trade": 4.65,
+     "trades": 1621
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.24,
+     "usd_year": 294.0,
+     "usd_trade": 2.5,
+     "trades": 754
+    },
+    "seen": {
+     "sharpe": 0.23,
+     "usd_year": 847.0,
+     "usd_trade": 6.52,
+     "trades": 867
+    },
+    "p1": {
+     "sharpe": -0.08,
+     "usd_year": -102.0,
+     "usd_trade": -0.85,
+     "trades": 1063
+    },
+    "p2": {
+     "sharpe": 0.74,
+     "usd_year": 1696.0,
+     "usd_trade": 12.89,
+     "trades": 373
+    },
+    "p3": {
+     "sharpe": 0.7,
+     "usd_year": 2561.0,
+     "usd_trade": 19.63,
+     "trades": 185
+    },
+    "all": {
+     "sharpe": 0.23,
+     "usd_year": 576.0,
+     "usd_trade": 4.65,
+     "trades": 1621
+    }
+   }
+  },
+  "agree bar 5 min late (09:30-09:34, watch from 09:35)": {
+   "strict": {
+    "U": {
+     "sharpe": 0.06,
+     "usd_year": 177.0,
+     "usd_trade": 1.16,
+     "trades": 974
+    },
+    "seen": {
+     "sharpe": 0.84,
+     "usd_year": 2566.0,
+     "usd_trade": 14.67,
+     "trades": 1167
+    },
+    "p1": {
+     "sharpe": 0.23,
+     "usd_year": 429.0,
+     "usd_trade": 2.72,
+     "trades": 1393
+    },
+    "p2": {
+     "sharpe": 1.12,
+     "usd_year": 3740.0,
+     "usd_trade": 21.58,
+     "trades": 491
+    },
+    "p3": {
+     "sharpe": 0.65,
+     "usd_year": 2724.0,
+     "usd_trade": 15.03,
+     "trades": 257
+    },
+    "all": {
+     "sharpe": 0.52,
+     "usd_year": 1395.0,
+     "usd_trade": 8.53,
+     "trades": 2141
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.06,
+     "usd_year": 177.0,
+     "usd_trade": 1.16,
+     "trades": 974
+    },
+    "seen": {
+     "sharpe": 0.84,
+     "usd_year": 2566.0,
+     "usd_trade": 14.67,
+     "trades": 1167
+    },
+    "p1": {
+     "sharpe": 0.23,
+     "usd_year": 429.0,
+     "usd_trade": 2.72,
+     "trades": 1393
+    },
+    "p2": {
+     "sharpe": 1.12,
+     "usd_year": 3740.0,
+     "usd_trade": 21.58,
+     "trades": 491
+    },
+    "p3": {
+     "sharpe": 0.65,
+     "usd_year": 2724.0,
+     "usd_trade": 15.03,
+     "trades": 257
+    },
+    "all": {
+     "sharpe": 0.52,
+     "usd_year": 1395.0,
+     "usd_trade": 8.53,
+     "trades": 2141
+    }
+   }
+  },
+  "+1 tick slippage a side": {
+   "strict": {
+    "U": {
+     "sharpe": 0.06,
+     "usd_year": 124.0,
+     "usd_trade": 1.07,
+     "trades": 745
+    },
+    "seen": {
+     "sharpe": 1.32,
+     "usd_year": 4026.0,
+     "usd_trade": 29.39,
+     "trades": 914
+    },
+    "p1": {
+     "sharpe": 0.07,
+     "usd_year": 135.0,
+     "usd_trade": 1.11,
+     "trades": 1072
+    },
+    "p2": {
+     "sharpe": 1.96,
+     "usd_year": 5290.0,
+     "usd_trade": 38.43,
+     "trades": 390
+    },
+    "p3": {
+     "sharpe": 1.85,
+     "usd_year": 8094.0,
+     "usd_trade": 58.27,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.82,
+     "usd_year": 2114.0,
+     "usd_trade": 16.67,
+     "trades": 1659
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": 0.06,
+     "usd_year": 124.0,
+     "usd_trade": 1.07,
+     "trades": 745
+    },
+    "seen": {
+     "sharpe": 1.32,
+     "usd_year": 4026.0,
+     "usd_trade": 29.39,
+     "trades": 914
+    },
+    "p1": {
+     "sharpe": 0.07,
+     "usd_year": 135.0,
+     "usd_trade": 1.11,
+     "trades": 1072
+    },
+    "p2": {
+     "sharpe": 1.96,
+     "usd_year": 5290.0,
+     "usd_trade": 38.43,
+     "trades": 390
+    },
+    "p3": {
+     "sharpe": 1.85,
+     "usd_year": 8094.0,
+     "usd_trade": 58.27,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.82,
+     "usd_year": 2114.0,
+     "usd_trade": 16.67,
+     "trades": 1659
+    }
+   }
+  },
+  "+2 ticks slippage a side": {
+   "strict": {
+    "U": {
+     "sharpe": -0.13,
+     "usd_year": 10.0,
+     "usd_trade": 0.09,
+     "trades": 745
+    },
+    "seen": {
+     "sharpe": 1.26,
+     "usd_year": 3893.0,
+     "usd_trade": 28.42,
+     "trades": 914
+    },
+    "p1": {
+     "sharpe": -0.09,
+     "usd_year": 16.0,
+     "usd_trade": 0.13,
+     "trades": 1072
+    },
+    "p2": {
+     "sharpe": 1.91,
+     "usd_year": 5156.0,
+     "usd_trade": 37.46,
+     "trades": 390
+    },
+    "p3": {
+     "sharpe": 1.82,
+     "usd_year": 7958.0,
+     "usd_trade": 57.29,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.71,
+     "usd_year": 1990.0,
+     "usd_trade": 15.7,
+     "trades": 1659
+    }
+   },
+   "tradingview": {
+    "U": {
+     "sharpe": -0.13,
+     "usd_year": 10.0,
+     "usd_trade": 0.09,
+     "trades": 745
+    },
+    "seen": {
+     "sharpe": 1.26,
+     "usd_year": 3893.0,
+     "usd_trade": 28.42,
+     "trades": 914
+    },
+    "p1": {
+     "sharpe": -0.09,
+     "usd_year": 16.0,
+     "usd_trade": 0.13,
+     "trades": 1072
+    },
+    "p2": {
+     "sharpe": 1.91,
+     "usd_year": 5156.0,
+     "usd_trade": 37.46,
+     "trades": 390
+    },
+    "p3": {
+     "sharpe": 1.82,
+     "usd_year": 7958.0,
+     "usd_trade": 57.29,
+     "trades": 197
+    },
+    "all": {
+     "sharpe": 0.71,
+     "usd_year": 1990.0,
+     "usd_trade": 15.7,
+     "trades": 1659
+    }
+   }
+  }
+ },
+ "pick_split_0925": {
+  "U": {
+   "agrees": {
+    "trades": 745,
+    "usd_trade": 2.05,
+    "avg_R": -0.064,
+    "usd": 1529.0,
+    "sharpe": 0.25
+   },
+   "disagrees": {
+    "trades": 681,
+    "usd_trade": -1.83,
+    "avg_R": -0.071,
+    "usd": -1243.0,
+    "sharpe": -0.5
+   },
+   "no direction or data": {
+    "trades": 6,
+    "usd_trade": -12.08,
+    "avg_R": -0.478,
+    "usd": -72.0,
+    "sharpe": -0.31
+   },
+   "p_random_split_this_good": 0.4561
+  },
+  "seen": {
+   "agrees": {
+    "trades": 914,
+    "usd_trade": 30.37,
+    "avg_R": 0.18,
+    "usd": 27756.0,
+    "sharpe": 1.37
+   },
+   "disagrees": {
+    "trades": 755,
+    "usd_trade": -8.81,
+    "avg_R": -0.042,
+    "usd": -6653.0,
+    "sharpe": -0.37
+   },
+   "no direction or data": {
+    "trades": 0,
+    "usd_trade": null,
+    "avg_R": null,
+    "usd": 0.0,
+    "sharpe": 0.0
+   },
+   "p_random_split_this_good": 0.0025
+  },
+  "p1": {
+   "agrees": {
+    "trades": 1072,
+    "usd_trade": 2.09,
+    "avg_R": -0.049,
+    "usd": 2246.0,
+    "sharpe": 0.22
+   },
+   "disagrees": {
+    "trades": 959,
+    "usd_trade": -1.0,
+    "avg_R": -0.035,
+    "usd": -957.0,
+    "sharpe": -0.32
+   },
+   "no direction or data": {
+    "trades": 6,
+    "usd_trade": -12.08,
+    "avg_R": -0.478,
+    "usd": -72.0,
+    "sharpe": -0.26
+   },
+   "p_random_split_this_good": 0.5574
+  },
+  "p2": {
+   "agrees": {
+    "trades": 390,
+    "usd_trade": 39.4,
+    "avg_R": 0.313,
+    "usd": 15368.0,
+    "sharpe": 2.0
+   },
+   "disagrees": {
+    "trades": 320,
+    "usd_trade": -6.39,
+    "avg_R": -0.088,
+    "usd": -2045.0,
+    "sharpe": -0.33
+   },
+   "no direction or data": {
+    "trades": 0,
+    "usd_trade": null,
+    "avg_R": null,
+    "usd": 0.0,
+    "sharpe": 0.0
+   },
+   "p_random_split_this_good": 0.0008
+  },
+  "p3": {
+   "agrees": {
+    "trades": 197,
+    "usd_trade": 59.24,
+    "avg_R": 0.236,
+    "usd": 11671.0,
+    "sharpe": 1.88
+   },
+   "disagrees": {
+    "trades": 157,
+    "usd_trade": -31.17,
+    "avg_R": -0.117,
+    "usd": -4894.0,
+    "sharpe": -1.5
+   },
+   "no direction or data": {
+    "trades": 0,
+    "usd_trade": null,
+    "avg_R": null,
+    "usd": 0.0,
+    "sharpe": 0.0
+   },
+   "p_random_split_this_good": 0.0179
+  },
+  "all": {
+   "agrees": {
+    "trades": 1659,
+    "usd_trade": 17.65,
+    "avg_R": 0.07,
+    "usd": 29285.0,
+    "sharpe": 0.92
+   },
+   "disagrees": {
+    "trades": 1436,
+    "usd_trade": -5.5,
+    "avg_R": -0.056,
+    "usd": -7896.0,
+    "sharpe": -0.42
+   },
+   "no direction or data": {
+    "trades": 6,
+    "usd_trade": -12.08,
+    "avg_R": -0.478,
+    "usd": -72.0,
+    "sharpe": -0.21
+   },
+   "p_random_split_this_good": 0.0166
+  }
+ },
+ "_ix": {
+  "pick": [
+   1,
+   2
+  ],
+  "as_sent": [
+   0,
+   1
+  ]
+ },
+ "luck": {
+  "shuffle_draws": 1000,
+  "pick": {
+   "strict": {
+    "shuffle_single": 0.001,
+    "shuffle_familywise_rule": 0.001,
+    "shuffle_familywise_33": 0.001,
+    "shuffle_familywise_all_82": 0.004,
+    "shuffle_median_sharpe": -0.23,
+    "shuffle_single_U": 0.037,
+    "shuffle_single_seen": 0.001,
+    "ttest_R": {
+     "n": 1659,
+     "t": 1.6982582337368264,
+     "p": 0.08964666589278897,
+     "p_bonf": 1.0
+    },
+    "avg_R_after_costs": 0.07,
+    "ttest_R_U": {
+     "n": 745,
+     "t": -1.0723331179257976,
+     "p": 0.2839181372448039,
+     "p_bonf": 0.2839181372448039
+    },
+    "avg_R_before_costs": {
+     "U": 0.03,
+     "seen": 0.204,
+     "p1": 0.027,
+     "p2": 0.334,
+     "p3": 0.251,
+     "all": 0.126
+    },
+    "trade_order_drop_usd": {
+     "dd_real": 3832.0,
+     "dd_median": 2990.0,
+     "dd_p5": 2135.0,
+     "dd_p95": 4689.0,
+     "dd_worst": 8600.0
+    },
+    "deflated_sharpe": {
+     "dsr": 0.31418358235657606,
+     "sr0_ann": 1.0496778150666288,
+     "sharpe_ann": 0.9235042375160025,
+     "n_trials": 288877
+    }
+   },
+   "tradingview": {
+    "shuffle_single": 0.001,
+    "shuffle_familywise_rule": 0.001,
+    "shuffle_familywise_33": 0.001,
+    "shuffle_familywise_all_82": 0.004,
+    "shuffle_median_sharpe": -0.23,
+    "shuffle_single_U": 0.037,
+    "shuffle_single_seen": 0.001,
+    "ttest_R": {
+     "n": 1659,
+     "t": 1.6982582337368264,
+     "p": 0.08964666589278897,
+     "p_bonf": 1.0
+    },
+    "avg_R_after_costs": 0.07,
+    "ttest_R_U": {
+     "n": 745,
+     "t": -1.0723331179257976,
+     "p": 0.2839181372448039,
+     "p_bonf": 0.2839181372448039
+    },
+    "avg_R_before_costs": {
+     "U": 0.03,
+     "seen": 0.204,
+     "p1": 0.027,
+     "p2": 0.334,
+     "p3": 0.251,
+     "all": 0.126
+    },
+    "trade_order_drop_usd": {
+     "dd_real": 3832.0,
+     "dd_median": 2990.0,
+     "dd_p5": 2135.0,
+     "dd_p95": 4689.0,
+     "dd_worst": 8600.0
+    },
+    "deflated_sharpe": {
+     "dsr": 0.32768874231656087,
+     "sr0_ann": 1.039844605339883,
+     "sharpe_ann": 0.9235042375160025,
+     "n_trials": 288877
+    }
+   }
+  },
+  "as_sent": {
+   "strict": {
+    "shuffle_single": 0.001,
+    "shuffle_familywise_rule": 0.001,
+    "shuffle_familywise_33": 0.001,
+    "shuffle_familywise_all_82": 0.008,
+    "shuffle_median_sharpe": -0.27,
+    "shuffle_single_U": 0.0689,
+    "shuffle_single_seen": 0.001,
+    "ttest_R": {
+     "n": 1730,
+     "t": 1.945193329108215,
+     "p": 0.0519136231131688,
+     "p_bonf": 1.0
+    },
+    "avg_R_after_costs": 0.078,
+    "ttest_R_U": {
+     "n": 793,
+     "t": -0.7674849865653194,
+     "p": 0.44302195462604876,
+     "p_bonf": 0.44302195462604876
+    },
+    "avg_R_before_costs": {
+     "U": 0.072,
+     "seen": 0.209,
+     "p1": 0.066,
+     "p2": 0.269,
+     "p3": 0.336,
+     "all": 0.146
+    },
+    "trade_order_drop_usd": {
+     "dd_real": 3189.0,
+     "dd_median": 2729.0,
+     "dd_p5": 1946.0,
+     "dd_p95": 4202.0,
+     "dd_worst": 8196.0
+    },
+    "deflated_sharpe": {
+     "dsr": 0.2500642894785061,
+     "sr0_ann": 1.0496778150666288,
+     "sharpe_ann": 0.8710578797531263,
+     "n_trials": 288877
+    }
+   },
+   "tradingview": {
+    "shuffle_single": 0.001,
+    "shuffle_familywise_rule": 0.001,
+    "shuffle_familywise_33": 0.001,
+    "shuffle_familywise_all_82": 0.008,
+    "shuffle_median_sharpe": -0.27,
+    "shuffle_single_U": 0.0689,
+    "shuffle_single_seen": 0.001,
+    "ttest_R": {
+     "n": 1730,
+     "t": 1.945193329108215,
+     "p": 0.0519136231131688,
+     "p_bonf": 1.0
+    },
+    "avg_R_after_costs": 0.078,
+    "ttest_R_U": {
+     "n": 793,
+     "t": -0.7674849865653194,
+     "p": 0.44302195462604876,
+     "p_bonf": 0.44302195462604876
+    },
+    "avg_R_before_costs": {
+     "U": 0.072,
+     "seen": 0.209,
+     "p1": 0.066,
+     "p2": 0.269,
+     "p3": 0.336,
+     "all": 0.146
+    },
+    "trade_order_drop_usd": {
+     "dd_real": 3189.0,
+     "dd_median": 2729.0,
+     "dd_p5": 1946.0,
+     "dd_p95": 4202.0,
+     "dd_worst": 8196.0
+    },
+    "deflated_sharpe": {
+     "dsr": 0.2620079566561119,
+     "sr0_ann": 1.039844605339883,
+     "sharpe_ann": 0.8710578797531263,
+     "n_trials": 288877
+    }
+   }
+  }
+ },
+ "checks": {
+  "strict": {
+   "p1 robust >= 0.3": false,
+   "p2 Sharpe >= 0.5": true,
+   "p3 Sharpe >= 0.5": true,
+   "positive at 0.02% cost": true,
+   "30+ trades in each period": true,
+   "luck: family-wise p <= 0.05": true,
+   "made money over the whole span": true
+  },
+  "tradingview": {
+   "p1 robust >= 0.3": false,
+   "p2 Sharpe >= 0.5": true,
+   "p3 Sharpe >= 0.5": true,
+   "positive at 0.02% cost": true,
+   "30+ trades in each period": true,
+   "luck: family-wise p <= 0.05": true,
+   "made money over the whole span": true
+  }
+ },
+ "label": "FAILED - first screen (2013-21 robust Sharpe 0.14, needs 0.30)"
+}

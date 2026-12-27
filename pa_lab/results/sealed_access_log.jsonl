@@ -1203,3 +1203,9 @@
 {"utc": "2026-12-27T20:33:02+00:00", "event": "unlock_close", "step": "final_test", "pid": 31247, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/i11b/pine/sim.py", "I22", "As sent", "700", "results/research_bots/intraday11/I22/candidate.pine"]}
 {"utc": "2026-12-27T20:33:13+00:00", "event": "unlock_open", "step": "final_test", "pid": 31274, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/i11b/pine/simd.py", "I24", "Lab pick", "1500"]}
 {"utc": "2026-12-27T20:33:13+00:00", "event": "unlock_close", "step": "final_test", "pid": 31274, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/i11b/pine/simd.py", "I24", "Lab pick", "1500"]}
+{"utc": "2026-12-27T20:34:40+00:00", "event": "unlock_open", "step": "final_test", "pid": 32033, "argv": ["scripts/research_bots/intraday11/i11b_run.py", "report"]}
+{"utc": "2026-12-27T20:34:40+00:00", "event": "unlock_close", "step": "final_test", "pid": 32033, "argv": ["scripts/research_bots/intraday11/i11b_run.py", "report"]}
+{"utc": "2026-12-27T20:34:50+00:00", "event": "unlock_open", "step": "final_test", "pid": 32080, "argv": ["scripts/research_bots/intraday11/verify/i11v_run.py"]}
+{"utc": "2026-12-27T20:34:50+00:00", "event": "unlock_close", "step": "final_test", "pid": 32080, "argv": ["scripts/research_bots/intraday11/verify/i11v_run.py"]}
+{"utc": "2026-12-27T20:34:55+00:00", "event": "unlock_open", "step": "final_test", "pid": 32104, "argv": ["-"]}
+{"utc": "2026-12-27T20:34:55+00:00", "event": "unlock_close", "step": "final_test", "pid": 32104, "argv": ["-"]}

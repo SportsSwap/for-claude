@@ -288987,3 +288987,71 @@ i11a,intraday11_I01_weekday,"I01 60m stop1.5x Tue",NQ 2012-12..2025-12,2026-12-2
 i11a,intraday11_I01_weekday,"I01 60m stop1.5x Wed",NQ 2012-12..2025-12,2026-12-27
 i11a,intraday11_I01_weekday,"I01 60m stop1.5x Thu",NQ 2012-12..2025-12,2026-12-27
 i11a,intraday11_I01_weekday,"I01 60m stop1.5x every day",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.25_out11:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.25_out12:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.25_out13:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out11:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out12:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out13:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out11:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out12:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out13:00,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out12:00 | REMOVED by the band: days inside it,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out12:00 | decided at the 09:35 close (5-minute chart),NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out12:00 | no stop,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.5_out12:00 | target must be passed by 1 tick,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out11:00 | REMOVED by the band: days inside it,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out11:00 | decided at the 09:35 close (5-minute chart),NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out11:00 | no stop,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I22,k0.75_out11:00 | target must be passed by 1 tick,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at13:00_k1,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at13:00_k1.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at13:00_k2,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at14:00_k1,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at14:00_k1.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at14:00_k2,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at15:00_k1,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at15:00_k1.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at15:00_k2,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at14:00_k1.5 | REMOVED by the band: ordinary days,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at14:00_k1.5 | no stop,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,"at14:00_k1.5 | same-time-of-day stdev, 20 days",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at15:00_k2 | REMOVED by the band: ordinary days,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,at15:00_k2 | no stop,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I09,"at15:00_k2 | same-time-of-day stdev, 20 days",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L4_S4_tgt0.25,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L4_S4_tgt0.35,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L4_S4_tgt0.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L6_S8.5_tgt0.25,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L6_S8.5_tgt0.35,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L6_S8.5_tgt0.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L8_S8_tgt0.25,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L8_S8_tgt0.35,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L8_S8_tgt0.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L6_S8.5_tgt0.35 | enter at 4 ATR instead,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I21,L8_S8_tgt0.5 | enter at 4 ATR instead,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.3_trail2.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.3_trail3.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.3_trail5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail2.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail2.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail3.5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5 | REMOVED by the average slope,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5 | REMOVED by the efficiency ratio,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5 | REMOVED by the noise band,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5 | without the average slope,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5 | without the efficiency ratio,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.4_trail3.5 | without the noise band,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5 | REMOVED by the average slope,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5 | REMOVED by the efficiency ratio,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5 | REMOVED by the noise band,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,"ER0.5_trail5 | outside the grid: ER 0.5, no trail",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,"ER0.5_trail5 | outside the grid: ER 0.5, trail 7",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,"ER0.5_trail5 | outside the grid: ER 0.6, trail 5",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,"ER0.5_trail5 | outside the grid: ER 0.6, trail 7",NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5 | without the average slope,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5 | without the efficiency ratio,NQ 2012-12..2025-12,2026-12-27
+i11b,intraday11_I24,ER0.5_trail5 | without the noise band,NQ 2012-12..2025-12,2026-12-27

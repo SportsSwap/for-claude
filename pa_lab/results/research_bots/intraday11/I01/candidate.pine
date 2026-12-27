@@ -1,0 +1,151 @@
+// LAB STATUS: FAILED - first screen (2013-21 robust Sharpe 0.21, needs 0.30), Aug 2024-Dec 2025, positive at 0.02% cost, luck test.
+// UNTESTED in TradingView - PA Lab intraday rule I01 "Friday opening-range breakout", 2026-12-28. Paper trade / 1 contract only.
+// CLEAN TEST: this rule came from a research run that chose it on May 2019 - Dec 2025. The years it never saw (Dec 2012 - Apr
+//   2019), AS SENT (I01 30m stop1x): Sharpe 0.23, $147 a year on 1 MNQ, $3.16 a trade. On the
+//   years it was chosen on: Sharpe 0.68, $1,449 a year.
+//   WHY IT FAILED: weak in 2013-2021 (robust Sharpe 0.21), and the pick lost money after Aug 2024. Friday did beat the other days
+//   on the unseen years too (as sent: Fri +$147 a year, the other four all negative), but the profit is small.
+// Lab pick (chosen on 2013-Sep 2021 only): I01 60m stop1.5x. Real MNQ costs ($0.62 a side + 1 tick a side): Sharpe Dec 2012-Sep
+//   2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 = 0.21 / 0.91 / -0.37; the unseen 2013-Apr 2019 0.8. About $275
+//   a year and $6.02 a trade on 1 MNQ, 46 trades a year, 55% winners, held 308 minutes (median). Worst drop
+//   $3,616, worst month -$1,559, 6 losses in a row at most. Losing years: 2012, 2013, 2019, 2020, 2024, 2025.
+//   Shuffled-market luck test (1,000 draws), as sent / pick: alone p 0.012 / 0.057, over all 82 lab versions p 0.401 / 0.832.
+// DATA: Dukascopy Nasdaq-100 minutes, Dec 2012 - 31 Dec 2025. 2026 was never used: it is your fresh test. MNQ only.
+// RULES: Fridays only. Range = high and low of the first 60 minutes from 09:30 New York. Then a buy stop 1 tick above and
+//   a sell stop 1 tick below; the first one filled cancels the other; orders end at 15:00. Stop = 1.5 x the range width from
+//   the fill. No target: out at 16:00. One trade a day.
+// CHART: MNQ1! (or NQ1!, NNQ1!, QQQ), 5-minute or 1-minute candles. Regular hours are enough. A regular-hours chart also
+//   reaches further back (78 five-minute candles a day: about 64 / 128 / 256 days for 5,000 / 10,000 / 20,000 candles).
+// SYDNEY: New York 09:30-16:00 = 01:30-08:00 Sydney in the Sydney summer (Nov to mid-Mar), 23:30-06:00 in the Sydney winter
+//   (Apr to early Oct), 00:30-07:00 in the few weeks between. Orders are placed after the range (30 or 60 minutes after the open).
+// COSTS: preset 0.003% a side + 1 tick so it runs on any symbol. For MNQ set Settings > Properties: commission $0.62 per
+//   contract per side, slippage 1 tick (then try 2 and 3 ticks). The preset is about $1.50 a side on MNQ, more than real.
+// SIZE: Position size "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins. Margin check off (0%).
+// STARTING CAPITAL: preset $25,000 covers 1 MNQ (worst drop in the lab $3,616). NQ1! / ES1! / GC1!: 100,000 or more.
+// FILLS: TradingView fills targets on a touch. The lab counted that way AND the stricter way (target only if price trades
+//   through; stop first): the results were the same to 2 decimals. On 5-minute candles TradingView must guess whether the
+//   stop or the target came first; "Bar magnifier" (Properties, paid plans) or a 1-minute chart is closer to the lab.
+// HOW FAR BACK: TradingView loads about 5,000 candles on the free plan, 10,000 on Essential / Plus, 20,000 on Premium.
+//   On 5-minute futures candles (276 a day) that is only about 18, 36 or 72 trading days; on 1-minute 4, 7 or 14 days.
+//   For years of history use Deep Backtesting. MNQ1! starts May 2019; NQ1! goes back further ($20 a point: divide by 10).
+//   Contract rolls do not matter: every trade opens and closes the same day.
+// HALF DAYS: out at 13:00 New York (day after Thanksgiving, 24 Dec, 3 Jul); no trades on US market holidays (built-in
+//   calendar, only used on the New York hours). One-off closures are not in it.
+// NNQ1! / NES1! (E-nano) work; no long history is needed.
+//   NNQ's bigger tick costs ~2.25 points a round trip: about $17 a year.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1!, ASX:XJO and ASX shares (Market hours input,
+//   Auto = that market's own day; all times below move with its open and close). NOT tested in the lab on gold or ASX -
+//   those are your own first tests. Set real costs in Properties.
+//@version=6
+strategy("FAILED first screen - PA Lab Friday opening-range breakout (MNQ, 5m) - UNTESTED - needs to be backtested",
+     shorttitle = "Friday ORB", overlay = true, initial_capital = 25000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, pyramiding = 0, max_bars_back = 500)
+
+preset   = input.string("Lab pick: 60-minute range, stop 1.5 x width", "Version", options = ["Lab pick: 60-minute range, stop 1.5 x width", "As sent: 30-minute range, stop 1 x width", "Custom"])
+custRng  = input.int(30, "Custom: opening range (minutes)", options = [15, 30, 60])
+custStop = input.float(1.0, "Custom: stop (x the range width)", minval = 0.1, step = 0.25)
+dayIn    = input.string("Friday", "Trade on", options = ["Friday", "Monday", "Tuesday", "Wednesday", "Thursday", "Every day"], tooltip = "Friday is the rule. The other days are there so you can compare.")
+int rngMin   = preset == "Custom" ? custRng : str.startswith(preset, "As sent") ? 30 : 60
+float stopX  = preset == "Custom" ? custStop : str.startswith(preset, "As sent") ? 1.0 : 1.5
+
+// ---- Market hours: Auto = New York 09:30-16:00 on US charts (as the lab); gold and ASX use their own day
+mktSel  = input.string("Auto", "Market hours", options = ["Auto", "New York 09:30-16:00", "COMEX gold 08:20-13:30 New York", "ASX SPI futures 09:50-16:30 Sydney", "ASX shares 10:00-16:00 Sydney", "Custom"], group = "Market")
+mktCust = input.session("0930-1600", "Custom hours", group = "Market")
+mktCtz  = input.string("America/New_York", "Custom time zone", group = "Market")
+bool isAsx  = syminfo.prefix == "ASX" or syminfo.prefix == "ASX24" or syminfo.timezone == "Australia/Sydney"
+bool isGold = syminfo.root == "GC" or syminfo.root == "MGC" or syminfo.root == "1OZ" or str.contains(syminfo.ticker, "XAU") or syminfo.ticker == "GLD"
+string mkt  = mktSel != "Auto" ? mktSel : isAsx ? (syminfo.type == "futures" ? "ASX SPI futures 09:50-16:30 Sydney" : "ASX shares 10:00-16:00 Sydney") : isGold ? "COMEX gold 08:20-13:30 New York" : "New York 09:30-16:00"
+hhmm(string s) => int(str.tonumber(str.substring(s, 0, 2))) * 60 + int(str.tonumber(str.substring(s, 2, 4)))
+int openM  = mkt == "Custom" ? hhmm(str.substring(mktCust, 0, 4)) : str.contains(mkt, "COMEX") ? 500 : str.contains(mkt, "SPI") ? 590 : str.contains(mkt, "ASX shares") ? 600 : 570
+int closeM = mkt == "Custom" ? hhmm(str.substring(mktCust, 5, 9)) : str.contains(mkt, "COMEX") ? 810 : str.contains(mkt, "SPI") ? 990 : 960
+string TZ  = mkt == "Custom" ? mktCtz : str.contains(mkt, "Sydney") ? "Australia/Sydney" : "America/New_York"
+
+// ---- Position size
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size", tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    string m = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if m == "% of equity"
+        float raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- US calendar: 2 = market holiday (no trades), 1 = 13:00 close, 0 = normal day. Only used on the New York hours
+usDay() =>
+    int y = year(time, TZ)
+    int m = month(time, TZ)
+    int d = dayofmonth(time, TZ)
+    int w = dayofweek(time, TZ)
+    bool mon = w == dayofweek.monday
+    bool fri = w == dayofweek.friday
+    bool hol = (m == 1 and (d == 1 or (d == 2 and mon) or (mon and d >= 15 and d <= 21))) or (m == 2 and mon and d >= 15 and d <= 21) or (m == 5 and mon and d >= 25) or (m == 9 and mon and d <= 7)
+    hol := hol or (m == 6 and y >= 2022 and (d == 19 or (d == 18 and fri) or (d == 20 and mon))) or (m == 7 and (d == 4 or (d == 3 and fri) or (d == 5 and mon)))
+    hol := hol or (m == 11 and w == dayofweek.thursday and d >= 22 and d <= 28) or (m == 12 and (d == 25 or (d == 24 and fri) or (d == 26 and mon)))
+    bool monThu = w >= dayofweek.monday and w <= dayofweek.thursday
+    bool half = (m == 11 and fri and d >= 23 and d <= 29) or (m == 12 and d == 24 and monThu) or (m == 7 and d == 3 and monThu)
+    hol ? 2 : half ? 1 : 0
+
+// ---- the clock (minutes after midnight in the market's own time zone)
+int tfMin   = int(timeframe.in_seconds() / 60)
+bool okTf   = timeframe.isintraday and (tfMin == 1 or tfMin == 5)
+int oMin    = hour(time, TZ) * 60 + minute(time, TZ)
+int cMin    = oMin + tfMin
+int dayKey  = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+int usd     = mkt == "New York 09:30-16:00" ? usDay() : 0
+int endM    = usd == 1 ? 780 : closeM
+bool inSess = okTf and usd != 2 and oMin >= openM and oMin < endM
+
+int wd = dayofweek(time, TZ)
+bool dayOk = dayIn == "Every day" or (dayIn == "Friday" and wd == dayofweek.friday) or (dayIn == "Monday" and wd == dayofweek.monday) or (dayIn == "Tuesday" and wd == dayofweek.tuesday) or (dayIn == "Wednesday" and wd == dayofweek.wednesday) or (dayIn == "Thursday" and wd == dayofweek.thursday)
+
+// ---- the opening range
+var float rH = na
+var float rL = na
+var int rngDays = 0
+if inSess and oMin == openM
+    rH := high
+    rL := low
+else if inSess and oMin < openM + rngMin and not na(rH)
+    rH := math.max(rH, high)
+    rL := math.min(rL, low)
+if not inSess
+    rH := na
+    rL := na
+
+// ---- at the end of the range: a buy stop 1 tick above and a sell stop 1 tick below; the first fill cancels the other
+if inSess and dayOk and cMin == openM + rngMin and not na(rH) and rH > rL and strategy.position_size == 0
+    rngDays += 1
+    float lossTicks = math.max(1, math.round(stopX * (rH - rL) / syminfo.mintick))
+    strategy.entry("Long", strategy.long, qty = orderQty(), stop = rH + syminfo.mintick, oca_name = "ORB", oca_type = strategy.oca.cancel, comment = "Break up")
+    strategy.entry("Short", strategy.short, qty = orderQty(), stop = rL - syminfo.mintick, oca_name = "ORB", oca_type = strategy.oca.cancel, comment = "Break down")
+    strategy.exit("Long out", "Long", loss = lossTicks, comment_loss = "Stop")
+    strategy.exit("Short out", "Short", loss = lossTicks, comment_loss = "Stop")
+
+// ---- unfilled orders end 60 minutes before the close (15:00 New York), on a half day 5 minutes before it
+int ordEnd = math.min(closeM - 60, endM - 5)
+if cMin >= ordEnd or not inSess
+    strategy.cancel("Long")
+    strategy.cancel("Short")
+
+// ---- flat at the close of the last candle of the session (or on any candle outside the session, as a safety net)
+if strategy.position_size != 0 and (cMin == endM or not inSess)
+    strategy.close_all(comment = "Session close", immediately = true)
+
+// ---- plain message on the chart when the script has made no trade at all (not a rule)
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string txt = ""
+    if strategy.closedtrades + strategy.opentrades == 0
+        if not okTf
+            txt := "NO TRADES: use a 1-minute or 5-minute chart."
+        else if rngDays == 0
+            txt := "NO TRADES YET: no finished opening range on the chosen\nweekday in the loaded candles. Load more candles."
+        else
+            txt := "NO TRADES YET: no break of the range in the loaded\ncandles. Load more candles."
+    table.cell(msgBox, 0, 0, txt, text_color = color.white, bgcolor = txt == "" ? color.new(color.red, 100) : color.new(color.red, 0))
+
+plot(inSess and oMin >= openM + rngMin and dayOk ? rH : na, "Range high", color = color.new(color.green, 0), style = plot.style_linebr)
+plot(inSess and oMin >= openM + rngMin and dayOk ? rL : na, "Range low", color = color.new(color.red, 0), style = plot.style_linebr)
+bgcolor(inSess and dayOk and oMin < openM + rngMin ? color.new(color.blue, 90) : na, title = "Opening range")
