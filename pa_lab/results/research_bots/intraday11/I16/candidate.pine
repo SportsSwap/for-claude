@@ -97,6 +97,7 @@ int dayKey  = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, 
 int usd     = mkt == "New York 09:30-16:00" ? usDay() : 0
 int endM    = usd == 1 ? 780 : closeM
 bool inSess = okTf and usd != 2 and oMin >= openM and oMin < endM
+bool lastReg = mkt != "Custom" and session.islastbar_regular          // the exchange's own last regular candle today
 
 // ---- the last 5 minutes before the open (09:25-09:30): direction of that 5-minute bar
 var int curDay = 0
@@ -136,7 +137,7 @@ if inSess and oMin == openM and boxN >= 20
     boxDays += 1
 
 // ---- the first signal candle that CLOSES outside the box decides the day; the order fills at the next candle's open
-bool isSig = inSess and cMin > openM and (cMin - openM) % sigMin == 0 and cMin < endM - 5
+bool isSig = inSess and cMin > openM and (cMin - openM) % sigMin == 0 and cMin < endM - 5 and not lastReg
 if isSig and not done and boxN >= 20
     int side = close > boxH ? 1 : close < boxL ? -1 : 0
     if side != 0
@@ -158,8 +159,13 @@ if strategy.position_size < 0 and inSess
     float f = strategy.opentrades.entry_price(strategy.opentrades - 1)
     strategy.exit("Short out", "Short", stop = boxH, limit = f - tgtR * (boxH - f), comment_loss = "Stop", comment_profit = "Target")
 
-// ---- flat at the close of the last candle of the session (or on any candle outside the session, as a safety net)
-if strategy.position_size != 0 and (cMin == endM or not inSess)
+// ---- flat at the close of the last candle of the session (or on any candle outside the session, as a safety net).
+//      Two safety nets for early closes the calendar does not list and for missing candles: the exchange's own last
+//      regular candle, and any candle of a later day
+var int heldDay = 0
+if strategy.position_size == 0
+    heldDay := dayKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and (cMin >= endM or not inSess or lastReg or dayKey != heldDay)
     strategy.close_all(comment = "Session close", immediately = true)
 
 // ---- plain message on the chart when the script has made no trade at all (not a rule)
@@ -170,7 +176,7 @@ if barstate.islast
         if not okTf
             txt := "NO TRADES: use a 1-minute or 5-minute chart."
         else if boxDays == 0
-            txt := "NO TRADES: no candles in the 30 minutes before the open.\nThis rule needs them: use a futures chart (MNQ1!), or turn on\nextended hours for shares and ETFs. ASX has none."
+            txt := "NO TRADES: no candles in the 30 minutes before the open.\nThis rule needs them: set Settings > Symbol > Session to EXTENDED\n(futures: electronic hours, ETH, not RTH). ASX has none."
         else if outDays == 0
             txt := "NO TRADES YET: no candle closed outside the box\nin the loaded history. Load more candles."
         else

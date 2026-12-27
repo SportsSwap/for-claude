@@ -1,8 +1,12 @@
 """Writes results/research_bots/intraday11/{I16,M01,I17,I01}/candidate.pine from the shared blocks below and report.json.
 Run from pa_lab: .venv/bin/python -I scripts/research_bots/intraday11/i11a_pine.py (overwrites the four files)."""
 import json
+import sys
 from pathlib import Path
 
+if __name__ == "__main__" and "--overwrite-reviewed-scripts" not in sys.argv:
+    raise SystemExit("The four candidate.pine files were hand-fixed after this generator ran (PINE_REVIEW.md); "
+                     "re-running would undo the fixes. Pass --overwrite-reviewed-scripts only if you mean that.")
 OUT = Path(__file__).resolve().parents[3] / "results" / "research_bots" / "intraday11"
 
 HDR_COMMON = """// SYDNEY: New York 09:30-16:00 = 01:30-08:00 Sydney in the Sydney summer (Nov to mid-Mar), 23:30-06:00 in the Sydney winter

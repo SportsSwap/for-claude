@@ -194,7 +194,7 @@ if sMin == openMin - early
     saw8 := true
 
 // ---- the decision, once a day: the close of the FIRST candle of the session (on a 1-minute chart 09:31 New York)
-bool now = ses and sMin == openMin
+bool now = ses and sMin == openMin and timeframe.in_seconds() <= 300          // bigger candles would be another rule
 float x = close / o8 - 1
 bool okDay = now and not na(o8) and d8 == dayofmonth(time, tz) and not na(sdD)
 bool far = okDay and math.abs(x) >= kSd * sdD and (not useStop or math.abs(x) < stopSd * sdD)
@@ -211,7 +211,14 @@ if goS and strategy.position_size == 0
     strategy.exit("Out S", from_entry = "Short", limit = tgt, stop = stS, comment_profit = "Target", comment_loss = "Stop")
 
 // ---- out at the time limit, and never past the end of the session
-if strategy.position_size != 0 and (not ses or eMin >= math.min(openMin + outMin, lastMin()))
+//      Two safety nets for early closes the calendar does not list and for missing candles: the exchange's own last
+//      regular candle, and any candle of a later day
+int dayKey = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)
+var int heldDay = 0
+if strategy.position_size == 0
+    heldDay := dayKey                                  // while flat this follows the date, then stays on the entry day
+bool lastReg = mkt != "Custom" and session.islastbar_regular
+if strategy.position_size != 0 and (not ses or lastReg or dayKey != heldDay or eMin >= math.min(openMin + outMin, lastMin()))
     strategy.close_all(comment = "Time out", immediately = true)
 
 // ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)

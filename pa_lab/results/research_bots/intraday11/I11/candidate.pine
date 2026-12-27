@@ -85,6 +85,7 @@ bool halfDay = mkt == "New York 09:30-16:00" and ((mm == 7 and dd == 3 and monTh
 int closeMin = halfDay ? 780 : fullClose
 bool inSess = timeframe.isintraday and stMin >= openMin and stMin < closeMin
 bool lastBar = inSess and enMin >= closeMin
+bool lastReg = mkt != "Custom" and session.islastbar_regular          // the exchange's own last regular candle: early closes not listed above
 
 // ---- exchange holidays (New York Stock Exchange rules); on ASX hours only weekends and "Extra closed days"
 bool usCal = not str.contains(mkt, "Sydney")
@@ -161,7 +162,7 @@ if openBar and inWindow and strategy.position_size == 0
 var int heldDay = 0
 if strategy.position_size == 0
     heldDay := dayId                                  // while flat this follows the date, then stays on the entry day
-if strategy.position_size != 0 and (lastBar or not inSess or dayId != heldDay)
+if strategy.position_size != 0 and (lastBar or lastReg or not inSess or dayId != heldDay)
     strategy.close_all(comment = "Session close", immediately = true)
 
 // ---- plain message when there is no trade at all (not a rule)

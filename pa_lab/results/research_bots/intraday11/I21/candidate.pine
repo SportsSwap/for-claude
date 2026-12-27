@@ -200,7 +200,8 @@ if ses
     pc := close
 
 // ---- the first close beyond either line is the day's one trade; no new trade in the last 5 minutes
-bool ready = ses and timeframe.in_seconds() == 300 and not na(dayO) and not na(aPrev) and not na(atrV) and eMin <= lastMin() - 5
+bool lastReg = mkt != "Custom" and session.islastbar_regular          // the exchange's own last regular candle today
+bool ready = ses and timeframe.in_seconds() == 300 and not na(dayO) and not na(aPrev) and not na(atrV) and eMin <= lastMin() - 5 and not lastReg
 bool upHit = ready and not done and close > dayO + mL * aPrev
 bool dnHit = ready and not done and close < dayO - mS * aPrev
 bool goL = upHit and dirSel != "Short only" and strategy.position_size == 0
@@ -215,8 +216,16 @@ if goS
     strategy.exit("Out S", from_entry = "Short", profit = math.round(tX * atrV / syminfo.mintick), loss = math.round(stopX * aPrev / syminfo.mintick), comment_profit = "Target", comment_loss = "Stop")
 
 // ---- flat at the close of the session (13:00 on half days)
-if strategy.position_size != 0 and (not ses or eMin >= lastMin())
+//      Two safety nets for early closes the calendar does not list and for missing candles: the exchange's own last
+//      regular candle, and any candle of a later day
+int dayKey = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)
+var int heldDay = 0
+if strategy.position_size == 0
+    heldDay := dayKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and (not ses or lastReg or dayKey != heldDay or eMin >= lastMin())
     strategy.close_all(comment = "Session close", immediately = true)
+if eMin >= lastMin() or not ses or lastReg
+    dayO := na                                         // a day without its opening candle must not use an older open
 
 // ---- plain message on the chart when the script has made no trade at all, so it never does nothing silently (not a rule)
 var table msgBox = table.new(position.top_right, 1, 1)
