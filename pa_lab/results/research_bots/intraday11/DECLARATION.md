@@ -75,3 +75,45 @@ candidate.pine for every rule, even failures: Pine v6, any stock or futures symb
 signals on closed bars, flat by the session close, Market hours input per MARKETS_GOLD_ASX.md, NNQ History symbol where
 a long lookback needs it, margin 0, Position size Auto = 1 contract, on-chart message when there are no trades, title
 <= 120 characters with the label and "UNTESTED - needs to be backtested".
+
+## Addendum 2026-12-28 (lab assistant): the sender's exact code - this settles every "as sent" version
+The run's signal and exit code arrived after the declaration. Where it differs from the summary above, THE CODE IS
+WHAT "AS SENT" MEANS. No result had been seen by the lab assistant when this was written. Tester addenda that filled in
+an open detail differently give way to this one.
+Common: at most 1 trade a day; no new entry in the last 5 minutes; signals on closed bars, market fill at the next bar's
+open; stops and targets are worked out from the actual fill price unless a fixed level is given; daily values are from
+completed prior days. atr14 = Wilder 14-day ATR of regular-hours days (prior day's value).
+- I16: 5-minute bars. Only the FIRST 5-minute close outside the 09:00-09:29 box counts; any time of day. Stop = the
+  box's other side (fixed), target = 3 x (fill to stop). Box needs >= 20 of its 30 minutes. "As sent" = both sides (the
+  run's source default was shorts only; the run also tried 5R, and 15-minute bars with 2R).
+- M01: the same, and if the first close outside disagrees with the 09:25-09:29 bar's direction there is NO trade that day.
+- I17: ALSO needs the 200-day average filter (the summary left it out): buy only if the prior close is above its 200-day
+  average, sell only if below. Fill at the 09:35 open; stop 1 tick beyond the first 5-minute bar; target 10R. Grid
+  becomes: SMA200 filter {[on], off} x first bar {[5m], 15m} x target {5R, [10R], none} = 12.
+- I01: stop orders 1 tick beyond the 09:30-10:00 high and low, live from 10:00 to 15:00, first one filled cancels the
+  other; stop 1 x range width from the fill; out at 16:00.
+- I22: decided at the close of the 09:30 1-minute bar (fill 09:31): k x sigma from the 08:00 open, sigma = 20-day stdev of
+  log closes. ALSO has a STOP at 1.0 sigma from the 08:00 open (the summary left it out); target = the 08:00 open;
+  out at 12:00. As sent k = 0.5 (the source default 0.25 was tried first).
+- I09: at 14:00 the day's return since the 09:30 open is beyond its own 250-day mean +- 1.5 stdev of OPEN-TO-CLOSE
+  returns (min 120 days) - not "that time's usual move". ALSO a stop of 0.5 x atr14 from the fill (left out above).
+- I10: every scheduled statement day (source default was only Mar/Jun/Sep/Dec): buy 13:55, sell 14:55, ALSO a stop of
+  0.5 x atr14 (left out above).
+- I18: "3-day RSI" = Wilder RSI(3) of the one-day change in the close (yesterday's value). Buy stop 1 tick above the
+  09:30-10:29 high when it is below 30, sell stop 1 tick below the low when above 70; stop = 1 tick beyond the other side
+  of that hour; orders live 10:30-15:30; out at 16:00.
+- I11: as sent = the LAST 1 trading day and the FIRST 3 of the month, i.e. (1, 3), not (3, 3); buy at the 09:31 open, no
+  stop, out at 16:00. The grid is unchanged.
+- I21 Open + ATR extension: 5-minute bars, A = Wilder ATR(14) of continuous regular-hours 5-minute bars, completed bars
+  only (the bar before the signal bar). First close above open + 6 A -> buy; below open - 8.5 A -> sell; any time to 15:55.
+  Stop 3 A from the fill; target 0.35 x atr14 (daily) from the fill; else out at 16:00. Grid: (long, short) multiples
+  {(4, 4), [(6, 8.5)], (8, 8)} x target {0.25, [0.35], 0.50} daily ATR = 9.
+- I24 Early trend + efficiency ratio: 5-minute continuous regular-hours bars. Only bars closing 09:45, 09:50, 09:55 or
+  10:00. BUY when SMA(16) is rising (above the bar before), close > highest high of the 8 bars before, efficiency ratio
+  over 10 bars (|close - close 10 ago| / sum of |bar changes|) > 0.4, and close > open x (1 + noise), noise = the average
+  |close / 09:30 open - 1| at that same bar over the 14 days before. SELL is the mirror. Initial stop 2 x ATR(14, Wilder,
+  5-minute) from the fill; then a trail on closed bars: best high since entry - 3.5 ATR (only tightens; the stop applies
+  from the next bar); no target; out at 16:00. Grid: ER {0.3, [0.4], 0.5} x trail {2.5, [3.5], 5.0} = 9.
+Versions the run tried on 2019-2025: 95 (its own list plus 31 grid runs). Total family for the Bonferroni count =
+all versions run here + 95.
+Its FOMC list has 2020-11-05 and leaves out the cancelled Mar 2020 meeting; the lab uses its own checked calendar.
