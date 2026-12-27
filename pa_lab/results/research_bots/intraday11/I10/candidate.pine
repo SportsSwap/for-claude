@@ -1,0 +1,117 @@
+// LAB STATUS: FAILED. The lab's pick (press conference days, sell 14:25) made money to Sep 2021 and lost after it (Sharpe
+//   0.51 / -0.31 / -0.67); over all 13 years it made about zero (-$24 in total on 1 MNQ).
+//   The rule AS SENT (every Fed day, sell 14:55) did better: 0.32 / 0.69 / 0.03, but only ~8 trades a year, 11 of them
+//   since Aug 2024, and those lost a little. Choose it under "Settings" below. Luck: as sent beat 98% of random non-Fed days of the
+//   same weekday (p 0.02) and the shuffled market alone (p 0.04), but not after counting its 6 versions (p 0.14), and the
+//   t-test with allowance fails (p 1.0). The lab pick is no better than random days (p 0.28).
+//   In the years the sender never used (Dec 2012 - Apr 2019) as sent made about $28 a YEAR on 1 MNQ: next to nothing.
+// !! THIS IS A BET THROUGH A NEWS RELEASE. It buys at 13:55, five minutes BEFORE the 14:00 New York Fed statement, and is
+//   still in the trade when the statement comes out. Around 14:00 prices jump and fills are far worse than 1 tick; a stop
+//   order does not protect you from a jump (it fills wherever the price lands). Real results can be much worse than any
+//   test here. With 10 extra ticks on every exit the as-sent rule makes $20 instead of $25 a trade in the lab.
+// UNTESTED in TradingView - PA Lab intraday 11, rule I10 (Fed day long), 2026-12-28. Paper trade / 1 contract only.
+// Lab data: Dukascopy Nasdaq-100 minutes Dec 2012 - 31 Dec 2025. 2026 was never used: it is your fresh test, and the
+//   2026 and 2027 Fed dates are already in the list. Real MNQ costs. Sharpe p1 / p2 / p3 = Dec 2012-Sep 2021 / Oct 2021-Jul
+//   2024 / Aug 2024-Dec 2025. The strict and the TradingView way of counting fills give the same numbers (no target).
+//   Lab pick: 77 trades, -$0.31 a trade, about $0 a year, worst drop $1,207, 6 losses in a row, held 30 minutes.
+//   As sent: 99 trades, $25 a trade, $190 a year, worst drop $887, 5 losses in a row, held 60 minutes.
+//   Losing years as sent: 2016, 2017, 2018 (-$423), 2022 (-$647), 2025. Best: 2024 (+$1,040).
+// Rules: on scheduled FOMC statement days (14:00 New York) buy at 13:55. Stop = 0.5 x the 14-day average daily range (ATR)
+//   below the fill. Sell at 14:25 (lab pick, before the 14:30 press conference), 14:55 (as sent) or 15:55.
+//   Emergency meetings (Oct 2019, Mar 2020) are left out, and the cancelled March 2020 meeting.
+//   "Press conference days" = March, June, September, December to 2018, every scheduled meeting from 2019 on.
+// CHART: MNQ1! (or NQ1!, NNQ1!, MES1!, QQQ, SPY, any stock) on 5-MINUTE candles (1-minute also works). On 15 or 30-minute
+//   candles it buys at 13:45 / 13:30 and sells at the first candle end at or after the time you chose (15:00 as sent); the
+//   lab checked those two for the 14:55 exit: almost the same result (as sent, whole span: 0.46 and 0.49 vs 0.40).
+//   Extended hours are NOT needed.
+// SYDNEY: buy 13:55 New York = 05:55 in the Sydney summer, 03:55 in the Sydney winter (04:55 for a few weeks in March and
+//   October-November). Sell 14:25 = 06:25 / 04:25; 14:55 = 06:55 / 04:55.
+// HOW FAR BACK: TradingView loads about 5,000 candles on the free plan, 10,000 on Essential / Plus, 20,000 on Premium. On
+//   5-minute futures candles that is only about 18, 36 or 72 trading days = 0 to 4 Fed days. Use 30-minute candles with
+//   "Regular trading hours" (about 380 to 1,500 days = 12 to 48 Fed days), or TradingView's Deep Backtesting.
+// STARTING CAPITAL: preset $10,000 covers 1 MNQ (lab worst drop $1,207). NQ1! / ES1! / GC1! about 100,000; stocks: any
+//   amount well above one share's price.
+// CONTRACT ROLLS: every trade opens and closes on the same day, so rolls do not add false profit or loss.
+// Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties (MNQ:
+//   commission $0.62 per contract per side + slippage 1 tick, about 1.12 points a round trip, what the lab used).
+// Position size: "Auto" = 1 contract on futures, % of equity on stocks, ETFs, indices and coins (input).
+// Margin check off (margin 0%) so 1 futures contract can trade on any starting capital.
+// NNQ1! / NES1! (E-nano) work too: the only look-back is 14 daily candles, so no other history symbol is needed.
+// Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD. The Fed time stays New York time, so on ASX24:AP1!/AM1! it
+//   falls in the night session (05:55 / 03:55 Sydney; candles needed there) and on ASX shares it never trades. NOT tested
+//   in the lab on gold or ASX - those are your own first tests. Set real costs in Properties.
+//@version=6
+strategy("FAILED (lost after 2021) - PA Lab Fed day long, 13:55 (MNQ) - UNTESTED - needs to be backtested",
+     shorttitle = "Fed day long", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
+     process_orders_on_close = false, pyramiding = 0)
+
+preset = input.string("Lab pick: press conference days, sell 14:25", "Settings", options = ["Lab pick: press conference days, sell 14:25", "As sent: every Fed day, sell 14:55", "Custom (use the inputs below)"],
+     tooltip = "The first two ignore the two inputs below. As sent did better than the lab pick from Oct 2021 on.")
+daysIn = input.string("All Fed days", "Custom: which days", options = ["All Fed days", "Press conference days only"])
+exitIn = input.string("14:55", "Custom: sell at (New York)", options = ["14:25", "14:55", "15:55"])
+stopAtr = input.float(0.5, "Stop: x daily ATR(14) below the fill (0 = no stop)", minval = 0.0, step = 0.1, tooltip = "As sent: 0.5. In a jump at 14:00 it fills wherever the price lands.")
+extra = input.string("", "Extra Fed dates (yyyymmdd, comma between)", tooltip = "The list holds the scheduled meetings 2013 to 2027. The 2026-2027 dates come from the Fed's calendar; check them there.")
+
+sizeMode = input.string("Auto", "Position size", options = ["Auto", "1 contract/share", "% of equity"], group = "Position size")
+sizePct  = input.float(100.0, "% of equity", minval = 0.1, maxval = 100, group = "Position size",
+     tooltip = "Auto = 1 contract on futures; this % of equity on stocks, ETFs, indices and coins.")
+orderQty() =>
+    string mode = sizeMode == "Auto" ? (syminfo.type == "futures" ? "1 contract/share" : "% of equity") : sizeMode
+    float q = 1.0
+    if mode == "% of equity"
+        float raw = strategy.equity * sizePct / 100 / (close * syminfo.pointvalue)
+        q := syminfo.type == "crypto" ? math.floor(raw * 1e6) / 1e6 : math.max(1, math.floor(raw))
+    q
+
+// ---- scheduled statement days with a 14:00 New York release (federalreserve.gov)
+string FED = "20130130,20130320,20130501,20130619,20130731,20130918,20131030,20131218,20140129,20140319,20140430,20140618,20140730,20140917,20141029,20141217,20150128,20150318,20150429,20150617,20150729,20150917,20151028,20151216,20160127,20160316,20160427,20160615,20160727,20160921,20161102,20161214,20170201,20170315,20170503,20170614,20170726,20170920,20171101,20171213,20180131,20180321,20180502,20180613,20180801,20180926,20181108,20181219,20190130,20190320,20190501,20190619,20190731,20190918,20191030,20191211,20200129,20200429,20200610,20200729,20200916,20201105,20201216,20210127,20210317,20210428,20210616,20210728,20210922,20211103,20211215,20220126,20220316,20220504,20220615,20220727,20220921,20221102,20221214,20230201,20230322,20230503,20230614,20230726,20230920,20231101,20231213,20240131,20240320,20240501,20240612,20240731,20240918,20241107,20241218,20250129,20250319,20250507,20250618,20250730,20250917,20251029,20251210,20260128,20260318,20260429,20260617,20260729,20260916,20261028,20261209,20270127,20270317,20270428,20270609,20270728,20270915,20271027,20271208"
+string TZ_NY = "America/New_York"
+int yy = year(time, TZ_NY)
+int mm = month(time, TZ_NY)
+int dayId = yy * 10000 + mm * 100 + dayofmonth(time, TZ_NY)
+bool isFed = str.contains(FED, str.tostring(dayId, "#")) or (str.length(extra) > 0 and str.contains(extra, str.tostring(dayId, "#")))
+bool hasPress = yy >= 2019 or mm % 3 == 0
+bool pressOnly = preset == "Lab pick: press conference days, sell 14:25" or (preset == "Custom (use the inputs below)" and daysIn == "Press conference days only")
+int exitMin = preset == "Lab pick: press conference days, sell 14:25" ? 865 : preset == "As sent: every Fed day, sell 14:55" ? 895 : exitIn == "14:25" ? 865 : exitIn == "14:55" ? 895 : 955
+
+// ---- clock: candle start and end in minutes after midnight, New York (Fed time, whatever market the chart shows)
+int tfMin = int(timeframe.in_seconds() / 60)
+int stMin = hour(time, TZ_NY) * 60 + minute(time, TZ_NY)
+int enMin = stMin + tfMin
+bool okTf = timeframe.isintraday and tfMin >= 1 and tfMin <= 30
+int BUY = 835
+bool buyBar = okTf and enMin <= BUY and enMin + tfMin > BUY          // the last candle that ends at or before 13:55
+
+// ---- yesterday's 14-day ATR of regular-hours daily candles (lookahead_on with [1] = the finished day only)
+float atrD = request.security(ticker.modify(syminfo.tickerid, session.regular), "D", ta.atr(14)[1], lookahead = barmerge.lookahead_on)
+bool atrOk = stopAtr == 0 or not na(atrD)
+
+// ---- buy at the next candle's open, stop measured from the real fill price
+bool fire = buyBar and isFed and (not pressOnly or hasPress) and atrOk and strategy.position_size == 0
+if fire
+    strategy.entry("Fed", strategy.long, qty = orderQty(), comment = "Fed day buy")
+    if stopAtr > 0
+        strategy.exit("Stop", from_entry = "Fed", loss = math.max(1, math.round(stopAtr * atrD / syminfo.mintick)), comment_loss = "Stop")
+
+// ---- sell at the open after the chosen time; safety net: never past 16:00 New York or into another day
+var int heldDay = 0
+if fire
+    heldDay := dayId
+if strategy.position_size > 0
+    if dayId != heldDay or enMin >= 960
+        strategy.close_all(comment = "Day end", immediately = true)
+    else if enMin >= exitMin
+        strategy.close("Fed", comment = "Time exit")
+
+// ---- plain message when there is no trade at all (not a rule)
+var int fedSeen = 0
+if buyBar and isFed
+    fedSeen += 1
+var table msgBox = table.new(position.top_right, 1, 1)
+if barstate.islast and strategy.closedtrades + strategy.opentrades == 0
+    string msgTxt = not okTf ? "NO TRADES: use 5-MINUTE candles\n(1 to 30 minutes work)." : fedSeen == 0 ? "NO TRADES: no Fed day at 13:55 New York in the loaded candles.\nUse 30-minute candles with regular hours, or Deep Backtesting." : not atrOk ? "NO TRADES: 15 daily candles are needed\nfor the stop." : "NO TRADES YET in the loaded candles.\nLoad more history."
+    table.cell(msgBox, 0, 0, msgTxt, text_color = color.white, bgcolor = color.red)
+
+plot(strategy.position_size > 0 and stopAtr > 0 ? strategy.position_avg_price - stopAtr * atrD : na, "Stop", color = color.red, style = plot.style_linebr)
+bgcolor(isFed and enMin > BUY and stMin < exitMin ? color.new(color.orange, 88) : na, title = "Fed trade window")

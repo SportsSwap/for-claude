@@ -288863,3 +288863,127 @@ mom4d,momentum4_M13_parts,M13_1D_x2_L without ID,NQ 2012-12..2025-12,2026-12-26
 mom4d,momentum4_M13_parts,M13_1D_x2_L without z (252 fit),NQ 2012-12..2025-12,2026-12-26
 mom4d,momentum4_M13_parts,M13_1D_x2_L without convexity cut,NQ 2012-12..2025-12,2026-12-26
 mom4d,momentum4_M13_gate,M13_1D_x1_L,NDX 1993..2012-11,2026-12-26
+i11c,intraday11_I10,"all Fed days, sell 14:25",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I10,"all Fed days, sell 14:55",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I10,"all Fed days, sell 15:55",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I10,"press conference days, sell 14:25",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I10,"press conference days, sell 14:55",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I10,"press conference days, sell 15:55",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I18,"RSI 20/80, first 30 min",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I18,"RSI 20/80, first 60 min",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I18,"RSI 30/70, first 30 min",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I18,"RSI 30/70, first 60 min",NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I11,last 1 + first 3 days,NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I11,last 2 + first 2 days,NQ 2012-12..2025-12,2026-12-27
+i11c,intraday11_I11,last 3 + first 3 days,NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16,"I16 5m 2R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16,"I16 5m 3R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16,"I16 5m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16,"I16 15m 2R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16,"I16 15m 3R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16,"I16 15m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01,"M01 5m 2R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01,"M01 5m 3R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01,"M01 5m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01,"M01 15m 2R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01,"M01 15m 3R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01,"M01 15m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 SMA200 5m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 SMA200 5m 10R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 SMA200 5m notarget",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 SMA200 15m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 SMA200 15m 10R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 SMA200 15m notarget",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 noSMA 5m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 noSMA 5m 10R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 noSMA 5m notarget",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 noSMA 15m 5R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 noSMA 15m 10R",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17,"I17 noSMA 15m notarget",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 15m stop0.5x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 15m stop1x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 15m stop1.5x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 30m stop0.5x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 30m stop1x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 30m stop1.5x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 60m stop0.5x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 60m stop1x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01,"I01 60m stop1.5x",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | fill 1 minute late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | box 5 min early (08:55-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | box 5 min late (09:05-09:34, watch from 09:35)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | candles start 1 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | candles start 2 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | candles start 3 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | candles start 4 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 3R | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | fill 1 minute late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | box 5 min early (08:55-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | box 5 min late (09:05-09:34, watch from 09:35)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | candles start 1 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | candles start 2 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | candles start 3 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | candles start 4 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | agree bar 5 min early (09:20-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | agree bar 5 min late (09:30-09:34, watch from 09:35)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 5m 3R | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | fill 1 minute late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | first candle starts 1 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | first candle starts 2 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | first candle starts 3 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | first candle starts 4 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | agree bar 5 min early (09:20-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 SMA200 5m 10R | no 09:25 filter",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 30m stop1x | range 1 min shorter",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 30m stop1x | range 1 min longer",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 30m stop1x | orders 1 min late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 30m stop1x | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 30m stop1x | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 30m stop1x Mon",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 30m stop1x Tue",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 30m stop1x Wed",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 30m stop1x Thu",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 30m stop1x every day",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | fill 1 minute late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | box 5 min early (08:55-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | box 5 min late (09:05-09:34, watch from 09:35)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | candles start 1 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | candles start 2 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | candles start 3 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | candles start 4 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I16_check,"I16 5m 5R | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | fill 1 minute late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | box 5 min early (08:55-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | box 5 min late (09:05-09:34, watch from 09:35)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | candles start 1 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | candles start 2 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | candles start 3 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | candles start 4 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | agree bar 5 min early (09:20-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | agree bar 5 min late (09:30-09:34, watch from 09:35)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_M01_check,"M01 15m 5R | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | fill 1 minute late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | first candle starts 1 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | first candle starts 2 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | first candle starts 3 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | first candle starts 4 min later",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | agree bar 5 min early (09:20-09:24)",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I17_check,"I17 noSMA 5m 10R | no 09:25 filter",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 60m stop1.5x | range 1 min shorter",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 60m stop1.5x | range 1 min longer",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 60m stop1.5x | orders 1 min late",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 60m stop1.5x | +1 tick slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_check,"I01 60m stop1.5x | +2 ticks slippage a side",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 60m stop1.5x Mon",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 60m stop1.5x Tue",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 60m stop1.5x Wed",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 60m stop1.5x Thu",NQ 2012-12..2025-12,2026-12-27
+i11a,intraday11_I01_weekday,"I01 60m stop1.5x every day",NQ 2012-12..2025-12,2026-12-27
