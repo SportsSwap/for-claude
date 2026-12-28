@@ -36,6 +36,9 @@
 //   session's open / 5 minutes before its close / its close.
 //   'From 18:00 (overnight)' = from 18:00 New York on gold, from 17:10 Sydney (the SPI night session) on ASX futures.
 //   Volatility index (Auto): CBOE:GVZ on gold, ASX:XVI on ASX; VXN / VIX on US charts as before.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 strategy("NEAR-MISS (few trades) - PA Lab dip-day limit day trade (MNQ/MES/NNQ 1-15m) - UNTESTED - needs to be backtested",
      shorttitle = "Dip limit day", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -204,6 +207,20 @@ if armed and endsAt(mClose - 5) and strategy.position_size == 0
     strategy.cancel("Pop")
     pendDir := 0
     armed := false
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes).
+//      A trading day runs from the evening session's start, so an order filled in the evening belongs to the next day.
+tradeDay(t) => dayKey(t + (1440 - nightM) * 60000)
+bool lastReg = mktName != "Custom" and mo >= mOpen and mo < mClose and session.islastbar_regular
+bool noClose = not decide
+if lastReg and noClose
+    strategy.cancel("Dip")
+    strategy.cancel("Pop")
+    pendDir := 0
+    armed := false
+if strategy.position_size != 0 and noClose
+    int heldKey = tradeDay(strategy.opentrades.entry_time(strategy.opentrades - 1))
+    if lastReg or (winSel == "09:30-15:55 only" or syminfo.type != "futures") and (mo < mOpen or mo >= mClose) or tradeDay(time) != heldKey
+        strategy.close_all(comment = "safety close", immediately = true)
 // exits while in the trade: target and stop rest from the fill
 if strategy.position_size != 0
     fillPx = strategy.position_avg_price

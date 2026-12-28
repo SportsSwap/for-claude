@@ -1,5 +1,8 @@
 // Margin check off (margin 0%) so 1 futures contract can trade on a small test account; set your real
 //   account size and margin under Settings > Properties if you want TradingView to check it.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 // R5-M idea 1 - Noise-area intraday momentum (Zarattini, Aziz & Barbon 2024), checks at :00 and :30 only.
 // NEAR-MISS - failed the first screen: 2013-Sep 2021 Sharpe -0.07 at $1.50/side + 1 tick (MNQ). Before costs the
@@ -58,6 +61,12 @@ cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of 
 oMin = hour(time, TZ) * 60 + minute(time, TZ)
 isFirst = oMin == openM                                            // bar opening at the session open (09:30 NY)
 isLast  = cMin == closeM                                            // bar closing at the session close (16:00 NY)
+bool lastReg = mkt != "Custom" and oMin >= openM and oMin < closeM and session.islastbar_regular          // the exchange's own last regular candle, inside the session
+var bool dayOver = false                                 // no new trades after an early close
+if isFirst
+    dayOver := false
+if lastReg
+    dayOver := true
 isCheck = cMin >= openM + 30 and cMin <= closeM - 30 and (cMin - openM) % 30 == 0   // every 30 min after the open
 int slot = math.min(11, math.max(0, int((cMin - openM - 30) / 30)))   // 0 .. 11
 
@@ -102,7 +111,7 @@ if isCheck and not na(dayOpen)
         if pos < 0 and close > (useVW ? math.min(loB, vw) : loB)
             strategy.close("Short", comment = "stop")
             pos := 0
-        if pos == 0
+        if pos == 0 and not dayOver
             if close > upB
                 strategy.entry("Long", strategy.long, qty = orderQty())
             else if close < loB
@@ -110,6 +119,14 @@ if isCheck and not na(dayOpen)
 if isLast
     strategy.close_all("session close")
     lastClose := close
+
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes)
+int safeKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+var int heldKey = 0
+if strategy.position_size == 0
+    heldKey := safeKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and not (isLast) and (lastReg or not (oMin >= openM and oMin < closeM) or safeKey != heldKey)
+    strategy.close_all(comment = "safety close", immediately = true)
 
 plot(upB, "Upper band", color.green, style = plot.style_stepline)
 plot(loB, "Lower band", color.red, style = plot.style_stepline)

@@ -27,6 +27,9 @@
 //   open / before the close). Use 1, 5 or 10-minute candles there (08:20 / 09:50 opens are not on a 15/30-min grid).
 //   Gap = the session open vs the previous session's close; entry 15 minutes after the open (input); flat at the close.
 //   Calm check: Volatility index Auto = CBOE:GVZ on gold, ASX:XVI on ASX (VXN / VIX on US charts as before).
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -84,6 +87,7 @@ oMin = hour(time, TZ) * 60 + minute(time, TZ)
 cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
 inRth = oMin >= openM and oMin < closeM
 isFirst = oMin == openM
+bool lastReg = mktName != "Custom" and inRth and session.islastbar_regular          // the exchange's own last regular candle, inside the session
 
 var float lastClose = na
 var float prevClose = na
@@ -114,3 +118,11 @@ if inRth and cMin == entryM and strategy.position_size == 0 and not na(prevClose
 if inRth and cMin == closeM
     strategy.close_all("session close")
     lastClose := close
+
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes)
+int safeKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+var int heldKey = 0
+if strategy.position_size == 0
+    heldKey := safeKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and not (inRth and cMin == closeM) and (lastReg or not (inRth) or safeKey != heldKey)
+    strategy.close_all(comment = "safety close", immediately = true)

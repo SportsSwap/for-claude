@@ -44,6 +44,9 @@
 //   input, Auto: the signal is 30 minutes before that market's close - gold 13:00 New York, SPI futures 16:00 Sydney,
 //   ASX shares 15:30 Sydney - and the exit at its close). NOT tested in the lab on gold or ASX - those are your
 //   own first tests. Set real costs in Properties.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 strategy("FAILED - first screen, lost 2013-25 - PA Lab M15 Close momentum (MNQ 5m) - UNTESTED - needs to be backtested",
      shorttitle = "M15 close momentum", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -114,8 +117,9 @@ var int prevCloseT = na
 var int entryDay = na
 
 // exit at the 16:00 bar's close (or at the first bar of a new day if a 16:00 bar was missing)
-if strategy.position_size != 0 and (exitBar or (not na(entryDay) and dKey != entryDay))
-    strategy.close_all(comment = exitBar ? "16:00 close" : "Day ended")
+bool lastReg = mkt != "Custom" and cMin <= closeMin and session.islastbar_regular          // safety: the exchange's own last regular candle
+if strategy.position_size != 0 and (exitBar or lastReg or (not na(entryDay) and dKey != entryDay))
+    strategy.close_all(comment = exitBar ? "16:00 close" : lastReg ? "safety close" : "Day ended")
     entryDay := na
 
 // entry at the 15:30 bar's close

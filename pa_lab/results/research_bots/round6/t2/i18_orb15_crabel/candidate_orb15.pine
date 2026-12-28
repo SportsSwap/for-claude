@@ -33,6 +33,9 @@
 //   open / before the close). Use 1, 5 or 10-minute candles there (08:20 / 09:50 opens are not on a 15/30-min grid).
 //   Range = the first 15 minutes; entries until 2 hours after the open; flat 5 minutes before the close; the 1-hour
 //   candles are counted from the open.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -85,6 +88,12 @@ oMin = hour(time, TZ) * 60 + minute(time, TZ)
 cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
 inRth = oMin >= openM and oMin < closeM
 isFirst = oMin == openM
+bool lastReg = mktName != "Custom" and inRth and session.islastbar_regular          // the exchange's own last regular candle, inside the session
+var bool dayOver = false                                 // no new trades after an early close
+if isFirst
+    dayOver := false
+if lastReg
+    dayOver := true
 
 // ---- the regular-hours day: high, low, and yesterday's NR4 (from the chart's own candles)
 var float dH = na
@@ -135,7 +144,7 @@ isConf = inRth and cMin > openM + rangeN and (cMin - openM) % confN == 0 and cMi
 flat = strategy.position_size == 0
 if isConf and flat and not armed and close <= orH and close >= orL
     armed := true
-else if isConf and flat and armed and dayOk and nTr < maxTr and not na(orH)
+else if isConf and not dayOver and flat and armed and dayOk and nTr < maxTr and not na(orH)
     bool upOk = not useH1 or (not na(hEma) and hLast > hEma)
     bool dnOk = not useH1 or (not na(hEma) and hLast < hEma)
     if close > orH and upOk
@@ -151,6 +160,14 @@ else if isConf and flat and armed and dayOk and nTr < maxTr and not na(orH)
 
 if inRth and cMin >= flatM and strategy.position_size != 0
     strategy.close_all("before the close")
+
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes)
+int safeKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+var int heldKey = 0
+if strategy.position_size == 0
+    heldKey := safeKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and not (inRth and cMin >= flatM) and (lastReg or not (inRth) or safeKey != heldKey)
+    strategy.close_all(comment = "safety close", immediately = true)
 
 plot(inRth ? orH : na, "Range high", color.green, style = plot.style_linebr)
 plot(inRth ? orL : na, "Range low", color.red, style = plot.style_linebr)

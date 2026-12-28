@@ -27,6 +27,9 @@
 //   Opening drive: '09:35' = 5 minutes after the open (gold 08:25 New York, SPI 09:55, ASX shares 10:05 Sydney);
 //   flat at the session close. ASX shares / XJO open in stages over 10:00-10:10, so their first 5 minutes are partly
 //   the opening auction - the SPI futures (AP1! / AM1!) are the cleaner ASX test.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 strategy("PASSED lab tests, fragile - Open drive after a big first 5 min (MNQ 1m/5m) - UNTESTED in TradingView - lab candidate",
      shorttitle = "Open drive", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -70,6 +73,7 @@ oMin = hour(time, TZ) * 60 + minute(time, TZ)
 cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)
 inRth = oMin >= openM and oMin < closeM
 isFirst = oMin == openM
+bool lastReg = mktName != "Custom" and inRth and session.islastbar_regular          // the exchange's own last regular candle, inside the session
 isSignalBar = cMin == openM + 5                 // the bar that closes at 09:35 (1m: 09:34 bar; 5m: 09:30 bar)
 isLast = cMin == closeM                         // the bar that closes at 16:00
 
@@ -126,6 +130,14 @@ if isSignalBar and not na(z) and z >= zMin and not na(atr) and m5 != 0 and strat
 // ---- out at the 16:00 close (or at the first bar outside regular hours, e.g. on a 13:00 half-day)
 if strategy.position_size != 0 and (isLast or not inRth)
     strategy.close_all(comment = "session close", immediately = true)
+
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes)
+int safeKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+var int heldKey = 0
+if strategy.position_size == 0
+    heldKey := safeKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and not (isLast or not inRth) and (lastReg or not (inRth) or safeKey != heldKey)
+    strategy.close_all(comment = "safety close", immediately = true)
 
 // ---- update the day history at the 16:00 close (full days only, like the lab)
 if isLast and not na(dH)

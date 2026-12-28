@@ -26,6 +26,9 @@
 //   ASX SPI 09:50-16:30 / ASX shares 10:00-16:00 Sydney); every time of day below moves with it (minutes after the
 //   open / before the close). Use 1, 5 or 10-minute candles there (08:20 / 09:50 opens are not on a 15/30-min grid).
 //   Checks every 30 minutes from 30 minutes after the open to 30 minutes before the close; flat at the close.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 // NNQ1! (E-nano, $0.20 a point) works too. NNQ only trades since 24 Aug 2026: for long backtests use MNQ1!
 //   (results x 1/10 for NNQ). Set NNQ's commission from your broker under Settings > Properties.
@@ -70,6 +73,12 @@ cMin = hour(time_close, TZ) * 60 + minute(time_close, TZ)      // close time of 
 oMin = hour(time, TZ) * 60 + minute(time, TZ)
 isFirst = oMin == openM                                            // bar opening 09:30
 isLast  = cMin == closeM                                            // bar closing 16:00
+bool lastReg = mktName != "Custom" and oMin >= openM and oMin < closeM and session.islastbar_regular          // the exchange's own last regular candle, inside the session
+var bool dayOver = false                                 // no new trades after an early close
+if isFirst
+    dayOver := false
+if lastReg
+    dayOver := true
 isCheck = cMin >= openM + 30 and cMin <= closeM - 30 and (cMin - openM) % 30 == 0   // every 30 min after the open
 int slot = math.min(11, math.max(0, int((cMin - openM - 30) / 30)))   // 0 .. 11
 
@@ -132,7 +141,7 @@ if isCheck and not na(dayOpen)
         if pos < 0 and close > (useVW ? math.min(loB, vw) : loB)
             strategy.close("Short", comment = "stop")
             pos := 0
-        if pos == 0 and dayOk and not (firstOnly and tradedToday)
+        if pos == 0 and not dayOver and dayOk and not (firstOnly and tradedToday)
             if close > upB
                 strategy.entry("Long", strategy.long, qty = orderQty())
                 tradedToday := true
@@ -142,6 +151,14 @@ if isCheck and not na(dayOpen)
 if isLast
     strategy.close_all("session close")
     lastClose := close
+
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes)
+int safeKey = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+var int heldKey = 0
+if strategy.position_size == 0
+    heldKey := safeKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and not (isLast) and (lastReg or not (oMin >= openM and oMin < closeM) or safeKey != heldKey)
+    strategy.close_all(comment = "safety close", immediately = true)
 
 plot(upB, "Upper band", color.green, style = plot.style_stepline)
 plot(loB, "Lower band", color.red, style = plot.style_stepline)

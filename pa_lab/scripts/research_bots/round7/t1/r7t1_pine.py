@@ -540,6 +540,9 @@ def main():
     out = {"dip_limit_day": p_dip_limit, "close_pressure_fade": p_close_pressure, "last_hour_fade": p_last_hour,
            "weak_mornings": p_weak_mornings, "pre_holiday": p_pre_holiday, "fear_night": p_fear_night}
     for idea, fn in out.items():
+        if idea == "dip_limit_day" and "SAFETY CLOSE" in (rd.OUT / idea / "candidate.pine").read_text():
+            print(idea, "skipped: hand-fixed after this generator ran (safety close, 28 Dec 2026)")
+            continue
         txt = fn()
         (rd.OUT / idea / "candidate.pine").write_text(txt)
         print(idea, len(txt.splitlines()), "lines")

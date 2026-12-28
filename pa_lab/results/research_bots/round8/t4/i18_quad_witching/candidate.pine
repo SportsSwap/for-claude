@@ -13,7 +13,7 @@
 //   e.g. 18 Jun 2026): overnight move = today's 09:30 open / yesterday's 16:00 close - 1. At the 10:00 New York
 //   candle close go AGAINST it (gap up -> short, gap down -> long). Stop 1 x ATR14 of the days (resting). Exit at the
 //   15:55 candle close. Holds about 6 hours.
-// CHART: an INTRADAY chart (1, 2, 5 or 15-minute candles) of MNQ1!, MES1!, NQ1!, ES1!, NNQ1!, NES1!, QQQ or SPY.
+// CHART: an INTRADAY chart (1 or 5-minute candles; other sizes have no candle ending 15:55 and leave at 16:00) of MNQ1!, MES1!, NQ1!, ES1!, NNQ1!, NES1!, QQQ or SPY.
 //   No long look-back, so NNQ/NES need no History symbol.
 // Placing it from Sydney: 10:00 NY = 02:00 Sydney (Nov-Mar, asleep: TradingView alert to the broker / automation)
 //   or 00:00 Sydney (Apr-Sep: by hand before bed). The stop is a resting order; the 15:55 exit (07:55 / 05:55 Sydney)
@@ -27,6 +27,9 @@
 //   overnight move = open vs the previous session close. "Expiry day: Auto" = the US 3rd Friday on US and gold
 //   charts (gold has no index settlement - expect nothing there) and the SPI expiry (3rd THURSDAY of Mar/Jun/Sep/Dec,
 //   settles on the opening prices) on ASX charts.
+// SAFETY CLOSE (added 28 Dec 2026; no rule, setting or lab number changed): if the day ends without its normal closing
+//   candle (half days, sudden early closes, a missing candle) the trade is closed on the exchange's own last candle, or at
+//   the latest on the first candle after the session or of a later day. On normal days it does nothing.
 //@version=6
 strategy("NEAR-MISS (failed luck test, 4 trades a year) - Quad-witching open fade, NQ/ES - PA Lab - UNTESTED in TradingView",
      shorttitle = "Witching fade", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
@@ -84,6 +87,7 @@ quarterMonth = mon == 3 or mon == 6 or mon == 9 or mon == 12
 monthOk = daysIn == "Every month (lab: weaker)" or quarterMonth
 isExpiry = (monthOk and dom >= 15 and dom <= 21 and dow == (asxExp ? dayofweek.thursday : dayofweek.friday)) or array.includes(extra, dKey)
 inSess = mmo >= mOpen and mmo < mClose
+bool lastReg = mktName != "Custom" and inSess and session.islastbar_regular          // the exchange's own last regular candle, inside the session
 
 // session day table: open, close, high, low, ATR14 of completed days
 var float sOpen = na
@@ -136,6 +140,14 @@ if inPos and mmc == mClose - exitOff
     strategy.close("Fade", comment = "time exit")
 if inPos and not inSess
     strategy.close("Fade", comment = "session ended")
+
+// ---- safety close: only acts when the normal closing candle did not come (see SAFETY CLOSE in the notes)
+int safeKey = year(time, mTz) * 10000 + month(time, mTz) * 100 + dayofmonth(time, mTz)
+var int heldKey = 0
+if strategy.position_size == 0
+    heldKey := safeKey                                  // while flat this follows the date, then stays on the entry day
+if strategy.position_size != 0 and not (not inSess or mmc == mClose - exitOff) and (lastReg or not (inSess) or safeKey != heldKey)
+    strategy.close_all(comment = "safety close", immediately = true)
 
 bgcolor(isExpiry and inSess ? color.new(color.orange, 92) : na)
 plot(strategy.position_size != 0 and not na(stopPx) ? stopPx : na, "Stop", color.new(color.red, 30), style = plot.style_linebr)
