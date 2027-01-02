@@ -1,4 +1,4 @@
-# PA Lab memory - short index (2026-12-27 21:52)
+# PA Lab memory - short index (2027-01-02 00:35)
 
 A guide, not a rulebook: use it with judgement, and give every new idea its own fair test. Full details for any line: pa_lab/ontology/MEMORY_DETAILS.md (or the map's graph.json).
 
@@ -63,6 +63,7 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Williams VIX Fix dip: NEAR-MISS · Daily (hold days) · Sharpe 0.95/0.44/0.97 · $1,296/yr · missed: Sharpe 0.5 in p2, 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Noise-band washout dip (big open-to-close drop, close near the low): NEAR-MISS · Daily (hold days) · Sharpe 1.32/0.53/0.96 · $1,573/yr · missed: 30 trades per period, Luck test (shuffled market), Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - Cubic trend (M06): NEAR-MISS · Daily (hold days) · Sharpe 0.91/1.09/0.92 · $4,467/yr · missed: Luck test (shuffled market), t-test with allowance
+- Noise area only on low-gamma days: NEAR-MISS · 5 minutes · Sharpe 0.22/-0.10/0.89 · $365/yr · missed: Sharpe 0.5 in p2, Luck test (shuffled market)
 - BTC above SMA(50), else cash: NEAR-MISS · Daily (hold days) · Sharpe -/0.82/0.86 · missed: Luck test (day-shift placebo), t-test with allowance, Beats holding the index, Deflated Sharpe
 - New high + wide trail (M08): NEAR-MISS · Daily (hold days) · Sharpe 0.90/0.25/0.86 · $2,903/yr · missed: Sharpe 0.5 in p2, Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Beats holding the index
 - Connors VIX RSI dip (2a): NEAR-MISS · Daily (hold days) · Sharpe 0.85/-0.02/0.85 · $246/yr · missed: Sharpe 0.5 in p2, Profitable in p2 and p3, 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
@@ -74,6 +75,7 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Donchian ensemble on top coins (Catching Crypto Trends): NEAR-MISS · Daily (hold days) · Sharpe -/0.40/0.69 · missed: Sharpe 0.5 in p2, Luck test (day-shift placebo), Deflated Sharpe, Beats holding the index
 - Two-index agreement noise area: NEAR-MISS · 30 minutes, 5 minutes · Sharpe 0.50/1.19/0.66 · $1,018/yr · missed: Luck test (shuffled market), t-test with allowance, Deflated Sharpe, Works on the S&P 500 too
 - Fear-curve dip (VIX/VIX3M flat or inverted + RSI(2) < 15): NEAR-MISS · Daily (hold days) · Sharpe 1.03/1.04/0.65 · $1,550/yr · missed: Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
+- Early trend only on low-gamma days: NEAR-MISS · 5 minutes · Sharpe 0.44/0.62/0.63 · $353/yr · missed: 30 trades per period, Luck test (shuffled market)
 - VIX reversal dip (stretch + VIX opens lower, 2b): NEAR-MISS · Daily (hold days) · Sharpe 1.06/1.21/0.62 · $948/yr · missed: 30 trades per period, Luck test (day-shift placebo), t-test with allowance, Deflated Sharpe
 - IWM end of June: NEAR-MISS · Daily (hold days) · Sharpe 0.49/0.26/0.61 · missed: t-test with allowance, Deflated Sharpe
 - Vortex + MACD 4h (crypto): NEAR-MISS · 4 hours · Sharpe 0.79/0.29/0.60 · $1,250/yr · missed: Luck test (shuffled market)
@@ -214,6 +216,8 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Friday opening-range breakout (5 minutes): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p3
 - Fed day long (13:55) (5 minutes): Sharpe 0.5 in p2, Sharpe 0.5 in p3
 - 08:00-open reversion (1 minute): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p3
+- VWAP vs gamma flip, the reel (buy range low / sell VWAP pullback) (5 minutes): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p2
+- Last half hour only after negative gamma (5 minutes): First screen (p1 Sharpe 0.3), Sharpe 0.5 in p2
 
 ## Listed, not tested yet
 
@@ -253,3 +257,4 @@ A guide, not a rulebook: use it with judgement, and give every new idea its own 
 - Gold: the London open breaks the Asian range; most other gold timing ideas fail
 - Slow momentum on MNQ is mostly being long the Nasdaq
 - Test an outside find on the years it never saw first
+- Dealer gamma says how big moves are, not which trades to take

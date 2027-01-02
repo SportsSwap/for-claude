@@ -289083,3 +289083,233 @@ gvB,gamma_vwap_standin,VIX + VIX-RV20,p1 pick 2012-12..2021-09,2027-01-02
 gvB,gamma_vwap_standin,VIX/VIX3M + VIX-RV20,p1 pick 2012-12..2021-09,2027-01-02
 gvB,gamma_vwap_standin,VIX-RV20 + SPX/SMA20,p1 pick 2012-12..2021-09,2027-01-02
 gvB,gamma_vwap_standin,VIX-RV20,p1 pick 2012-12..2021-09,2027-01-02
+gvA,gamma_vwap_A,sign | first hour | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | first hour | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | first hour | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | first hour | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | first hour | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | first hour | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | first hour | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | first hour | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | first hour | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | first hour | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | first hour | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | first hour | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | first hour | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | first hour | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | first hour | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | first hour | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | first hour | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | first hour | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 60 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 60 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 60 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 60 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 60 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 60 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 60 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 60 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 60 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 60 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 60 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 60 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 60 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 60 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 60 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 60 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 60 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 60 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 120 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 120 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 120 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 120 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 120 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 120 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 120 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 120 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 120 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 120 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 120 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 120 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 120 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 120 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 120 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,sign | roll 120 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,half | roll 120 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,quarter | roll 120 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,sign | stop 0.5 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,half | stop 0.5 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,quarter | stop 0.5 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,sign | stop 0.5 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,half | stop 0.5 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,quarter | stop 0.5 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,sign | stop 0.5 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,half | stop 0.5 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,quarter | stop 0.5 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,sign | stop 1 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,half | stop 1 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,quarter | stop 1 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,sign | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,half | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,quarter | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,sign | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,half | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,quarter | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | TWAP instead of VWAP,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | all signals (absorption off),NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | of these: absorption yes,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | of these: absorption NO (removed),NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | no VWAP condition,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | of these: above VWAP,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | of these: below VWAP (removed),NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | range high | no VWAP, absorption off",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | range high | at least TWO earlier touches,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | range high | mirror short, close below VWAP",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | range high | mirror short, no VWAP condition",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | range high | no VWAP, abs. off: above VWAP",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | range high | no VWAP, abs. off: below VWAP",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | TWAP instead of VWAP,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | all signals (absorption off),NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | of these: absorption yes,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | of these: absorption NO (removed),NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | no VWAP condition,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | of these: above VWAP,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | of these: below VWAP (removed),NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | 120 min | no VWAP, absorption off",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,report only: sign | roll 60 | absorption on | 120 min | at least TWO earlier touches,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | 120 min | mirror short, close below VWAP",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | 120 min | mirror short, no VWAP condition",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | 120 min | no VWAP, abs. off: above VWAP",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: sign | roll 60 | absorption on | 120 min | no VWAP, abs. off: below VWAP",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,report only: sign | stop 0.5 ATR | day low | TWAP instead of VWAP,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,report only: half | stop 1 ATR | 120 min | TWAP instead of VWAP,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | first hour | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | first hour | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | first hour | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | first hour | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | first hour | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | first hour | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | first hour | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | first hour | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | first hour | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | first hour | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | first hour | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | first hour | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | first hour | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | first hour | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | first hour | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | first hour | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | first hour | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | first hour | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 60 | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 60 | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 60 | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 60 | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 60 | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 60 | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 60 | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 60 | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 60 | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 60 | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 60 | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 60 | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 60 | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 60 | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 60 | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 60 | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 60 | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 60 | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 120 | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 120 | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 120 | absorption off | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 120 | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 120 | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 120 | absorption off | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 120 | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 120 | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 120 | absorption off | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 120 | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 120 | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 120 | absorption on | range high",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 120 | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 120 | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 120 | absorption on | 60 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | sign | roll 120 | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | half | roll 120 | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,"report only: no VWAP, four boxes | quarter | roll 120 | absorption on | 120 min",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"joined script, as_sent, gamma",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"joined script, as_sent, stand-in",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"joined script, pick, gamma",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"joined script, pick, stand-in",NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | first hour | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | first hour | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | first hour | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | first hour | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | first hour | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | first hour | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | first hour | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | first hour | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | first hour | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | first hour | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | first hour | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | first hour | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | first hour | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | first hour | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | first hour | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | first hour | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | first hour | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | first hour | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 60 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 60 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 60 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 60 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 60 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 60 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 60 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 60 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 60 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 60 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 60 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 60 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 60 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 60 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 60 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 60 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 60 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 60 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 120 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 120 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 120 | absorption on | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 120 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 120 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 120 | absorption on | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 120 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 120 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 120 | absorption on | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 120 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 120 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 120 | absorption off | range high,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 120 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 120 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 120 | absorption off | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: sign | roll 120 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: half | roll 120 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_A,stand-in: quarter | roll 120 | absorption off | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: sign | stop 0.5 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: half | stop 0.5 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: quarter | stop 0.5 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: sign | stop 0.5 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: half | stop 0.5 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: quarter | stop 0.5 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: sign | stop 0.5 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: half | stop 0.5 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: quarter | stop 0.5 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: sign | stop 1 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: half | stop 1 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: quarter | stop 1 ATR | day low,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: sign | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: half | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: quarter | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: sign | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: half | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_B,stand-in: quarter | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02

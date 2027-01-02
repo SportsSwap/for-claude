@@ -147,6 +147,7 @@ creators:
   - {id: the_quant_room, name: the_quant_room, kind: video creator}
   - {id: bardfx, name: bard.fx, kind: video creator}
   - {id: ea_forexlab, name: EA ForexLab, kind: Instagram creator}
+  - {id: poxisfx, name: poxisfx, kind: Instagram creator}
   - {id: strategy_video_maker, name: '"How to find trading strategies" video', kind: video creator}
   - {id: the_user, name: The user (own rules / screenshots), kind: the user}
   - {id: r4_youtube, name: Round-4 YouTube creators (not named), kind: video creator, note: "13 YouTube ideas sent by the user on 16 Dec 2026; the files do not name the channels."}
@@ -206,6 +207,7 @@ sources:
   # videos / posts the user sent
   - {id: two_breaks_video, name: '"2 Breaks 1 Tap" video (+224R in 5 weeks)', kind: video, by: [tradingnoir], claim: "+224R in 5 weeks", file: results/two_breaks/DECLARATION.md}
   - {id: momx_reel, name: "'Momentum Trading: The Logic Behind the Strategy' reel", kind: video, by: [ea_forexlab], claim: "Illustrative signals, not backtested results (the reel's own words)", file: results/research_bots/momentum_cross/DECLARATION.md}
+  - {id: gamma_reel, name: "'VWAP vs Gamma Flip: Range Trap' reel (lesson 44)", kind: video, by: [poxisfx], claim: "Marked illustrative, no results claimed", file: results/research_bots/gamma_vwap/DECLARATION.md}
   - {id: mom15_thread, name: "Momentum research thread (15 published momentum rules)", kind: lab research notes, by: [the_user], claim: "Quick index test 2001-2018 only; treated as unverified", file: results/research_bots/momentum4/DECLARATION.md}
   - {id: i11_run, name: "Intraday research run (25 strategies on MNQ 2019-2025)", kind: lab research notes, by: [the_user], claim: "Best: pre-open box + 09:25 check, Sharpe 1.28", file: results/research_bots/intraday11/DECLARATION.md}
   - {id: ce50_reel, name: CE50 opening-range reel, kind: Instagram reel, by: [ticker_trading], claim: "NQ 1-minute, outside-close filter held up of 10 tried", file: results/ce50/DECLARATION.md}
@@ -325,6 +327,7 @@ studies:
   - {id: momi_study, name: "Short-chart momentum cross (1 / 5 / 15 minutes)", folder: results/research_bots/momentum_intraday, date: 26 Dec 2026, summary: "The user asked for the #54 momentum cross on short charts. 162 versions on NQ. 1m dies on costs (0.4-0.9 points a trade against 1.12), 5m half works, 15m works best. Pick 15m k50 z1.5 whole day + daily trend filter, long only: near-miss (p3 0.43) and fails luck. Independent rebuild matched all 162.", files: [results/research_bots/momentum_intraday/DECLARATION.md, results/research_bots/momentum_intraday/RESULTS.md, results/research_bots/momentum_intraday/VERIFY.md], code: [scripts/research_bots/momentum_intraday]}
   - {id: mom15_study, name: "15 slow momentum rules on MNQ", folder: results/research_bots/momentum4, date: 26 Dec 2026, summary: "The user's research thread: 15 published momentum rules, each with its own small settings grid (186 versions), MNQ only, 0-2 contracts sized by volatility. 5 passed all but the luck test (AHL sigmoid, Cubic, t-stat, Breakout, KAMA), 9 near-misses, 1 failed. Nothing passed the luck test; no lead over holding MNQ is proven. Benchmarks: holding MNQ and #54 only (the user dropped the third one).", files: [results/research_bots/momentum4/DECLARATION.md, results/research_bots/momentum4/RESULTS.md, results/research_bots/momentum4/VERIFY_M06_M07.md], code: [scripts/research_bots/momentum4]}
   - {id: i11_study, name: "11 day trades from the intraday research run", folder: results/research_bots/intraday11, date: 28 Dec 2026, summary: "The user's intraday research run kept 11 of ~95 versions on MNQ 2019-2025. Tested here on 2013-2025 with its exact code; Dec 2012 - Apr 2019 is the clean test it never used. 1 passed (early trend + efficiency ratio), 1 passed all but luck, 2 near-misses, 7 failed. Its #1 (pre-open box) made nothing before 2022.", files: [results/research_bots/intraday11/DECLARATION.md, results/research_bots/intraday11/MIX.md, results/research_bots/intraday11/VERIFY_I24.md], code: [scripts/research_bots/intraday11]}
+  - {id: gamma_study, name: "VWAP vs gamma flip (Instagram reel)", folder: results/research_bots/gamma_vwap, date: 2 Jan 2027, summary: "The user's reel: fade range edges above the gamma flip, sell VWAP pullbacks below it. Tested with real daily S&P dealer gamma (SqueezeMetrics, 2011-2025) on MNQ and MES, 81 versions, after reading the papers. The reel failed, and a low-gamma filter made the noise area and early trend worse. A VIX + S&P stand-in for TradingView agrees with real gamma on about 70-90% of days.", files: [results/research_bots/gamma_vwap/DECLARATION.md, results/research_bots/gamma_vwap/RESEARCH_NOTES.md, results/research_bots/gamma_vwap/PROXY.md, results/research_bots/gamma_vwap/reel/RESULTS.md, results/research_bots/gamma_vwap/best/RESULTS.md], code: [scripts/research_bots/gamma_vwap]}
 
 strategies:
   # ---------------- the lab's first project ----------------
@@ -3387,6 +3390,76 @@ strategies:
     code: [scripts/research_bots/intraday11]
     scripts: [results/research_bots/intraday11/I22/candidate.pine]
 
+  # ---------------- Gamma flip reel (2 Jan 2027; NQ and ES, to 31 Dec 2025) ----------------
+  - id: gamma_reel_rules
+    name: "VWAP vs gamma flip, the reel (buy range low / sell VWAP pullback)"
+    study: gamma_study
+    verdict: failed
+    caveat: "FAILED first screen. Absorption needs real volume, which the lab lacks: close to untested."
+    sources: [gamma_reel]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [time_window, vol_filter, r_target, session_exit]
+    passed: []
+    failed: [first_screen, p2_sharpe, p3_sharpe, real_cost, luck_shuffle, second_market]
+    sharpe: {p1: -0.66, p2: 0.10, p3: -0.28}
+    dollars_per_year: -88
+    summary: "Buying the range low on high-gamma days: 0.0 points a trade before costs over 2,487 trades; on low-gamma days -2.6 (could be luck)."
+    files: [results/research_bots/gamma_vwap/reel/RESULTS.md]
+    code: [scripts/research_bots/gamma_vwap]
+    scripts: [results/research_bots/gamma_vwap/reel/candidate.pine]
+  - id: gamma_last_half_hour
+    name: "Last half hour only after negative gamma"
+    study: gamma_study
+    verdict: failed
+    near_miss_of: [mom15_m15]
+    caveat: "FAILED first screen. The only place gamma leaned the papers' way: every day -$526 a year, low gamma +$142, but shuffled labels did as well 8% of the time."
+    sources: [gamma_reel]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [time_window, vol_filter, session_exit]
+    passed: [p3_sharpe]
+    failed: [first_screen, p2_sharpe, min_trades, luck_shuffle]
+    sharpe: {p1: 0.13, p2: 0.43, p3: 0.55}
+    dollars_per_year: 142
+    summary: "15:30 to 16:00 in the day's direction when yesterday's gamma was below zero."
+    files: [results/research_bots/gamma_vwap/best/RESULTS.md]
+    code: [scripts/research_bots/gamma_vwap]
+  - id: gamma_noise_area
+    name: "Noise area only on low-gamma days"
+    study: gamma_study
+    verdict: near_miss
+    near_miss_of: [r5_noise_area]
+    caveat: "The filter made it worse: $1,291 a year without it. Removed trades made +$12,109."
+    sources: [gamma_reel]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [time_window, vol_filter, session_exit]
+    passed: [p3_sharpe]
+    failed: [p2_sharpe, luck_shuffle]
+    sharpe: {p1: 0.22, p2: -0.10, p3: 0.89}
+    dollars_per_year: 365
+    summary: "#7 in the lowest gamma quarter."
+    files: [results/research_bots/gamma_vwap/best/RESULTS.md]
+    code: [scripts/research_bots/gamma_vwap]
+  - id: gamma_early_trend
+    name: "Early trend only on low-gamma days"
+    study: gamma_study
+    verdict: near_miss
+    near_miss_of: [i11_i24]
+    caveat: "The filter made it worse: $1,098 a year without it. Removed trades made +$9,734."
+    sources: [gamma_reel]
+    markets: [nq, es]
+    timeframes: [m5]
+    uses: [time_window, vol_filter, trailing, session_exit]
+    passed: [first_screen, p2_sharpe, p3_sharpe]
+    failed: [min_trades, luck_shuffle]
+    sharpe: {p1: 0.44, p2: 0.62, p3: 0.63}
+    dollars_per_year: 353
+    summary: "#71 in the lowest gamma quarter."
+    files: [results/research_bots/gamma_vwap/best/RESULTS.md]
+    code: [scripts/research_bots/gamma_vwap]
+
 lessons:
   - id: wide_stops
     name: Wide stops beat tight stops
@@ -3654,6 +3727,11 @@ lessons:
     plain: "The intraday run's best rule (pre-open box, Sharpe 1.28 on 2019-2025) repeated exactly on those years and made nothing on 2013 to early 2019; 7 of its 11 keepers failed the lab. Picking the best of ~95 versions on one stretch finds what suited that stretch. Check the unseen years as sent before anything else. What survived followed an early strong move (early trend, abnormal day), like the noise area."
     ingredients: [time_window, session_exit]
     evidence: [i11_m01, i11_i16, i11_i24, i11_i09]
+  - id: gamma_no_filter
+    name: "Dealer gamma says how big moves are, not which trades to take"
+    plain: "With real S&P gamma (2012-2025) the reel's fade and pullback rules failed on MNQ and MES, and trading only on low-gamma days threw away winners from the noise area and early trend. Papers find the effect is 1-3 hundredths of a percent. The VIX already carries most of what gamma knows."
+    ingredients: [vol_filter]
+    evidence: [gamma_reel_rules, gamma_noise_area, gamma_early_trend, gamma_last_half_hour]
 
 rules:
   - id: day_trading_loses
