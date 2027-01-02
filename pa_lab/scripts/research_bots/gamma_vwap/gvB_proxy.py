@@ -94,7 +94,8 @@ def main():
     for c in out.columns[2:]:
         if c not in ("gex_prior_day", "gex_rank"):
             out[c] = out[c].astype("Int64")
-    out.to_csv(G.OUT / "proxy_daily.csv", index=False)
+    # the raw gamma numbers are SqueezeMetrics' file and may not be republished, so they are never saved in the repository
+    out.drop(columns=["gex_prior_day", "gex_rank"]).to_csv(G.OUT / "proxy_daily.csv", index=False)
     t.round(5).to_csv(G.OUT / "proxy_candidates.csv", index=False)
     json.dump({"pick": pick, "flipped": flip, "cuts": cuts, "low_quarter_cut": lowq, "row": {k: (v if isinstance(v, str) else float(v)) for k, v in t.iloc[0].items()},
                "per_year": py}, open(G.OUT / "proxy.json", "w"), indent=1)
