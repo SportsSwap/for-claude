@@ -8113,7 +8113,7 @@
     "p3": -0.28
    },
    "dollars_per_year": -88,
-   "summary": "Buying the range low on high-gamma days: 0.0 points a trade before costs over 2,487 trades; on low-gamma days -2.6 (could be luck).",
+   "summary": "Buying the range low on high-gamma days: 0.0 points a trade before costs over 2,487 trades; on low-gamma days -2.6 (could be luck). Any-timeframe script: as sent lost on 12 of 16 chart sizes from 1 minute to 3 days (report only).",
    "files": [
     "results/research_bots/gamma_vwap/reel/RESULTS.md"
    ],
@@ -28284,7 +28284,7 @@
   }
  ],
  "meta": {
-  "built": "2027-01-02 00:35",
+  "built": "2027-01-02 02:04",
   "warnings": [],
   "verdicts": {
    "passed": "Passed the lab's pass bar.",
@@ -28401,7 +28401,7 @@
    "i11a": 111,
    "i11b": 68,
    "gvB": 28,
-   "gvA": 230
+   "gvA": 278
   }
  }
 }

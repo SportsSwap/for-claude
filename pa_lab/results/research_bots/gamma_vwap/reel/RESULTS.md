@@ -1,5 +1,5 @@
 # The reel "VWAP vs gamma flip" (rules A and B) - FAILED. The script is here to look at, not to trade.
-(tester gvA, 2 Jan 2027; rules and addenda gvA-1 to gvA-4 in ../DECLARATION.md; no test used anything from 2026; not run on TradingView)
+(tester gvA, 2 Jan 2027; rules and addenda gvA-1 to gvA-5 in ../DECLARATION.md; no test used anything from 2026; not run on TradingView)
 
 **Is the reel's main claim true? No, not in a way you can trade.** Buying the low of the range on "brake" days (gamma above zero) made **0.0 points a
 trade before costs** on the Nasdaq (2,487 trades; likely range -0.8 to +0.8). That is a coin flip, and MNQ costs 1.12 points. On "gas pedal" days it made
@@ -92,6 +92,48 @@ Strict count and TradingView way give the same Sharpe on MNQ here; on MES A as s
 - **Mirror short at the range high:** +1.6 points (-1.5 to 5.2, 48 trades) below VWAP; -2.0 (261 trades) with no VWAP condition. Nothing there.
 - **"Keep hitting"** adds nothing for the 60-minute range (the candle that made the low always counts). Asking for two earlier touches: 39 trades, -$0.73 each.
 
+## Any timeframe (addendum gvA-5): REPORT ONLY. Nothing is picked from this table; the 5-minute result stays the result
+The script now runs on every chart from 1 minute up. Up to 30 minutes it is a day trade (flat by the close), above that a swing trade (held overnight, 24 candles at most). It counts
+candles: "12 candles" is 1 hour on a 5-minute chart and 12 days on a daily chart. So each row below is really a different rule with the same shape.
+
+MNQ, 1 contract, 1.12 points a round trip, Dec 2012 - 31 Dec 2025, stand-in gamma, filled the way TradingView does on that chart's candles. Each box: trades; Sharpe p1 / p2 / p3
+(Dec 2012 - Sep 2021 / Oct 2021 - Jul 2024 / Aug 2024 - Dec 2025; "-" = no trades); dollars a year; dollars a trade; typical time held (median).
+
+| Candle | As sent | Lab pick | As sent, absorption off |
+|---|---|---|---|
+| 1 min | 81.7 a year; -2.35 / 0.40 / 0.74; -$104; -$1.27; 5 min | 145.9 a year; -1.12 / -0.23 / -0.04; -$128; -$0.88; 15 min | 395.7 a year; -4.24 / -0.53 / 0.19; -$733; -$1.85; 3 min |
+| 3 min | 25.1 a year; -0.85 / -0.06 / 0.18; -$85; -$3.39; 14 min | 68.9 a year; -0.77 / -0.30 / -1.42; -$467; -$6.78; 58 min | 304.7 a year; -2.36 / -0.91 / -0.43; -$746; -$2.45; 10 min |
+| **5 min** (tested) | 12.5 a year; -0.66 / 0.10 / -0.28; -$88; -$7.08; 17 min | 46.3 a year; 0.15 / 0.77 / 0.29; $273; $5.90; 92 min | 200.1 a year; -1.55 / -0.33 / -1.27; -$517; -$2.58; 17 min |
+| 15 min | 3.6 a year; -0.42 / 0.70 / -0.32; -$27; -$7.64; 37 min | 17.3 a year; 0.47 / 1.02 / -0.45; $349; $20.20; 2 h | 19.3 a year; -0.32 / 1.06 / -0.68; $33; $1.70; 52 min |
+| 30 min | 7.3 a year; 0.56 / 0.58 / -0.10; $87; $11.85; 4 h | 12.5 a year; 0.79 / 1.18 / -0.50; $230; $18.46; 2 h | 40.9 a year; 0.50 / -0.43 / -0.34; $23; $0.57; 4 h |
+| 45 min | 76.5 a year; -0.42 / 0.17 / 0.21; -$108; -$1.41; 112 min | 90.1 a year; -0.47 / 0.29 / 0.10; $93; $1.03; 18 h | 163.8 a year; -0.08 / 0.23 / 0.73; $249; $1.52; 112 min |
+| 60 min | 61.2 a year; -0.39 / -0.62 / 0.26; -$343; -$5.60; 2 h | 67.7 a year; -0.26 / -0.53 / 0.27; -$348; -$5.15; 24 h | 128.3 a year; -0.15 / 0.36 / 0.78; $233; $1.81; 2 h |
+| 2 h | 27.9 a year; -0.34 / -0.45 / 0.68; -$76; -$2.74; 15 h | 33.6 a year; -0.10 / 0.33 / 0.20; $149; $4.42; 2 days | 50.9 a year; -0.24 / 0.08 / 1.24; $345; $6.77; 11 h |
+| 3 h | 19.1 a year; 0.41 / -0.42 / -0.54; -$37; -$1.96; 16 h | 24.2 a year; -0.03 / -0.09 / -0.28; $40; $1.66; 3 days | 34.4 a year; 0.52 / -0.09 / 0.14; $386; $11.21; 14 h |
+| 4 h | 11.1 a year; 0.44 / -1.03 / -0.76; -$270; -$24.35; 18 h | 15.9 a year; 0.03 / -0.88 / -0.66; -$599; -$37.66; 4 days | 23.0 a year; 0.68 / -0.62 / 0.01; $241; $10.48; 18 h |
+| 6 h | 8.0 a year; -0.10 / -0.03 / -0.01; $31; $3.80; 21 h | 10.9 a year; -0.40 / 0.08 / -0.54; -$182; -$16.66; 4 days | 17.2 a year; 0.69 / -0.79 / 0.76; $438; $25.43; 27 h |
+| 8 h | 5.8 a year; 0.03 / -0.35 / 0.03; -$34; -$5.86; 27 h | 8.0 a year; -0.52 / -1.30 / 0.58; -$430; -$54.03; 4 days | 13.2 a year; 0.60 / -0.50 / 0.45; $342; $26.03; 40 h |
+| 12 h | 4.7 a year; 0.26 / -0.10 / -0.93; -$169; -$35.67; 2 days | 6.0 a year; 0.28 / -0.54 / 0.43; $248; $41.58; 12 days | 11.1 a year; 0.69 / -0.39 / -0.34; $178; $16.05; 3 days |
+| 1 day | 1.1 a year; 0.47 / 0.78 / -0.29; $131; $114; 2 days | 1.9 a year; -0.22 / 0.06 / 0.81; $278; $146; 25 days | 3.5 a year; 1.10 / 0.77 / 0.64; $1,059; $301; 5 days |
+| 2 days | 0.6 a year; 0.03 / 0.59 / -1.43; -$248; -$405; 9 days | 0.8 a year; -0.81 / -0.82 / -1.16; -$913; -$1,085; 11 days | 1.9 a year; 0.48 / 0.17 / -1.11; $136; $71.24; 10 days |
+| 3 days | 0.4 a year; -0.15 / 0.35 / -; $78; $203; 2 days | 0.6 a year; -0.63 / 0.44 / -; $217; $356; 24 days | 1.3 a year; 0.05 / -0.32 / -0.83; -$241; -$185; 11 days |
+
+- **No timeframe rescues the rule.** As sent it lost money on 12 of 16 timeframes, the lab pick on 7 of 16, absorption off on 4 of 16. Only 2 of the 48 boxes made money in all three periods: the
+  5-minute lab pick and the daily chart with absorption off.
+- **The daily chart with absorption off looks best ($1,059 a year, worst drop $1,400), but do not trust it yet:** 46 trades in 13 years (28 / 12 / 6 per period), 38 of them buys of a dip in
+  a market that mostly rose, and it is the best of 48 tries. Holding 1 MNQ made $3,382 a year (Sharpe 0.91). It would need its own declared test first.
+- 1 and 3 minutes: the cost (1.12 points) eats small targets. 2 and 3 days: 5 to 25 trades in 13 years, which says nothing.
+- Stricter fills (minute by minute, stop first, target traded through) change no box by more than $28 a year and turn no box from gain to loss (anytf.csv has both).
+- Limits of the table: absorption uses the lab's count of price updates, not real volume (see below). In 2015-2017 the lab's data has only about 14 of 23 hours a day, so swing candles of
+  those years are not quite TradingView's. The cost of rolling to the next futures contract is left out. Swing profit is booked on the exit day.
+- Candles are built as TradingView's help page "How bars are built" says: counted from the session open (18:00 New York on MNQ1!), the last one cut at 17:00, so 4-hour candles start at 18, 22,
+  02, 06, 10 and 14; 2 and 3-day candles count from the year's first trading day.
+- **How the any-timeframe script was checked** (home-made Pine reader, NOT TradingView). On 5 minutes the new script makes exactly the same trades as the one before it: MNQ 2018-2025 as sent 94,
+  lab pick 370, absorption off 1,619; MES June 2021-2025 as sent 153, lab pick 298; also with missing candles, early closes and a typed flip price. On all 16 timeframes of the table and
+  on 1 week, the script's trades in recent years match the lab's; the few that differ (1 to 3 per run) come from rounding the stop or target to the tick. 1, 2, 3, 5, 10, 15, 30, 45, 60, 90
+  minutes, 2, 3, 4, 6, 8, 12 hours, 1, 2, 3, 5 days and 1 week run without errors. Changing later prices, or later VIX and S&P values, never changed an earlier trade. No day trade was
+  held overnight, apart from the rare missing-last-candle case described under "The script" below.
+
 ## What your volume does differently from the lab's (important)
 - The lab has no real volume, only a count of price updates. On MNQ that count hardly moves from candle to candle in some years (2021 - 2025), so "1.5 x the
   average" almost never happened: **A as sent had only 2 trades since August 2024**. On TradingView real volume swings more, so you will probably see more A trades, on
@@ -112,4 +154,4 @@ Strict count and TradingView way give the same Sharpe on MNQ here; on MES A as s
 ## Notes
 - The stand-in was rebuilt here from its formula: same score on every day (two days differ in the third decimal at the 0.910 line). In Aug 2024 - Dec 2025 it says "gas" too often (../PROXY.md).
 - While looking at file layouts I printed the 5-6 Nov 2026 rows of the daily VIX, VIX3M and S&P files. No test used them; all loaders stop at 31 Dec 2025.
-- MNQ days 3,170, MES days 2,830 (the lab's S&P minutes miss many days, above all in 2013, 2014 and 2017). Files: versions.csv (72 versions x MNQ / MES x gamma / stand-in), report.json.
+- MNQ days 3,170, MES days 2,830 (the lab's S&P minutes miss many days, above all in 2013, 2014 and 2017). Files: versions.csv (72 versions x MNQ / MES x gamma / stand-in), anytf.csv (the any-timeframe table, both fill ways), report.json.

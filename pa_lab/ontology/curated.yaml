@@ -3404,7 +3404,7 @@ strategies:
     failed: [first_screen, p2_sharpe, p3_sharpe, real_cost, luck_shuffle, second_market]
     sharpe: {p1: -0.66, p2: 0.10, p3: -0.28}
     dollars_per_year: -88
-    summary: "Buying the range low on high-gamma days: 0.0 points a trade before costs over 2,487 trades; on low-gamma days -2.6 (could be luck)."
+    summary: "Buying the range low on high-gamma days: 0.0 points a trade before costs over 2,487 trades; on low-gamma days -2.6 (could be luck). Any-timeframe script: as sent lost on 12 of 16 chart sizes from 1 minute to 3 days (report only)."
     files: [results/research_bots/gamma_vwap/reel/RESULTS.md]
     code: [scripts/research_bots/gamma_vwap]
     scripts: [results/research_bots/gamma_vwap/reel/candidate.pine]

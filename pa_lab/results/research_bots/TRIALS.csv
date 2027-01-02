@@ -289313,3 +289313,51 @@ gvA,gamma_vwap_B,stand-in: quarter | stop 1 ATR | 60 min,NQ+ES 2012-12..2025-12,
 gvA,gamma_vwap_B,stand-in: sign | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
 gvA,gamma_vwap_B,stand-in: half | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
 gvA,gamma_vwap_B,stand-in: quarter | stop 1 ATR | 120 min,NQ+ES 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 1 min day trade, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 1 min day trade, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 1 min day trade, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 min day trade, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 min day trade, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 min day trade, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 5 min day trade, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 5 min day trade, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 5 min day trade, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 15 min day trade, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 15 min day trade, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 15 min day trade, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 30 min day trade, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 30 min day trade, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 30 min day trade, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 45 min swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 45 min swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 45 min swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 60 min swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 60 min swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 60 min swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 2 h swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 2 h swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 2 h swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 h swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 h swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 h swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 4 h swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 4 h swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 4 h swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 6 h swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 6 h swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 6 h swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 8 h swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 8 h swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 8 h swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 12 h swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 12 h swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 12 h swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 1 day swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 1 day swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 1 day swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 2 days swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 2 days swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 2 days swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 days swing, as sent, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 days swing, lab pick, stand-in",NQ 2012-12..2025-12,2027-01-02
+gvA,gamma_vwap_AB,"report only, any timeframe: 3 days swing, as sent, absorption off, stand-in",NQ 2012-12..2025-12,2027-01-02

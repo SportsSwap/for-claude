@@ -150,3 +150,19 @@ Seen so far: this declaration, the published results of #7 and #71, and the coun
   between 0.456 and 0.910 the lab pick may use both parts on one day.
 - Typed flip price (the chart's current day only, cannot be tested by the lab): A also needs the close above the flip, B below it, and B's stop goes above
   the higher of VWAP, the flip and the signal bar's high ("stop loss above both"). The stand-in is then ignored for that day.
+
+## Addendum gvA-5, 2 Jan 2027 (the user wants to test it on any timeframe), written BEFORE any other timeframe was run
+**Any-timeframe versions, report only; nothing is picked from them; the 5-minute result stays the result.**
+- **Counting.** What was 12 / 24 / 6 / 20 five-minute candles becomes 12 / 24 / 6 / 20 candles of the chart (range, touches, closes below VWAP, volume, timed
+  exits). Input "Count in: Minutes" (charts up to 30 minutes) keeps the 5-minute rule's 60 / 120 / 30 / 100 minutes, rounded to whole candles, at least 2. ATR
+  is always the chart's own last 14 candles. The signal hours stay: A closes 10:30-15:00, B 10:00-15:00 (this cannot change 5-minute trades).
+- **Day trade** (Auto: up to 30 minutes; by hand up to 1 hour): session candles, session VWAP, flat by the close. If the look-back + 1 candles do not fit between the open and
+  an hour before the close, it runs over from the day before (the 12-candle range on 30 minutes; the 24-candle range on 15). "First hour" needs candles of 30 minutes or less.
+- **Swing** (Auto: above 30 minutes): every candle on the chart, no hours, no forced exit at the close, look-backs across days; VWAP and "day's low" restart each week (above 30
+  minutes and under a day), month (1 to 4 days) or year (above); longest hold 24 candles; still at most 2 trades a day for each part.
+- **Gamma stand-in**: last VIX / S&P day dated before the New York day on which the candle CLOSES; on candles longer than a day: the last day before the candle OPENED.
+- **Candles** (TradingView's help page "How bars are built"): intraday candles count from the session open (18:00 New York on MNQ1!) and the last one is cut at the session
+  close (17:00), so 4 hours = 18, 22, 02, 06, 10, 14-17; 2 and 3-day candles count from the first trading day of the year and are cut at the year's end.
+- **Lab table**: MNQ to 31 Dec 2025, stand-in; 1 / 3 / 5 / 15 / 30 minutes on the lab's day-session grid; 45 / 60 minutes, 2 / 3 / 4 / 6 / 8 / 12 hours, 1 / 2 / 3 days on all minutes
+  18:00-17:00; weekly only has to run. As sent, lab pick, as sent with absorption off. Main count = TradingView way on the chart's own candles; stricter = minute by minute,
+  stop first, target traded through. Swing profit is booked on the exit day. Open trades are closed before the 2013 data hole; no signal in the 24 candles after it.

@@ -41,8 +41,44 @@
 //   sit a little differently; a plain average worked about the same in the lab.
 // Absorption here is a guess from candles (high volume, close in the upper half). Real absorption needs order
 //   flow, which neither the lab nor a normal chart has.
-// RULES (5-minute candles of the day session 09:30-16:00 New York; signal at the candle's close, trade at the
-//   next open).
+// ANY TIMEFRAME (new, asked for by the user). On a 5-minute chart the defaults are exactly the tested rule
+//   above. On every other chart the script counts CANDLES: 12 candles are 1 hour on 5 minutes, 3 hours on 15
+//   minutes, 12 days on a daily chart. 'Count in: Minutes' keeps the 60 / 120 minutes instead (up to 30
+//   minutes).
+// UP TO 30 MINUTES = DAY TRADE: day session only, VWAP from the open, flat by the close. On 30 minutes the 12
+//   candles run over from the day before (the 24-candle range does so on 15 minutes too). ABOVE 30 MINUTES =
+//   SWING: every candle counts, night too; trades are held overnight and over weekends, 24 candles at most;
+//   VWAP and 'day's low' restart every week (under 1 day), month (1 to 4 days) or year (longer). You can switch
+//   style and VWAP restart by hand. Seconds and tick charts: no trades.
+// GAMMA ON SWING CHARTS: the last finished VIX and S&P 500 day before the day the candle closes; on candles
+//   longer than a day, before the candle opened. A swing trade needs money for the overnight margin, and a stop
+//   can be jumped over at night or after a weekend.
+// RESULTS PER TIMEFRAME, REPORT ONLY: nothing was picked from this table and the 5-minute result stays the
+//   result. MNQ, 1 contract, real costs, Dec 2012 - 31 Dec 2025, stand-in. Each box: trades a year, $ a year,
+//   Sharpe Dec 2012-Sep 2021 / Oct 2021-Jul 2024 / Aug 2024-Dec 2025 (- = no trades).
+// candle  | as sent                        | lab pick                       | as sent, absorption off        
+// 1 min   |  81.7/yr   -$104 -2.35/ 0.40/ 0.74 | 145.9/yr   -$128 -1.12/-0.23/-0.04 | 395.7/yr   -$733 -4.24/-0.53/ 0.19
+// 3 min   |  25.1/yr    -$85 -0.85/-0.06/ 0.18 |  68.9/yr   -$467 -0.77/-0.30/-1.42 | 304.7/yr   -$746 -2.36/-0.91/-0.43
+// 5 min   |  12.5/yr    -$88 -0.66/ 0.10/-0.28 |  46.3/yr    $273  0.15/ 0.77/ 0.29 | 200.1/yr   -$517 -1.55/-0.33/-1.27
+// 15 min  |   3.6/yr    -$27 -0.42/ 0.70/-0.32 |  17.3/yr    $349  0.47/ 1.02/-0.45 |  19.3/yr     $33 -0.32/ 1.06/-0.68
+// 30 min  |   7.3/yr     $87  0.56/ 0.58/-0.10 |  12.5/yr    $230  0.79/ 1.18/-0.50 |  40.9/yr     $23  0.50/-0.43/-0.34
+// 45 min  |  76.5/yr   -$108 -0.42/ 0.17/ 0.21 |  90.1/yr     $93 -0.47/ 0.29/ 0.10 | 163.8/yr    $249 -0.08/ 0.23/ 0.73
+// 60 min  |  61.2/yr   -$343 -0.39/-0.62/ 0.26 |  67.7/yr   -$348 -0.26/-0.53/ 0.27 | 128.3/yr    $233 -0.15/ 0.36/ 0.78
+// 2 h     |  27.9/yr    -$76 -0.34/-0.45/ 0.68 |  33.6/yr    $149 -0.10/ 0.33/ 0.20 |  50.9/yr    $345 -0.24/ 0.08/ 1.24
+// 3 h     |  19.1/yr    -$37  0.41/-0.42/-0.54 |  24.2/yr     $40 -0.03/-0.09/-0.28 |  34.4/yr    $386  0.52/-0.09/ 0.14
+// 4 h     |  11.1/yr   -$270  0.44/-1.03/-0.76 |  15.9/yr   -$599  0.03/-0.88/-0.66 |  23.0/yr    $241  0.68/-0.62/ 0.01
+// 6 h     |   8.0/yr     $31 -0.10/-0.03/-0.01 |  10.9/yr   -$182 -0.40/ 0.08/-0.54 |  17.2/yr    $438  0.69/-0.79/ 0.76
+// 8 h     |   5.8/yr    -$34  0.03/-0.35/ 0.03 |   8.0/yr   -$430 -0.52/-1.30/ 0.58 |  13.2/yr    $342  0.60/-0.50/ 0.45
+// 12 h    |   4.7/yr   -$169  0.26/-0.10/-0.93 |   6.0/yr    $248  0.28/-0.54/ 0.43 |  11.1/yr    $178  0.69/-0.39/-0.34
+// 1 day   |   1.1/yr    $131  0.47/ 0.78/-0.29 |   1.9/yr    $278 -0.22/ 0.06/ 0.81 |   3.5/yr  $1,059  1.10/ 0.77/ 0.64
+// 2 days  |   0.6/yr   -$248  0.03/ 0.59/-1.43 |   0.8/yr   -$913 -0.81/-0.82/-1.16 |   1.9/yr    $136  0.48/ 0.17/-1.11
+// 3 days  |   0.4/yr     $78 -0.15/ 0.35/    - |   0.6/yr    $217 -0.63/ 0.44/    - |   1.3/yr   -$241  0.05/-0.32/-0.83
+// With 48 boxes some look good by luck alone. The best one (1 day, absorption off) is only 46 trades in 13
+//   years, 38 of them buys in a market that mostly rose. On 2 and 3-day candles there are almost no trades.
+//   Holding 1 MNQ all the time made $3,382 a year. Swing results leave out the cost of rolling to the next
+//   futures contract.
+// RULES (written for 5-minute candles of the day session 09:30-16:00 New York; signal at the candle's close,
+//   trade at the next open).
 // PART A, BRAKE DAYS, BUY. Range = high and low of the last 60 minutes (12 finished candles). The candle's low
 //   comes within 10% of the range's height of the range low or under it, it closes back above the range low and
 //   above VWAP, at least one earlier candle of the last hour also came that close, its volume is 1.5 x the
@@ -58,17 +94,21 @@
 //   candles only (CBOE:VIX and SP:SPX). Gas pedal from 0.910 (as sent). It is a fear-and-weakness gauge, NOT
 //   real gamma: of the days when the real file was below zero it found 58% in 2012-2021 and 34% in 2021-2024.
 // GAMMA, TYPED: choose 'Type today's flip price' and type the flip in THIS chart's prices. On the chart's
-//   current day only, part A then needs price above it and part B below it, and part B's stop goes above both
-//   lines. Earlier days keep the stand-in, so a backtest does NOT test your typed price. Change it every day.
-// CHART: 5-MINUTE candles only. MNQ1!, MES1!, NNQ1!, NQ1!, ES1!, QQQ, SPY or any stock, coin or future with
-//   volume. Night candles may be shown or not: the script ignores them. Gamma is always the S&P 500's; on a
+//   current day only (on swing charts: candles that end today or later), part A then needs price above it and
+//   part B below it, and part B's stop goes above both lines. Earlier days keep the stand-in, so a backtest
+//   does NOT test your typed price. Change it every day.
+// CHART: 5 MINUTES is the tested one; any chart from 1 minute up works. MNQ1!, MES1!, NNQ1!, NQ1!, ES1!, QQQ,
+//   SPY or any stock, coin or future with volume. Up to 30 minutes night candles may be shown or not: the
+//   script ignores them. Swing charts use whatever candles the chart shows. Gamma is always the S&P 500's; on a
 //   single stock it is only the market's mood that day. Stocks were not tested in the lab.
-// SYDNEY: signals 02:05-07:00 in the Sydney summer (flat by 08:00), 00:05-05:00 in the Sydney winter (flat by
-//   06:00), 01:05-06:00 in the change-over weeks (flat by 07:00).
+// SYDNEY (day trades): signals 02:05-07:00 in the Sydney summer (flat by 08:00), 00:05-05:00 in the Sydney
+//   winter (flat by 06:00), 01:05-06:00 in the change-over weeks (flat by 07:00).
 // HOW FAR BACK: TradingView loads about 5,000 candles on the free plan, 10,000 on Essential / Plus and 20,000
 //   on Premium. On 5-minute futures candles (about 276 a day) that is only about 18, 36 and 72 trading days, so
 //   you may see only one or two trades. Tip: chart settings > Symbol > Session = Regular trading hours shows
-//   about 80 candles a day, so 5,000 candles reach about 60 days. For years of trades use Deep Backtesting.
+//   about 80 candles a day, so 5,000 candles reach about 60 days. 5,000 futures candles are about 4 days on 1
+//   minute, 11 weeks on 15 minutes, 10 months on 1 hour, 3 years on 4 hours; daily goes back to the start. For
+//   years of trades use Deep Backtesting.
 // NNQ1! (E-nano, $0.20 a point): works; about -$12 a year on 1 NNQ in the lab after its bigger costs (2.25
 //   points a round trip). It only trades since 24 Aug 2026.
 // Costs: preset to 0.003% a side + 1 tick so it runs on any symbol. Set exact costs under Settings > Properties
@@ -76,23 +116,32 @@
 // Position size: 'Auto' = 1 contract on futures, % of equity on stocks, ETFs, indices and coins. Margin check
 //   off (0%), so 1 contract can trade on any starting capital. Preset capital $10,000 covers 1 MNQ or 1 MES;
 //   for NQ1! / ES1! set 100,000 or more.
-// HOLIDAYS: US stock-exchange holidays are skipped and 13:00 half days close at 13:00, as in the lab. If the
-//   normal closing candle does not come, a safety close sells on the exchange's last regular candle or on the
-//   next candle there is.
+// HOLIDAYS (day trades): US stock-exchange holidays are skipped and 13:00 half days close at 13:00, as in the
+//   lab. If the normal closing candle does not come, a safety close sells on the exchange's last regular candle
+//   or on the next candle there is.
 // Gold and ASX: works on COMEX:GC1!/MGC1!/1OZ1!, XAUUSD, GLD, ASX24:AP1!/AM1! and ASX shares (Market hours
 //   input, Auto). NOT tested in the lab there, and the gamma stand-in stays a US signal (on ASX it can be a day
 //   older). Set real costs in Properties. An index without volume (ASX:XJO) uses the plain average and cannot
 //   show absorption.
 //@version=6
-strategy("FAILED in the lab - PA Lab VWAP vs gamma flip 5m, the reel (A + B) - UNTESTED - needs to be backtested",
-     shorttitle = "VWAP vs gamma 5m", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
+strategy("FAILED in the lab - PA Lab VWAP vs gamma flip reel (A + B), any timeframe - UNTESTED - needs to be backtested",
+     shorttitle = "VWAP vs gamma", overlay = true, initial_capital = 10000, margin_long = 0, margin_short = 0,
      commission_type = strategy.commission.percent, commission_value = 0.003, slippage = 1,
      process_orders_on_close = false, calc_on_every_tick = false, pyramiding = 0)
 
 useA = input.bool(true, "Part A on: buy the range low (brake days)")
 useB = input.bool(true, "Part B on: sell the VWAP pullback (gas-pedal days)")
 setSel = input.string("As sent (the reel)", "Settings", options = ["As sent (the reel)", "Lab pick", "Custom"],
-     tooltip = "As sent: A on brake days (sign), last 60 minutes, absorption on, target the range high. B on gas days (sign), stop 0.5 ATR, target the day's low. Lab pick: A the same but out after 120 minutes; B on the lower half of gamma, stop 1 ATR, out after 120 minutes. Custom: the inputs in the groups below.")
+     tooltip = "As sent: A on brake days (sign), range of the last 12 candles, absorption on, target the range high. B on gas days (sign), stop 0.5 ATR, target the day's low. Lab pick: A the same but out after 24 candles; B on the lower half of gamma, stop 1 ATR, out after 24 candles. Custom: the inputs in the groups below.")
+
+// ---- Any timeframe. On a 5-minute chart the defaults are exactly the rule the lab tested
+styleSel = input.string("Auto", "Trade style", options = ["Auto", "Day trade", "Swing"], group = "Timeframe",
+     tooltip = "Auto: day trade on candles up to 30 minutes (signal hours, flat by the close); swing above that (every candle counts, trades are held overnight and over weekends). Day trade works up to 1-hour candles; on bigger ones it runs as swing.")
+cntSel = input.string("Candles", "Count in", options = ["Candles", "Minutes"], group = "Timeframe",
+     tooltip = "Candles: 12 candles of YOUR chart (1 hour on 5 minutes, 3 hours on 15 minutes). Minutes: on charts up to 30 minutes, the same 60 or 120 minutes as the 5-minute rule, rounded to whole candles, at least 2. Bigger charts always count candles. The ATR is always the chart's own last 14 candles.")
+vwSel = input.string("Auto", "VWAP restarts", options = ["Auto", "Day", "Week", "Month", "Year"], group = "Timeframe",
+     tooltip = "Auto: every day for day trades. For swing: every week on candles under 1 day, every month on 1 to 4-day candles, every year above that. The 'day's low' target is the low since this restart.")
+maxHold = input.int(24, "Swing: longest hold, in candles", minval = 1, group = "Timeframe")
 
 // ---- Gamma: the stand-in, or today's flip price typed by hand
 gamSel  = input.string("Auto (stand-in)", "Gamma", options = ["Auto (stand-in)", "Type today's flip price"], group = "Gamma",
@@ -103,24 +152,41 @@ vixSym  = input.symbol("CBOE:VIX", "Stand-in: volatility index", group = "Gamma"
 spxSym  = input.symbol("SP:SPX", "Stand-in: stock index", group = "Gamma")
 
 cRegA = input.string("Sign (gamma above zero)", "Custom A: brake days", group = "Custom settings, part A", options = ["Sign (gamma above zero)", "Top half", "Top quarter"])
-cRng  = input.string("Last 60 minutes", "Custom A: range", group = "Custom settings, part A", options = ["First hour", "Last 60 minutes", "Last 120 minutes"])
+cRng  = input.string("Last 12 candles", "Custom A: range", group = "Custom settings, part A", options = ["First hour", "Last 12 candles", "Last 24 candles"],
+     tooltip = "12 candles = 60 minutes on a 5-minute chart. First hour: day trades on candles up to 30 minutes only; elsewhere the last 12 candles are used.")
 cAbs  = input.bool(true, "Custom A: needs absorption", group = "Custom settings, part A",
      tooltip = "The signal candle trades at least 1.5 times the average volume of the 20 candles before and closes in its upper half. A guess from candles: real absorption needs order flow.")
-cExA  = input.string("Range high", "Custom A: exit", group = "Custom settings, part A", options = ["Range high", "60 minutes", "120 minutes"])
+cExA  = input.string("Range high", "Custom A: exit", group = "Custom settings, part A", options = ["Range high", "12 candles", "24 candles"])
 cRegB = input.string("Sign (gamma below zero)", "Custom B: gas-pedal days", group = "Custom settings, part B", options = ["Sign (gamma below zero)", "Bottom half", "Bottom quarter"])
 cStpB = input.float(0.5, "Custom B: stop, ATRs above VWAP or the candle's high", minval = 0.0, step = 0.5, group = "Custom settings, part B")
-cExB  = input.string("Day's low", "Custom B: exit", group = "Custom settings, part B", options = ["Day's low", "60 minutes", "120 minutes"])
-lineSel = input.string("VWAP", "Line", options = ["VWAP", "Plain average (TWAP)"], tooltip = "VWAP of the day session only, from this symbol's own volume. The plain average ignores volume. They were about equal in the lab.")
+cExB  = input.string("Day's low", "Custom B: exit", group = "Custom settings, part B", options = ["Day's low", "12 candles", "24 candles"])
+lineSel = input.string("VWAP", "Line", options = ["VWAP", "Plain average (TWAP)"], tooltip = "Day trades: VWAP of the day session only. Swing: since the last restart (see VWAP restarts). From this symbol's own volume. The plain average ignores volume. They were about equal in the lab.")
 
 bool sent = setSel == "As sent (the reel)"
 bool pick = setSel == "Lab pick"
 string regA = sent or pick ? "Sign (gamma above zero)" : cRegA
-string rngA = sent or pick ? "Last 60 minutes" : cRng
+string rngA = sent or pick ? "Last 12 candles" : cRng
 bool   absA = sent or pick ? true : cAbs
-string exA  = sent ? "Range high" : pick ? "120 minutes" : cExA
+string exA  = sent ? "Range high" : pick ? "24 candles" : cExA
 string regB = sent ? "Sign (gamma below zero)" : pick ? "Bottom half" : cRegB
 float  stpB = sent ? 0.5 : pick ? 1.0 : cStpB
-string exB  = sent ? "Day's low" : pick ? "120 minutes" : cExB
+string exB  = sent ? "Day's low" : pick ? "24 candles" : cExB
+
+// ---- what kind of chart is this? Worked out from the candle's length, so odd sizes (10 or 90 minutes, 5 days) work too
+int  tfSec = timeframe.isticks ? 0 : timeframe.in_seconds()
+int  tfMin = math.floor(tfSec / 60)
+bool tfOk  = tfMin >= 1                                 // seconds and tick charts make no trades
+bool dayTrade = tfOk and tfMin <= 60 and styleSel != "Swing" and (styleSel == "Day trade" or tfMin <= 30)
+bool swing = tfOk and not dayTrade
+bool intra = tfMin < 1440
+string rs = vwSel != "Auto" ? vwSel : dayTrade ? "Day" : intra ? "Week" : tfMin <= 4 * 1440 ? "Month" : "Year"
+cand(k) => cntSel == "Minutes" and tfMin >= 1 and tfMin <= 30 ? math.max(2, math.round(k * 5.0 / tfMin)) : k
+int nRng = rngA == "Last 24 candles" ? cand(24) : cand(12)
+int nTch = cand(12)
+int nBel = cand(6)
+int nVol = cand(20)
+int hA = exA == "12 candles" ? cand(12) : exA == "24 candles" ? cand(24) : 0
+int hB = exB == "12 candles" ? cand(12) : exB == "24 candles" ? cand(24) : 0
 
 // ---- Market hours. Auto = New York 09:30-16:00 on US markets and coins (the lab), COMEX gold 08:20-13:30 New York on
 //      gold, ASX SPI futures 09:50-16:30 or ASX shares 10:00-16:00 Sydney on ASX
@@ -189,73 +255,104 @@ float vRank = ta.percentrank(close, 251)
 float sRank = ta.percentrank(close / ta.sma(close, 20), 251)
 [v1, v0, vT] = request.security(vixSym, "D", [vRank[1], vRank, time], lookahead = barmerge.lookahead_on)
 [s1, s0, sT] = request.security(spxSym, "D", [sRank[1], sRank, time], lookahead = barmerge.lookahead_on)
-//      a daily candle dated today is not finished: then the one before it is used. An older one is finished.
-float vixRank = nyDay(vT) < nyDay(time) ? v0 : v1
-float spxRank = nyDay(sT) < nyDay(time) ? s0 : s1
+//      a daily candle dated on the day this candle closes is not used: then the one before it is. An older one is finished.
+//      Above 1 day: the last daily value inside the candle before this one (known before this one opened)
+float vIn = request.security(vixSym, "D", vRank, lookahead = barmerge.lookahead_off)
+float sIn = request.security(spxSym, "D", sRank, lookahead = barmerge.lookahead_off)
+float vBig = vIn[1]
+float sBig = sIn[1]
+int   sigDay = nyDay(time_close - 1)
+float vixRank = tfMin > 1440 ? vBig : nyDay(vT) < sigDay ? v0 : v1
+float spxRank = tfMin > 1440 ? sBig : nyDay(sT) < sigDay ? s0 : s1
 float rawScore = (vixRank + 100 - spxRank) / 200
 
-// ---- the day so far, SESSION candles only (night candles are ignored)
-bool ses  = inHours() and timeframe.in_seconds() == 300
+// ---- the candles that count: day trades use SESSION candles only (night candles are ignored), swing uses every candle
+bool use  = dayTrade ? inHours() : swing
 int  sMin = startMin()
 int  eMin = endMin()
 int  dayKey = year(time, tz) * 10000 + month(time, tz) * 100 + dayofmonth(time, tz)
 int  nowKey = year(timenow, tz) * 10000 + month(timenow, tz) * 100 + dayofmonth(timenow, tz)
-bool useFlip = gamSel == "Type today's flip price" and flipPx > 0 and dayKey == nowKey
+int  endKey = year(time_close - 1, tz) * 10000 + month(time_close - 1, tz) * 100 + dayofmonth(time_close - 1, tz)
+bool useFlip = gamSel == "Type today's flip price" and flipPx > 0 and (dayTrade ? dayKey == nowKey : endKey >= nowKey)
 bool lastReg = mkt != "Custom" and session.islastbar_regular
+//      the trading day (a Sunday night candle belongs to Monday; a candle of a day or more to the day it ends)
+int  clD = time_close - 1
+int  tdT = intra ? time_tradingday : timestamp("UTC", year(clD, "America/New_York"), month(clD, "America/New_York"), dayofmonth(clD, "America/New_York"), 0, 0)
+int  tdN = math.floor(tdT / 86400000)
+int  dKey = dayTrade ? dayKey : tdN
+int  perKey = rs == "Day" ? dKey : rs == "Week" ? math.floor((tdN + 3) / 7) : rs == "Month" ? year(tdT, "UTC") * 100 + month(tdT, "UTC") : year(tdT, "UTC")
+//      does the look-back fit in one session with the signal hours? If not, it runs over from the day before
+bool useFirst = rngA == "First hour" and dayTrade and tfMin <= 30
+bool overA = swing or (not useFirst and (nRng + 1) * tfMin > closeMin - openMin - 60)
+bool overB = swing or (nBel + 1) * tfMin > closeMin - openMin - 60
 var int   sesDay = 0
+var int   perLast = -1
 var bool  dayOk = false                                 // the day's first candle was there
-var array<float> dH = array.new<float>()                // today's highs, lows, and close minus line
+var bool  exactOpen = false                             // and it started exactly at the open
+var array<float> dH = array.new<float>()                // the last candles' highs, lows, and close minus line
 var array<float> dL = array.new<float>()
 var array<float> dX = array.new<float>()
-var array<float> vs = array.new<float>()                // volume of the last 21 session candles, yesterday's count
+var array<float> vs = array.new<float>()                // volume of the last candles, yesterday's count
 var float score = na
-var float sumPV = 0.0
+var float sumPV = 0.0                                   // since the VWAP restart
 var float sumV  = 0.0
 var float sumP  = 0.0
+var int   perN = 0
+var float perLow = na                                   // low since the VWAP restart ("day's low")
 var float hi1 = na                                      // first hour's range
 var float lo1 = na
-var float dayLow = na
-var float atr = na                                      // Wilder ATR(14) of session candles, yesterday's count
+var float atr = na                                      // Wilder ATR(14) of the candles that count, yesterday's too
 var float sumTr = 0.0
-var int   nBar = 0
+var int   nBar = 0                                      // candles that counted so far, and today
+var int   nDay = 0
 var float lastC = na
 var int   cntA = 0
 var int   cntB = 0
 float lineP = na
-if ses
-    if dayKey != sesDay
-        sesDay := dayKey
-        dayOk := sMin == openMin
+if use
+    if dKey != sesDay
+        sesDay := dKey
+        dayOk := swing or sMin < openMin + tfMin
+        exactOpen := sMin == openMin
         score := rawScore
-        array.clear(dH)
-        array.clear(dL)
-        array.clear(dX)
+        nDay := 0
+        hi1 := na
+        lo1 := na
+        cntA := 0
+        cntB := 0
+    if swing
+        score := rawScore
+    if perKey != perLast
+        perLast := perKey
         sumPV := 0.0
         sumV := 0.0
         sumP := 0.0
-        hi1 := na
-        lo1 := na
-        dayLow := na
-        cntA := 0
-        cntB := 0
+        perN := 0
+        perLow := na
     float vol = nz(volume)
+    nBar += 1
+    nDay += 1
+    perN += 1
     sumPV += hlc3 * vol
     sumV += vol
     sumP += hlc3
-    lineP := lineSel == "VWAP" and sumV > 0 ? sumPV / sumV : sumP / (array.size(dH) + 1)
+    lineP := lineSel == "VWAP" and sumV > 0 ? sumPV / sumV : sumP / perN
     array.push(dH, high)
     array.push(dL, low)
     array.push(dX, close - lineP)
     array.push(vs, vol)
-    if array.size(vs) > 21
+    if array.size(dH) > 130
+        array.shift(dH)
+        array.shift(dL)
+        array.shift(dX)
+    if array.size(vs) > nVol + 1
         array.shift(vs)
-    dayLow := na(dayLow) ? low : math.min(dayLow, low)
-    if eMin <= openMin + 60
+    perLow := na(perLow) ? low : math.min(perLow, low)
+    if dayTrade and eMin <= openMin + 60
         hi1 := na(hi1) ? high : math.max(hi1, high)
         lo1 := na(lo1) ? low : math.min(lo1, low)
     float tr = na(lastC) ? high - low : math.max(high, lastC) - math.min(low, lastC)
     lastC := close
-    nBar += 1
     if nBar <= 14
         sumTr += tr
     if nBar == 14
@@ -266,7 +363,7 @@ if ses
 // ---- is it a brake or a gas-pedal day?
 bool brake = false
 bool gas = false
-if ses and dayOk
+if use and dayOk
     if useFlip
         brake := close > flipPx
         gas := close < flipPx
@@ -274,99 +371,124 @@ if ses and dayOk
         brake := score < (regA == "Top quarter" ? 0.276 : regA == "Top half" ? 0.456 : 0.910)
         gas := score >= (regB == "Bottom quarter" ? 0.700 : regB == "Bottom half" ? 0.456 : 0.910)
 
-// ---- signals at the candle's close, from the second hour (A) or the seventh candle (B) to one hour before the close
+// ---- signals at the candle's close. Day: A from 1 hour, B from 30 minutes after the open, until 1 hour before the end
 int  n = array.size(dH)
-bool inWin = ses and dayOk and eMin <= lastMin() - 60 and not lastReg
+int  nA = overA ? n : math.min(n, nDay)                 // candles the look-back may use, this one included
+int  nB = overB ? n : math.min(n, nDay)
+bool inWin = use and dayOk and (swing or (eMin <= lastMin() - 60 and not lastReg))
 float rHi = na
 float rLo = na
-if inWin
-    if rngA == "First hour" and sMin >= openMin + 60
-        rHi := hi1
-        rLo := lo1
-    int look = rngA == "Last 60 minutes" ? 12 : rngA == "Last 120 minutes" ? 24 : 0
-    if look > 0 and n > look
-        rHi := array.max(array.slice(dH, n - 1 - look, n - 1))
-        rLo := array.min(array.slice(dL, n - 1 - look, n - 1))
+if inWin and (swing or eMin >= openMin + 60)
+    if useFirst
+        if sMin >= openMin + 60
+            rHi := hi1
+            rLo := lo1
+    else if nA > nRng
+        rHi := array.max(array.slice(dH, n - 1 - nRng, n - 1))
+        rLo := array.min(array.slice(dL, n - 1 - nRng, n - 1))
 bool volOk = false                                      // the "absorption" guess
-if ses and array.size(vs) == 21
-    float av = (array.sum(vs) - array.get(vs, 20)) / 20
-    volOk := av > 0 and array.get(vs, 20) >= 1.5 * av and close >= (high + low) / 2
+if use and array.size(vs) == nVol + 1
+    float av = (array.sum(vs) - array.get(vs, nVol)) / nVol
+    volOk := av > 0 and array.get(vs, nVol) >= 1.5 * av and close >= (high + low) / 2
 bool goA = false
 bool goB = false
 float stA = na
 float stB = na
-if useA and brake and not na(rHi)
+if useA and brake and not na(rHi) and nA >= 2
     float ht = rHi - rLo
     float lim = rLo + 0.1 * ht
     int touch = 0
-    for k = 1 to math.min(12, n - 1)
+    for k = 1 to math.min(nTch, nA - 1)
         if array.get(dL, n - 1 - k) <= lim
             touch += 1
     goA := ht > 0 and low <= lim and close > rLo and close > lineP and close < rHi and touch >= 1 and (volOk or not absA)
     stA := math.min(rLo, low) - 0.1 * ht
-if useB and gas and inWin and n >= 7 and not na(atr)
-    bool six = true
-    for k = 1 to 6
+if useB and gas and inWin and nB > nBel and not na(atr) and (swing or eMin >= openMin + 30)
+    bool six = true                                     // all of the last 6 candles closed below the line
+    for k = 1 to nBel
         if array.get(dX, n - 1 - k) >= 0
             six := false
-    goB := six and high >= lineP - 0.1 * atr and close < lineP and close < open and close > dayLow
+    goB := six and high >= lineP - 0.1 * atr and close < lineP and close < open and close > perLow
     stB := math.max(useFlip ? math.max(lineP, flipPx) : lineP, high) + stpB * atr
 
 // ---- orders: market at the next candle's open, one position at a time, each part at most 2 trades a day
 var float stp = na
 var float tgt = na
 var int   entMin = 0
-var int   hold = 0
+var int   entBar = 0
+var int   hold = 0                                      // in candles, 0 = no timed exit
 bool canA = goA and strategy.position_size == 0 and cntA < 2
 bool canB = goB and strategy.position_size == 0 and cntB < 2 and not canA
 if canA
     strategy.entry("A", strategy.long, qty = orderQty(), comment = "Range low")
     stp := math.round_to_mintick(stA)
     tgt := exA == "Range high" ? math.round_to_mintick(rHi) : na
-    hold := exA == "60 minutes" ? 60 : exA == "120 minutes" ? 120 : 0
+    hold := not swing ? hA : hA > 0 ? math.min(hA, maxHold) : maxHold
     strategy.exit("XA", from_entry = "A", stop = stp, limit = tgt, comment_loss = "Stop", comment_profit = "Range high")
     cntA += 1
 if canB
     strategy.entry("B", strategy.short, qty = orderQty(), comment = "VWAP pullback")
     stp := math.round_to_mintick(stB)
-    tgt := exB == "Day's low" ? math.round_to_mintick(dayLow) : na
-    hold := exB == "60 minutes" ? 60 : exB == "120 minutes" ? 120 : 0
+    tgt := exB == "Day's low" ? math.round_to_mintick(perLow) : na
+    hold := not swing ? hB : hB > 0 ? math.min(hB, maxHold) : maxHold
     strategy.exit("XB", from_entry = "B", stop = stp, limit = tgt, comment_loss = "Stop", comment_profit = "Day's low")
     cntB += 1
 if canA or canB
     entMin := eMin
+    entBar := nBar
 
-// ---- out after the set time, and flat at the close of the session (13:00 on half days)
-//      Two safety nets for early closes the calendar does not list and for missing candles: the exchange's own last
-//      regular candle, and any candle of a later day
+// ---- out after the set number of candles; day trades are also flat at the close of the session (13:00 on half days)
+//      Two safety nets for day trades (early closes the calendar does not list, missing candles): the exchange's own
+//      last regular candle, and any candle of a later day
 var int heldDay = 0
 if strategy.position_size == 0
     heldDay := dayKey                                  // while flat this follows the date, then stays on the entry day
-if strategy.position_size != 0 and ses and hold > 0 and dayKey == heldDay and eMin - entMin >= hold and eMin < lastMin()
+//      the session's last candle: it ends at the close, or the next whole candle would end after it
+bool dayEnd = eMin >= lastMin() or (eMin > lastMin() - tfMin and not exactOpen)
+if strategy.position_size != 0 and swing and hold > 0 and nBar - entBar >= hold
     strategy.close_all(comment = "Time", immediately = true)
-else if strategy.position_size != 0 and (not ses or lastReg or dayKey != heldDay or eMin >= lastMin())
+else if strategy.position_size != 0 and dayTrade and use and hold > 0 and dayKey == heldDay and eMin - entMin >= hold * tfMin and not dayEnd
+    strategy.close_all(comment = "Time", immediately = true)
+else if strategy.position_size != 0 and dayTrade and (not use or lastReg or dayKey != heldDay or dayEnd)
     strategy.close_all(comment = "Session close", immediately = true)
 
-// ---- small box: today's gamma state, and a plain reason when the script cannot trade (not a rule)
+// ---- small box: what this chart does, today's gamma state, and a plain reason when the script cannot trade (not a rule)
+span(k) => tfMin < 1440 ? (k * tfMin < 120 ? str.tostring(k * tfMin) + " minutes" : str.tostring(k * tfMin / 60, "0.#") + " hours") : tfMin < 7 * 1440 ? str.tostring(k * tfMin / 1440, "0") + " trading days" : tfMin < 28 * 1440 ? str.tostring(k * tfMin / 10080, "0") + " weeks" : "a year or more"
 var table msgBox = table.new(position.top_right, 1, 1)
 if barstate.islast
     string txt = ""
     bool warn = true
-    if not timeframe.isintraday or timeframe.in_seconds() != 300
-        txt := "NO TRADES: this rule needs a 5-MINUTE chart."
-    else if sumV == 0 and lineSel == "VWAP"
-        txt := "This symbol has no volume: the plain average is used instead\nof VWAP, and absorption cannot be seen (switch it off in Custom)."
-    else if na(rawScore) and not useFlip
-        txt := "NO TRADES: the VIX or S&P 500 daily history did not load\n(the stand-in needs about 270 days)."
+    if not tfOk
+        txt := "NO TRADES on seconds or tick charts.\nUse 1 minute or more."
     else
-        warn := false
-        txt := useFlip ? "Gamma today: your flip " + str.tostring(flipPx) + (close > flipPx ? "\nprice ABOVE it: brake" : "\nprice BELOW it: gas pedal") : "Gamma stand-in " + str.tostring(score, "0.00") + (score >= 0.910 ? ": GAS PEDAL" : score >= 0.456 ? ": brake by sign, lower half" : ": BRAKE") + "\n(a guess from VIX and S&P, not real gamma)"
-        if strategy.closedtrades + strategy.opentrades == 0
-            txt := txt + "\nNo trade yet in the loaded candles: signals are rare."
+        string nm = intra ? (tfMin % 60 == 0 ? str.tostring(tfMin / 60, "0") + "-hour" : str.tostring(tfMin) + "-minute") : tfMin == 1440 ? "Daily" : tfMin < 7 * 1440 ? str.tostring(tfMin / 1440, "0") + "-day" : tfMin == 7 * 1440 ? "Weekly" : "Long"
+        string vw = rs == "Day" ? "today's open" : rs == "Week" ? "the start of the week" : rs == "Month" ? "the start of the month" : "the start of the year"
+        txt := nm + (dayTrade ? " day trade, " : " swing, ") + str.tostring(nRng) + " candles = " + span(nRng) + ",\n" + (lineSel == "VWAP" ? "VWAP" : "average") + " from " + vw
+        if swing
+            txt := txt + ",\nheld overnight, " + str.tostring(maxHold) + " candles at most"
+        if dayTrade and (overA or overB)
+            txt := txt + "\n(the look-back runs over from the day before)"
+        if styleSel == "Day trade" and swing
+            txt := txt + "\nThese candles are too big for a day trade: run as swing"
+        if rngA == "First hour" and not useFirst
+            txt := txt + "\nFirst hour does not work here: last " + str.tostring(nRng) + " candles used"
+        if cntSel == "Minutes" and tfMin > 30
+            txt := txt + "\nCounting in minutes stops at 30 minutes: candles counted"
+        if tfMin != 5 or swing or rs != "Day"
+            txt := txt + "\nNOT the lab's tested version (that is the 5-minute day trade)"
+        if sumV == 0 and lineSel == "VWAP"
+            txt := txt + "\nThis symbol has no volume: the plain average is used instead\nof VWAP, and absorption cannot be seen (switch it off in Custom)."
+        else if na(rawScore) and not useFlip
+            txt := txt + "\nNO TRADES: the VIX or S&P 500 daily history did not load\n(the stand-in needs about 270 days)."
+        else
+            warn := false
+            txt := txt + "\n" + (useFlip ? "Gamma today: your flip " + str.tostring(flipPx) + (close > flipPx ? ", price ABOVE it: brake" : ", price BELOW it: gas pedal") : "Gamma stand-in " + str.tostring(score, "0.00") + (score >= 0.910 ? ": GAS PEDAL" : score >= 0.456 ? ": brake by sign, lower half" : ": BRAKE") + "\n(a guess from VIX and S&P, not real gamma)")
+            if strategy.closedtrades + strategy.opentrades == 0
+                txt := txt + "\nNo trade yet in the loaded candles: signals are rare."
     table.cell(msgBox, 0, 0, txt, text_color = color.white, bgcolor = warn ? color.new(color.red, 0) : color.new(color.gray, 20))
 
-plot(ses ? lineP : na, "VWAP / average", color = color.new(color.blue, 0), style = plot.style_linebr)
-plot(useFlip and ses ? flipPx : na, "Typed flip price", color = color.new(color.orange, 0), style = plot.style_linebr)
+plot(use ? lineP : na, "VWAP / average", color = color.new(color.blue, 0), style = plot.style_linebr)
+plot(useFlip and use ? flipPx : na, "Typed flip price", color = color.new(color.orange, 0), style = plot.style_linebr)
 plot(strategy.position_size != 0 ? stp : na, "Stop", color = color.new(color.red, 0), style = plot.style_linebr)
 plot(strategy.position_size != 0 ? tgt : na, "Target", color = color.new(color.green, 0), style = plot.style_linebr)
 plotshape(canA, "Buy signal", shape.triangleup, location.belowbar, color.new(color.green, 0), size = size.tiny)

@@ -1,4 +1,4 @@
-# PA Lab memory (2027-01-02 00:35)
+# PA Lab memory (2027-01-02 02:04)
 
 Full details behind MEMORY.md (the short index). Built by pa_lab/scripts/make_ontology.py from pa_lab/ontology/curated.yaml. Sharpe = p1 / p2 / p3 at real MNQ cost unless noted; $ = 1 MNQ a year. File paths are under pa_lab/.
 
