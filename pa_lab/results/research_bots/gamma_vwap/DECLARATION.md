@@ -70,3 +70,83 @@ tests support, if it differs. Pine v6, any stock or futures symbol, 5-minute cha
 "Auto" (the stand-in) or "Type today's flip price" (used for the current day only; older days use the stand-in). Flat by the
 close with the safety close, Market hours block, NNQ rules, margin 0, Auto = 1 contract, title <= 120 characters with the
 label and "UNTESTED - needs to be backtested".
+
+## Addendum 2027-01-02 (tester gvB: the stand-in and rules C, D, E), written BEFORE any regime, stand-in or rule was run
+Seen so far: this declaration, the published results of #7 and #71, and the count of rows with GEX below 0 per year. Plainest readings:
+- **Gamma value of day D** = the last row dated before D (if that row is more than 5 calendar days old: no regime, no trade in
+  any split, counted). **Rank** = share of the 251 rows before that row whose value is at or below it (252 values with itself; TradingView's
+  ta.percentrank(x, 251)). Bottom half / quarter: rank < 0.5 / < 0.25; top half / quarter: >= 0.5 / >= 0.75. VIX control: VIX's close of the last
+  day before D, same rank; gas = rank >= 0.5 / >= 0.75, its opposite < 0.5 / < 0.25. For the sign versions there is no natural VIX cut: VIX's cut
+  is the one that flags the same share of p1 days as GEX < 0 does.
+- **Stand-in.** Scored on the label a trade on day D would use (gamma's last row before D), from closes dated before D. Each input is turned into a
+  252-day rank with high = gas: VIX; VIX / VIX3M; VIX minus 20-day realised volatility (sample stdev of log S&P closes x sqrt(252) x 100; its
+  direction is not obvious, so the better direction on p1 is used); S&P close / its 20-day average, upside down. Pairs = the plain average of two
+  ranks. 4 singles + 6 pairs = 10. For each, the cut is a fixed number that flags the same share of p1 days as gamma does, one cut
+  each for half, quarter and sign. Pick = highest average of the two p1 balanced accuracies (half, quarter). Report only: how well it predicts
+  the gamma row dated D itself, and the other 9 candidates in p2 and p3.
+- **Days.** The lab's i11b days (full days + 13:00 half days) for Sharpe. C: no trade on half days (there is no 15:30), nor when yesterday's
+  session is missing from the data, nor after the 2013 hole; signal = close of the 15:25-15:30 bar against yesterday's 16:00 close (13:00 on half days),
+  buy / sell at the 15:30 open, out at the 15:59 close; no move = no trade. D: the lab's exact #7 (band 1.5, 20 days, stop at the checks, filled at the
+  check's close as in the lab and its script; full days only). E: the lab's exact #71 pick (ER 0.5, trail 5). None has a target, so the strict and the TradingView
+  way are the same trades; both are still printed. All three hold at most within one day and the regime is known before the open, so a split
+  only keeps or removes whole days of the unsplit rule's trades.
+- **Main number** = whole-span Sharpe of daily % P&L (days without a trade = 0) at real cost. **"Beats" a control means BOTH a higher Sharpe AND more
+  dollars per trade.** For control (1) also more dollars a year per dollar of worst drop. (4): labels cut in 20-day blocks from a random start,
+  blocks put in random order, 1,000 draws; p = share of draws with a Sharpe at least as high, needs <= 0.05. Gamma helps = yes only if all four
+  hold on the version picked on p1. Also shown: p2 + p3 alone (years not used to pick); 1,000 draws of random days, same number per calendar
+  year; and the best of the 3 versions against the best of 3 in each block draw.
+- **Neighbours** for the robust score follow the order the regimes are written (sign, half, quarter); at least 30 p1 trades.
+- **Stand-in re-run**: same picked version, labels from the stand-in, the same controls. If the stand-in is VIX's own rank, control (3) cannot be
+  passed and any help is "volatility", not gamma. A script is written only if real gamma or the stand-in passes all four AND the filtered rule makes money after costs.
+- **Market shuffle**: i11b_core.Shuffler (same minute, same calendar year), draw q uses numpy default_rng([1, q]), q = 0..499, NQ; gamma labels stay
+  on their days. Whole-span strict Sharpe of my 9 versions saved per draw in results/research_bots/gamma_vwap/best/shuffle_draws.csv, so
+  that, if tester gvA uses the same grid and seeds, the coordinator can take the maximum over all 81.
+- Random walk: 4 made-up 10-year markets with the real gamma labels laid on them in order.
+
+## Addendum gvA-1, 2 Jan 2027 (tester gvA, rules A and B, BEFORE any run of them): the open details, plainest reading
+- **Bars.** 5-minute bars of 09:30-16:00; "closed bars before the signal bar" excludes the signal bar. First-hour range = the 12
+  bars 09:30-10:30; rolling 60 / 120 min = the 12 / 24 bars before the signal bar, today's session only, all of them needed. So A's first possible
+  signal closes 10:35 (11:35 for 120 min), B's 10:05 (6 earlier bars needed). Last signal closes 15:00; on 13:00 half days 12:00 (an hour
+  before the close). VWAP / TWAP from 5-minute typical prices (H+L+C)/3, signal bar included, so a 5-minute chart can copy it.
+- **A.** Range height = high - low of the range. Stop = (the lower of the range low and the signal bar's low) - 10% of the height. "Keep
+  hitting" looks at the 12 bars before the signal bar, against the same range low. NOTE: for the rolling 60-minute range this is always true
+  (the bar that made the low counts), as declared; also shown, report only: at least TWO earlier bars. No trade if the signal's close is already at
+  or past the target. 60 / 120-minute exits = that long after the fill, no price target, the stop stays.
+- **Averages** (ATR 14 Wilder, 20-bar activity) run over regular-hours bars only, yesterday's last bars count; the 20-bar average does not
+  include the signal bar. "Upper half" = close at or above the bar's middle.
+- **B.** The 6 bars before the signal bar each closed below their own VWAP. The day's low so far includes the signal bar.
+- **One at a time, 2 a day**, counted by filled trades, per fill count (strict / TradingView way) on its own. After a stop or target a new signal
+  on that same bar's close counts; after a timed exit the next signal must come from a later bar (TradingView works that way).
+- **Regimes.** Rank = share of the last 252 GEX values (that day's included) at or below it. Top half > 0.50, top quarter > 0.75, bottom half
+  <= 0.50, bottom quarter <= 0.25. Opposite regimes: > 0 against < 0; half against the other half; quarter against the other END quarter.
+- **Control 3 (VIX).** Calm = low VIX rank = brake. Half / quarter: the same cuts. For "sign": VIX's rank is cut where it gives the same share
+  of p1 days as GEX > 0 did (one number, fixed on p1).
+- **Control 4.** The days' regime labels are cut in blocks of 20 trading days and the blocks put in random order, 1,000 times.
+- **"Beats"** is read on two yardsticks, whole span, strict, MNQ cost: average result per trade (in % of price, so 2013 and 2025 count alike) and daily Sharpe.
+  "Gamma helps: yes" needs BOTH to beat (1), (2), (3) and 95% of (4). Average points per trade with a 95% range (bootstrap by
+  day) are always shown, before and after cost, and the brake-minus-gas difference too, whatever the verdicts.
+- **Absorption and VWAP splits.** All signals of the "off" version are marked at the signal's close (absorption yes / no; above VWAP yes /
+  no) and both groups reported. Mirror short of A (report only): every comparison turned round (close below VWAP), and once without the VWAP condition,
+  because the reel's picture is above VWAP.
+- **Shuffle:** each minute takes price move AND activity of a minute with the same clock time and year; gamma labels stay with their day.
+- **Honesty note:** while checking file layouts I printed the last two rows (5-6 Nov 2026) of the Yahoo VIX, VIX3M and S&P daily files. Nothing
+  was run on them; every loader cuts at 31 Dec 2025.
+
+## Addendum gvA-2, 2 Jan 2027 (tester gvA, still BEFORE any run of A or B): made the same as tester gvB's addendum above
+- Rank = share of the 251 rows before at or below it (ta.percentrank 251); bottom < 0.5 / < 0.25, top >= 0.5 / >= 0.75; VIX calm < 0.5 / < 0.25, gas >= 0.5 /
+  >= 0.75. Gamma row older than 5 calendar days = no regime. Block order: cut from a random start. Neighbours: sign, half, quarter in that order; a pick
+  needs 30 p1 trades. Market shuffle: gvB's grid and seeds ([1, q]), so the maximum over all 81 can be taken. Dollars a trade shown beside % in every control.
+- Lab activity is patchy (units change by year; 2014 has a few huge single bars): the TWAP versions, which ignore it, are the check on that.
+
+## Addendum gvA-3, 2 Jan 2027 (tester gvA, AFTER the first NQ run of A and B; report only, picks and verdicts do not change)
+- The reel's trap is "below BOTH". A's declared control keeps "above VWAP" in the gas regime too, so it does not test those exact words. Added:
+  buying the range low with no VWAP condition, sorted into four boxes: brake or gas x above or below VWAP (absorption off, for enough trades,
+  and on), same exits, points per trade with 95% ranges. "Above both" against "below both" is the reel's own comparison.
+
+## Addendum gvA-4, 2 Jan 2027 (tester gvA, before the run of the joined script): how A and B run in ONE script
+- One position at a time over both parts, each part at most 2 trades a day. A needs a close above VWAP and B one below it, so they can never signal
+  on the same bar. "As sent" = A sign / 60 min / absorption on / range high + B sign / 0.5 ATR / day's low; "lab pick" = the two p1 picks (A sign /
+  60 min / absorption on / 120 min; B half / 1 ATR / 120 min). With the stand-in: brake below 0.910, gas at or above 0.910 (sign) or 0.456 (half), so
+  between 0.456 and 0.910 the lab pick may use both parts on one day.
+- Typed flip price (the chart's current day only, cannot be tested by the lab): A also needs the close above the flip, B below it, and B's stop goes above
+  the higher of VWAP, the flip and the signal bar's high ("stop loss above both"). The stand-in is then ignored for that day.

@@ -1665,3 +1665,77 @@
 {"utc": "2026-12-28T07:06:35+00:00", "event": "unlock_close", "step": "final_test", "pid": 2907, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/safety/cmp.py", "52", "2024-02-15", "2024-06-28", "normal", "5"]}
 {"utc": "2026-12-28T07:06:36+00:00", "event": "unlock_open", "step": "final_test", "pid": 2906, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/safety/cmp.py", "52", "2023-08-20", "2023-12-20", "normal", "5"]}
 {"utc": "2026-12-28T07:06:36+00:00", "event": "unlock_close", "step": "final_test", "pid": 2906, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/safety/cmp.py", "52", "2023-08-20", "2023-12-20", "normal", "5"]}
+{"utc": "2027-01-02T00:01:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 8161, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvA_cov.py"]}
+{"utc": "2027-01-02T00:01:04+00:00", "event": "unlock_close", "step": "final_test", "pid": 8161, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvA_cov.py"]}
+{"utc": "2027-01-02T00:01:05+00:00", "event": "unlock_open", "step": "final_test", "pid": 8161, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvA_cov.py"]}
+{"utc": "2027-01-02T00:01:06+00:00", "event": "unlock_close", "step": "final_test", "pid": 8161, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvA_cov.py"]}
+{"utc": "2027-01-02T00:01:06+00:00", "event": "unlock_open", "step": "final_test", "pid": 8161, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvA_cov.py"]}
+{"utc": "2027-01-02T00:01:06+00:00", "event": "unlock_close", "step": "final_test", "pid": 8161, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvA_cov.py"]}
+{"utc": "2027-01-02T00:02:19+00:00", "event": "unlock_open", "step": "final_test", "pid": 8282, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "rw"]}
+{"utc": "2027-01-02T00:02:19+00:00", "event": "unlock_close", "step": "final_test", "pid": 8282, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "rw"]}
+{"utc": "2027-01-02T00:02:29+00:00", "event": "unlock_open", "step": "final_test", "pid": 8300, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "real", "NQ"]}
+{"utc": "2027-01-02T00:02:29+00:00", "event": "unlock_close", "step": "final_test", "pid": 8300, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "real", "NQ"]}
+{"utc": "2027-01-02T00:02:29+00:00", "event": "unlock_open", "step": "final_test", "pid": 8299, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "shuffle", "0", "500"]}
+{"utc": "2027-01-02T00:02:29+00:00", "event": "unlock_close", "step": "final_test", "pid": 8299, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "shuffle", "0", "500"]}
+{"utc": "2027-01-02T00:02:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:02:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:02:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:02:48+00:00", "event": "unlock_close", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 8322, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:11+00:00", "event": "unlock_open", "step": "final_test", "pid": 8368, "argv": ["scripts/research_bots/gamma_vwap/gvA_boxes.py", "NQ"]}
+{"utc": "2027-01-02T00:03:11+00:00", "event": "unlock_close", "step": "final_test", "pid": 8368, "argv": ["scripts/research_bots/gamma_vwap/gvA_boxes.py", "NQ"]}
+{"utc": "2027-01-02T00:03:16+00:00", "event": "unlock_open", "step": "final_test", "pid": 8376, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "real", "ES"]}
+{"utc": "2027-01-02T00:03:16+00:00", "event": "unlock_close", "step": "final_test", "pid": 8376, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "real", "ES"]}
+{"utc": "2027-01-02T00:03:22+00:00", "event": "unlock_open", "step": "final_test", "pid": 8395, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "real", "ES"]}
+{"utc": "2027-01-02T00:03:22+00:00", "event": "unlock_close", "step": "final_test", "pid": 8395, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "real", "ES"]}
+{"utc": "2027-01-02T00:03:27+00:00", "event": "unlock_open", "step": "final_test", "pid": 8405, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:27+00:00", "event": "unlock_close", "step": "final_test", "pid": 8405, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:28+00:00", "event": "unlock_open", "step": "final_test", "pid": 8405, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:28+00:00", "event": "unlock_close", "step": "final_test", "pid": 8405, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:43+00:00", "event": "unlock_open", "step": "final_test", "pid": 8405, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:43+00:00", "event": "unlock_close", "step": "final_test", "pid": 8405, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "real"]}
+{"utc": "2027-01-02T00:03:48+00:00", "event": "unlock_open", "step": "final_test", "pid": 8422, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "shuffle", "500"]}
+{"utc": "2027-01-02T00:03:49+00:00", "event": "unlock_close", "step": "final_test", "pid": 8422, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "shuffle", "500"]}
+{"utc": "2027-01-02T00:03:49+00:00", "event": "unlock_open", "step": "final_test", "pid": 8423, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "rw"]}
+{"utc": "2027-01-02T00:03:49+00:00", "event": "unlock_close", "step": "final_test", "pid": 8423, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "rw"]}
+{"utc": "2027-01-02T00:03:58+00:00", "event": "unlock_open", "step": "final_test", "pid": 8441, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvB/check.py"]}
+{"utc": "2027-01-02T00:03:59+00:00", "event": "unlock_close", "step": "final_test", "pid": 8441, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvB/check.py"]}
+{"utc": "2027-01-02T00:04:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 8457, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "check"]}
+{"utc": "2027-01-02T00:04:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 8457, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "check"]}
+{"utc": "2027-01-02T00:04:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 8441, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvB/check.py"]}
+{"utc": "2027-01-02T00:04:00+00:00", "event": "unlock_close", "step": "final_test", "pid": 8441, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvB/check.py"]}
+{"utc": "2027-01-02T00:04:00+00:00", "event": "unlock_open", "step": "final_test", "pid": 8457, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "check"]}
+{"utc": "2027-01-02T00:04:01+00:00", "event": "unlock_close", "step": "final_test", "pid": 8457, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "check"]}
+{"utc": "2027-01-02T00:04:02+00:00", "event": "unlock_open", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:03+00:00", "event": "unlock_open", "step": "final_test", "pid": 8441, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvB/check.py"]}
+{"utc": "2027-01-02T00:04:03+00:00", "event": "unlock_close", "step": "final_test", "pid": 8441, "argv": ["/tmp/claude-0/s/721108676186/scratchpad/gvB/check.py"]}
+{"utc": "2027-01-02T00:04:21+00:00", "event": "unlock_open", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:21+00:00", "event": "unlock_open", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:04:21+00:00", "event": "unlock_close", "step": "final_test", "pid": 8465, "argv": ["scripts/research_bots/gamma_vwap/gvA_proxy.py", "run"]}
+{"utc": "2027-01-02T00:05:09+00:00", "event": "unlock_open", "step": "final_test", "pid": 8515, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "shuffle", "500", "1000"]}
+{"utc": "2027-01-02T00:05:09+00:00", "event": "unlock_close", "step": "final_test", "pid": 8515, "argv": ["scripts/research_bots/gamma_vwap/gvA_run.py", "shuffle", "500", "1000"]}
+{"utc": "2027-01-02T00:07:23+00:00", "event": "unlock_open", "step": "final_test", "pid": 8622, "argv": ["c1.py", "2022-03-01", "2022-07-01"]}
+{"utc": "2027-01-02T00:07:23+00:00", "event": "unlock_close", "step": "final_test", "pid": 8622, "argv": ["c1.py", "2022-03-01", "2022-07-01"]}
+{"utc": "2027-01-02T00:07:47+00:00", "event": "unlock_open", "step": "final_test", "pid": 8649, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "report"]}
+{"utc": "2027-01-02T00:07:47+00:00", "event": "unlock_close", "step": "final_test", "pid": 8649, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "report"]}
+{"utc": "2027-01-02T00:07:49+00:00", "event": "unlock_open", "step": "final_test", "pid": 8649, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "report"]}
+{"utc": "2027-01-02T00:07:49+00:00", "event": "unlock_close", "step": "final_test", "pid": 8649, "argv": ["scripts/research_bots/gamma_vwap/gvB_run.py", "report"]}
+{"utc": "2027-01-02T00:09:29+00:00", "event": "unlock_open", "step": "final_test", "pid": 9183, "argv": ["scripts/research_bots/gamma_vwap/gvA_final.py", "joint"]}
+{"utc": "2027-01-02T00:09:29+00:00", "event": "unlock_close", "step": "final_test", "pid": 9183, "argv": ["scripts/research_bots/gamma_vwap/gvA_final.py", "joint"]}
+{"utc": "2027-01-02T00:09:31+00:00", "event": "unlock_open", "step": "final_test", "pid": 9183, "argv": ["scripts/research_bots/gamma_vwap/gvA_final.py", "joint"]}
+{"utc": "2027-01-02T00:09:31+00:00", "event": "unlock_close", "step": "final_test", "pid": 9183, "argv": ["scripts/research_bots/gamma_vwap/gvA_final.py", "joint"]}
+{"utc": "2027-01-02T00:09:32+00:00", "event": "unlock_open", "step": "final_test", "pid": 9183, "argv": ["scripts/research_bots/gamma_vwap/gvA_final.py", "joint"]}
+{"utc": "2027-01-02T00:09:32+00:00", "event": "unlock_close", "step": "final_test", "pid": 9183, "argv": ["scripts/research_bots/gamma_vwap/gvA_final.py", "joint"]}
+{"utc": "2027-01-02T00:09:33+00:00", "event": "unlock_open", "step": "final_test", "pid": 9191, "argv": ["scripts/research_bots/gamma_vwap/gvA_boxes.py", "ES"]}
+{"utc": "2027-01-02T00:09:33+00:00", "event": "unlock_close", "step": "final_test", "pid": 9191, "argv": ["scripts/research_bots/gamma_vwap/gvA_boxes.py", "ES"]}
+{"utc": "2027-01-02T00:09:39+00:00", "event": "unlock_open", "step": "final_test", "pid": 9199, "argv": ["scripts/research_bots/gamma_vwap/gvA_boxes.py", "NQ", "proxy"]}
+{"utc": "2027-01-02T00:09:39+00:00", "event": "unlock_close", "step": "final_test", "pid": 9199, "argv": ["scripts/research_bots/gamma_vwap/gvA_boxes.py", "NQ", "proxy"]}
+{"utc": "2027-01-02T00:10:05+00:00", "event": "unlock_open", "step": "final_test", "pid": 9251, "argv": ["c1.py", "2018-01-02", "2025-12-31"]}
+{"utc": "2027-01-02T00:10:05+00:00", "event": "unlock_close", "step": "final_test", "pid": 9251, "argv": ["c1.py", "2018-01-02", "2025-12-31"]}

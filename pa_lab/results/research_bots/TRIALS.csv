@@ -289055,3 +289055,31 @@ i11b,intraday11_I24,"ER0.5_trail5 | outside the grid: ER 0.6, trail 7",NQ 2012-1
 i11b,intraday11_I24,ER0.5_trail5 | without the average slope,NQ 2012-12..2025-12,2026-12-27
 i11b,intraday11_I24,ER0.5_trail5 | without the efficiency ratio,NQ 2012-12..2025-12,2026-12-27
 i11b,intraday11_I24,ER0.5_trail5 | without the noise band,NQ 2012-12..2025-12,2026-12-27
+gvB,gamma_vwap_C,sign (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_C,half (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_C,quarter (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_D,sign (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_D,half (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_D,quarter (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_E,sign (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_E,half (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_E,quarter (gamma),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_C,sign (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_C,half (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_C,quarter (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_D,sign (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_D,half (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_D,quarter (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_E,sign (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_E,half (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_E,quarter (standin),NQ+ES 2012-12..2025-12,2027-01-02
+gvB,gamma_vwap_standin,VIX + SPX/SMA20,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,SPX/SMA20,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX/VIX3M + SPX/SMA20,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX + VIX/VIX3M,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX/VIX3M,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX + VIX-RV20,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX/VIX3M + VIX-RV20,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX-RV20 + SPX/SMA20,p1 pick 2012-12..2021-09,2027-01-02
+gvB,gamma_vwap_standin,VIX-RV20,p1 pick 2012-12..2021-09,2027-01-02
